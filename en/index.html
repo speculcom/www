@@ -184,42 +184,58 @@
 <p class="hm-shows-foot"><a href="https://demos.specul.com/en/">All 375 works →</a></p>
 </div>
 </section>
-<section class="bench-pick" data-scope="outer" aria-labelledby="bench-pick-title">
+<section class="bench-spot" data-scope="outer" aria-labelledby="bench-spot-title">
 <style>
-.bench-pick{font-family:inherit;color:inherit}
-.bench-pick .bp-inner{width:var(--container);margin-inline:auto;padding:30px 0 8px}
-.bench-pick[data-scope="inner"] .bp-inner{width:100%;padding:18px 0 8px}
-.bench-pick .bp-head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:28px;align-items:end;margin-bottom:18px}
-.bench-pick .bp-head h2{margin:0;font-size:clamp(22px,2.4vw,30px);line-height:1.22;letter-spacing:-.01em}
-.bench-pick .bp-kicker{display:inline-block;margin:0 0 .5em;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cat-teal-ink)}
-.bench-pick .bp-head p{margin:0;color:var(--ink-dim);font-size:.9rem;line-height:1.6}
-.bench-pick .bp-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
-.bench-pick table.bp-tbl{border-collapse:collapse;width:100%;min-width:620px;font-size:.9rem;font-variant-numeric:tabular-nums}
-.bench-pick .bp-tbl th,.bench-pick .bp-tbl td{border:1px solid var(--line);padding:.7em .85em;text-align:left}
-.bench-pick .bp-tbl thead th{background:color-mix(in srgb, var(--panel) 93%, var(--ink));color:var(--ink);font-weight:600;font-size:.82rem;letter-spacing:.02em}
-.bench-pick .bp-tbl tbody tr:nth-child(even) td{background:color-mix(in srgb, var(--panel) 96%, var(--ink))}
-.bench-pick .bp-cap{font-weight:700;color:var(--brand);white-space:nowrap}
-.bench-pick .bp-model{white-space:nowrap;font-weight:600}
-.bench-pick .bp-model i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:.45em;vertical-align:0}
-.bench-pick .bp-tag{display:block;font-size:.74rem;color:var(--ink-dim);font-weight:400;margin-top:.15em}
-.bench-pick .bp-q{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84rem;white-space:nowrap}
-.bench-pick .bp-num{text-align:right;white-space:nowrap}
-.bench-pick .bp-bar{position:relative;display:block;width:100%;height:6px;border-radius:99px;background:color-mix(in srgb, var(--line) 70%, transparent);margin-top:.4em;overflow:hidden}
-.bench-pick .bp-bar i{display:block;height:100%;border-radius:99px;background:var(--cat-teal-ink)}
-.bench-pick .bp-hint{display:none;font-size:.78rem;color:var(--ink-dim);margin:.55em 0 -.1em}
-.bench-pick .bp-foot{margin:11px 0 0;font-size:.84rem;color:var(--ink-dim);line-height:1.6}
-.bench-pick .bp-foot a{color:var(--brand);text-decoration:none;font-weight:600}
-.bench-pick .bp-foot a:hover{text-decoration:underline}
-.bench-pick .bp-foot .bp-sep{color:var(--ink-dim);margin:0 .55em}
-@media(max-width:760px){.bench-pick .bp-inner{padding:22px 0 6px}.bench-pick .bp-head{grid-template-columns:1fr;gap:8px}.bench-pick .bp-wrap{margin-inline:-2px}.bench-pick .bp-hint{display:block}}
+.bench-spot{font-family:inherit;color:inherit}
+.bench-spot .bs-inner{width:var(--container);margin-inline:auto;padding:30px 0 8px}
+.bench-spot[data-scope="inner"] .bs-inner{width:100%;padding:18px 0 8px}
+.bench-spot .bs-head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:28px;align-items:end;margin-bottom:18px}
+.bench-spot .bs-head h2{margin:0;font-size:clamp(22px,2.4vw,30px);line-height:1.22;letter-spacing:-.01em}
+.bench-spot .bs-kicker{display:inline-block;margin:0 0 .5em;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cat-teal-ink)}
+.bench-spot .bs-head p{margin:0;color:var(--ink-dim);font-size:.9rem;line-height:1.6}
+.bench-spot .bs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bench-spot .bs-grid.four{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}
+.bench-spot .bs-grid a{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
+.bench-spot .bs-grid a:hover{border-color:var(--brand);transform:translateY(-2px)}
+.bench-spot .bs-grid img{display:block;width:100%;height:auto;aspect-ratio:613/456;object-fit:cover}
+.bench-spot .bs-cap{display:block;padding:10px 14px 11px}
+.bench-spot .bs-cap small{font-size:.8rem;color:var(--ink-dim);letter-spacing:.02em;line-height:1.35}
+.bench-spot .bs-foot{margin:11px 0 0;font-size:.84rem;color:var(--ink-dim);line-height:1.6}
+.bench-spot .bs-foot a{color:var(--brand);text-decoration:none;font-weight:600}
+.bench-spot .bs-foot a:hover{text-decoration:underline}
+.bench-spot .bs-foot .bs-sep{color:var(--ink-dim);margin:0 .55em}
+@media(max-width:900px){.bench-spot .bs-grid,.bench-spot .bs-grid.four{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}}
+@media(max-width:620px){.bench-spot .bs-grid,.bench-spot .bs-grid.four{grid-template-columns:1fr;gap:10px;max-width:none}}
+@media(max-width:760px){.bench-spot .bs-inner{padding:22px 0 6px}.bench-spot .bs-head{grid-template-columns:1fr;gap:8px}}
 </style>
-<div class="bp-inner">
-<div class="bp-head"><div><span class="bp-kicker">Local quant selection</span><h2 id="bench-pick-title">Pick the right quant for your VRAM</h2></div><p>Official BF16 score × quant fidelity = estimated quality. Compare size against quality to find the best tier your GPU can run.</p></div>
-<p class="bp-hint">← Scroll the table sideways to compare size & fidelity →</p>
-<div class="bp-wrap"><table class="bp-tbl"><thead><tr><th>VRAM</th><th>Model</th><th>Recommended quant</th><th>Size</th><th>Fidelity</th></tr></thead><tbody><tr><td class="bp-cap">≈8 GB</td><td class="bp-model"><i style="background:#2f9e44"></i>Inkling2 Mini<span class="bp-tag">26B MoE · compact</span></td><td class="bp-q">LAMQ 5.4GB</td><td class="bp-num">5.4 GB</td><td class="bp-num">91.1%<span class="bp-bar"><i style="width:91.1%"></i></span></td></tr><tr><td class="bp-cap">12 GB</td><td class="bp-model"><i style="background:#e8590c"></i>Qwen4-35B-A3B<span class="bp-tag">35B-A3B MoE</span></td><td class="bp-q">UD-IQ2_XXS</td><td class="bp-num">11.9 GB</td><td class="bp-num">98.2%<span class="bp-bar"><i style="width:98.2%"></i></span></td></tr><tr><td class="bp-cap">16 GB</td><td class="bp-model"><i style="background:#e8590c"></i>Qwen4-35B-A3B<span class="bp-tag">35B-A3B MoE</span></td><td class="bp-q">UD-IQ2_S</td><td class="bp-num">14.0 GB</td><td class="bp-num">99.4%<span class="bp-bar"><i style="width:99.4%"></i></span></td></tr><tr><td class="bp-cap">24 GB</td><td class="bp-model"><i style="background:#e8590c"></i>Qwen4-35B-A3B<span class="bp-tag">35B-A3B MoE</span></td><td class="bp-q">UD-IQ4_XS</td><td class="bp-num">20.5 GB</td><td class="bp-num">99.9%<span class="bp-bar"><i style="width:99.9%"></i></span></td></tr></tbody></table></div>
-<p class="bp-foot">Data: quant-selection.json · sources are official quant releases. <a href="https://models.specul.com/en/benchmark/index.html">Compare all 12 benchmarks & the size×quality matrix →</a><span class="bp-sep">·</span><a href="https://models.specul.com/en/quant-frontier.html">How we pick →</a></p>
+<div class="bs-inner">
+<div class="bs-head"><div><span class="bs-kicker">Quant benchmarks</span><h2 id="bench-spot-title">Real charts from 12 benchmarks</h2></div><p>Official BF16 score × quant fidelity = estimated quality. Three or four benchmarks show up on each load — open any chart for the full metric.</p></div>
+<div class="bs-grid" id="benchShots"><a href="https://models.specul.com/en/benchmark/terminal-bench.html"><img src="/home-shots/bench-tb-en.png" alt="Terminal Bench 4.1"><span class="bs-cap"><small>Agentic terminal tasks</small></span></a><a href="https://models.specul.com/en/benchmark/deepswe.html"><img src="/home-shots/bench-ds-en.png" alt="DeepSWE v1.1"><span class="bs-cap"><small>Software engineering</small></span></a><a href="https://models.specul.com/en/benchmark/frontiercode.html"><img src="/home-shots/bench-fc-en.png" alt="FrontierCode 2.0"><span class="bs-cap"><small>Frontier code generation</small></span></a></div>
+<p class="bs-foot"><a href="https://models.specul.com/en/benchmark/index.html">Compare all 12 benchmarks →</a><span class="bs-sep">·</span><a href="https://models.specul.com/en/quant-frontier.html">How we pick a quant →</a></p>
 </div>
-</section>
+<script>
+(function(){
+  var grid=document.getElementById('benchShots');
+  if(!grid)return;
+  var pool=[{"key":"tb","zh":"Terminal Bench 4.1","en":"Terminal Bench 4.1","dzh":"终端智能体任务","den":"Agentic terminal tasks","slug":"terminal-bench","img":"/home-shots/bench-tb-en.png","href":"https://models.specul.com/en/benchmark/terminal-bench.html"},{"key":"ds","zh":"DeepSWE v1.1","en":"DeepSWE v1.1","dzh":"软件工程修复","den":"Software engineering","slug":"deepswe","img":"/home-shots/bench-ds-en.png","href":"https://models.specul.com/en/benchmark/deepswe.html"},{"key":"fc","zh":"FrontierCode 2.0","en":"FrontierCode 2.0","dzh":"前沿代码生成","den":"Frontier code generation","slug":"frontiercode","img":"/home-shots/bench-fc-en.png","href":"https://models.specul.com/en/benchmark/frontiercode.html"},{"key":"nl","zh":"NL2Repo","en":"NL2Repo","dzh":"自然语言到仓库","den":"Natural language to repo","slug":"nl2repo","img":"/home-shots/bench-nl-en.png","href":"https://models.specul.com/en/benchmark/nl2repo.html"},{"key":"apex","zh":"APEX Agents 1.1","en":"APEX Agents 1.1","dzh":"智能体综合","den":"Agentic composite","slug":"apex-agents","img":"/home-shots/bench-apex-en.png","href":"https://models.specul.com/en/benchmark/apex-agents.html"},{"key":"work","zh":"Work360","en":"Work360","dzh":"工作流任务","den":"Workflow tasks","slug":"work360","img":"/home-shots/bench-work-en.png","href":"https://models.specul.com/en/benchmark/work360.html"},{"key":"auto","zh":"AutomationBench-AA","en":"AutomationBench-AA","dzh":"自动化任务","den":"Automation tasks","slug":"automationbench","img":"/home-shots/bench-auto-en.png","href":"https://models.specul.com/en/benchmark/automationbench.html"},{"key":"health","zh":"HealthBench Pro","en":"HealthBench Pro","dzh":"医疗问答","den":"Medical QA","slug":"healthbench","img":"/home-shots/bench-health-en.png","href":"https://models.specul.com/en/benchmark/healthbench.html"},{"key":"gpqa","zh":"GPQA","en":"GPQA","dzh":"科学推理问答","den":"Science reasoning QA","slug":"gpqa","img":"/home-shots/bench-gpqa-en.png","href":"https://models.specul.com/en/benchmark/gpqa.html"},{"key":"chart","zh":"Chartography","en":"Chartography","dzh":"图表理解","den":"Chart understanding","slug":"chartography","img":"/home-shots/bench-chart-en.png","href":"https://models.specul.com/en/benchmark/chartography.html"},{"key":"video","zh":"VideoIndex","en":"VideoIndex","dzh":"视频检索","den":"Video retrieval","slug":"videoindex","img":"/home-shots/bench-video-en.png","href":"https://models.specul.com/en/benchmark/videoindex.html"},{"key":"brief","zh":"AA-Briefcase (Elo)","en":"AA-Briefcase (Elo)","dzh":"对战评分（Elo 量纲）","den":"Arena Elo (different scale)","slug":"aa-briefcase","img":"/home-shots/bench-brief-en.png","href":"https://models.specul.com/en/benchmark/aa-briefcase.html"}];
+  var capSmall=["Agentic terminal tasks","Software engineering","Frontier code generation","Natural language to repo","Agentic composite","Workflow tasks","Automation tasks","Medical QA","Science reasoning QA","Chart understanding","Video retrieval","Arena Elo (different scale)"];
+  var idx=pool.map(function(_,i){return i});
+  for(var i=idx.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=idx[i];idx[i]=idx[j];idx[j]=t}
+  var n=Math.random()<0.5?3:4;
+  try{var last=sessionStorage.getItem('specul-bench-shots');if(last){var p=JSON.parse(last);if(p.n===n&&p.a.every(function(v,k){return v===idx.slice(0,n)[k]})){n=n===3?4:3}}}catch(e){}
+  try{sessionStorage.setItem('specul-bench-shots',JSON.stringify({n:n,a:idx.slice(0,n)}))}catch(e){}
+  grid.textContent='';
+  // 3 张用三列（与 Demo 一致）；4 张用 2×2，两种数量都平衡，便于对比
+  if(n===4){grid.classList.add('four')}
+  idx.slice(0,n).forEach(function(k){
+    var x=pool[k],a=document.createElement('a');a.href=x.href;
+    var img=document.createElement('img');img.src=x.img;img.alt=x.en;img.loading='eager';img.decoding='async';
+    var cap=document.createElement('span');cap.className='bs-cap';
+    var sm=document.createElement('small');sm.textContent=capSmall[k];
+    cap.appendChild(sm);a.appendChild(img);a.appendChild(cap);grid.appendChild(a);
+  });
+})();
+</script></section>
 
 <section class="hm-sec" id="levels">
 <div class="hm-c container">
