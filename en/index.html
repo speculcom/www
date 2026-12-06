@@ -184,46 +184,31 @@
 <p class="hm-shows-foot"><a href="https://demos.specul.com/en/">All 375 works →</a></p>
 </div>
 </section>
-<section class="bench-promo" data-scope="outer" aria-labelledby="bench-promo-title">
+<section class="bench-spot" data-scope="outer" aria-labelledby="bench-spot-title">
 <style>
-.bench-promo{--bp-panel:var(--panel);max-width:var(--container);margin:1.5em auto 1.8em;padding:0 20px;font-family:inherit}
-.bench-promo[data-scope="inner"]{max-width:none;margin:1.35em 0 1.7em;padding:0}
-.bench-promo .bp-link{display:grid;grid-template-columns:270px minmax(0,1fr);gap:1.25em;align-items:center;padding:1.1em;border:1px solid var(--line);border-radius:18px;background:linear-gradient(120deg,color-mix(in srgb,var(--brand) 8%,var(--panel)),var(--panel));color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
-.bench-promo .bp-link:hover{border-color:var(--brand);transform:translateY(-2px)}
-.bench-promo .bp-thumb{display:block;height:150px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
-.bench-promo .bp-thumb svg{width:100%;height:100%;display:block}
-.bench-promo .bp-copy{display:block;min-width:0}
-.bench-promo .bp-kicker{display:inline-flex;align-items:center;gap:.45em;padding:.28em .7em;border:1px solid var(--cat-teal-ink);border-radius:999px;color:var(--cat-teal-ink);font-size:.76em;font-weight:700;letter-spacing:.02em}
-.bench-promo .bp-title{display:block;font-size:clamp(1.25rem,2.2vw,1.85rem);font-weight:760;line-height:1.2;letter-spacing:-.01em;margin:.5em 0 .35em}
-.bench-promo .bp-desc{display:block;color:var(--ink-dim);font-size:.94rem;line-height:1.65;max-width:70ch}
-.bench-promo .bp-cta{display:inline-flex;align-items:center;gap:.4em;margin-top:.8em;padding:.5em 1em;border-radius:999px;background:var(--brand);color:var(--brand-on);font-size:.88rem;font-weight:700}
-.bench-promo .bp-link:hover .bp-cta{filter:brightness(1.08)}
-@media(max-width:900px){.bench-promo .bp-link{grid-template-columns:210px minmax(0,1fr)}}
-@media(max-width:760px){.bench-promo{padding:0 16px}.bench-promo .bp-link{grid-template-columns:1fr;gap:.85em;padding:.9em}.bench-promo .bp-thumb{height:132px}.bench-promo .bp-title{font-size:1.35rem}.bench-promo .bp-desc{font-size:.9rem}}
+.bench-spot{font-family:inherit;color:inherit}
+.bench-spot .bs-inner{width:var(--container);margin-inline:auto;padding:30px 0 8px}
+.bench-spot[data-scope="inner"] .bs-inner{width:100%;padding:18px 0 8px}
+.bench-spot .bs-head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.6fr);gap:28px;align-items:end;margin-bottom:18px}
+.bench-spot .bs-head h2{margin:0;font-size:clamp(22px,2.4vw,30px);line-height:1.22;letter-spacing:-.01em}
+.bench-spot .bs-head p{margin:0;color:var(--ink-dim);font-size:.9rem;line-height:1.6}
+.bench-spot .bs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.bench-spot .bs-grid a{display:block;min-width:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
+.bench-spot .bs-grid a:hover{border-color:var(--brand);transform:translateY(-2px)}
+.bench-spot .bs-grid img{display:block;width:100%;height:auto}
+.bench-spot .bs-grid span{display:block;padding:9px 13px;font-size:.8rem;color:var(--ink-dim)}
+.bench-spot .bs-foot{margin:10px 0 0;font-size:.84rem}
+.bench-spot .bs-foot a{color:var(--ink-mid);text-decoration:none}
+.bench-spot .bs-foot a:hover{color:var(--brand)}
+@media(max-width:760px){.bench-spot .bs-inner{padding:22px 0 6px}.bench-spot .bs-head{grid-template-columns:1fr;gap:8px}.bench-spot .bs-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.bench-spot .bs-grid a{flex:0 0 min(74vw,360px);scroll-snap-align:start}}
 </style>
-<a class="bp-link" href="https://models.specul.com/en/benchmark/index.html">
-<span class="bp-thumb" aria-hidden="true"><svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice">
-  <rect width="320" height="160" style="fill:var(--panel)"/>
-  <g style="stroke:var(--line)" stroke-width="1">
-    <line x1="44" y1="22" x2="44" y2="132"/><line x1="44" y1="132" x2="300" y2="132"/>
-    <line x1="44" y1="105" x2="300" y2="105"/><line x1="44" y1="78" x2="300" y2="78"/><line x1="44" y1="51" x2="300" y2="51"/>
-    <line x1="108" y1="22" x2="108" y2="132"/><line x1="172" y1="22" x2="172" y2="132"/><line x1="236" y1="22" x2="236" y2="132"/>
-  </g>
-  <path d="M48 121 C92 116 123 100 157 83 C198 62 247 42 294 31" style="stroke:var(--brand)" stroke-width="3" fill="none" stroke-dasharray="7 5" opacity=".95"/>
-  <g style="fill:var(--brand)"><circle cx="58" cy="124" r="5"/><circle cx="82" cy="119" r="5"/><circle cx="108" cy="110" r="5"/><circle cx="134" cy="98" r="5"/><circle cx="161" cy="82" r="5"/><circle cx="188" cy="67" r="5"/><circle cx="216" cy="54" r="5"/><circle cx="245" cy="42" r="5"/><circle cx="274" cy="34" r="5"/></g>
-  <g style="fill:var(--cat-teal-ink)"><circle cx="65" cy="99" r="4"/><circle cx="91" cy="93" r="4"/><circle cx="118" cy="88" r="4"/><circle cx="147" cy="79" r="4"/></g>
-  <g style="fill:var(--cat-amber-ink)"><circle cx="72" cy="112" r="4"/><circle cx="99" cy="104" r="4"/><circle cx="127" cy="95" r="4"/></g>
-  <text x="46" y="151" style="fill:var(--ink-dim)" font-size="11" font-family="inherit">size →</text>
-  <text x="9" y="20" style="fill:var(--ink-dim)" font-size="11" font-family="inherit">score ↑</text>
-</svg></span>
-<span class="bp-copy">
-<span class="bp-kicker"><span data-zh="">主打栏目 · 量化基准</span><span data-en="">Featured section · Quant benchmarks</span></span>
-<span class="bp-title" id="bench-promo-title"><span data-zh="">同一设备，选对量化模型</span><span data-en="">Pick the right quant for your device</span></span>
-<span class="bp-desc"><span data-zh="">12 项基准逐项展开：官方跑分 × 量化保真度 = 估算质量分。按显存、体积、机构横向纵向交叉对比，每分都有官方出处。</span><span data-en="">12 benchmarks, one page each: official score × quant fidelity = estimated quality. Compare across VRAM, size and vendor — every number linked to its official source.</span></span>
-<span class="bp-cta"><span data-zh="">进入量化基准专栏</span><span data-en="">Open quant benchmarks</span> →</span>
-</span>
-</a>
+<div class="bs-inner">
+<div class="bs-head"><h2 id="bench-spot-title">Quant benchmark charts, as measured</h2><p>Three of 12 benchmarks: official BF16 score × quant fidelity = estimated quality. Open a chart for the full metric page.</p></div>
+<div class="bs-grid"><a href="https://models.specul.com/en/benchmark/tb.html"><img src="/home-shots/bench-tb-en.png" alt="Agentic terminal task scatter"><span>Agentic terminal tasks</span></a><a href="https://models.specul.com/en/benchmark/ds.html"><img src="/home-shots/bench-ds-en.png" alt="Software engineering scatter"><span>Software engineering</span></a><a href="https://models.specul.com/en/benchmark/fc.html"><img src="/home-shots/bench-fc-en.png" alt="Frontier code generation scatter"><span>Frontier code generation</span></a></div>
+<p class="bs-foot"><a href="https://models.specul.com/en/benchmark/index.html">See all 12 benchmarks →</a></p>
+</div>
 </section>
+
 <section class="hm-sec" id="levels">
 <div class="hm-c container">
 <header class="hm-head">
