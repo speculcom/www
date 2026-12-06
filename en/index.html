@@ -184,28 +184,40 @@
 <p class="hm-shows-foot"><a href="https://demos.specul.com/en/">All 375 works →</a></p>
 </div>
 </section>
-<section class="bench-spot" data-scope="outer" aria-labelledby="bench-spot-title">
+<section class="bench-pick" data-scope="outer" aria-labelledby="bench-pick-title">
 <style>
-.bench-spot{font-family:inherit;color:inherit}
-.bench-spot .bs-inner{width:var(--container);margin-inline:auto;padding:30px 0 8px}
-.bench-spot[data-scope="inner"] .bs-inner{width:100%;padding:18px 0 8px}
-.bench-spot .bs-head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.6fr);gap:28px;align-items:end;margin-bottom:18px}
-.bench-spot .bs-head h2{margin:0;font-size:clamp(22px,2.4vw,30px);line-height:1.22;letter-spacing:-.01em}
-.bench-spot .bs-head p{margin:0;color:var(--ink-dim);font-size:.9rem;line-height:1.6}
-.bench-spot .bs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.bench-spot .bs-grid a{display:block;min-width:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
-.bench-spot .bs-grid a:hover{border-color:var(--brand);transform:translateY(-2px)}
-.bench-spot .bs-grid img{display:block;width:100%;height:auto}
-.bench-spot .bs-grid span{display:block;padding:9px 13px;font-size:.8rem;color:var(--ink-dim)}
-.bench-spot .bs-foot{margin:10px 0 0;font-size:.84rem}
-.bench-spot .bs-foot a{color:var(--ink-mid);text-decoration:none}
-.bench-spot .bs-foot a:hover{color:var(--brand)}
-@media(max-width:760px){.bench-spot .bs-inner{padding:22px 0 6px}.bench-spot .bs-head{grid-template-columns:1fr;gap:8px}.bench-spot .bs-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.bench-spot .bs-grid a{flex:0 0 min(74vw,360px);scroll-snap-align:start}}
+.bench-pick{font-family:inherit;color:inherit}
+.bench-pick .bp-inner{width:var(--container);margin-inline:auto;padding:30px 0 8px}
+.bench-pick[data-scope="inner"] .bp-inner{width:100%;padding:18px 0 8px}
+.bench-pick .bp-head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:28px;align-items:end;margin-bottom:18px}
+.bench-pick .bp-head h2{margin:0;font-size:clamp(22px,2.4vw,30px);line-height:1.22;letter-spacing:-.01em}
+.bench-pick .bp-kicker{display:inline-block;margin:0 0 .5em;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cat-teal-ink)}
+.bench-pick .bp-head p{margin:0;color:var(--ink-dim);font-size:.9rem;line-height:1.6}
+.bench-pick .bp-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.bench-pick table.bp-tbl{border-collapse:collapse;width:100%;min-width:620px;font-size:.9rem;font-variant-numeric:tabular-nums}
+.bench-pick .bp-tbl th,.bench-pick .bp-tbl td{border:1px solid var(--line);padding:.7em .85em;text-align:left}
+.bench-pick .bp-tbl thead th{background:color-mix(in srgb, var(--panel) 93%, var(--ink));color:var(--ink);font-weight:600;font-size:.82rem;letter-spacing:.02em}
+.bench-pick .bp-tbl tbody tr:nth-child(even) td{background:color-mix(in srgb, var(--panel) 96%, var(--ink))}
+.bench-pick .bp-cap{font-weight:700;color:var(--brand);white-space:nowrap}
+.bench-pick .bp-model{white-space:nowrap;font-weight:600}
+.bench-pick .bp-model i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:.45em;vertical-align:0}
+.bench-pick .bp-tag{display:block;font-size:.74rem;color:var(--ink-dim);font-weight:400;margin-top:.15em}
+.bench-pick .bp-q{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84rem;white-space:nowrap}
+.bench-pick .bp-num{text-align:right;white-space:nowrap}
+.bench-pick .bp-bar{position:relative;display:block;width:100%;height:6px;border-radius:99px;background:color-mix(in srgb, var(--line) 70%, transparent);margin-top:.4em;overflow:hidden}
+.bench-pick .bp-bar i{display:block;height:100%;border-radius:99px;background:var(--cat-teal-ink)}
+.bench-pick .bp-hint{display:none;font-size:.78rem;color:var(--ink-dim);margin:.55em 0 -.1em}
+.bench-pick .bp-foot{margin:11px 0 0;font-size:.84rem;color:var(--ink-dim);line-height:1.6}
+.bench-pick .bp-foot a{color:var(--brand);text-decoration:none;font-weight:600}
+.bench-pick .bp-foot a:hover{text-decoration:underline}
+.bench-pick .bp-foot .bp-sep{color:var(--ink-dim);margin:0 .55em}
+@media(max-width:760px){.bench-pick .bp-inner{padding:22px 0 6px}.bench-pick .bp-head{grid-template-columns:1fr;gap:8px}.bench-pick .bp-wrap{margin-inline:-2px}.bench-pick .bp-hint{display:block}}
 </style>
-<div class="bs-inner">
-<div class="bs-head"><h2 id="bench-spot-title">Quant benchmark charts, as measured</h2><p>Three of 12 benchmarks: official BF16 score × quant fidelity = estimated quality. Open a chart for the full metric page.</p></div>
-<div class="bs-grid"><a href="https://models.specul.com/en/benchmark/tb.html"><img src="/home-shots/bench-tb-en-v2.png" alt="Agentic terminal task scatter"><span>Agentic terminal tasks</span></a><a href="https://models.specul.com/en/benchmark/ds.html"><img src="/home-shots/bench-ds-en-v2.png" alt="Software engineering scatter"><span>Software engineering</span></a><a href="https://models.specul.com/en/benchmark/fc.html"><img src="/home-shots/bench-fc-en-v2.png" alt="Frontier code generation scatter"><span>Frontier code generation</span></a></div>
-<p class="bs-foot"><a href="https://models.specul.com/en/benchmark/index.html">See all 12 benchmarks →</a></p>
+<div class="bp-inner">
+<div class="bp-head"><div><span class="bp-kicker">Local quant selection</span><h2 id="bench-pick-title">Pick the right quant for your VRAM</h2></div><p>Official BF16 score × quant fidelity = estimated quality. Compare size against quality to find the best tier your GPU can run.</p></div>
+<p class="bp-hint">← Scroll the table sideways to compare size & fidelity →</p>
+<div class="bp-wrap"><table class="bp-tbl"><thead><tr><th>VRAM</th><th>Model</th><th>Recommended quant</th><th>Size</th><th>Fidelity</th></tr></thead><tbody><tr><td class="bp-cap">≈8 GB</td><td class="bp-model"><i style="background:#2f9e44"></i>Inkling2 Mini<span class="bp-tag">26B MoE · compact</span></td><td class="bp-q">LAMQ 5.4GB</td><td class="bp-num">5.4 GB</td><td class="bp-num">91.1%<span class="bp-bar"><i style="width:91.1%"></i></span></td></tr><tr><td class="bp-cap">12 GB</td><td class="bp-model"><i style="background:#e8590c"></i>Qwen4-35B-A3B<span class="bp-tag">35B-A3B MoE</span></td><td class="bp-q">UD-IQ2_XXS</td><td class="bp-num">11.9 GB</td><td class="bp-num">98.2%<span class="bp-bar"><i style="width:98.2%"></i></span></td></tr><tr><td class="bp-cap">16 GB</td><td class="bp-model"><i style="background:#e8590c"></i>Qwen4-35B-A3B<span class="bp-tag">35B-A3B MoE</span></td><td class="bp-q">UD-IQ2_S</td><td class="bp-num">14.0 GB</td><td class="bp-num">99.4%<span class="bp-bar"><i style="width:99.4%"></i></span></td></tr><tr><td class="bp-cap">24 GB</td><td class="bp-model"><i style="background:#e8590c"></i>Qwen4-35B-A3B<span class="bp-tag">35B-A3B MoE</span></td><td class="bp-q">UD-IQ4_XS</td><td class="bp-num">20.5 GB</td><td class="bp-num">99.9%<span class="bp-bar"><i style="width:99.9%"></i></span></td></tr></tbody></table></div>
+<p class="bp-foot">Data: quant-selection.json · sources are official quant releases. <a href="https://models.specul.com/en/benchmark/index.html">Compare all 12 benchmarks & the size×quality matrix →</a><span class="bp-sep">·</span><a href="https://models.specul.com/en/quant-frontier.html">How we pick →</a></p>
 </div>
 </section>
 
