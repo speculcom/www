@@ -1288,7 +1288,7 @@ html[data-lang="en"] .nav-links > a {
 .vz-t-strong { fill: var(--ink); font-size: 16px; font-weight: 650; }
 .vz-t-dim { fill: var(--ink-faint); font-size: 14px; }
 .vz-t-value { fill: var(--ink); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.vz-t-big { fill: var(--ink); font-size: 28px; font-weight: 720; font-variant-numeric: tabular-nums; }
+.vz-t-big { fill: var(--ink); font-size: 22px; font-weight: 720; font-variant-numeric: tabular-nums; }
 .vz-gridline { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 6; }
 .vz-axis { stroke: var(--line-mid); stroke-width: 1.2; }
 .vz-bar { fill: var(--brand); }
