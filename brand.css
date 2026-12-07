@@ -1268,7 +1268,7 @@ html[data-lang="en"] .nav-links > a {
 .vz-cap b { display: block; font-size: 14px; line-height: 1.25; color: var(--ink); }
 .vz-cap small { display: block; margin-top: 3px; font-size: 11px; line-height: 1.4; color: var(--ink-faint); }
 .vz-plot { margin-top: 12px; min-width: 0; overflow: hidden; }
-.vz-plot svg { display: block; width: 100%; height: auto; }
+.vz-plot svg { display: block; width: 100%; height: auto; max-width: 720px; margin-inline: auto; }
 .vz-foot {
   margin: 10px 0 0;
   padding-top: 9px;
