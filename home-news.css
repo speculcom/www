@@ -1,6 +1,6 @@
 /* 2026-11-26 — compact text-only latest strip on the Specul home page. */
 .hm-news-sec { padding: 8px 0 36px; }
-.hm-news-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+
 .hm-news-item {
   display: grid; grid-template-columns: 54px max-content minmax(0, 1fr) 18px;
   align-items: center; gap: 10px; min-height: 46px; padding: 8px 2px;
@@ -29,4 +29,34 @@
   .hm-news-item { grid-template-columns: 44px max-content minmax(0, 1fr) 14px; gap: 7px; min-height: 48px; align-items: start; padding: 9px 2px; }
   .hm-news-item b { font-size: 13px; line-height: 1.4; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
   .hm-news-arrow { align-self: center; }
+}
+
+/* 2026-12-14 — 首页最新区升级为图文新闻卡（日期色块 + 站点 + 标题 + 摘要） */
+.hm-news-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.hm-news-card {
+  display: grid; grid-template-columns: 52px minmax(0, 1fr) 18px;
+  align-items: start; gap: 12px; padding: 14px;
+  border: 1px solid var(--line); border-radius: 14px;
+  background: var(--bg-panel); color: var(--ink); text-decoration: none;
+  transition: border-color .18s, transform .18s, box-shadow .18s;
+}
+.hm-news-card:hover { border-color: var(--brand-line); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+.hm-news-card-date {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 52px; height: 30px; padding: 0 8px;
+  border-radius: 8px; background: var(--brand-soft); color: var(--brand);
+  font-size: 12px; font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: .02em;
+}
+.hm-news-card-body { min-width: 0; display: grid; gap: 5px; }
+.hm-news-card-head { display: flex; align-items: center; gap: 8px; }
+.hm-news-card-body b { min-width: 0; font-size: 14.5px; font-weight: 550; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.hm-news-card-body small { min-width: 0; color: var(--ink-mid); font-size: 12px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.hm-news-arrow { justify-self: end; align-self: center; color: var(--ink-faint); font-size: 13px; transition: color .18s, transform .18s; }
+.hm-news-card:hover .hm-news-arrow { color: var(--brand); transform: translateX(3px); }
+@media (max-width: 860px) { .hm-news-grid { grid-template-columns: 1fr; } }
+@media (max-width: 620px) {
+  .hm-news-card { grid-template-columns: 44px minmax(0, 1fr) 14px; gap: 9px; padding: 11px; }
+  .hm-news-card-date { min-width: 44px; height: 26px; font-size: 11px; }
+  .hm-news-card-body b { font-size: 13px; }
+  .hm-news-card-body small { font-size: 11.5px; }
 }
