@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>腾讯混元发布 Hy ASR 3.0：九大汉语方言大区识别，开源基准汇总错误率参评最低 · Specul</title>
+<meta content="腾讯混元 12-14 发布 Hy ASR 3.0：语境辨词、9 大汉语方言大区、分档热词增强；24 个公开测试集汇总错误率参评最低；已上线元宝/腾讯云/WorkBuddy。" name="description"/>
+<link href="https://specul.com/news/hy-asr-3-0.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/hy-asr-3-0.html" property="og:url"/>
+<meta content="腾讯混元发布 Hy ASR 3.0：九大汉语方言大区识别，开源基准汇总错误率参评最低" property="og:title"/>
+<meta content="腾讯混元 12-14 发布 Hy ASR 3.0：语境辨词、9 大汉语方言大区、分档热词增强；24 个公开测试集汇总错误率参评最低；已上线元宝/腾讯云/WorkBuddy。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css" rel="stylesheet"/>
+<link href="../home-news.css" rel="stylesheet"/>
+<style>
+/* 2026-12-15 — 新闻详情页 */
+.news-page { background: var(--bg); color: var(--ink); }
+.news-hero { position: relative; overflow: hidden; padding: 54px 0 34px; border-bottom: 1px solid var(--line); background: radial-gradient(900px 340px at 78% 8%, rgba(139, 124, 248, .16), transparent 70%); }
+.news-kicker { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
+.news-kicker .news-date { color: var(--ink-dim); font-weight: 600; }
+.news-hero h1 { margin: 0 0 12px; font-size: clamp(24px, 3.4vw, 38px); line-height: 1.22; letter-spacing: -.015em; }
+.news-deck { margin: 0; max-width: 760px; color: var(--ink-mid); font-size: 1rem; line-height: 1.7; }
+.news-body { padding: 30px 0 70px; }
+.news-figure { margin: 0 0 26px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); }
+.news-figure img { display: block; width: 100%; height: auto; }
+.news-figure figcaption { padding: 10px 16px; color: var(--ink-dim); font-size: .8rem; line-height: 1.5; border-top: 1px solid var(--line); }
+.news-body .u26-card { border: none; padding: 0; margin: 0 0 26px; background: transparent; }
+.news-back { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 18px; color: var(--brand); font-size: .88rem; text-decoration: none; }
+.news-back:hover { text-decoration: underline; }
+.news-related { margin: 30px 0 0; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+.news-related h2 { margin: 0 0 12px; font-size: 1rem; }
+.news-related a { display: block; padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: .9rem; }
+.news-related a:last-child { border-bottom: none; }
+.news-related a:hover { color: var(--brand); }
+</style>
+</head>
+<body class="brand-ambient news-page">
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<a aria-label="Switch to English" class="icon-btn" href="/en/updates.html" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<main id="main">
+<section class="news-hero">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-14</span><span>·</span><span data-zh="模型">模型</span><span data-en="Models">Models</span></p>
+<h1><span data-zh="腾讯混元发布 Hy ASR 3.0：九大汉语方言大区识别，开源基准汇总错误率参评最低">腾讯混元发布 Hy ASR 3.0：九大汉语方言大区识别，开源基准汇总错误率参评最低</span><span data-en="Tencent Hunyuan releases Hy ASR 3.0: nine Mandarin dialect regions, lowest aggregate error rate among evaluated models">Tencent Hunyuan releases Hy ASR 3.0: nine Mandarin dialect regions, lowest aggregate error rate among evaluated models</span></h1>
+<p class="news-deck"><span data-zh="腾讯混元 12-14 发布 Hy ASR 3.0：语境辨词、9 大汉语方言大区、分档热词增强；24 个公开测试集汇总错误率参评最低；已上线元宝/腾讯云/WorkBuddy。">腾讯混元 12-14 发布 Hy ASR 3.0：语境辨词、9 大汉语方言大区、分档热词增强；24 个公开测试集汇总错误率参评最低；已上线元宝/腾讯云/WorkBuddy。</span><span data-en="Tencent Hunyuan released Hy ASR 3.0 on Dec 14 with context-aware disambiguation, nine Mandarin dialect regions and tiered hotwords; lowest aggregate error rate across 24 public test sets, live on Yuanbao, Tencent Cloud and WorkBuddy.">Tencent Hunyuan released Hy ASR 3.0 on Dec 14 with context-aware disambiguation, nine Mandarin dialect regions and tiered hotwords; lowest aggregate error rate across 24 public test sets, live on Yuanbao, Tencent Cloud and WorkBuddy.</span></p>
+</div>
+</section>
+<article class="u26-card" id="hy-asr-3-0">
+    <div class="u26-meta"><span class="u26-badge">2026-12-14</span><span class="u26-tag"><span data-zh>语音识别 / 发布</span><span data-en>Speech recognition / release</span></span></div>
+    <h2><span data-zh>腾讯混元发布 Hy ASR 3.0：九大汉语方言大区识别，开源基准汇总错误率参评最低</span><span data-en>Tencent Hunyuan releases Hy ASR 3.0: nine Mandarin dialect regions, lowest aggregate error rate among evaluated models</span></h2>
+    <p class="u26-p"><span data-zh>腾讯混元 12-14 发布语音识别模型 Hy ASR 3.0：语境辨词、9 大汉语方言大区识别、分档热词增强；24 个公开测试集汇总错误率参评最低；已上线元宝 / 腾讯云 / WorkBuddy。</span><span data-en>Tencent Hunyuan released Hy ASR 3.0 on 14 December: context-aware disambiguation, nine Mandarin dialect regions and tiered hotwords; lowest aggregate error rate across 24 public test sets; live on Yuanbao, Tencent Cloud and WorkBuddy.</span></p>
+    <dl class="u26-dl"><dt><span data-zh>方言 / dialects</span><span data-en>Dialects</span></dt><dd>9 大汉语方言大区</dd><dt><span data-zh>评测 / eval</span><span data-en>Eval</span></dt><dd>24 个公开测试集汇总错误率参评最低</dd><dt><span data-zh>增强 / enhancement</span><span data-en>Enhancement</span></dt><dd>语境辨词 + 分档热词</dd><dt><span data-zh>上线 / live on</span><span data-en>Live on</span></dt><dd>元宝 / 腾讯云 / WorkBuddy</dd></dl>
+    <div class="u26-block"><b><span data-zh>为什么值得看</span><span data-en>Why it matters</span></b><p><span data-zh>中文语音识别的「方言大区」覆盖是实用差异点：跨方言客服、会议转录与语音输入场景可直接受益；汇总错误率口径透明（24 个公开测试集），可自查。</span><span data-en>Dialect-region coverage is a practical differentiator for Chinese ASR: cross-dialect customer service, meeting transcription and voice input benefit directly; the aggregate error-rate basis is transparent (24 public test sets) and self-checkable.</span></p></div>
+    
+    <div class="u26-block u26-boundary"><b><span data-zh>边界 / 它没主张什么</span><span data-en>Boundary / what it does not claim</span></b><p><span data-zh>「汇总错误率参评最低」为官方口径，未独立复现；tech report（arXiv 2611.14908）11-11 提交，架构细节以论文为准；来源为官方公众号经腾讯新闻镜像转述。</span><span data-en>&quot;Lowest aggregate error rate&quot; is the vendor's claim, not independently reproduced; the tech report (arXiv 2611.14908, submitted 11 Nov) governs architecture details; source is the official account via a Tencent News mirror.</span></p></div>
+    <p class="u26-src"><span data-zh>来源</span><span data-en>Sources</span>：<a href="https://news.qq.com/rain/a/20261214A0FALE00" target="_blank" rel="noopener"><span data-zh>腾讯混元官方公众号（经腾讯新闻镜像，12-14）</span><span data-en>Tencent Hunyuan official account via Tencent News mirror (12-14)</span></a> · <a href="https://arxiv.org/abs/2611.14908" target="_blank" rel="noopener"><span data-zh>技术报告 arXiv 2611.14908</span><span data-en>Tech report arXiv 2611.14908</span></a></p>
+  </article>
+<div class="news-related">
+<h2><span data-zh="同日其他更新">More that day</span><span data-en="More that day"></span></h2>
+<a href="nanolize.html"><span class="news-date">12-14</span> · Nanolize：英伟达开源代码精简方法，平均砍掉 45%–59% 代码</a>
+<a href="deepseek-v4-1-flash-1214.html"><span class="news-date">12-14</span> · DeepSeek-V4.1-Flash-1214：基准大幅跃升 + CUA 自主操作电脑，权重 MIT 开源</a>
+<a href="openai-skydive.html"><span class="news-date">12-14</span> · OpenAI Skydive：ChatGPT macOS 语音操控电脑，响应快 17–26 倍</a>
+<a href="seed3d-3-0.html"><span class="news-date">12-14</span> · 字节 Seed3D 3.0：3D 生成大模型，最高 4K 几何 + 8K 纹理，部件级精修</a>
+<a href="gemini-agent.html"><span class="news-date">12-14</span> · 谷歌 Gemini agent：个人智能体上线，连续对话 + 主动简报 + 代打电话</a>
+<a href="kling-4-5-preview.html"><span class="news-date">12-14</span> · 快手可灵 Kling 4.5 Preview：45 秒单次直出，16K 提示词，样片模式</a>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<script src="../brand.js?v=37d1072be69b"></script>
+</body>
+</html>
