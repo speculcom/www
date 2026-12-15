@@ -119,113 +119,30 @@
 </aside>
 <!-- SPECUL:HEADER:END -->
 <main id="main">
-<section class="hm-hero">
-<div class="hm-c hm-hero-grid">
-<div>
-<h1><span data-zh="">学、用、选、跑</span><span data-en="">Learn · Use · Pick · Run</span></h1>
-<p class="hm-deck"><span data-zh="">手头有件事？说你想要的结果，直接带你到能用的那页。</span><span data-en="">Got a job on your desk? Say the result you want, and go straight to the page that helps.</span></p>
-<form action="search.html" class="hm-search" method="get" role="search">
-<label class="sr-only" for="home-q"><span data-zh="">搜全站</span><span data-en="">Search all sites</span></label>
-<input autocomplete="off" data-ui-placeholder-en="What are you trying to do? e.g. turn a meeting recording into notes" data-ui-placeholder-zh="说说你要做的事，比如：把会议录音变成纪要" id="home-q" maxlength="300" name="q" placeholder="说说你要做的事，比如：把会议录音变成纪要" type="search"/>
-<button type="submit"><span data-zh="">搜全站</span><span data-en="">Search all sites</span></button>
-</form>
-<nav aria-label="快速入口" class="hm-chips" data-ui-aria-label-en="Quick entry points" data-ui-aria-label-zh="快速入口">
-<b><span data-zh="">你从哪儿开始</span><span data-en="">Start by</span></b>
-<a href="#levels"><span data-zh="">我刚接触</span><span data-en="">I'm new</span></a>
-<a href="#artifacts"><span data-zh="">手头有件活</span><span data-en="">I have a task</span></a>
-<a href="#time"><span data-zh="">只有十分钟</span><span data-en="">Ten minutes</span></a>
-<a href="#routes"><span data-zh="">想按一条线走</span><span data-en="">Follow a path</span></a>
-<a href="search.html?q=RTX%205090"><span data-zh="">查硬件</span><span data-en="">Check hardware</span></a>
-<a href="#latest"><span data-zh="">最近新加的</span><span data-en="">What's new</span></a>
-</nav>
-<p class="hm-stats">
-<span><b>300</b> <span data-zh="">个术语</span><span data-en="">terms</span></span>
-<span><b>287</b> <span data-zh="">份工具档案</span><span data-en="">tool profiles</span></span>
-<span><b>375</b> <span data-zh="">件作品</span><span data-en="">works</span></span>
-<span><b>110</b> <span data-zh="">篇论文</span><span data-en="">papers</span></span>
-<span><b>74</b> <span data-zh="">条硬件</span><span data-en="">hardware profiles</span></span>
-</p>
-</div>
-<aside aria-label="最快开始" class="hm-start" data-ui-aria-label-en="Fast starts" data-ui-aria-label-zh="最快开始">
-<header>
-<b><span data-zh="">不想选？先走这三条</span><span data-en="">Can't choose? Try these</span></b>
-</header>
-<a href="https://learn.specul.com/path/quick-start/">
-<i>01</i>
-<span><b><span data-zh="">半小时，先摸清 AI 有什么</span><span data-en="">30 minutes: get the big picture</span></b><small><span data-zh="">学 AI · 从总览开始</span><span data-en="">Learn · start with the map</span></small></span>
-<span aria-hidden="true">→</span>
-</a>
-<a href="https://tools.specul.com/mcp/guides/playbook-meeting-notes.html">
-<i>02</i>
-<span><b><span data-zh="">今天有活要交</span><span data-en="">Something is due today</span></b><small><span data-zh="">工具 · 会议纪要、表格、长文</span><span data-en="">Tools · minutes, tables, long docs</span></small></span>
-<span aria-hidden="true">→</span>
-</a>
-<a href="https://demos.specul.com/2026.html">
-<i>03</i>
-<span><b><span data-zh="">想看看能做成什么样</span><span data-en="">See what people made</span></b><small><span data-zh="">作品 · 375 件都能点开</span><span data-en="">Demos · 375 works you can open</span></small></span>
-<span aria-hidden="true">→</span>
-</a>
-</aside>
-</div>
-</section>
 
 
-<section aria-label="最近更新" class="hm-news-sec" data-ui-aria-label-en="Latest updates" data-ui-aria-label-zh="最近更新" id="latest"><div class="hm-c container"><div class="hm-news-grid">
-<a class="hm-news-card" href="https://models.specul.com/2026.html#nanolize">
+
+<section aria-label="最近更新" class="hm-news-sec" data-ui-aria-label-en="Latest updates" data-ui-aria-label-zh="最近更新" id="latest"><div class="hm-c container"><div class="hm-news-title"><h2><span data-zh="">AI 动态</span><span data-en="">AI news</span></h2><p class="hm-news-sub"><span data-zh="">每天更新的模型、工具、硬件与链上进展。</span><span data-en="">Daily model, tool, hardware and chain updates.</span></p></div>
+<div class="hm-news-grid">
+<a class="hm-news-card" href="news/nanolize.html">
       <span class="hm-news-card-date">12-14</span>
       <span class="hm-news-card-body">
         <span class="hm-news-card-head"><span class="hm-news-site hm-news-site-models"><span data-zh="模型">模型</span><span data-en="Models">Models</span></span></span>
         <b><span data-zh="Nanolize：英伟达开源代码精简方法，平均砍掉 45%–59% 代码">Nanolize：英伟达开源代码精简方法，平均砍掉 45%–59% 代码</span><span data-en="Nanolize: NVIDIA open-sourced method cutting 45–59% of code">Nanolize: NVIDIA open-sourced method cutting 45–59% of code</span></b>
-        <small><span data-zh="英伟达研究院开源智能体方法 Nanolize，将编码智能体与测试设计智能体隔离（防止针对测试集作弊），从零重构开源项目，在保留完整功能前提下平均减少 45%–59% 代码量；代码已…">英伟达研究院开源智能体方法 Nanolize，将编码智能体与测试设计智能体隔离（防止针对测试集作弊），从零重构开源项目，在保留完整功能前提下平均减少 45%–59% 代码量；代码已…</span><span data-en="NVIDIA Research open-sourced Nanolize, an agent method that separates coding and test-design agents (to prevent test-set gaming) and rewrite…">NVIDIA Research open-sourced Nanolize, an agent method that separates coding and test-design agents (to prevent test-set gaming) and rewrite…</span></small>
+        <small><span data-zh="英伟达研究院开源智能体方法 Nanolize，将编码智能体与测试设计智能体隔离（防止针对测试集作弊），从零重构开源项目，在保留完整功能前提下平均减少 45%–59% 代码量；代码已 GitHub 开源。来源：NVIDIA 官方/The De…">英伟达研究院开源智能体方法 Nanolize，将编码智能体与测试设计智能体隔离（防止针对测试集作弊），从零重构开源项目，在保留完整功能前提下平均减少 45%–59% 代码量；代码已 GitHub 开源。来源：NVIDIA 官方/The De…</span><span data-en="NVIDIA Research open-sourced Nanolize, an agent method that separates coding and test-design agents (to prevent test-set gaming) and rewrite…">NVIDIA Research open-sourced Nanolize, an agent method that separates coding and test-design agents (to prevent test-set gaming) and rewrite…</span></small>
       </span>
       <span aria-hidden="true" class="hm-news-arrow">→</span>
     </a>
-<a class="hm-news-card" href="https://models.specul.com/2026.html#deepseek-v4-1-flash-1214">
+<a class="hm-news-card" href="news/deepseek-v4-1-flash-1214.html">
       <span class="hm-news-card-date">12-14</span>
       <span class="hm-news-card-body">
         <span class="hm-news-card-head"><span class="hm-news-site hm-news-site-models"><span data-zh="模型">模型</span><span data-en="Models">Models</span></span></span>
         <b><span data-zh="DeepSeek-V4.1-Flash-1214：基准大幅跃升 + CUA 自主操作电脑，权重 MIT 开源">DeepSeek-V4.1-Flash-1214：基准大幅跃升 + CUA 自主操作电脑，权重 MIT 开源</span><span data-en="DeepSeek-V4.1-Flash-1214: big benchmark jumps plus computer-use agents, MIT weights">DeepSeek-V4.1-Flash-1214: big benchmark jumps plus computer-use agents, MIT weights</span></b>
-        <small><span data-zh="DeepSeek 12-14 晚发布 V4.1-Flash 迭代版 V4.1-Flash-1214（架构不变、权重更新）：英伟达 GPU 与昇腾 950DT 联合训练；五项基准较 …">DeepSeek 12-14 晚发布 V4.1-Flash 迭代版 V4.1-Flash-1214（架构不变、权重更新）：英伟达 GPU 与昇腾 950DT 联合训练；五项基准较 …</span><span data-en="DeepSeek released V4.1-Flash-1214 on the evening of 14 December (same architecture, new weights): jointly trained on NVIDIA GPUs and Ascend …">DeepSeek released V4.1-Flash-1214 on the evening of 14 December (same architecture, new weights): jointly trained on NVIDIA GPUs and Ascend …</span></small>
+        <small><span data-zh="DeepSeek 12-14 晚发布 V4.1-Flash 迭代版 V4.1-Flash-1214（架构不变、权重更新）：英伟达 GPU 与昇腾 950DT 联合训练；五项基准较 1017 大幅跃升——Terminal-Bench 4.1 …">DeepSeek 12-14 晚发布 V4.1-Flash 迭代版 V4.1-Flash-1214（架构不变、权重更新）：英伟达 GPU 与昇腾 950DT 联合训练；五项基准较 1017 大幅跃升——Terminal-Bench 4.1 …</span><span data-en="DeepSeek released V4.1-Flash-1214 on the evening of 14 December (same architecture, new weights): jointly trained on NVIDIA GPUs and Ascend …">DeepSeek released V4.1-Flash-1214 on the evening of 14 December (same architecture, new weights): jointly trained on NVIDIA GPUs and Ascend …</span></small>
       </span>
       <span aria-hidden="true" class="hm-news-arrow">→</span>
     </a>
-<a class="hm-news-card" href="https://models.specul.com/2026.html#tax-mind">
-      <span class="hm-news-card-date">12-13</span>
-      <span class="hm-news-card-body">
-        <span class="hm-news-card-head"><span class="hm-news-site hm-news-site-models"><span data-zh="模型">模型</span><span data-en="Models">Models</span></span></span>
-        <b><span data-zh="TAX Mind：27B 税务垂类模型，CTA 模拟卷综合第一">TAX Mind：27B 税务垂类模型，CTA 模拟卷综合第一</span><span data-en="TAX Mind: 27B tax vertical model tops CTA mock exams">TAX Mind: 27B tax vertical model tops CTA mock exams</span></b>
-        <small><span data-zh="百望股份发布 27B 税务垂类模型 TAX Mind，在注册税务师（CTA）五科模拟试卷同题测试中得分率 92.46% 综合第一，案例综合主观大题 90.17%，领先同场多款万亿参…">百望股份发布 27B 税务垂类模型 TAX Mind，在注册税务师（CTA）五科模拟试卷同题测试中得分率 92.46% 综合第一，案例综合主观大题 90.17%，领先同场多款万亿参…</span><span data-en="Baiwang shares released TAX Mind, a 27B tax vertical model scoring 92.46% on five CTA mock exam sections (90.17% on case-analysis subjective…">Baiwang shares released TAX Mind, a 27B tax vertical model scoring 92.46% on five CTA mock exam sections (90.17% on case-analysis subjective…</span></small>
-      </span>
-      <span aria-hidden="true" class="hm-news-arrow">→</span>
-    </a>
-<a class="hm-news-card" href="https://tools.specul.com/2026.html#claude-duet-ga">
-      <span class="hm-news-card-date">12-13</span>
-      <span class="hm-news-card-body">
-        <span class="hm-news-card-head"><span class="hm-news-site hm-news-site-tools"><span data-zh="工具">工具</span><span data-en="Tools">Tools</span></span></span>
-        <b><span data-zh="Claude Duet 结束研究预览，覆盖 150+ 国家和地区">Claude Duet 结束研究预览，覆盖 150+ 国家和地区</span><span data-en="Claude Duet exits research preview, available in 150+ countries">Claude Duet exits research preview, available in 150+ countries</span></b>
-        <small><span data-zh="Anthropic 将 Claude Duet 从研究预览转为正式可用，取消 Pro/Max/Ultra/Team 用户等候名单，覆盖 150 多个国家和地区，企业版仍私有测试。来…">Anthropic 将 Claude Duet 从研究预览转为正式可用，取消 Pro/Max/Ultra/Team 用户等候名单，覆盖 150 多个国家和地区，企业版仍私有测试。来…</span><span data-en="Anthropic moved Claude Duet from research preview to general availability, removing waitlists for Pro/Max/Ultra/Team users across 150+ count…">Anthropic moved Claude Duet from research preview to general availability, removing waitlists for Pro/Max/Ultra/Team users across 150+ count…</span></small>
-      </span>
-      <span aria-hidden="true" class="hm-news-arrow">→</span>
-    </a>
-<a class="hm-news-card" href="https://tools.specul.com/2026.html#doordash-dsg">
-      <span class="hm-news-card-date">12-13</span>
-      <span class="hm-news-card-body">
-        <span class="hm-news-card-head"><span class="hm-news-site hm-news-site-tools"><span data-zh="工具">工具</span><span data-en="Tools">Tools</span></span></span>
-        <b><span data-zh="DoorDash 开源 DSG 搜索网关，大模型搜索成本降 98%">DoorDash 开源 DSG 搜索网关，大模型搜索成本降 98%</span><span data-en="DoorDash open-sources DSG gateway, cutting LLM search costs by 98%">DoorDash open-sources DSG gateway, cutting LLM search costs by 98%</span></b>
-        <small><span data-zh="DoorDash 推出兼容 MCP 协议的解耦式搜索网关 DSG（Decoupled Search Grounding），将外部检索证据与模型推理解耦，宣称将大模型查询理解系统的搜…">DoorDash 推出兼容 MCP 协议的解耦式搜索网关 DSG（Decoupled Search Grounding），将外部检索证据与模型推理解耦，宣称将大模型查询理解系统的搜…</span><span data-en="DoorDash released DSG, an MCP-compatible decoupled search grounding gateway that claims 98%+ search-cost reduction for LLM query understandi…">DoorDash released DSG, an MCP-compatible decoupled search grounding gateway that claims 98%+ search-cost reduction for LLM query understandi…</span></small>
-      </span>
-      <span aria-hidden="true" class="hm-news-arrow">→</span>
-    </a>
-<a class="hm-news-card" href="https://tools.specul.com/2026.html#keras-2bit-quant">
-      <span class="hm-news-card-date">12-13</span>
-      <span class="hm-news-card-body">
-        <span class="hm-news-card-head"><span class="hm-news-site hm-news-site-tools"><span data-zh="工具">工具</span><span data-en="Tools">Tools</span></span></span>
-        <b><span data-zh="Keras 支持 2-bit 量化，配 GPTQ/AWQ 一站式完成">Keras 支持 2-bit 量化，配 GPTQ/AWQ 一站式完成</span><span data-en="Keras adds 2-bit quantization with GPTQ/AWQ in one flow">Keras adds 2-bit quantization with GPTQ/AWQ in one flow</span></b>
-        <small><span data-zh="Keras 新增 TernaryDense 与 2-bit 打包支持，配合 GPTQ/AWQ 一站式完成超低位重量化，可直接用于 KerasHub 模型。来源：François C…">Keras 新增 TernaryDense 与 2-bit 打包支持，配合 GPTQ/AWQ 一站式完成超低位重量化，可直接用于 KerasHub 模型。来源：François C…</span><span data-en="Keras adds TernaryDense and 2-bit packing for ultra-low-bit quantization alongside GPTQ/AWQ, usable directly on KerasHub models.">Keras adds TernaryDense and 2-bit packing for ultra-low-bit quantization alongside GPTQ/AWQ, usable directly on KerasHub models.</span></small>
-      </span>
-      <span aria-hidden="true" class="hm-news-arrow">→</span>
-    </a>
-<a class="hm-news-card" href="https://tools.specul.com/2026.html#copilot-decision-model">
+<a class="hm-news-card" href="news/copilot-decision-model.html">
       <span class="hm-news-card-date">12-13</span>
       <span class="hm-news-card-body">
         <span class="hm-news-card-head"><span class="hm-news-site hm-news-site-tools"><span data-zh="工具">工具</span><span data-en="Tools">Tools</span></span></span>
@@ -234,30 +151,66 @@
       </span>
       <span aria-hidden="true" class="hm-news-arrow">→</span>
     </a>
-<a class="hm-news-card" href="https://hardware.specul.com/2026.html#zte-r6910-g4">
+<a class="hm-news-card" href="news/zte-r6910-g4.html">
       <span class="hm-news-card-date">12-13</span>
       <span class="hm-news-card-body">
         <span class="hm-news-card-head"><span class="hm-news-site hm-news-site-hardware"><span data-zh="硬件">硬件</span><span data-en="Hardware">Hardware</span></span></span>
         <b><span data-zh="中兴 R6910 G4：首款 RISC-V 企业级智算服务器，珠峰 200 处理器">中兴 R6910 G4：首款 RISC-V 企业级智算服务器，珠峰 200 处理器</span><span data-en="ZTE R6910 G4: first RISC-V enterprise AI server with Everest 200">ZTE R6910 G4: first RISC-V enterprise AI server with Everest 200</span></b>
-        <small><span data-zh="中兴通讯在 2026 RISC-V 产业发展大会展出首款 RISC-V 企业级智算服务器 R6910 G4，搭载珠峰 200 处理器（基于 RVA23 标准），支持原生 AI 加速…">中兴通讯在 2026 RISC-V 产业发展大会展出首款 RISC-V 企业级智算服务器 R6910 G4，搭载珠峰 200 处理器（基于 RVA23 标准），支持原生 AI 加速…</span><span data-en="ZTE showed the R6910 G4 at the 2026 RISC-V Industry Conference: its first RISC-V enterprise AI server with the Everest 200 CPU (RVA23), nati…">ZTE showed the R6910 G4 at the 2026 RISC-V Industry Conference: its first RISC-V enterprise AI server with the Everest 200 CPU (RVA23), nati…</span></small>
+        <small><span data-zh="中兴通讯在 2026 RISC-V 产业发展大会展出首款 RISC-V 企业级智算服务器 R6910 G4，搭载珠峰 200 处理器（基于 RVA23 标准），支持原生 AI 加速、PCIe 6、CXL 3，面向训练与科学计算负载。来源：大…">中兴通讯在 2026 RISC-V 产业发展大会展出首款 RISC-V 企业级智算服务器 R6910 G4，搭载珠峰 200 处理器（基于 RVA23 标准），支持原生 AI 加速、PCIe 6、CXL 3，面向训练与科学计算负载。来源：大…</span><span data-en="ZTE showed the R6910 G4 at the 2026 RISC-V Industry Conference: its first RISC-V enterprise AI server with the Everest 200 CPU (RVA23), nati…">ZTE showed the R6910 G4 at the 2026 RISC-V Industry Conference: its first RISC-V enterprise AI server with the Everest 200 CPU (RVA23), nati…</span></small>
       </span>
       <span aria-hidden="true" class="hm-news-arrow">→</span>
     </a>
-<a class="hm-news-card" href="https://models.specul.com/2026.html#fm-pochi-32b">
+<a class="hm-news-card" href="news/fm-pochi-32b.html">
       <span class="hm-news-card-date">12-13</span>
       <span class="hm-news-card-body">
         <span class="hm-news-card-head"><span class="hm-news-site hm-news-site-models"><span data-zh="模型">模型</span><span data-en="Models">Models</span></span></span>
         <b><span data-zh="FM-Pochi-32B 全开源：IMO 铜牌水平，训练数据与检查点全公开">FM-Pochi-32B 全开源：IMO 铜牌水平，训练数据与检查点全公开</span><span data-en="FM-Pochi-32B fully open: IMO bronze level with training data and checkpoints">FM-Pochi-32B fully open: IMO bronze level with training data and checkpoints</span></b>
-        <small><span data-zh="研究团队基于 Olmo-3.1-32B-Think 构建 FM-Pochi-32B，IMO 2026 六道题目得 21 分达铜牌线（IMO 2025 验证达银牌水平）；开放模型权重…">研究团队基于 Olmo-3.1-32B-Think 构建 FM-Pochi-32B，IMO 2026 六道题目得 21 分达铜牌线（IMO 2025 验证达银牌水平）；开放模型权重…</span><span data-en="FM-Pochi-32B, built on Olmo-3.1-32B-Think, scored 21/30 on IMO 2026 (bronze line); weights, training data, code, intermediate checkpoints, i…">FM-Pochi-32B, built on Olmo-3.1-32B-Think, scored 21/30 on IMO 2026 (bronze line); weights, training data, code, intermediate checkpoints, i…</span></small>
+        <small><span data-zh="研究团队基于 Olmo-3.1-32B-Think 构建 FM-Pochi-32B，IMO 2026 六道题目得 21 分达铜牌线（IMO 2025 验证达银牌水平）；开放模型权重、训练数据、代码、中间检查点、推理日志与评分记录。来源：研究…">研究团队基于 Olmo-3.1-32B-Think 构建 FM-Pochi-32B，IMO 2026 六道题目得 21 分达铜牌线（IMO 2025 验证达银牌水平）；开放模型权重、训练数据、代码、中间检查点、推理日志与评分记录。来源：研究…</span><span data-en="FM-Pochi-32B, built on Olmo-3.1-32B-Think, scored 21/30 on IMO 2026 (bronze line); weights, training data, code, intermediate checkpoints, i…">FM-Pochi-32B, built on Olmo-3.1-32B-Think, scored 21/30 on IMO 2026 (bronze line); weights, training data, code, intermediate checkpoints, i…</span></small>
       </span>
       <span aria-hidden="true" class="hm-news-arrow">→</span>
     </a>
-<a class="hm-news-card" href="https://models.specul.com/2026.html#eta0-27b">
+<a class="hm-news-card" href="news/eta0-27b.html">
       <span class="hm-news-card-date">12-13</span>
       <span class="hm-news-card-body">
         <span class="hm-news-card-head"><span class="hm-news-site hm-news-site-models"><span data-zh="模型">模型</span><span data-en="Models">Models</span></span></span>
         <b><span data-zh="ETA0-27B：上海创智学院开源 27B 具身智能体模型">ETA0-27B：上海创智学院开源 27B 具身智能体模型</span><span data-en="ETA0-27B: open 27B embodied agent model from Shanghai创智学院">ETA0-27B: open 27B embodied agent model from Shanghai创智学院</span></b>
         <small><span data-zh="上海创智学院开源 27B 具身智能体模型 ETA0-27B，将机械臂控制拆成五个动作原语加验证循环，可直接微调到真机。来源：Pandaily 转述。">上海创智学院开源 27B 具身智能体模型 ETA0-27B，将机械臂控制拆成五个动作原语加验证循环，可直接微调到真机。来源：Pandaily 转述。</span><span data-en="Shanghai Chuangzhi Institute open-sourced ETA0-27B, a 27B embodied agent model that decomposes arm control into five action primitives plus …">Shanghai Chuangzhi Institute open-sourced ETA0-27B, a 27B embodied agent model that decomposes arm control into five action primitives plus …</span></small>
+      </span>
+      <span aria-hidden="true" class="hm-news-arrow">→</span>
+    </a>
+<a class="hm-news-card" href="news/pyrua-coder-1.html">
+      <span class="hm-news-card-date">12-13</span>
+      <span class="hm-news-card-body">
+        <span class="hm-news-card-head"><span class="hm-news-site hm-news-site-models"><span data-zh="模型">模型</span><span data-en="Models">Models</span></span></span>
+        <b><span data-zh="PyRUA-Coder 1.0：北大开源 27B 机器人智能体，纯仿真零样本上真机">PyRUA-Coder 1.0：北大开源 27B 机器人智能体，纯仿真零样本上真机</span><span data-en="PyRUA-Coder 1.0: PKU open 27B robot agent, zero-shot on real arms">PyRUA-Coder 1.0: PKU open 27B robot agent, zero-shot on real arms</span></b>
+        <small><span data-zh="北大 DAGroup 开源 27B 机器人智能体 PyRUA-Coder 1.0，用 Python 代码而非动作 token 描述操作，纯仿真训练即可零样本部署到未见过的双臂 Franka。来源：Pandaily 转述。">北大 DAGroup 开源 27B 机器人智能体 PyRUA-Coder 1.0，用 Python 代码而非动作 token 描述操作，纯仿真训练即可零样本部署到未见过的双臂 Franka。来源：Pandaily 转述。</span><span data-en="PKU DAGroup open-sourced PyRUA-Coder 1.0, a 27B robot agent that describes actions as Python code instead of action tokens; pure simulation …">PKU DAGroup open-sourced PyRUA-Coder 1.0, a 27B robot agent that describes actions as Python code instead of action tokens; pure simulation …</span></small>
+      </span>
+      <span aria-hidden="true" class="hm-news-arrow">→</span>
+    </a>
+<a class="hm-news-card" href="news/ai-decision-4b.html">
+      <span class="hm-news-card-date">12-13</span>
+      <span class="hm-news-card-body">
+        <span class="hm-news-card-head"><span class="hm-news-site hm-news-site-models"><span data-zh="模型">模型</span><span data-en="Models">Models</span></span></span>
+        <b><span data-zh="aiXdecision-4B：硅心科技开源软件工程决策模型">aiXdecision-4B：硅心科技开源软件工程决策模型</span><span data-en="aiXdecision-4B: open software-engineering decision model from aiXcoder">aiXdecision-4B: open software-engineering decision model from aiXcoder</span></b>
+        <small><span data-zh="北京 AI 编程厂商硅心科技（aiXcoder）开源软件工程决策模型 aiXdecision-4B，SWE Decision Bench 准确率 92.50% 列参评模型第一；同步开源权重、推理代码及 6 个可接入 Claude Code …">北京 AI 编程厂商硅心科技（aiXcoder）开源软件工程决策模型 aiXdecision-4B，SWE Decision Bench 准确率 92.50% 列参评模型第一；同步开源权重、推理代码及 6 个可接入 Claude Code …</span><span data-en="aiXcoder open-sourced aiXdecision-4B, a software-engineering decision model ranking first on SWE Decision Bench (92.50%); weights, inference…">aiXcoder open-sourced aiXdecision-4B, a software-engineering decision model ranking first on SWE Decision Bench (92.50%); weights, inference…</span></small>
+      </span>
+      <span aria-hidden="true" class="hm-news-arrow">→</span>
+    </a>
+<a class="hm-news-card" href="news/bienenelfe-mini.html">
+      <span class="hm-news-card-date">12-13</span>
+      <span class="hm-news-card-body">
+        <span class="hm-news-card-head"><span class="hm-news-site hm-news-site-models"><span data-zh="模型">模型</span><span data-en="Models">Models</span></span></span>
+        <b><span data-zh="Bienenelfe-Mini：Aleph Alpha 开源 11.9B 英德双语 MoE">Bienenelfe-Mini：Aleph Alpha 开源 11.9B 英德双语 MoE</span><span data-en="Bienenelfe-Mini: Aleph Alpha open 11.9B German-English MoE">Bienenelfe-Mini: Aleph Alpha open 11.9B German-English MoE</span></b>
+        <small><span data-zh="Aleph Alpha 开源 11.9B 英德双语 MoE 模型 Bienenelfe-Mini，仅 0.65B 激活参数、单卡可跑，Apache 2.0 许可并开放全部训练阶段检查点。来源：MarkTechPost 转述。">Aleph Alpha 开源 11.9B 英德双语 MoE 模型 Bienenelfe-Mini，仅 0.65B 激活参数、单卡可跑，Apache 2.0 许可并开放全部训练阶段检查点。来源：MarkTechPost 转述。</span><span data-en="Aleph Alpha open-sourced Bienenelfe-Mini, an 11.9B German-English MoE with only 0.65B active parameters, single-GPU runnable, Apache 2.0 wit…">Aleph Alpha open-sourced Bienenelfe-Mini, an 11.9B German-English MoE with only 0.65B active parameters, single-GPU runnable, Apache 2.0 wit…</span></small>
+      </span>
+      <span aria-hidden="true" class="hm-news-arrow">→</span>
+    </a>
+<a class="hm-news-card" href="news/groth16-batch-verifier.html">
+      <span class="hm-news-card-date">12-13</span>
+      <span class="hm-news-card-body">
+        <span class="hm-news-card-head"><span class="hm-news-site hm-news-site-chain"><span data-zh="链">链</span><span data-en="Chain">Chain</span></span></span>
+        <b><span data-zh="ZK 工具链：Groth16 批量验证器开源，配对运算批量摊薄">ZK 工具链：Groth16 批量验证器开源，配对运算批量摊薄</span><span data-en="ZK toolchain: open Groth16 batch verifier amortizing pairings">ZK toolchain: open Groth16 batch verifier amortizing pairings</span></b>
+        <small><span data-zh="ZK 社区开源 Groth16 批量验证器，将多笔证明的配对运算批量摊薄，降低链上验证成本。来源：公开仓库（转述）。">ZK 社区开源 Groth16 批量验证器，将多笔证明的配对运算批量摊薄，降低链上验证成本。来源：公开仓库（转述）。</span><span data-en="An open Groth16 batch verifier amortizes pairing checks across multiple proofs, cutting on-chain verification cost.">An open Groth16 batch verifier amortizes pairing checks across multiple proofs, cutting on-chain verification cost.</span></small>
       </span>
       <span aria-hidden="true" class="hm-news-arrow">→</span>
     </a>
@@ -339,211 +292,10 @@
 })();
 </script></section>
 
-<section class="hm-sec" id="levels">
-<div class="hm-c container">
-<header class="hm-head">
-<div>
-<h2><span data-zh="">从你现在会的那一点开始</span><span data-en="">Start from what you already know</span></h2>
-</div>
-<p class="hm-dek"><span data-zh="">四档，按你现在会的挑。</span><span data-en="">Four levels. Pick the one that matches you.</span></p>
-</header>
-<div class="hm-levels">
-<article class="hm-level">
-<div class="hm-level-top"><span>01</span><span><span data-zh="">第一次接触</span><span data-en="">Just starting</span></span></div>
-<h3><span data-zh="">先知道 AI 大概有哪些东西</span><span data-en="">Get the big picture first</span></h3>
-<p><span data-zh="">不用背术语。先花半小时把全貌看一遍，遇到不懂的词再回来查。</span><span data-en="">No memorising. Spend 30 minutes on the whole picture, then look up terms as they come up.</span></p>
-<ul class="hm-links">
-<li><a href="https://learn.specul.com/path/quick-start/"><span data-zh="">半小时入门</span><span data-en="">30-minute start</span><span aria-hidden="true">→</span></a></li>
-<li><a href="https://learn.specul.com/atlas/"><span data-zh="">AI 大概分几块</span><span data-en="">The AI landscape</span><span aria-hidden="true">→</span></a></li>
-<li><a href="https://learn.specul.com/aliases/"><span data-zh="">同一个东西的几种叫法</span><span data-en="">Several names for one thing</span><span aria-hidden="true">→</span></a></li>
-</ul>
-</article>
-<article class="hm-level">
-<div class="hm-level-top"><span>02</span><span><span data-zh="">用过一点</span><span data-en="">Used it a little</span></span></div>
-<h3><span data-zh="">把零散的用法，变成每次都管用的步骤</span><span data-en="">Turn scattered use into steps that work every time</span></h3>
-<p><span data-zh="">聊天框会用，但结果时好时坏。先把要做什么、怎么算做完写下来，再挑工具。</span><span data-en="">You can use a chat box, but results vary. Write down the task and what done looks like before choosing a tool.</span></p>
-<ul class="hm-links">
-<li><a href="https://learn.specul.com/path/for-office/"><span data-zh="">办公和写作</span><span data-en="">Office and writing</span><span aria-hidden="true">→</span></a></li>
-<li><a href="https://tools.specul.com/mcp/guides/playbook-meeting-notes.html"><span data-zh="">会议纪要怎么做</span><span data-en="">How to do meeting notes</span><span aria-hidden="true">→</span></a></li>
-<li><a href="https://tools.specul.com/mcp/guides/selftest-20.html"><span data-zh="">20 题小测</span><span data-en="">20-question check</span><span aria-hidden="true">→</span></a></li>
-</ul>
-</article>
-<article class="hm-level">
-<div class="hm-level-top"><span>03</span><span><span data-zh="">会写代码</span><span data-en="">Can write code</span></span></div>
-<h3><span data-zh="">从能跑起来，到敢交给别人用</span><span data-en="">From “it runs” to “I can hand it over”</span></h3>
-<p><span data-zh="">装好只是开始。显存、量化、并发、失败率和账单，要一起看。</span><span data-en="">Installing is only the start. VRAM, quantisation, concurrency, failure rate and the bill belong together.</span></p>
-<ul class="hm-links">
-<li><a href="https://learn.specul.com/path/for-builders/"><span data-zh="">开发者路线</span><span data-en="">Builder path</span><span aria-hidden="true">→</span></a></li>
-<li><a href="https://models.specul.com/guides/edge-deployment.html"><span data-zh="">在端侧跑模型</span><span data-en="">Run models at the edge</span><span aria-hidden="true">→</span></a></li>
-<li><a href="https://models.specul.com/evals/guides/agent-eval.html"><span data-zh="">Agent 怎么测</span><span data-en="">How to test an agent</span><span aria-hidden="true">→</span></a></li>
-</ul>
-</article>
-<article class="hm-level">
-<div class="hm-level-top"><span>04</span><span><span data-zh="">做研究、选型或评审</span><span data-en="">Research, selection or review</span></span></div>
-<h3><span data-zh="">先看证据够不够，再下结论</span><span data-en="">Check the evidence before the conclusion</span></h3>
-<p><span data-zh="">榜单只是一个分数。论文、测试方法、许可证、价格和失败情况，要放在一起看。</span><span data-en="">A leaderboard is one score. Read the paper, the test method, the licence, the price and the failure modes together.</span></p>
-<ul class="hm-links">
-<li><a href="https://learn.specul.com/path/for-researchers/"><span data-zh="">研究者路线</span><span data-en="">Researcher path</span><span aria-hidden="true">→</span></a></li>
-<li><a href="https://papers.specul.com/path.html"><span data-zh="">方法是怎么一步步变过来的</span><span data-en="">How the methods evolved</span><span aria-hidden="true">→</span></a></li>
-<li><a href="https://models.specul.com/evals/guides/eval-contamination.html"><span data-zh="">评测数据有没有被污染</span><span data-en="">Is the benchmark contaminated</span><span aria-hidden="true">→</span></a></li>
-<li><a href="https://specul.com/domain-trust.html"><span data-zh="">能不能商用、有没有许可证</span><span data-en="">Can it be used commercially</span><span aria-hidden="true">→</span></a></li>
-</ul>
-</article>
-</div>
-</div>
-</section>
-<section class="hm-sec" id="artifacts">
-<div class="hm-c container">
-<header class="hm-head">
-<div>
-<h2><span data-zh="">手里有什么，就从哪儿看</span><span data-en="">Start with what you have</span></h2>
-</div>
-<p class="hm-dek"><span data-zh="">八张卡，每张两个入口：先看明白，再往下做。</span><span data-en="">Eight cards, two entries each: understand first, then act.</span></p>
-</header>
-<div class="hm-artifacts">
-<article class="hm-tile">
-<span class="hm-tile-k"><span data-zh="">一个词</span><span data-en="">A term</span></span>
-<b><span data-zh="">看不懂，但不想背定义</span><span data-en="">You don't follow it, but don't want a definition</span></b>
-<p><span data-zh="">先看它在全图里的位置，再对一下常见的几种叫法。</span><span data-en="">See where it sits on the map, then compare the common names.</span></p>
-<div class="hm-tile-foot"><a href="https://learn.specul.com/atlas/"><span data-zh="">先看全图</span><span data-en="">See the map</span> →</a><a href="https://learn.specul.com/aliases/"><span data-zh="">对一下叫法</span><span data-en="">Compare names</span> →</a></div>
-</article>
-<article class="hm-tile">
-<span class="hm-tile-k"><span data-zh="">一件活</span><span data-en="">A task</span></span>
-<b><span data-zh="">今天就要交</span><span data-en="">Due today</span></b>
-<p><span data-zh="">会议纪要、表格合并、长文审阅、PDF 转表格，都行。先找一份能照着做的步骤。</span><span data-en="">Meeting notes, table merges, long-document review, PDF to table. Find steps you can follow first.</span></p>
-<div class="hm-tile-foot"><a href="https://tools.specul.com/mcp/guides/playbook-meeting-notes.html"><span data-zh="">会议纪要</span><span data-en="">Meeting notes</span> →</a><a href="https://tools.specul.com/office/"><span data-zh="">办公工具</span><span data-en="">Office tools</span> →</a></div>
-</article>
-<article class="hm-tile">
-<span class="hm-tile-k"><span data-zh="">一个模型</span><span data-en="">A model</span></span>
-<b><span data-zh="">想选一个，但参数看不过来</span><span data-en="">Choosing, but the spec sheet is long</span></b>
-<p><span data-zh="">先看 2026 年开放权重的整体情况。再进家族页核对参数、许可证，以及有没有真的放出来。</span><span data-en="">Start with the 2026 open-weight picture. Then check the family page for specs, licence and whether the weights are actually out.</span></p>
-<div class="hm-tile-foot"><a href="https://models.specul.com/2026.html"><span data-zh="">2026 模型总览</span><span data-en="">2026 model map</span> →</a><a href="https://models.specul.com/families/thinkingmachines/"><span data-zh="">Inkling 参数</span><span data-en="">Inkling specs</span> →</a></div>
-</article>
-<article class="hm-tile">
-<span class="hm-tile-k"><span data-zh="">一张卡 / 一台机器</span><span data-en="">A card / a machine</span></span>
-<b><span data-zh="">要买，还是要租</span><span data-en="">Buying or renting</span></b>
-<p><span data-zh="">先算你需要多少显存，再算买卡和租云三年各花多少。别先看型号。</span><span data-en="">Work out how much VRAM you need, then compare three years of buying and renting. Do not start with the model name.</span></p>
-<div class="hm-tile-foot"><a href="https://hardware.specul.com/path.html"><span data-zh="">先算显存</span><span data-en="">Work out VRAM</span> →</a><a href="https://hardware.specul.com/tco.html"><span data-zh="">算三年账</span><span data-en="">Three-year cost</span> →</a></div>
-</article>
-<article class="hm-tile">
-<span class="hm-tile-k"><span data-zh="">一件作品</span><span data-en="">A work</span></span>
-<b><span data-zh="">想先看结果，再学怎么做</span><span data-en="">See the result, then the method</span></b>
-<p><span data-zh="">375 件都能点开。看完一件，再回头找它的提示词和工具。</span><span data-en="">All 375 works open. After one, go back to its prompt and tools.</span></p>
-<div class="hm-tile-foot"><a href="https://demos.specul.com/"><span data-zh="">看全部 375 件作品</span><span data-en="">See all 375 works</span> →</a><a href="https://demos.specul.com/prompts.html"><span data-zh="">看提示词</span><span data-en="">See prompts</span> →</a></div>
-</article>
-<article class="hm-tile">
-<span class="hm-tile-k"><span data-zh="">一篇论文</span><span data-en="">A paper</span></span>
-<b><span data-zh="">不想只看二手解读</span><span data-en="">Not starting from a second-hand summary</span></b>
-<p><span data-zh="">先看它接在谁后面，再读摘要和局限。新闻稿不等于论文。</span><span data-en="">See what it builds on, then read the abstract and limits. A press release is not a paper.</span></p>
-<div class="hm-tile-foot"><a href="https://papers.specul.com/path.html"><span data-zh="">方法怎么演变</span><span data-en="">How methods evolved</span> →</a><a href="https://papers.specul.com/2026.html"><span data-zh="">2026 四篇论文</span><span data-en="">Four 2026 papers</span> →</a></div>
-</article>
-<article class="hm-tile">
-<span class="hm-tile-k"><span data-zh="">一套系统</span><span data-en="">A system</span></span>
-<b><span data-zh="">要把 Agent 接进项目</span><span data-en="">Wiring an agent into a project</span></b>
-<p><span data-zh="">框架、运行器、记忆、权限，先想清楚每一层谁负责，再挑仓库。</span><span data-en="">Framework, runner, memory, permissions. Decide who owns each layer before choosing a repo.</span></p>
-<div class="hm-tile-foot"><a href="https://tools.specul.com/mcp/guides/compare-agent-frameworks.html"><span data-zh="">挑框架</span><span data-en="">Choose a framework</span> →</a><a href="https://tools.specul.com/mcp/guides/compare-local-runners.html"><span data-zh="">挑本地运行器</span><span data-en="">Choose a local runner</span> →</a></div>
-</article>
-<article class="hm-tile">
-<span class="hm-tile-k"><span data-zh="">一个链上问题</span><span data-en="">A chain question</span></span>
-<b><span data-zh="">身份、支付，还是凭证？</span><span data-en="">Identity, payments or credentials?</span></b>
-<p><span data-zh="">先分清账户、身份、支付、卡组织四层，再看某个协议到底能干什么。</span><span data-en="">Separate accounts, identity, payments and card networks, then see what a protocol actually does.</span></p>
-<div class="hm-tile-foot"><a href="https://chain.specul.com/path.html"><span data-zh="">先分清四层</span><span data-en="">Separate the four layers</span> →</a><a href="https://chain.specul.com/2026.html"><span data-zh="">2026 四层</span><span data-en="">2026 four layers</span> →</a></div>
-</article>
-</div>
-</div>
-</section>
-<section class="hm-sec" id="time">
-<div class="hm-c container">
-<header class="hm-head">
-<div>
-<h2><span data-zh="">十分钟，半小时，还是一个下午</span><span data-en="">Ten minutes, half an hour, or an afternoon</span></h2>
-</div>
-<p class="hm-dek"><span data-zh="">按手上的时间挑一行。</span><span data-en="">Pick the row that matches your time.</span></p>
-</header>
-<div class="hm-time">
-<div class="hm-time-row">
-<b><span data-zh="">10 分钟</span><span data-en="">10 minutes</span><span><span data-zh="">只看一个点</span><span data-en="">One point only</span></span></b>
-<div class="hm-time-links">
-<a href="https://learn.specul.com/term/RAG%EF%BC%88%E6%A3%80%E7%B4%A2%E5%A2%9E%E5%BC%BA%E7%94%9F%E6%88%90%EF%BC%89/"><span data-zh="">RAG 到底是什么</span><span data-en="">What RAG is</span><em><span data-zh="">学 AI</span><span data-en="">Learn</span></em></a>
-<a href="https://demos.specul.com/2026.html"><span data-zh="">看一件今年的作品</span><span data-en="">One work from 2026</span><em><span data-zh="">作品</span><span data-en="">Demos</span></em></a>
-<a href="https://hardware.specul.com/nvidia-geforce-rtx-5090.html"><span data-zh="">查 RTX 5090</span><span data-en="">Check the RTX 5090</span><em><span data-zh="">硬件</span><span data-en="">Hardware</span></em></a>
-</div>
-</div>
-<div class="hm-time-row">
-<b><span data-zh="">30 分钟</span><span data-en="">30 minutes</span><span><span data-zh="">走完一小段</span><span data-en="">Finish one short path</span></span></b>
-<div class="hm-time-links">
-<a href="https://learn.specul.com/path/quick-start/"><span data-zh="">走一遍半小时入门</span><span data-en="">Take the 30-minute start</span><em><span data-zh="">学 AI</span><span data-en="">Learn</span></em></a>
-<a href="https://tools.specul.com/mcp/guides/selftest-20.html"><span data-zh="">做 20 题小测</span><span data-en="">Take the 20-question check</span><em><span data-zh="">工具</span><span data-en="">Tools</span></em></a>
-<a href="https://models.specul.com/evals/guides/read-leaderboard.html"><span data-zh="">看懂一张榜单</span><span data-en="">Read one leaderboard</span><em><span data-zh="">模型</span><span data-en="">Models</span></em></a>
-</div>
-</div>
-<div class="hm-time-row">
-<b><span data-zh="">一个下午</span><span data-en="">One afternoon</span><span><span data-zh="">做到能检查</span><span data-en="">Reach a checkable result</span></span></b>
-<div class="hm-time-links">
-<a href="https://specul.com/topic-local.html"><span data-zh="">在本机跑模型：完整路线</span><span data-en="">Run a model locally: full path</span><em><span data-zh="">主题</span><span data-en="">Topic</span></em></a>
-<a href="https://tools.specul.com/mcp/guides/playbook-local-model.html"><span data-zh="">照步骤跑一遍</span><span data-en="">Follow the steps once</span><em><span data-zh="">工具</span><span data-en="">Tools</span></em></a>
-<a href="https://hardware.specul.com/tco.html"><span data-zh="">把三年账算清</span><span data-en="">Work out the three-year cost</span><em><span data-zh="">硬件</span><span data-en="">Hardware</span></em></a>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section class="hm-sec" id="routes">
-<div class="hm-c container">
-<header class="hm-head">
-<div>
-<h2><span data-zh="">四条路线，从一件事做到另一件事</span><span data-en="">Four paths, one task to the next</span></h2>
-</div>
-<p class="hm-dek"><span data-zh="">每条四步，走完再决定要不要往下钻。</span><span data-en="">Four steps each. Finish, then decide whether to go deeper.</span></p>
-</header>
-<div class="hm-routes">
-<article class="hm-route">
-<header><span><span data-zh="">工作</span><span data-en="">Work</span></span></header>
-<h3><span data-zh="">把一段会议录音，变成能发出去的纪要</span><span data-en="">Turn a recording into minutes you can send</span></h3>
-<p><span data-zh="">结果要发给人，要有行动项、负责人，也要能对上原话。</span><span data-en="">The result goes to other people. It needs actions, owners and quotes you can check.</span></p>
-<div class="hm-steps">
-<a class="hm-step" href="https://learn.specul.com/path/for-office/"><i>1</i><span><b><span data-zh="">先看这类活通常怎么做</span><span data-en="">See how this work is usually done</span></b><small><span data-zh="">别一上来就挑转写工具</span><span data-en="">Do not start with a transcription tool</span></small></span><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span></a>
-<a class="hm-step" href="https://tools.specul.com/mcp/guides/playbook-meeting-notes.html"><i>2</i><span><b><span data-zh="">照步骤做一遍</span><span data-en="">Run the steps once</span></b><small><span data-zh="">输入、步骤、怎么检查都写好了</span><span data-en="">Input, steps and checks are written down</span></small></span><span><span data-zh="">工具</span><span data-en="">Tools</span></span></a>
-<a class="hm-step" href="https://tools.specul.com/office/"><i>3</i><span><b><span data-zh="">再按预算和权限挑工具</span><span data-en="">Then choose by budget and access</span></b><small><span data-zh="">转写、纪要、协作分开看</span><span data-en="">Transcription, minutes and collaboration are separate</span></small></span><span><span data-zh="">工具</span><span data-en="">Tools</span></span></a>
-<a class="hm-step" href="https://specul.com/topic-office.html"><i>4</i><span><b><span data-zh="">回到完整路线看下一步</span><span data-en="">Return to the full path</span></b><small><span data-zh="">把工具、流程和检查放在一起</span><span data-en="">Tools, process and checks together</span></small></span><span><span data-zh="">主题</span><span data-en="">Topic</span></span></a>
-</div>
-</article>
-<article class="hm-route">
-<header><span><span data-zh="">工程</span><span data-en="">Engineering</span></span></header>
-<h3><span data-zh="">在自己机器上跑模型，别把显存撑爆</span><span data-en="">Run a model locally without blowing VRAM</span></h3>
-<p><span data-zh="">想离线跑、想省钱，或者先确认这件事到底能不能跑。</span><span data-en="">For offline use, lower cost, or just checking whether it runs at all.</span></p>
-<div class="hm-steps">
-<a class="hm-step" href="https://models.specul.com/guides/edge-deployment.html"><i>1</i><span><b><span data-zh="">先看端侧和桌面显卡差在哪</span><span data-en="">See how edge differs from a desktop GPU</span></b><small><span data-zh="">端侧不是桌面显卡的缩小版</span><span data-en="">Edge is not a smaller desktop card</span></small></span><span><span data-zh="">模型</span><span data-en="">Models</span></span></a>
-<a class="hm-step" href="https://hardware.specul.com/path.html"><i>2</i><span><b><span data-zh="">按显存倒推该买什么</span><span data-en="">Work back from VRAM</span></b><small><span data-zh="">先定上下文和并发，再选卡</span><span data-en="">Set context and concurrency first</span></small></span><span><span data-zh="">硬件</span><span data-en="">Hardware</span></span></a>
-<a class="hm-step" href="https://oss.specul.com/repos/llama-cpp.html"><i>3</i><span><b><span data-zh="">先拿一个真能跑的仓库</span><span data-en="">Take a repo that actually runs</span></b><small><span data-zh="">先看许可证、后端和量化支持</span><span data-en="">Check licence, backends and quant support</span></small></span><span><span data-zh="">开源库</span><span data-en="">OSS</span></span></a>
-<a class="hm-step" href="https://tools.specul.com/mcp/guides/compare-local-runners.html"><i>4</i><span><b><span data-zh="">再挑本地运行器</span><span data-en="">Then choose a local runner</span></b><small><span data-zh="">Ollama / LM Studio / llama.cpp / vLLM</span><span data-en="">Ollama / LM Studio / llama.cpp / vLLM</span></small></span><span><span data-zh="">工具</span><span data-en="">Tools</span></span></a>
-</div>
-</article>
-<article class="hm-route">
-<header><span><span data-zh="">作品</span><span data-en="">Works</span></span></header>
-<h3><span data-zh="">做一个能发出去的作品</span><span data-en="">Make a work you can publish</span></h3>
-<p><span data-zh="">先看结果，再回头找提示词、工具和素材授权。</span><span data-en="">Start from the result, then work back to prompts, tools and asset rights.</span></p>
-<div class="hm-steps">
-<a class="hm-step" href="https://demos.specul.com/2026.html"><i>1</i><span><b><span data-zh="">先看今年这批作品</span><span data-en="">See this year's works</span></b><small><span data-zh="">同一批提示词，不同模型各怎么做</span><span data-en="">One prompt family, different model takes</span></small></span><span><span data-zh="">作品</span><span data-en="">Demos</span></span></a>
-<a class="hm-step" href="https://tools.specul.com/image/"><i>2</i><span><b><span data-zh="">定图像或视频的工具</span><span data-en="">Pick the image or video tools</span></b><small><span data-zh="">先定交付，再选生成和后期</span><span data-en="">Delivery first, then generation and post</span></small></span><span><span data-zh="">工具</span><span data-en="">Tools</span></span></a>
-<a class="hm-step" href="https://learn.specul.com/path/for-creators/"><i>3</i><span><b><span data-zh="">补上流程和素材授权</span><span data-en="">Add process and asset rights</span></b><small><span data-zh="">素材、风格、商用边界</span><span data-en="">Assets, style, commercial limits</span></small></span><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span></a>
-<a class="hm-step" href="https://demos.specul.com/prompts.html"><i>4</i><span><b><span data-zh="">用提示词索引拆结构</span><span data-en="">Break down the prompt index</span></b><small><span data-zh="">看别人怎么把要求写清楚</span><span data-en="">See how others make the ask clear</span></small></span><span><span data-zh="">作品</span><span data-en="">Demos</span></span></a>
-</div>
-</article>
-<article class="hm-route">
-<header><span><span data-zh="">选型</span><span data-en="">Selection</span></span></header>
-<h3><span data-zh="">选模型，先把钱和限制算清楚</span><span data-en="">Choose a model after counting cost and limits</span></h3>
-<p><span data-zh="">在几个模型、几张卡或云服务之间做决定。</span><span data-en="">For deciding between models, cards or cloud services.</span></p>
-<div class="hm-steps">
-<a class="hm-step" href="https://models.specul.com/2026.html"><i>1</i><span><b><span data-zh="">先看 2026 开放权重</span><span data-en="">Start with 2026 open weights</span></b><small><span data-zh="">九个节点，不按热度排名</span><span data-en="">Nine releases, no popularity ranking</span></small></span><span><span data-zh="">模型</span><span data-en="">Models</span></span></a>
-<a class="hm-step" href="https://papers.specul.com/path.html"><i>2</i><span><b><span data-zh="">对一下方法和证据</span><span data-en="">Match methods and evidence</span></b><small><span data-zh="">先分清论文主张和厂商口径</span><span data-en="">Separate paper claims from vendor claims</span></small></span><span><span data-zh="">论文</span><span data-en="">Papers</span></span></a>
-<a class="hm-step" href="https://hardware.specul.com/tco.html"><i>3</i><span><b><span data-zh="">算买卡和租云三年账</span><span data-en="">Run the three-year buy-versus-rent sum</span></b><small><span data-zh="">存储、出网和闲置都要算</span><span data-en="">Include storage, egress and idle time</span></small></span><span><span data-zh="">硬件</span><span data-en="">Hardware</span></span></a>
-<a class="hm-step" href="https://models.specul.com/evals/guides/read-leaderboard.html"><i>4</i><span><b><span data-zh="">最后再看榜单</span><span data-en="">Read the leaderboard last</span></b><small><span data-zh="">先看测什么，再看谁在测</span><span data-en="">What is measured, then who measured it</span></small></span><span><span data-zh="">模型</span><span data-en="">Models</span></span></a>
-</div>
-</article>
-</div>
-</div>
-</section>
+
+
+
+
 <section class="hm-sec">
 <div class="hm-c container">
 <p class="hm-footnote">
