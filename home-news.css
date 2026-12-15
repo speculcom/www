@@ -100,3 +100,6 @@
 .hm-news-card.has-img .hm-news-card-body { grid-column: 2; }
 .hm-news-card.has-img .hm-news-arrow { grid-column: 3; }
 @media (max-width: 620px) { .hm-news-card.has-img { grid-template-columns: 72px minmax(0, 1fr) 14px; } }
+/* 2026-12-15 — 批次4：删标题块后补顶部间距 + featured→grid 分组缝（视觉架构师核对） */
+html body .hm-news-sec { padding-top: var(--sp-6); }
+html body .hm-news-featured { margin-bottom: 20px; }
