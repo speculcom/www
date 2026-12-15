@@ -1482,3 +1482,1657 @@ html[data-lang="en"] .nav-links > a {
     margin-left: auto;
   }
 }
+
+
+/* ===== Layer 1 · UX hardening (ux-v2.css) ===== */
+/* ==========================================================================
+   ux-v2.css — 体验 / 信息架构 / 无障碍「硬化」补丁层
+   --------------------------------------------------------------------------
+   位置：追加到共享 brand.css 末尾（发布管线 brand.v2.css = 线上原字节 + ux 层 + design 层）。
+   边界：只写 CSS、只用现有 class/结构；不重定义任何 token（颜色一律引用现有变量）；
+        除 @media print（9 处，见该区块注释）外，全文件 0 处 !important。
+
+   ── 为什么要写 `body` 前缀 ───────────────────────────────────────────────
+   brand.css 之后每页还会加载 site.css / 站级 css / 页内联 <style>（实测：所有站的
+   <style> 都在 brand.css 之后）。同特异性规则后写的赢，所以「一条 .foo{...}」在本文件
+   里永远输给页内联 .foo{...}。加 `body` 起头 = 多一个元素级特异性，才压得住页内联。
+
+   ── 实测基线（2026-12-15，Chromium 无头，1440×900 / 390×844，亮/暗双主题）──────
+   · 横向溢出：19 个模板页在 390 下 document.scrollWidth 全部 == innerWidth（0 溢出）✓
+   · 调色板：暗色主题 19 页里只有 4 处对比度不达标；亮色主题 8 页大量不达标（见 §8）
+   · 触控目标：390 下「<36px 高的可点元素」——demos 1488 个、oss/all 304、learn 135、
+     nav 13 个 chip、hardware/papers/chain 各 7-8 个 fx-chip（全部 36px 高）
+   · 字号：页内联 CSS 大量 10–13px（u26-src 11、u26-dl 12、upd-site 10、hm-news small 12、
+     bw-kind 11.8、pk-tag 10.9）；br 品牌层的最小档是 --fs-micro 13px
+   ========================================================================== */
+
+/* ══════════════════════════════════════════════════════════════════════════
+   §1 焦点可见性（键盘用户）
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* 1.1 亮色主题的 --ring 是 rgba(139,124,248,.7)，压在白底上只有 ≈1.8:1 的对比度，
+   达不到「焦点指示器 ≥3:1」（WCAG 2.4.11）。亮色态改用 --brand（亮色 #6d4fd6 ≈ 5.9:1）。
+   暗色态不动（rgba(139,124,248,.7) 在 #07060e 上约 5:1，达标）。 */
+[data-theme="light"] :focus-visible { outline-color: var(--brand); }
+
+/* 1.2 brand.css 的全局 `:focus-visible { border-radius: var(--r-sm) }`（14px）会把
+   任何被聚焦的元素临时改成小圆角 —— a.t-card / .fx-card 这类 22px 大圆角容器
+   一用 Tab 走进去就「跳一下」。这里给已知的大圆角容器把原值还回去。 */
+body :is(a.t-card, a.t-pathcard, a.t-guidecard, a.pa-card, a.m-famcard, .hp-route,
+        .t-myth, .t-check, .t-boundary, .t-lightcard, .t-taskcard, .t-atlas-org,
+        .fx-card, .dm-card, .repo-card, .vz-card, .u26-card, .hm-news-card,
+        .hm-news-featured, .upd-row):focus-visible { border-radius: var(--r); }
+
+/* 1.3 抽屉与底部 tab 都是 overflow:hidden 的容器，默认 outline-offset:3px 的焦点环
+   会被容器裁掉（只剩内圈一半）。改成内偏移的洞。 */
+body .nav-drawer-list a:focus-visible,
+body .nav-drawer-h .nav-dclose:focus-visible,
+body .nav-drawer-foot a:focus-visible,
+body .nav-tabbar a:focus-visible,
+body .nav-tabbar button:focus-visible { outline-offset: -3px; }
+
+/* 1.4 若结构层给 <main> 补了 tabindex="-1"（见《结构修复清单》第 1 项），
+   跳到主内容时不要给整块内容画框。 */
+main:focus { outline: none; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   §2 触控目标下限（WCAG 2.5.8 至少 24px；触屏推荐 44px）
+   ── 只在「有粗指针」的设备上加高：鼠标桌面端原本 36px 的胶囊看着更紧凑，不动它。
+   ══════════════════════════════════════════════════════════════════════════ */
+@media (any-pointer: coarse) {
+
+  /* 2.1 独立胶囊 / 筛选 chip / 图表按钮：实测 36–37px（fx-chip 36、dm-chip 37、
+     upd-filter 35、chip 36、wchip 31、seg 35、pk-metric 28、pk-btn 25、bw-btn 25、
+     reset-btn 41）。统一抬到 44px。 */
+  body :is(.fx-chip, .dm-chip, .upd-filter, .chip, .wchip, .step-all, .seg,
+           .pk-metric, .pk-btn, .pk-mbtn, .bw-btn, .bw-sib, .level-filter button,
+           .reset-btn, .t-guidechip, .t-pathsteps a) { min-height: 44px; }
+
+  /* 2.2 卡片内的文字型行动入口：实测 repo-link 21px、dm-card-open 23px、
+     dm-card-actions a 23px、fx-source 31px、t-guidego / t-pathgo 23px、
+     tm-mjob 23px。文字链接虽在 WCAG 里可豁免，但这些是卡片唯一的「进去」入口，
+     手机上一指头点不中就等于没有入口。给足 40px 的点击带。 */
+  body :is(a.repo-link, .dm-card-open, .dm-card-actions a, a.fx-source,
+           a.t-guidego, a.t-pathgo, .tm-mjob, a.more) {
+    display: inline-flex; align-items: center; min-height: 40px;
+  }
+
+  /* 2.3 页脚的法律 / 站群链接：实测 40×26px。加高点击带（视觉上只多几像素空隙）。 */
+  body .site-footer :is(.foot-legal, .foot-sites, .foot-links, .foot-legal-links) a,
+  body .site-footer a.foot-source { min-height: 36px; padding-block: 7px; }
+
+  /* 2.4 图表里的 range / checkbox 控件（matrix4d 上实测 13px 高）。 */
+  body input[type="range"] { min-height: 32px; }
+  body input[type="checkbox"], body input[type="radio"] { min-width: 20px; min-height: 20px; }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   §3 阅读字号下限（不重定义 token：直接引用 --fs-micro 13px / --fs-xs 14px）
+   ── 页内联 CSS 用的是写死的 10–13px，落在品牌层最低档之下；
+      抬高到「设计系统自己的最小档」，视觉层日后改 token 时自动跟着走。
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* 3.1 2026 增补页 / 新闻详情（.u26-*，tools / models / learn / www news 共用一套）
+   实测：u26-card .u26-p 13px、u26-dl 12px、u26-block p 12px、u26-row p 12px、
+        u26-badge 11px、u26-src 11px、u26-sub 13px、u26-note 13px。 */
+body .u26-card .u26-p { font-size: var(--fs-xs); }
+body .u26-dl, body .u26-block p, body .u26-row p { font-size: var(--fs-micro); }
+body .u26-badge, body .u26-src, body .u26-tag, body .u26-sub,
+body .u26-note, body .u26-figure figcaption { font-size: var(--fs-micro); }
+body .u26-row time, body .u26-row a { font-size: var(--fs-micro); }
+
+/* 3.2 specul.com 更新档案（updates.css）
+   实测：upd-site 10px、upd-date 11px、upd-copy small 11.5px（≤640 时 11px）、
+        upd-note 12px、upd-kicker 11px、upd-group-n 12px、upd-end 12px、upd-filter 12px。 */
+body .upd-site, body .upd-date, body .upd-filter { font-size: var(--fs-micro); }
+body .upd-copy small { font-size: var(--fs-micro); line-height: 1.5; }
+body .upd-note, body .upd-hero-stats, body .upd-end, body .upd-group-head .upd-group-n { font-size: var(--fs-xs); }
+body .upd-hero .upd-kicker { font-size: var(--fs-micro); }
+
+/* 3.3 specul.com 首页新闻区（home-news.css）
+   实测：hm-news-card-body small 12px（≤640 时 11.5px）、hm-news-card-date 11px、
+        hm-news-site 11px、hm-news-date 11px。 */
+body .hm-news-card-body small, body .hm-news-featured-body small { font-size: var(--fs-micro); line-height: 1.55; }
+body .hm-news-card-date, body .hm-news-date, body .hm-news-site { font-size: var(--fs-micro); }
+
+/* 3.4 oss 仓库卡（oss.css）：.repo-card p 13px → 14px；徽章 11px → 13px。 */
+body .repo-card p { font-size: var(--fs-xs); }
+body .repo-card .badge { font-size: var(--fs-micro); }
+
+/* 3.5 benchmark / matrix 的图注与标签（bw-kind 11.8、pk-tag 10.9、pk-empty 12.8、
+   pk-legend 12.8、bw-legend 13.6）：统一到 micro 档。 */
+body .bw-kind, body .pk-tag, body .pk-empty, body .pk-legend, body .bw-legend { font-size: var(--fs-micro); }
+
+/* 3.6 learn 的词表胶囊与说明（.step-all 14 但被 padding 压到 29px 高 —— 高度在 §2 处理）；
+   .vz-* 信息图注脚 10–11px → micro。 */
+body .vz-foot, body .vz-cap small, body .vz-dek { font-size: var(--fs-micro); line-height: 1.6; }
+
+/* 3.7 页脚法律行的 10px：`.foot-license` 与它里面的 .sep（内容许可 / 代码许可）。
+   这里只能写死 11px —— 品牌层没有 11 档 token，而 10px 在手机上几乎读不出。 */
+body .site-footer.foot-single .foot-license,
+body .site-footer.foot-single .foot-license .sep { font-size: 11px; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   §4 正文行宽（一行 45–75 字符；中文约 30–40 字 ≙ 34em ≙ 68ch）
+   ── 实测 1440 宽下大量正文没有 max-width：models 2026 的 .u26-p 拉到 83–91em
+      （≈1080–1180px）、learn 的 .path-foot 77em、.level-hint 80em、.t-guidelead 78em、
+      .t-next 77em、benchmark 的 .bw-sub 73em / .bw-note 78em / .bw-detail 76em、
+      www 新闻的 .u26-dl dd 68em。眼动回扫会掉行。
+   ══════════════════════════════════════════════════════════════════════════ */
+body :is(.u26-p, .u26-block p, .u26-row p, .u26-dl dd, .u26-src, .u26-note, .u26-sub,
+         .u26-figure figcaption, .bw-sub, .bw-note, .bw-detail, .pk-layer p,
+         .t-next, .t-guidelead, .level-hint, .path-foot, .step-take,
+         .dm-lead, .dm-note-line, .news-deck, .vz-dek, .vz-foot,
+         .upd-note, .upd-copy small, .repo-card p, .hm-news-card-body small) { max-width: 68ch; }
+
+/* 段落孤儿词（Chrome 117+ / Safari 17+ 渐进生效，不支持就当没写） */
+:is(main p, main li, main dd) { text-wrap: pretty; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   §5 长标题 / 长英文词断行
+   ══════════════════════════════════════════════════════════════════════════ */
+/* 5.1 卡片标题里常见长英文词（AutomationBench-AA、Open-weight、Qwen3-Coder）。
+   main 已经有 overflow-wrap:anywhere，但 .fx-card h3 / .repo-name 等会自己重设，
+   且英文态下比中文长 2–3 倍。这里对标题类统一兜底（只在真的放不下时才断词）。 */
+body :is(h1, h2, h3, h4, .fx-card h3, .dm-card h3, .repo-name, .u26-card h2,
+         .t-card h3, .t-pathcard h3, .t-guidecard h3, .upd-copy b,
+         .hm-news-card-body b, .hm-news-item b, .vz-title, .bw-card h2) { overflow-wrap: anywhere; }
+
+/* 5.2 首页新闻卡标题 `.hm-news-item b` 是 nowrap + ellipsis 单行 → 英文/长中文直接截断，
+   看不到后半句。给它 2 行 + 省略号（视觉更完整，也不撑高整行）。 */
+body .hm-news-item b {
+  white-space: normal; overflow: hidden; text-overflow: ellipsis;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   §6 横向滚动区域的「可滚动」提示
+   ── 实测：.bw-tblwrap 只有 scrollbar-width:thin，Windows/Android 上滚动条几乎看不见，
+      表格右侧被截断时用户不知道还能滑。
+      做法：background-attachment:local 的两个遮盖层 + scroll 的两个阴影层；
+      只在「内容溢出且停在非端点」时露出阴影，不溢出时完全看不见（无副作用）。
+   ══════════════════════════════════════════════════════════════════════════ */
+body .bw-tblwrap {
+  overscroll-behavior-x: contain;
+  scrollbar-color: var(--line-strong) transparent;
+  background-image:
+    linear-gradient(to right, var(--bg-panel), transparent),
+    linear-gradient(to left, var(--bg-panel), transparent),
+    radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--ink) 26%, transparent), transparent),
+    radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--ink) 26%, transparent), transparent);
+  background-position: left center, right center, left center, right center;
+  background-size: 28px 100%, 28px 100%, 14px 100%, 14px 100%;
+  background-repeat: no-repeat;
+  background-attachment: local, local, scroll, scroll;
+}
+
+/* 6.1 chip 横滑条（≤560px 的 .fx-chips 是 nowrap+overflow-x）：加粗滚动条 + 禁止横滑穿透到上一页 */
+body :is(.fx-chips, .dm-chips, .upd-filterbar, .pk-ctrl) {
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+body .fx-chips {
+  background-image:
+    linear-gradient(to right, var(--bg-panel), transparent),
+    linear-gradient(to left, var(--bg-panel), transparent),
+    radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--ink) 22%, transparent), transparent),
+    radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--ink) 22%, transparent), transparent);
+  background-position: left center, right center, left center, right center;
+  background-size: 24px 100%, 24px 100%, 12px 100%, 12px 100%;
+  background-repeat: no-repeat;
+  background-attachment: local, local, scroll, scroll;
+}
+
+/* 6.2 表格本身：单元格里的长串（benchmark 表头 .bw-tblwrap th）允许断行，避免把列撑到 400px。 */
+body .bw-tblwrap th, body .bw-tblwrap td, body .t-table th, body .t-table td { overflow-wrap: anywhere; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   §7 移动抽屉 / 底部 tab / 页头小工具
+   ══════════════════════════════════════════════════════════════════════════ */
+/* 7.1 抽屉内容滚动不要穿透到 body（否则滑到尽头会带动底下的页面）。 */
+body .nav-drawer { overscroll-behavior: contain; touch-action: pan-y; }
+/* 7.2 抽屉条目 52px 高、英文标签更长（"AI Directory"/"Playground"）：标签区允许换行并
+   让文字列吃掉剩余宽度，箭头不被挤出。 */
+body .nav-drawer-list a > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+body .nav-drawer-list a .ar { flex: none; margin-left: 8px; }
+/* 7.3 抽屉里「AI 导航 / 导航」是外链（.nav-group-start / data-nav-group=external），
+   给它一个可辨识的箭头朝向（视觉层若已处理，这条会被后面的 design 层覆盖）。 */
+body .nav-drawer-list > a[data-nav-group="external"] .ar { transform: none; }
+
+/* 7.4 320px 下底部 tab 是 10 项 × 30px 宽、英文 9px —— 目测已经很挤（详见《结构修复清单》第 4 项：
+   10 个入口不该全铺在 tab bar 上）。CSS 只能兜住「不准换行/溢出」： */
+@media (max-width: 360px) {
+  body .nav-tabbar-1row a { letter-spacing: 0; overflow: hidden; text-overflow: clip; }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   §8 对比度修正（只改坏掉的那一档主题，另一档原样）
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* 8.1 【亮色 · P0】归档 / 新闻卡的「站点小标签」把暗色用色写死在两道 CSS 里：
+     updates.css / home-news.css 的 .upd-site-* / .hm-news-site-* 是 #cfc6ff、#ffe0b4、
+     #bff7ef、#cfe9ff、#ffd6e6、#fff —— 在白底 #fffdfa 上实测 1.02–1.57:1（几乎白字白底）。
+     只有亮色态要改：同一套色盘的 *-ink 变体（设计系统里本来就是「亮底上的深一档」）。 */
+[data-theme="light"] .upd-site-models,
+[data-theme="light"] .hm-news-site-models { color: var(--cat-violet-ink); border-color: var(--cat-violet-soft); }
+[data-theme="light"] .upd-site-hardware,
+[data-theme="light"] .hm-news-site-hardware { color: var(--cat-teal-ink); border-color: var(--cat-teal-soft); }
+[data-theme="light"] .upd-site-tools,
+[data-theme="light"] .hm-news-site-tools { color: var(--cat-amber-ink); border-color: var(--cat-amber-soft); }
+[data-theme="light"] .upd-site-chain,
+[data-theme="light"] .hm-news-site-chain { color: var(--cat-blue-ink); border-color: var(--cat-blue-soft); }
+[data-theme="light"] .upd-site-demos,
+[data-theme="light"] .hm-news-site-demos { color: var(--cat-rose-ink); border-color: var(--cat-rose-soft); }
+[data-theme="light"] .upd-site-papers,
+[data-theme="light"] .hm-news-site-papers { color: var(--ink); border-color: var(--line-mid); }
+
+/* 8.2 【亮色 · P1】强调色当小字用：--accent 在 oss 是 #22c55e（白底 2.24:1）、
+     demos / chain 是 #38bdf8（≈2.1:1）。.eyebrow / .kicker / .section-head a / .more
+     这类「小字强调」在亮色态向 --ink 压暗 58%，暗色态不动。 */
+[data-theme="light"] :is(.eyebrow, .kicker, .section-head a, a.more, .scene-card .more) {
+  color: color-mix(in srgb, var(--accent) 42%, var(--ink));
+}
+
+/* 8.3 【亮色 · P1】h1 渐变标题（brand.css 全局给每个 h1 上渐变文字）：
+    两端用的是 --cat-rose / --cat-teal，白底上 2.9:1 / 2.4:1，大字号要求 3:1。
+     亮色态三段色各向 --ink 压 38%（实测 5.6 / 4.3 / 5.1:1）。
+     只有被 background-clip:text 剪过的地方才显示，非渐变 h1 不受影响。 */
+[data-theme="light"] h1,
+[data-theme="light"] .grad-title {
+  background-image: linear-gradient(100deg,
+    color-mix(in srgb, var(--grad-title-from) 62%, var(--ink)),
+    color-mix(in srgb, var(--grad-title-mid) 62%, var(--ink)) 48%,
+    color-mix(in srgb, var(--grad-title-to) 62%, var(--ink)));
+}
+
+/* 8.4 【暗色 · P1】--brand(#8b7cf8) 上的白字只有 3.31:1（--brand-on: #fff），
+     14px 及以下正文级不达标。实测命中：首页「搜全站」按钮、learn 的「最推荐」标、
+     matrix4d 的 .pk-metric / .pk-btn 选中态、benchmark 的 .bw-btn 选中态、
+     .t-btn-primary 主按钮。暗色态把填充面上的前景改回 --bg（深底）≈5.9:1。
+     （更彻底的做法是视觉层把暗色 --brand-on 改成深色；那与本条等效，不会打架。） */
+:root:not([data-theme="light"]) :is(.t-btn-primary, .course-hero-badge,
+    .t-btn-primary:hover, .bw-btn[aria-pressed="true"], .pk-btn[aria-pressed="true"],
+    .pk-metric[aria-pressed="true"], .hm-final-acts a:first-child, .seg[aria-pressed="true"]) {
+  color: var(--bg);
+}
+
+/* 8.5 【亮色 · P2】淡色计数（.fx-n / .upd-filter b 之类 --ink-faint 的 13px 数字）：
+     亮色 --ink-faint #6a7685 在白底 4.23:1，差 0.27 到 4.5。亮色态抬到 --ink-dim（5.96:1）。 */
+[data-theme="light"] body :is(.fx-n, .fx-sub, .upd-filter b) { color: var(--ink-dim); }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   §9 固定定位 / 吸顶
+   ══════════════════════════════════════════════════════════════════════════ */
+/* 9.1 updates.html 的筛选条是 position:sticky; top:0（z-index 3），但页头是
+   sticky top:0 z-index 60、高 67px → 滚动后筛选条整个钻到页头底下（实测 scrollY=1400 时
+   filterTop=0、elementFromPoint 命中 .brand）。把它贴到页头下沿。 */
+@media (min-width: 901px) {
+  body .upd-filterbar { top: 67px; }
+}
+
+/* 9.2 锚点跳转留白：brand.css 用 html{scroll-padding-top:96px} 覆盖页头 67px，够；
+   底部 tab bar 占掉的 61px 由 body.has-tabbar 的页脚 padding-bottom 处理（已存在）。 */
+
+/* ══════════════════════════════════════════════════════════════════════════
+   §10 表单与筛选控件
+   ══════════════════════════════════════════════════════════════════════════ */
+/* 10.1 iOS Safari 在聚焦 font-size < 16px 的输入框时会放大整页（放大后回不来）。
+   ≤640px 把可输入控件的字号钉在 16px。 */
+@media (max-width: 640px) {
+  body :is(input[type="search"], input[type="text"], input[type="email"],
+           input[type="url"], input[type="number"], input:not([type]), select, textarea) { font-size: 16px; }
+}
+/* 10.2 选中态的 chip 在强制色/灰度环境下仍要 「看得见」：加内环（现有 box-shadow 在
+   forced-colors 下会被吃掉）。 */
+@media (forced-colors: active) {
+  body :is(.fx-chip, .dm-chip, .upd-filter, .chip, .wchip, .seg, .pk-metric, .pk-btn,
+           .bw-btn, .level-filter button)[aria-pressed="true"],
+  body .upd-filter.is-on { border: 2px solid Highlight; }
+  body .site-header::after, body .brand-ambient::after { display: none; }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   §11 动效偏好与打印
+   ══════════════════════════════════════════════════════════════════════════ */
+/* 11.1 brand.css 已经在 reduce 下把所有 transition/animation 归零，但 :hover 的
+   translateY 还在（会瞬移）。reduce 用户连带关掉悬浮位移。 */
+@media (prefers-reduced-motion: reduce) {
+  body :is(a.t-card, .fx-card, .dm-card, .repo-card, .upd-row, .t-btn, .fx-chip,
+           .dm-chip, .upd-filter, .hm-news-card, .hm-news-featured):hover { transform: none; }
+}
+
+/* 11.2 打印：这是全文件唯一用 !important 的地方 —— 打印时页面自带的内联 <style> 与
+   深色背景在 Chrome 里默认不打印背景，必须强制回白底黑字，否则打印出一片空白。
+   （只影响打印介质，对屏幕零风险。） */
+@media print {
+  body .site-header, body .nav-tabbar, body .nav-drawer, body .nav-scrim,
+  body .fx-bar, body .dm-explore, body .upd-filterbar, body .t-skip,
+  body .nav-burger { display: none !important; }
+  html, body { background: #fff !important; color: #000 !important; }
+  body main { max-width: none !important; }
+  body a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; word-break: break-all; color: #444; }
+  body :is(.fx-card, .dm-card, .repo-card, .u26-card, .upd-row, .vz-card, .t-card) {
+    break-inside: avoid; box-shadow: none !important; background: #fff !important;
+    border: 1px solid #bbb !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   §12 复核追加（2026-12-15 15:45，ux 复测后的补漏；只增不改上面的规则）
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* 12.1 【补 §2】卡片标题链接。390 粗指针复测：「<36px 高的可点元素」仍剩
+   hardware 54 个（.fx-card h3 > a，26px）、oss/all 153 个（.repo-name > a，22px）、
+   www 9 个 —— 都是 h2/h3 里的裸锚点，§2 的清单只列了带 class 的入口。
+   用「等量 padding + 负 margin」撑开命中区：外框位移为 0，版面不动。 */
+@media (any-pointer: coarse) {
+  body main :is(h2, h3, h4) > a[href] {
+    display: inline-block;
+    padding-block: 7px;
+    margin-block: -7px;
+  }
+
+  /* 12.2 【补 §2.3】.foot-source 是 inline，min-height 对 inline 不生效（实测仍 15–30px）；
+     补 display 才真的落地。顺手把 benchmark 的 <summary>（实测 26px）抬到 36px。 */
+  body .site-footer a.foot-source,
+  body .site-footer .foot-license a { display: inline-flex; align-items: center; }
+  body main summary { min-height: 36px; padding-block: 6px; }
+}
+
+/* 12.3 【与 design 层对齐】design-v2.css 把 .site-bar 的 min-height 收到 64（+1px
+   底边 = 65），§9.1 的 67px 会在页头下多留 2px 缝、让正文从中透出来。这里按 65 覆盖。
+   若 design 层未发布，65px 只是让筛选条顶部 2px 缩进页头后面（被页头盖住，无可见影响）。 */
+@media (min-width: 901px) {
+  body .upd-filterbar { top: 65px; }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   §13 视觉隐藏工具类 .u-sr-only（2026-12-15 15:58 追加；供结构侧补语义节点）
+   ── 用途：保留给读屏 / 搜索引擎、但不占版面。首要场景是《结构修复清单》里
+      「枢纽首页补 <h1>」：首屏视觉已有主句，直接 <h1 class="u-sr-only">…</h1>
+      即可，不新增可见元素、不改视觉稿。也适用于只给读屏的「已筛出 N 条」播报、
+      图卡的文字等价说明。
+   特异性说明：隐藏属性写成 `.u-sr-only.u-sr-only`（双写）—— design 层的
+      `html body h1 { … }`（0,1,2）会盖过单 class 的 (0,1,0)；双写后 (0,2,2) 稳压，
+      保证套在 h1 上时 position / width / height / overflow / clip 不被覆盖。
+      不用 !important。
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.u-sr-only,
+html body .u-sr-only.u-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 13.1 若把它套在可聚焦元素（a / button / summary）上，获焦时恢复成正常块 ——
+   否则键盘用户会停在一个看不见的东西上。只认 :focus-visible（鼠标点不展开）。
+   <h1 class="u-sr-only"> 这类不可聚焦节点用不到本段，留着也无副作用。 */
+.u-sr-only:focus-visible,
+html body .u-sr-only.u-sr-only:focus-visible {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  clip-path: none;
+  white-space: normal;
+}
+
+/* 13.2 打印：视觉隐藏的语义节点不该出现在纸上（枢纽首页的 sr-only h1 若打出来，
+   会凭空多一行标题）。不用 !important —— (0,2,2) 已足够压过页面 h1 规则。 */
+@media print {
+  html body .u-sr-only.u-sr-only { display: none; }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   §14 回归修补（2026-12-15 16:20；全量回归后两处粗指针 / 移动布局补漏）
+   ── 只做两件事：① models/matrix 的移动端 document 溢出；② 粗指针下漏网的
+      可点控件。都不动既有规则、不碰 design-v2.css。
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* 14.1 【P0 · 移动端溢出】models.specul.com/matrix.html 的 7 列矩阵表用的是
+   `.mx-*` 类，但站内没有任何 .mx-* 的 CSS（site.css 里 grep 为 0；页面也没内联
+   <style>），只有通用 `table{width:100%}` → 390 宽下 7 列表格把 document 撑到
+   528–565px（v2 前就存在的溢出）。把 .mx-wrap 变成横滑容器，表格在容器内滑动，
+   document 收回 390。
+   写法：`html body` 前缀（+2 元素特异性）—— 它要在 site.css 之后仍生效。
+   底部滚动阴影与 §6 同法（用 local 遮盖 + scroll 阴影），不溢出时不显示。 */
+html body .mx-wrap {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+  scroll-padding-inline: 16px;
+  background-image:
+    linear-gradient(to right, var(--bg), transparent),
+    linear-gradient(to left, var(--bg), transparent),
+    radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--ink) 24%, transparent), transparent),
+    radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--ink) 24%, transparent), transparent);
+  background-position: left center, right center, left center, right center;
+  background-size: 26px 100%, 26px 100%, 12px 100%, 12px 100%;
+  background-repeat: no-repeat;
+  background-attachment: local, local, scroll, scroll;
+}
+/* 表格单元格里最窄可读：不要为了不溢出就把中文挤成每行 1 个字 —— 让它在 wrap 里保留最小列宽。 */
+html body .mx-wrap .mx-table th,
+html body .mx-wrap .mx-table td { white-space: normal; overflow-wrap: break-word; }
+
+/* 14.1b 只靠 overflow:auto 还不够：`table{width:100%}`（site.css:144）会把 7 列压进 351px
+   —— 每列只剩 ~50px，中文一行 1–2 个字（实测修完 over=0，但表格是被压扁的、不是横滑的）。
+   窄屏给表一个最小宽度 + 表头不换行，让它按预期在 .mx-wrap 里横滑。桌面不受影响。 */
+@media (max-width: 900px) {
+  html body .mx-wrap .mx-table { min-width: 960px; }
+  html body .mx-wrap .mx-table th { white-space: nowrap; }
+}
+
+/* 14.2 【粗指针 · 触控目标】回归里模拟 any-pointer:coarse 实测到的漏网项（与 §2 同口径）：
+   · matrix 的 .mx-chips button 高 28px —— §2 的 :is() 清单只写了 .chip/.wchip 等，
+     没含 matrix 独有的 `.mx-chips button`（28px）
+   · benchmark 的 `a.bw-btn` 33px —— §2 给了 min-height:44px，但 `<a>` 默认 inline，
+     min-height 对 inline 不生效（同 §12.2 的 .foot-source）
+   · .reset-btn 双保险：design 层有 `html body .reset-btn{min-height:40px}`（(0,1,2)，
+     排在 ux 之后），会把 §2 的 44px 压回 40。这里用双 class (0,2,2) 稳压，且只在
+     coarse 生效；视觉架构师若把其规则限定到 pointer:fine，本条即成为唯一来源，
+     两者并存也不冲突。 */
+@media (any-pointer: coarse) {
+  html body .mx-chips button,
+  html body .mx-chips .chip { min-height: 44px; display: inline-flex; align-items: center; }
+
+  html body a.bw-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  html body .reset-btn.reset-btn { min-height: 44px; }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   §15 回归修补 R1（2026-12-15 16:45）：matrix 首列被压到词中断行
+   ── 现象：matrix.html 7 列表格在 ≤900px 下自动布局把最左列（家族 / 模型名）压到
+      59px（zh 390）/ 72px（en 390），英文 `Command A+`、`DeepSeek` 被切成
+      `Com man d A` / `Dee pSe ek`（桌面 1440 zh 也只有 53px，同样断词）。
+      给首列一个最小宽度：104px（实测渲染 107px，家族名/模型名单行完整）。
+   ══════════════════════════════════════════════════════════════════════════ */
+html body .mx-wrap .mx-table th:first-child,
+html body .mx-wrap .mx-table td:first-child { min-width: 104px; }
+
+
+/* ===== Layer 2 · Visual system v2 (design-v2.css) ===== */
+/* ============================================================================
+   Specul UI v2 · 视觉设计层（design layer）
+   ----------------------------------------------------------------------------
+   文件：design-v2.css      版本：v2.0 / 2026-12-15      作者：视觉设计架构师
+   接入：**追加到共享 brand.css 的末尾**（十站共用，www.specul/brand.css 为规范副本）。
+         加载顺序：brand.css (含本层) → 站级 css / 页面内联 <style>。
+         因此本层凡是与站级规则同名的属性，选择器一律带 `html body` 前缀（+2 级
+         元素特异性），**不使用 !important**；只有 uplift token 时依赖“同名后来居上”。
+   配套：ux-v2.css（体验/无障碍硬化层）在本层**之前**追加；字号下限、触控尺寸、
+         焦点环、打印、forced-colors 由 ux 层负责，本层不重复。
+   范围：只做视觉——token、排版、表面、色彩收敛、核心组件与十站特异性补丁。
+         不改任何 HTML / JS / 类名 / 结构；不引外部字体、图片、CDN。
+   主题：`:root` 为暗色默认；`[data-theme="light"]` 为亮色。两套值成对给出。
+   ----------------------------------------------------------------------------
+   设计概念：「仪器台 / The Instrument」——石墨（暗）与暖纸（亮）两种底，
+   一套墨色字阶 + 一枚品牌紫（交互/结构）+ 一枚青（数据/状态）。
+   彩色不是装饰：只允许出现在 6px 圆点、小标签、状态这三处小面积；
+   表面一律 = 底色差 + 1px 发丝线 + 极弱阴影。标题回归墨色，不再用渐变。
+   ============================================================================ */
+
+
+/* ════════════════════════════════════════════════════════════════════════════
+   1 · TOKENS（暗色默认）
+   ════════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* ── 中性表面：石墨三层 ── 底色 L 差 3–4%，靠发丝线分层，不靠阴影 */
+  --bg:        #0b0a11;
+  --bg-raise:  #111019;
+  --bg-panel:  #14131d;
+  --bg-inset:  #0d0c14;
+
+  --line:        rgba(255, 255, 255, .085);
+  --line-mid:    rgba(255, 255, 255, .15);
+  --line-strong: rgba(255, 255, 255, .24);
+
+  /* ── 墨色四级 ── 对比度（对 #14131d）：15.9 / 10.3 / 6.6 / 4.6 */
+  --ink:       #f2eff8;
+  --ink-mid:   #c5bfd2;
+  --ink-dim:   #9e98aa;
+  --ink-faint: #837d90;
+
+  /* ── 品牌紫：唯一交互色 ── 深底上 5.9:1；配深字 #0c0a15 为 5.9:1（原白字仅 3.3:1） */
+  --brand:      #8b7cf8;
+  --brand-soft: rgba(139, 124, 248, .14);
+  --brand-line: rgba(139, 124, 248, .34);
+  --brand-on:   #0c0a15;
+
+  /* ── 信号青：只给数据/图表/交互提示 ── */
+  --cyan:      #45cfc0;
+  --cyan-soft: rgba(69, 207, 192, .11);
+  --cyan-on:   #04121a;
+  --ring:      var(--brand);
+
+  /* ── 分类色（只在圆点/小标签/图表出现）──
+     基础色降饱和、统一到同一明度带；`-ink` 文字色保持原值（两主题 AA 已验证）。 */
+  --cat-violet: #9385f5;  --cat-violet-soft: rgba(147, 133, 245, .15);
+  --cat-rose:   #e2839f;  --cat-rose-soft:   rgba(226, 131, 159, .14);
+  --cat-amber:  #d8a75f;  --cat-amber-soft:  rgba(216, 167, 95, .15);
+  --cat-teal:   #3fb8ae;  --cat-teal-soft:   rgba(63, 184, 174, .15);
+  --cat-blue:   #6aa4e0;  --cat-blue-soft:   rgba(106, 164, 224, .15);
+  --cat-lime:   #9bc25c;  --cat-lime-soft:   rgba(155, 194, 92, .15);
+
+  /* ── 圆角四档收紧（原 8/14/22/22/24/30 → 6/10/14/16/20/24）──
+     22–30px 的“泡感”是模板感来源；14px 卡片 + 10px 控件 + 6px 徽章更接近编辑台。 */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r:    14px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --r-2xl: 24px;
+
+  /* ── 字号阶梯：13 / 15 / 16 / 20 / 24 / 28 / 44 ──
+     --fs-xs 14→15：它是各站卡片正文的真实档位（models 63 处、learn 42 处）；
+     --fs-lg 19→20、--fs-xl 23→24：拉开「卡片标题 / 子标题」与正文的差；
+     --h2 收口到 21–28：全站 section 标题原本 16–34px（2.1 倍漂移）。 */
+  --fs-micro: 13px;
+  --fs-xs:    15px;
+  --fs-sm:    16px;
+  --fs-base:  16px;
+  --fs-lg:    20px;
+  --fs-xl:    24px;
+  --fs-stat:  26px;
+
+  --display-sub: clamp(30px, 3.4vw, 44px);   /* 唯一主标档：十站 + 内页共用（原 40–52 六种） */
+  --display: var(--display-sub);
+  --h2: clamp(21px, 2.05vw, 28px);           /* 唯一区块标题档 */
+  --lh-snug: 1.4;
+
+  /* ── 纵向节奏：44 / 30 两档 ── */
+  --section-pad: 44px;
+  --section-pad-sm: 24px;
+
+  /* ── 阴影：一层接触 + 一层环境；取消原 --play-shadow 的 4px 硬落差 ── */
+  --shadow:      0 1px 2px rgba(0, 0, 0, .40), 0 12px 26px -18px rgba(0, 0, 0, .70);
+  --shadow-hi:   0 2px 6px rgba(0, 0, 0, .45), 0 24px 48px -24px rgba(0, 0, 0, .80);
+  --glass:       rgba(13, 12, 20, .86);
+  --play-shadow: 0 1px 0 rgba(255, 255, 255, .025) inset, 0 14px 26px -22px rgba(0, 0, 0, .85);
+  --play-border: var(--line-strong);
+
+  /* ── 渐变标题退役：即使站级/旧页仍引用 --grad-title-*，也只会得到墨色 ── */
+  --grad-title-from: var(--ink);
+  --grad-title-mid:  var(--ink);
+  --grad-title-to:   var(--ink);
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   2 · TOKENS（亮色：暖纸）
+   ════════════════════════════════════════════════════════════════════════════ */
+[data-theme="light"] {
+  --bg:        #faf8f3;
+  --bg-raise:  #ffffff;
+  --bg-panel:  #ffffff;
+  --bg-inset:  #f4f1ea;
+
+  --line:        rgba(38, 28, 58, .10);
+  --line-mid:    rgba(38, 28, 58, .16);
+  --line-strong: rgba(38, 28, 58, .24);
+
+  --ink:       #211a30;   /* 对 #fff 16.7:1 */
+  --ink-mid:   #4b4459;   /* 9.2 */
+  --ink-dim:   #696276;   /* 5.8 */
+  --ink-faint: #6c657b;   /* 4.9 对白底 / 4.6 对暖底 */
+
+  --brand:      #6d4fd6;  /* 白底 5.6:1；配白字 5.6:1 */
+  --brand-soft: rgba(109, 79, 214, .08);
+  --brand-line: rgba(109, 79, 214, .28);
+  --brand-on:   #ffffff;
+
+  --cyan:      #0b7c72;
+  --cyan-soft: rgba(13, 148, 136, .10);
+  --cyan-on:   #ffffff;
+
+  /* 分类基础色：同色系压深一档，配浅底 ≥3:1（只做点/条/图表） */
+  --cat-violet: #7458e8;  --cat-violet-soft: rgba(116, 88, 232, .11);
+  --cat-rose:   #e06287;  --cat-rose-soft:   rgba(224, 98, 135, .11);
+  --cat-amber:  #cf9545;  --cat-amber-soft:  rgba(207, 149, 69, .13);
+  --cat-teal:   #14a399;  --cat-teal-soft:   rgba(20, 163, 153, .11);
+  --cat-blue:   #4b93de;  --cat-blue-soft:   rgba(75, 147, 222, .11);
+  --cat-lime:   #79b13c;  --cat-lime-soft:   rgba(121, 177, 60, .12);
+
+  --shadow:      0 1px 2px rgba(40, 25, 70, .05), 0 12px 24px -18px rgba(40, 25, 70, .22);
+  --shadow-hi:   0 2px 6px rgba(40, 25, 70, .07), 0 22px 44px -24px rgba(40, 25, 70, .28);
+  --glass:       rgba(250, 248, 243, .90);
+  --play-shadow: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 12px 24px -20px rgba(40, 25, 70, .26);
+}
+
+/* ── 站色收敛：十站的站级 --accent（learn 青 / demos 蓝 / oss 绿 / hardware 金 /
+      papers 紫 / chain 蓝）统一收回品牌紫，交互与结构只有一个强调色；
+      青只留给数据。站级 `:root{--accent}` 在 brand.css 之后加载，故用 html:root
+      （多 1 级元素特异性）压过它。 */
+html:root {
+  --accent: var(--brand);
+  --card-accent: var(--brand);
+}
+/* learn 首页是唯一把 --accent 内联在 <body style="--accent:var(--cyan)"> 的页面
+   （内联样式高于任何选择器）—— 只有这一条必须 !important，否掉它就回到青色。 */
+html body[style] { --accent: var(--brand) !important; }
+
+/* 移动端镜像：brand.css 在 ≤760 的 :root 里改过 --display-sub / --h2 / --sp-6/7。
+   本层改了 :root 就必须把这几档一起镜像回来，否则手机上主标会顶到 44px。 */
+@media (max-width: 760px) {
+  :root {
+    --display-sub: clamp(26px, 6.4vw, 34px);
+    --display: var(--display-sub);
+    --h2: clamp(20px, 4.8vw, 24px);
+    --section-pad: 30px;
+  }
+}
+
+
+/* ════════════════════════════════════════════════════════════════════════════
+   3 · 氛围底（.brand-ambient）
+   ----------------------------------------------------------------------------
+   暗色：原先是纯平 #07060e + 4.5% 网格；补一层极弱的品牌光晕找回“仪器台”景深。
+   亮色：原先蓝灰渐变（#f7f9fc→#eef2f7）与新暖纸底打架，整条重配为暖纸色。
+   ════════════════════════════════════════════════════════════════════════════ */
+html:not([data-theme="light"]) .brand-ambient::before {
+  background:
+    radial-gradient(1100px 560px at 50% -14%, rgba(139, 124, 248, .10), transparent 62%),
+    radial-gradient(900px 520px at 100% 2%, rgba(69, 207, 192, .05), transparent 60%),
+    var(--bg);
+}
+html:not([data-theme="light"]) .brand-ambient::after {
+  opacity: .34;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 86% 58% at 50% 0%, #000 8%, transparent 70%);
+  mask-image: radial-gradient(ellipse 86% 58% at 50% 0%, #000 8%, transparent 70%);
+}
+html[data-theme="light"] .brand-ambient::before {
+  background:
+    radial-gradient(1100px 560px at 50% -14%, rgba(109, 79, 214, .07), transparent 62%),
+    linear-gradient(180deg, #fbf9f5 0%, var(--bg) 48%, #f3efe7 100%);
+}
+html[data-theme="light"] .brand-ambient::after {
+  opacity: .5;
+  background-image:
+    linear-gradient(rgba(38, 28, 58, .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(38, 28, 58, .05) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+
+/* ════════════════════════════════════════════════════════════════════════════
+   4 · 标题系统：一层主标 / 一层区块标 / 一层块内标，全部墨色
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* 4.1 渐变字全部退役（brand.css 的 h1 / .grad-title、www 的 h1 em、ux 的亮色渐变补丁
+       一并被这条按加载顺序覆盖）。保留一个字重强调：h1 里的 <em> 用品牌紫实色。 */
+html body :is(h1, .grad-title),
+html[data-theme="light"] body :is(h1, .grad-title) {
+  color: var(--ink);
+  background-image: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  text-wrap: balance;
+}
+html body :is(h1, .t-h1) em {
+  font-style: normal;
+  color: var(--brand);
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+}
+
+/* 4.2 主标只有一档：--display-sub（1440 = 44px / 移动 26–34px）。
+       列表覆盖十站全部写死过的 h1 尺寸（内页 40/42/46/48/52px → 44px）。 */
+html body h1,
+html body .t-h1, html body .t-hero,
+html body .site-hero h1, html body .hero h1, html body .home-hero h1,
+html body .course-hero h1, html body .hm-hero h1,
+html body .dm-hero h1, html body .dm-collection .dm-hero h1, html body .dm-play-head h1,
+html body .detail-hero h1, html body .detail-head h1, html body .page-head h1,
+html body .sec-head h1, html body .sec-detail h1,
+html body .dir-h1, html body .fx-entry h1, html body .bw-hero h1, html body .u26-h1,
+html body .hm-news-title h2 {          /* hub 首页没有 h1，“AI 动态”就是它的主标 */
+  font-size: var(--display-sub);
+  line-height: 1.1;
+  letter-spacing: -.03em;
+  font-weight: 800;
+  white-space: normal;
+  max-width: none;
+  margin: 0 0 var(--sp-3);
+}
+
+/* 4.3 区块标只有一档：--h2（1440 = 28px）。站级 CSS 里 16–34px 的 h2 全部收口。 */
+html body h2 {
+  font-size: var(--h2);
+  line-height: 1.2;
+  letter-spacing: -.022em;
+  font-weight: 700;
+}
+html body .vz-title,
+html body .section > h2, html body .t-section > h2, html body .t-h2,
+html body .u26-h2,
+html body .section-head h2, html body .bench-spot .bs-head h2,
+html body .hm-head h2, html body .hm-shows-head h2, html body .hm-final h2,
+html body .hp-h2, html body .hp-fork-col h2, html body .domain-prose h2 {
+  font-size: var(--h2);
+  line-height: 1.2;
+  letter-spacing: -.022em;
+  font-weight: 700;
+}
+/* 4.4 块内标题（面板 / 卡片 / 详情小节）统一在 20–21px，不再有 17px 的 h2 */
+html body .panel h2, html body .panel.is-slim h2,
+html body .detail-body h2, html body .sec-body h2, html body .sec-door h2,
+html body .howto h2, html body .series-list h2, html body .closed-list h2,
+html body .guide-list h2, html body .quantizer-index h2,
+html body .reading-panel h2, html body .start-panel h2,
+html body .chapter h2, html body .stage-head h2 {
+  font-size: var(--fs-lg);
+  line-height: 1.32;
+  letter-spacing: -.015em;
+  font-weight: 700;
+}
+html body .t-h3, html body h3 { font-weight: 700; }
+html body .fx-card h3, html body .t-card h3, html body .t-pathcard h3, html body .t-guidecard h3,
+html body .t-taskcard h3, html body .card h3, html body .scard-h h3, html body .m-famcard-h h3,
+html body .sec-card h3, html body .scene-card h3, html body .repo-name {
+  font-size: var(--fs-lg);
+  line-height: 1.32;
+  letter-spacing: -.012em;
+  font-weight: 700;
+}
+
+/* 4.5 标题后的小字（英文 gloss / small）压到同一档、同一种弱化，不再各自 12–19px */
+html body .vz-title-sub {
+  display: inline-block;
+  margin-left: .6em;
+  font-size: var(--fs-micro);
+  font-weight: 500;
+  letter-spacing: .03em;
+  color: var(--ink-faint);
+  vertical-align: baseline;
+}
+html body :is(h2, h3, h4, .member > h3, .block > h4) small {
+  font-size: var(--fs-micro);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--ink-dim);
+}
+
+/* 4.6 眉标（eyebrow / kicker）统一：13px、弱墨、小字距 = 前缀短线 + 文字。
+       原做法：10–13px、.08–.16em 字距、全大写、青/紫/灰三种颜色混用。 */
+html body :is(.t-eyebrow, .kicker, .vz-kicker, .u26-kicker, .eyebrow,
+  .fx-title, .sec-head .eyebrow, .hm-eyebrow, .page-head .eyebrow) {
+  font-size: var(--fs-micro);
+  font-weight: 650;
+  letter-spacing: .06em;
+  text-transform: none;
+  color: var(--ink-dim);
+}
+html body .t-eyebrow::before,
+html body .kicker::before,
+html body .fx-title::before,
+html body .vz-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 2px;
+  margin-right: var(--sp-2);
+  border-radius: 2px;
+  background: var(--brand);
+  vertical-align: middle;
+}
+
+/* 4.7 导语 */
+html body :is(.t-lede, .lede, .dm-lead, .fx-entry-lead, .site-hero-deck, .hm-deck, .vz-dek) {
+  font-size: var(--lede);
+  line-height: 1.58;
+  color: var(--ink-mid);
+  max-width: var(--measure-wide);
+}
+
+
+/* ════════════════════════════════════════════════════════════════════════════
+   5 · 页头 / 导航
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* 5.1 退役页头底部 5 色渐变条（violet/rose/amber/teal/blue）；只留 1px 发丝线 */
+html body .site-header::after { display: none; }
+html body .site-header {
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+}
+/* 页头高度保持 66px：ux 层的 --ux-header-h(67) 与 nav 的 .dir-cats{top:66px}
+   都按这个数对齐，视觉层不动它。 */
+
+/* 5.2 导航项：14px 固定（不跟 --fs-xs 涨到 15，避免 10 项在 1200px 挤爆）；
+       激活态 = 品牌紫文字 + 2px 下划线，不再叠加「浅紫药丸底」 */
+html body .nav-links > a {
+  font-size: 14px;
+  letter-spacing: .01em;
+  padding: 8px 0;
+  transition: color .16s var(--ease);
+}
+html body .nav-links > a:hover { color: var(--ink); }
+html body .nav-links > a[aria-current] {
+  color: var(--brand);
+  font-weight: 700;
+  background: transparent;
+}
+html body .nav-links > a[aria-current]::before {
+  left: 0; right: 0; bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--brand);
+}
+
+/* 5.3 工具钮（主题 / 语言 / 搜索）：去 2px 硬投影与描边噪音 */
+html body .icon-btn {
+  border-color: var(--line);
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink-mid);
+}
+html body .icon-btn:hover {
+  border-color: var(--line-strong);
+  background: var(--bg-panel);
+  color: var(--ink);
+}
+
+/* 5.4 抽屉：外部项（AI 导航）由青色底改为品牌浅底；每项箭头统一弱墨 */
+html body .nav-drawer-list > a[data-nav-group="external"] {
+  background: var(--brand-soft);
+  border-color: var(--brand-line);
+  color: var(--ink);
+}
+html body .nav-drawer-list a:nth-child(n) .ar { color: var(--ink-faint); }
+
+/* 5.5 底部 tab bar 的激活项：胶囊底换成浅紫底 + 品牌紫字（与页头激活态同语言） */
+@media (max-width: 900px) {
+  html body .nav-tabbar a[aria-current="page"] { color: var(--brand); }
+}
+
+
+/* ════════════════════════════════════════════════════════════════════════════
+   6 · 首页 hero 与区块节奏
+   ════════════════════════════════════════════════════════════════════════════ */
+html body .site-hero { padding: 34px 0 22px; }
+html body .site-hero h1 { margin: 0 0 10px; }
+html body .site-hero .site-hero-deck {
+  font-size: var(--lede);
+  line-height: 1.56;
+  color: var(--ink-mid);
+  max-width: 70ch;
+}
+@media (max-width: 760px) {
+  html body .site-hero { padding: 20px 0 14px; }
+  html body .site-hero .site-hero-deck { font-size: 15px; line-height: 1.55; }
+}
+
+/* 区块：统一 44px（移动 30px）上下留白 + 一条发丝线；.t-section 同档 */
+html body .t-section { padding-block: var(--section-pad); }
+
+/* 数据段（.vz-section）：去掉双色 radial 渐变与 1px 边框叠 2px 阴影感，
+   改成一块下沉的「数据纸」：更浅的背景 + 上下发丝线 = 与正文区分、又不喊。 */
+html body .vz-section {
+  margin: 0 0 var(--section-pad);
+  padding: var(--section-pad) 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-inset);
+}
+html body .vz-head { max-width: 78ch; }
+
+
+/* ════════════════════════════════════════════════════════════════════════════
+   7 · 表面：一套卡片语言
+   ----------------------------------------------------------------------------
+   规则：底色（--bg-panel / --bg-inset）+ 1px --line + 14px 圆角 + 极弱阴影。
+   删除：3px 彩色左条（.fx-card::before）、6 色轮换的卡片顶边（nth-child 6n）、
+        渐变卡片底（u26/卡片）、整块彩色卡底（models 统计块 / 可信度卡）。
+   ════════════════════════════════════════════════════════════════════════════ */
+html body :is(.t-card, .t-pathcard, .t-guidecard, .t-taskcard, .t-lightcard, .t-check,
+  .t-atlas-org, .t-boundary, .fx-card, .dm-card, .pa-card, .m-famcard, .engine-card,
+  .hp-route, .card, .panel, .trust, .vz-card, .dm-explore, .fx-bar,
+  .dm-compare-controls, .dm-pane, .bw-card, .bw-metric, .u26-card, .u26-lane, .u26-figure,
+  .u26-brief, .sec-card, .sec-door, .sec-tile, .scene-card, .repo-card,
+  .hm-news-featured, .hm-news-card, .path, .scard, .qcard, .vcard) {
+  background: var(--bg-panel);
+  border-color: var(--line);
+  border-radius: var(--r);
+  box-shadow: none;
+}
+/* 卡片 hover：只提亮边线 + 2px 上浮（原叠加彩色顶边/大阴影/inset 高光） */
+html body :is(a.t-card, a.t-pathcard, a.t-guidecard, .hp-route, a.pa-card, a.m-famcard,
+  a.fx-card, .dm-card, .sec-card, .scene-card, .repo-card, .m-famcard, .scard,
+  .bw-metric, .u26-card, .hm-news-card, .hm-news-featured, .card):hover {
+  border-color: var(--line-strong);
+}
+html body .fx-card:hover,
+html body .dm-card:hover,
+html body .sec-card:hover,
+html body .scene-card:hover,
+html body .repo-card:hover {
+  border-color: var(--line-strong);
+}
+
+/* 7.1 删除装饰色条 */
+html body .fx-card::before { content: none; }                       /* 3px 彩色左条 */
+html body :is(.t-pathcard, .t-guidecard, .pa-card, .m-famcard):nth-child(n) {
+  border-block-start-color: var(--line);                            /* 6 色顶边轮换 */
+}
+
+/* 7.2 brand.css 的 --play-shadow 只留“接触阴影”；路径卡/卡片不再有 4px 硬投影 */
+html body :is(.t-card, .t-pathcard, .t-guidecard, .hp-route, .pa-card, .m-famcard, .engine-card) {
+  box-shadow: var(--play-shadow);
+}
+
+/* 7.3 面板（.panel）内边距与块间节奏：16px，统一 margin */
+html body .panel { padding: var(--sp-4); margin: 0 0 var(--sp-3); }
+html body .panel.is-slim { padding: var(--sp-3) var(--sp-4); }
+
+/* 7.4 数据卡（vz-card）：原先 13px 内边距 + 渐变底 + inset 高光 + 16px 圆角 */
+html body .vz-card {
+  padding: 16px 16px 14px;
+  background: var(--bg-panel);
+  box-shadow: none;
+}
+html body .vz-cap b { font-size: 15px; }
+html body .vz-no { border-radius: var(--r-xs); border-color: var(--brand-line); }
+
+/* 7.5 models 首页：统计块与可信度三卡原先是 6 色浅底 + 6 色数字 + 3 色卡底 */
+html body .home-stats > div {
+  padding: .2em 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+html body .home-stats b { color: var(--ink); font-size: var(--fs-stat); }
+html body .home-stats span { font-size: var(--fs-micro); color: var(--ink-dim); }
+html body .trust { padding: 20px 22px; }
+html body .trust-item {
+  padding: 12px 14px;
+  background: var(--bg-inset);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--line-strong);
+  border-radius: var(--r-sm);
+}
+html body .trust-item.t-a { border-left-color: var(--cat-teal); }
+html body .trust-item.t-b { border-left-color: var(--cat-violet); }
+html body .trust-item.t-c { border-left-color: var(--cat-rose); }
+html body .trust-item p { color: var(--ink-mid); }
+html body .trust-item.t-a, html body .trust-item.t-b, html body .trust-item.t-c { background: var(--bg-inset); }
+
+/* 7.6 oss：场景卡去掉 2px 彩顶 + 彩色「进入场景 →」；仓库卡 hover 不再是绿色 */
+html body .scene-card {
+  border: 1px solid var(--line);
+  border-top-width: 1px;
+  border-radius: var(--r);
+  background: var(--bg-panel);
+  box-shadow: none;
+  padding: 16px;
+}
+html body .scene-card:hover { border-color: var(--line-strong); box-shadow: none; }
+html body .scene-card h3 { font-size: var(--fs-lg); }
+html body .scene-card p { font-size: var(--fs-xs); color: var(--ink-mid); }
+html body .scene-card .more { font-size: 14px; color: var(--brand); }
+html body .repo-card { border-radius: var(--r); padding: 15px 16px; }
+html body .repo-card:hover { border-color: var(--line-strong); }
+html body .repo-card p { font-size: 14px; color: var(--ink-mid); }
+html body .repo-card .repo-link { font-size: 14px; color: var(--brand); }
+html body .repo-name { font-size: 18px; }
+html body .repo-owner { font-size: var(--fs-micro); }
+html body .repo-facts { border-top-style: solid; }
+html body .repo-facts dt { font-size: var(--fs-micro); letter-spacing: .04em; }
+html body .repo-facts dd { font-size: 14px; }
+
+/* 7.7 盒套盒拆解：learn 的 .path 大框内套 8 张卡（.t-pathcard 自带边框）
+   → 外框改「无底色、无边框的分组」；内卡才有表面 */
+html body .path {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+}
+html body .path-h { margin-bottom: 12px; }
+
+
+/* ════════════════════════════════════════════════════════════════════════════
+   8 · 按钮 / 筛选项 / 标签 —— 形状二分法
+   ----------------------------------------------------------------------------
+   可点的筛选项、标签链 = 药丸（999）；
+   动作按钮 = 10px 圆角矩形；只读徽章 = 6px 圆角小矩形。
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* 8.1 动作按钮 */
+html body :is(.t-btn, .dm-btn, .btn, .reset-btn, .tco-btn) {
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-mid);
+  background: var(--bg-panel);
+  color: var(--ink);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  padding: 10px 18px;
+  min-height: 44px;
+  box-shadow: none;
+}
+html body :is(.t-btn, .dm-btn, .btn, .reset-btn, .tco-btn):hover {
+  transform: none;
+  border-color: var(--brand-line);
+  background: var(--bg-raise);
+  color: var(--ink);
+}
+html body .t-btn-primary,
+html body .t-btn-primary:hover {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--brand-on);
+  filter: none;
+}
+html body .btn.primary,
+html body .btn.primary:hover {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--brand-on);
+}
+
+/* 8.2 筛选 pill（fx-chip / dm-chip / level-filter / u26-chip / bw-btn / 站点 .chip） */
+html body :is(.fx-chip, .dm-chip, .level-filter button, .wchip, .seg,
+  .u26-chip, .bw-btn, .chip, .dm-same, .upd-filter) {
+  border: 1px solid var(--line-mid);
+  background: var(--bg-inset);
+  color: var(--ink-mid);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 999px;
+  box-shadow: none;
+  transition: border-color .16s var(--ease), background-color .16s var(--ease), color .16s var(--ease);
+}
+html body :is(.fx-chip, .dm-chip, .level-filter button, .wchip, .seg,
+  .u26-chip, .bw-btn, .chip, .dm-same, .upd-filter):hover {
+  transform: none;
+  border-color: var(--line-strong);
+  color: var(--ink);
+  background: var(--bg-raise);
+}
+/* 选中态只留一种：品牌紫实底 + 反色字（白字/墨字由主题定 → 对比度 5.6–5.9:1） */
+html body :is(.fx-chip, .dm-chip, .level-filter button, .wchip, .seg,
+  .u26-chip, .bw-btn, .chip, .upd-filter)[aria-pressed="true"],
+html body .chip.is-on {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--brand-on);
+  box-shadow: none;
+  outline: none;
+}
+html body .fx-chip[aria-pressed="true"] .fx-dot { background: var(--brand-on); }
+html body .fx-chip[aria-pressed="true"] .fx-n { color: inherit; opacity: .78; }
+html body .fx-n, html body .dm-chip em { color: var(--ink-faint); }
+
+/* 8.3 只读徽章：6px 小矩形 + 柔和底；边框取消（色弱时靠深浅 + 文字仍可读） */
+html body :is(.t-tag, .fx-badge, .badge, .u26-badge, .bw-kind, .t-level, .sec-tag, .sec-badge, .dm-tag, .hm-news-site) {
+  border-radius: var(--r-xs);
+}
+html body :is(.fx-badge, .badge) { border-color: transparent; }
+html body .t-tag { letter-spacing: .04em; }
+/* 可点的「步骤胶囊 / 词条胶囊」仍是药丸 */
+html body :is(.t-pathsteps a, .t-guidechip) { border-radius: 999px; }
+
+/* 8.4 状态点不变（语义色 + 文字），只把字号落到 13px 档 */
+html body :is(.t-state, .t-level, .t-guidechip, .fx-badge, .badge, .scene-card .no,
+  .sec-tag, .sec-badge, .dm-tag, .u26-badge, .bw-kind) { font-size: var(--fs-micro); }
+html body .scene-card .no { letter-spacing: .04em; color: var(--ink-dim); }
+
+
+/* ════════════════════════════════════════════════════════════════════════════
+   9 · 列表 / 规格表 / 事实条
+   ════════════════════════════════════════════════════════════════════════════ */
+html body .fx-stats {
+  background: var(--bg-inset);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 14px 16px;
+  margin: 16px 0;
+}
+html body .fx-stats strong { font-size: var(--fs-xl); }
+html body .fx-stats strong.fx-date { font-size: var(--fs-lg); }
+html body .fx-specs { border-top-color: var(--line); }
+html body .fx-specs dt { font-size: var(--fs-micro); }
+html body .fx-specs dd { font-size: var(--fs-xs); }
+html body .t-metrics strong { font-size: var(--fs-stat); }
+html body .factbar {
+  font-size: 14px;
+  gap: 10px 22px;
+  border-color: var(--line);
+  color: var(--ink-dim);
+}
+html body .factbar b { color: var(--ink); }
+html body .detail-hero .sub { font-size: var(--lede); }
+html body .compare-table { font-size: 14px; }
+html body .compare-table th { font-size: var(--fs-micro); letter-spacing: .04em; font-weight: 600; color: var(--ink-faint); }
+html body .compare-table th, html body .compare-table td { padding: 9px 12px; }
+html body .note, html body .empty {
+  background: var(--bg-inset);
+  border-color: var(--line);
+  border-radius: var(--r-sm);
+  font-size: 14px;
+  color: var(--ink-mid);
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   10 · 表格（models benchmark / oss compare / 各站 t-table）
+   ════════════════════════════════════════════════════════════════════════════ */
+html body .t-table { font-size: var(--fs-xs); }
+html body .t-table th, html body .t-table td { padding: 10px 12px; }
+html body .t-table thead th {
+  font-size: var(--fs-micro);
+  letter-spacing: .06em;
+  color: var(--ink-faint);
+  border-bottom-color: var(--line-mid);
+}
+html body .t-table tbody tr:hover { background: var(--bg-inset); }
+
+/* 长表格的外壳＝表面：发丝线 + 14px 圆角 + 自身横向滚动（不改 overflow 行为） */
+html body :is(.table-wrap, .tbl-wrap, .compare-wrap, .bw-tblwrap) {
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--bg-panel);
+}
+html body .tbl-wrap { overflow-x: auto; }
+
+/* benchmark 页（bw-* 自带 em 字阶，基准 16px）：整体单位放大到 17px 等价字号；
+   表头 / 首列保持 sticky 行为不动，只调字号与分隔线颜色 */
+html body .bw-wrap { font-size: 17px; }
+html body .bw-hero p { font-size: 16px; line-height: 1.62; color: var(--ink-mid); }
+html body .bw-badge {
+  border-color: var(--brand-line);
+  background: var(--brand-soft);
+  color: var(--brand);
+  border-radius: var(--r-xs);
+  font-size: var(--fs-micro);
+}
+html body .bw-sib { border-radius: var(--r-xs); font-size: var(--fs-micro); }
+html body .bw-card, html body .bw-metric { border-radius: var(--r); }
+html body .bw-formula {
+  border-color: var(--line-mid);
+  background: var(--bg-inset);
+  border-radius: var(--r-xs);
+  color: var(--ink);
+}
+html body .bw-tbl th, html body .bw-tbl td { border-color: var(--line); }
+html body .bw-tbl thead th { background: var(--bg-inset); color: var(--ink); }
+html body .bw-tbl td.lab-tiny { max-width: 26em; }
+html body .bw-note { border-left: 2px solid var(--line-strong); }
+html body .bw-plot { border-radius: var(--r-sm); }
+html body .bw-plot text { font-size: 13px; }
+html body .bw-plot .tk, html body .bw-plot .ax { font-size: 12px; }
+html body .bw-plot .lbl { font-size: 14px; }
+html body .bw-plot .vl { font-size: 13px; }
+html body .bw-mat td.lv2 { font-weight: 700; }
+
+
+/* ════════════════════════════════════════════════════════════════════════════
+   11 · 图表（vz-* 数据层）
+   ----------------------------------------------------------------------------
+   最大的“噪声源”：排名条形图/环图/散点/堆叠层用 6 个分类色循环上色
+   （violet/blue/teal/amber/rose/lime = 彩虹）。这些颜色语义上只是“名次/分组”，
+   不是“分类含义”，所以这里把 .vz-plot 内的 6 个分类 token 重映射成一条
+   紫→青的 6 级顺序色阶（两端仍是品牌紫/信号青），**不用 !important**：
+   站级写的是内联 `fill:var(--cat-violet)`，自定义属性在绘图区被重定义后自动生效。
+   ════════════════════════════════════════════════════════════════════════════ */
+html:not([data-theme="light"]) .vz-plot {
+  --cat-violet: #b6a9ff;
+  --cat-blue:   #9096fb;
+  --cat-teal:   #6fa8f2;
+  --cat-amber:  #55b8e4;
+  --cat-rose:   #45c7d2;
+  --cat-lime:   #42d5bd;
+}
+html[data-theme="light"] .vz-plot {
+  --cat-violet: #5b34e8;
+  --cat-blue:   #4f52dd;
+  --cat-teal:   #3d6fd6;
+  --cat-amber:  #2f88c9;
+  --cat-rose:   #1f9cb4;
+  --cat-lime:   #0f9f95;
+}
+html body .vz-plot { margin-top: 10px; }
+html body .vz-plot svg { max-width: 100%; }
+html body .vz-svg text { font-family: inherit; }
+/* 图注 / 脚注：13px 档且用 --ink-dim（原 ink-faint 11px） */
+html body .vz-foot {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+  font-size: var(--fs-micro);
+  line-height: 1.6;
+  color: var(--ink-dim);
+}
+html body .vz-cap b { line-height: 1.3; }
+html body .vz-list b { color: var(--cyan); }
+html body .vz-map-row b { font-size: var(--fs-micro); }
+html body .vz-map-row small { font-size: var(--fs-micro); }
+html body .vz-wire > div,
+html body .vz-compare > div { border-radius: var(--r-sm); background: var(--bg-raise); }
+
+
+/* ════════════════════════════════════════════════════════════════════════════
+   12 · 表单控件（select / input / search）
+   ════════════════════════════════════════════════════════════════════════════ */
+html body :is(select, input[type="search"], input[type="text"]) {
+  border-radius: var(--r-sm);
+  border-color: var(--line-mid);
+  background-color: var(--bg-inset);
+  color: var(--ink);
+  font-size: var(--fs-xs);
+}
+html body :is(select, input[type="search"], input[type="text"]):hover { border-color: var(--line-strong); }
+html body :is(select, input[type="search"], input[type="text"]):focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-color: var(--brand-line);
+}
+
+/* 站级搜索框：统一 10px 圆角 + inset 底 + 品牌焦点环 */
+html body :is(.dm-search input, .oss-search input, .dir-search input, .hm-search input, .filters input, .filters select, .compare-controls select, select.bw-sel, .tco-grid input) {
+  border: 1px solid var(--line-mid);
+  border-radius: var(--r-sm);
+  background: var(--bg-inset);
+  color: var(--ink);
+  font-size: var(--fs-xs);
+}
+html body :is(.dm-search input, .oss-search input, .dir-search input, .hm-search input, .filters select, .compare-controls select, select.bw-sel):focus,
+html body :is(.dm-search input, .oss-search input, .dir-search input):focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-color: var(--brand-line);
+}
+html body .hm-search {
+  border: 1px solid var(--line-mid);
+  border-radius: var(--r);
+  background: var(--bg-panel);
+  box-shadow: none;
+}
+html body .hm-search input { border: 0; background: transparent; height: 44px; }
+html body .oss-search input { padding: 11px 14px; }
+html body .oss-search button {
+  background: var(--brand);
+  color: var(--brand-on);
+  border-radius: var(--r-sm);
+  font-weight: 600;
+  padding: 0 18px;
+}
+html body .dm-explore { padding: 14px 16px; margin-bottom: 18px; }
+html body .dm-filter-label { font-size: var(--fs-micro); letter-spacing: .04em; color: var(--ink-dim); }
+html body .fx-bar { padding: 14px 16px; }
+html body .fx-head { margin-bottom: var(--sp-3); }
+
+
+/* ════════════════════════════════════════════════════════════════════════════
+   13 · 站级关键组件补丁
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* 13.1 www hub 首页（home-news.css）：标题主标化、站点签中性化、卡片字阶归位 */
+html body .hm-news-title h2 { margin: 0 0 8px; }
+html body .hm-news-sub { margin: 0 0 20px; font-size: var(--fs-sm); color: var(--ink-dim); }
+html body .hm-news-featured { border-radius: var(--r); }
+html body .hm-news-featured-body { padding: 24px 26px; gap: 12px; }
+html body .hm-news-featured-body small { font-size: 14px; line-height: 1.6; color: var(--ink-mid); }
+html body .hm-news-featured-go { font-size: 14px; }
+html body .hm-news-featured-date,
+html body .hm-news-card-date { font-size: var(--fs-micro); border-radius: var(--r-xs); }
+html body .hm-news-grid { gap: 12px; }
+html body .hm-news-card { border-radius: var(--r); padding: 14px 16px; }
+html body .hm-news-card-body { gap: 6px; }
+html body .hm-news-card-body b { font-size: 15px; line-height: 1.42; font-weight: 600; }
+html body .hm-news-card-body small { font-size: var(--fs-micro); line-height: 1.5; }
+html body .hm-news-site,
+html body .hm-news-site-models, html body .hm-news-site-hardware,
+html body .hm-news-site-tools, html body .hm-news-site-chain,
+html body .hm-news-site-demos, html body .hm-news-site-papers, html body .hm-news-site-site {
+  color: var(--ink-mid);
+  border-color: var(--line-mid);
+  background: transparent;
+  border-radius: var(--r-xs);
+  font-size: var(--fs-micro);
+}
+html body .hm-news-item b { font-size: 15px; }
+html body .hm-news-item { border-bottom-color: var(--line); }
+
+/* 13.1b hub / models / tools 共用的 .bench-spot（首页 benchmark 推荐位，内联样式在 www.html） */
+html body .bench-spot .bs-kicker {
+  font-size: var(--fs-micro);
+  font-weight: 650;
+  letter-spacing: .06em;
+  text-transform: none;
+  color: var(--ink-dim);
+}
+html body .bench-spot .bs-head p { font-size: 15px; line-height: 1.6; color: var(--ink-mid); }
+html body .bench-spot .bs-grid a { border-radius: var(--r); }
+html body .bench-spot .bs-cap { padding: 12px 16px 14px; }
+html body .bench-spot .bs-cap small { font-size: var(--fs-micro); line-height: 1.4; color: var(--ink-dim); }
+html body .bench-spot .bs-foot { font-size: var(--fs-micro); line-height: 1.6; color: var(--ink-dim); }
+
+/* 13.2 learn：课程/词条页内联样式里的 12–17px 标题与元信息 */
+/* 首页「开始学」面板：.reading-panel.start-panel 原本是有边框的容器里再放 8 张
+   有边框的 goal-card（盒套盒）。外框降级为透明分组，表面只留给卡片。 */
+html body .reading-panel.start-panel {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+}
+html body .start-kicker { color: var(--ink-dim); font-size: var(--fs-micro); letter-spacing: .06em; text-transform: none; }
+html body .start-deck { font-size: var(--fs-xs); line-height: 1.62; color: var(--ink-mid); }
+html body .goal-card {
+  background: var(--bg-panel);
+  border-color: var(--line);
+  border-radius: var(--r);
+  padding: 16px;
+}
+html body .goal-card:hover { border-color: var(--line-strong); }
+html body .gc-title { font-size: 16px; }
+html body .gc-blurb { font-size: var(--fs-xs); color: var(--ink-mid); }
+html body .gc-meta { font-size: var(--fs-micro); }
+html body .gh h2, html body .path-h h2, html body .dintro h2, html body .dest h2 {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+html body .hero .lead { font-size: var(--lede); color: var(--ink-mid); }
+html body .course-hero-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--brand);
+  border-radius: var(--r);
+  box-shadow: none;
+  padding: 18px 20px;
+  max-width: 720px;
+}
+html body .course-hero-card:hover { box-shadow: none; border-color: var(--brand-line); }
+html body .course-hero-badge { background: var(--brand); color: var(--brand-on); font-size: var(--fs-micro); }
+html body .course-hero-card small { font-size: 14px; color: var(--ink-mid); }
+html body .course-hero-go { font-size: 14px; }
+/* 课程/词条正文：标题与正文的 12px 注释统一上到 13px 档 */
+html body .meta-pill { font-size: var(--fs-micro); }
+html body .ch-visual b, html body .code-lang, html body .code-pending, html body .code-verified,
+html body .code-note, html body .lesson-fig figcaption, html body .src-list small,
+html body .quiz small, html body .lesson-nav span, html body .rail-card ul li small,
+html body .progress-label, html body .stat span, html body .sec-count, html body .lesson-card .tags {
+  font-size: var(--fs-micro);
+}
+html body .rail-card h3 { font-size: 14px; color: var(--ink-dim); }
+
+/* 13.3b oss 首页/内页 .page-head 与 .section-head（oss-site.css，站级文件） */
+html body .oss-search { margin: 18px 0 6px; }
+html body .page-head .lede { font-size: var(--lede); line-height: 1.58; }
+html body .stats div { font-size: var(--fs-micro); color: var(--ink-dim); }
+html body .stats b { font-size: var(--fs-xl); color: var(--ink); }
+html body .section-head { align-items: baseline; margin: 28px 0 12px; }
+html body .section-head .sub, html body .section-head a { font-size: var(--fs-micro); color: var(--ink-dim); }
+
+/* 13.3 hardware（sections.css 的 sec-*）：字号归位；状态标签去描边 */
+html body .sec-head .lede, html body .sec-detail .sub { font-size: var(--lede); color: var(--ink-mid); }
+html body .sec-door { border-radius: var(--r); padding: 16px 18px; }
+html body .sec-door .k { font-size: var(--fs-micro); letter-spacing: .05em; text-transform: none; color: var(--ink-dim); }
+html body .sec-door p { font-size: var(--fs-xs); color: var(--ink-mid); }
+html body .sec-door .more { font-size: 14px; color: var(--brand); }
+html body .sec-nav a, html body .sec-badge, html body .sec-tag { font-size: 14px; border-radius: 999px; }
+html body .sec-nav a { border-color: var(--line-mid); color: var(--ink-mid); background: transparent; }
+html body .sec-nav a[aria-current="page"] { border-color: var(--brand-line); color: var(--brand); background: var(--brand-soft); }
+html body .sec-tag { background: var(--brand-soft); color: var(--brand); border-color: transparent; }
+html body .sec-badge { background: var(--cyan-soft); color: var(--cyan); border-color: transparent; }
+html body .sec-card { padding: 16px; }
+html body .sec-card p { font-size: var(--fs-xs); color: var(--ink-mid); }
+html body .sec-facts dt { font-size: var(--fs-micro); }
+html body .sec-facts dd { font-size: 14px; }
+html body .sec-caveat {
+  border-left: 2px solid var(--warn);
+  background: color-mix(in srgb, var(--warn) 8%, transparent);
+  font-size: var(--fs-micro);
+  color: var(--ink-mid);
+  padding: 10px 12px;
+}
+html body .sec-link { font-size: 14px; color: var(--brand); }
+html body .sec-body p { font-size: var(--fs-sm); color: var(--ink-mid); }
+html body .sec-table { font-size: 14px; }
+html body .sec-table th { font-size: var(--fs-micro); color: var(--ink-faint); }
+html body .sec-note { font-size: var(--fs-micro); background: var(--bg-inset); border-color: var(--line); border-radius: var(--r-sm); }
+html body .sec-sources { font-size: var(--fs-micro); color: var(--ink-dim); }
+
+/* 13.4 models：家族卡 / 系列卡正文与元信息；.home-stats 已在上文处理 */
+html body .m-famcard-sum, html body .scard-sum { font-size: var(--fs-xs); line-height: 1.6; color: var(--ink-mid); }
+html body .m-famcard-vendor, html body .m-famcard-cur, html body .m-famcard-meta,
+html body .scard-vendor, html body .scard-stats, html body .m-famcard-go, html body .scard-go {
+  font-size: var(--fs-micro);
+}
+html body .m-famcard-meta b, html body .scard-stats b { color: var(--brand); }
+html body .m-famcard-go, html body .scard-go { color: var(--brand); }
+html body .member-idx, html body .member-meta, html body .member-note, html body .block-lead,
+html body .steps li, html body .crumbs, html body .pos li { font-size: var(--fs-micro); }
+html body .scard-pos li { font-size: var(--fs-micro); background: var(--bg-inset); }
+
+/* 13.5 demos：作品卡信息层级（标题 19 / 来源 14 / 元信息与动作 13.5→14 / 13） */
+html body .dm-grid { gap: 14px; }
+html body .dm-card h3 { font-size: 19px; line-height: 1.34; }
+html body .dm-card-meta { font-size: var(--fs-micro); }
+html body .dm-card-source { font-size: 14px; color: var(--ink-dim); margin-bottom: 10px; }
+html body .dm-card-actions a { font-size: var(--fs-micro); color: var(--ink-dim); }
+html body .dm-card-actions a.dm-card-open { color: var(--ink); }
+html body .dm-card-body { padding: 12px 14px 0; }
+html body .dm-footnote { font-size: var(--fs-micro); color: var(--ink-dim); border-top-color: var(--line); }
+html body .dm-model-badge { border-color: var(--line-mid); background: var(--bg-inset); }
+html body .dm-collection-label { font-size: var(--fs-micro); letter-spacing: .05em; color: var(--ink-dim); }
+html body .dm-filter-note { font-size: var(--fs-micro); color: var(--ink-dim); }
+html body .dm-model-filter summary { font-size: var(--fs-xs); }
+
+/* 13.6 tools（三站内容层）：卡与面板的字重/字号，说明文字统一 --ink-mid */
+html body .card .tagline, html body .card .vendor, html body .card-id { font-size: var(--fs-micro); }
+html body .guide-why { font-size: var(--fs-micro); color: var(--ink-dim); }
+html body .fam-head h3 { font-size: var(--fs-lg); }
+html body .fam-n { font-size: var(--fs-micro); }
+html body .fam-head p { font-size: var(--fs-xs); color: var(--ink-mid); }
+html body .status-inner h2 { font-size: var(--fs-xl); }
+html body .status-inner p { font-size: var(--fs-xs); }
+html body .card .vendor, html body .card .tagline { color: var(--ink-mid); }
+html body .panel.warn { border-color: color-mix(in srgb, var(--warn) 45%, var(--line)); }
+html body .panel.warn h2 { color: var(--warn); }
+html body .guide-a strong { color: var(--ink); }
+
+/* 13.7 nav（AI 导航）：分类签中性化 —— 颜色只留在 6px 圆点上；
+       分组标题去掉 3px 彩色左条；页内搜索/清空钮归位 */
+html body .chip[data-cat]:not([data-cat="all"]) { color: var(--ink-mid); }
+html body .chip[data-cat]:not([data-cat="all"])::before { background: var(--cat-c, var(--brand)); }
+html body .chip[data-cat]:not([data-cat="all"]).is-on {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--brand-on);
+}
+html body .chip[data-cat]:not([data-cat="all"]).is-on::before { background: var(--brand-on); }
+/* 分组标题保留页面自带的 .cat-dot 圆点（分类色只在这里出现），不再加第二条色条；
+   字号走 --fs-xl（目录页的 11 个分组是「节」级，比首页区块标低一档，避免首页过密） */
+html body .dir-body .cat-h {
+  border-left: 0;
+  padding-left: 0;
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  letter-spacing: -.015em;
+}
+html body .dir-body .cat-h em { font-size: var(--fs-micro); color: var(--ink-faint); }
+html body .dir-body .c-nm { font-size: var(--fs-xs); }
+html body .dir-body .c-link { min-height: 40px; }
+html body .dir-body .c-warn { font-size: var(--fs-micro); }
+html body .dir-cats {
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  border-bottom: 1px solid var(--line);
+}
+html body .reset-btn { min-height: 40px; padding: 8px 12px; font-size: var(--fs-micro); }
+html body .dir-count { font-size: var(--fs-micro); }
+html body .intent-card { font-size: var(--fs-micro); }
+html body .intent-card:hover { border-color: var(--brand-line); }
+
+/* 13.7b 作品播放页的小标签（原 16px 大写灰） */
+html body .dm-play-info h2 {
+  font-size: var(--fs-micro);
+  letter-spacing: .05em;
+  text-transform: none;
+  color: var(--ink-dim);
+  margin: 0 0 10px;
+}
+html body .dm-play-info p { font-size: var(--fs-xs); line-height: 1.7; color: var(--ink-mid); }
+html body .dm-note-line { font-size: var(--fs-micro); color: var(--ink-dim); }
+
+/* 13.8 2026 归档页（u26-*，内联 <style> 在最后加载 → 一律 html body 前缀）
+       字号下限与行宽由 ux-v2 负责，这里只收标题/颜色/容器形状 */
+html body .u26-hero { padding: 32px 0 18px; }
+html body .u26-lede { font-size: var(--lede); line-height: 1.58; color: var(--ink-mid); max-width: 68ch; }
+html body .u26-kicker { color: var(--ink-dim); }
+html body .u26-note {
+  background: var(--bg-inset);
+  border-left: 2px solid var(--brand);
+  border-radius: 0 var(--r-xs) var(--r-xs) 0;
+  color: var(--ink-mid);
+}
+html body .u26-sub { color: var(--ink-dim); }
+html body .u26-section { padding: var(--section-pad) 0; border-top-color: var(--line); }
+html body .u26-card, html body .u26-lane, html body .u26-brief, html body .u26-figure { border-radius: var(--r); }
+html body .u26-card { background: var(--bg-panel); }
+html body .u26-card h2 { font-size: var(--fs-lg); line-height: 1.3; letter-spacing: -.012em; }
+html body .u26-card.u26-card { padding: 16px; }
+html body .u26-badge { color: var(--ink-mid); background: var(--bg-inset); border-color: var(--line-mid); }
+html body .u26-tag { color: var(--ink-dim); }
+html body .u26-block b, html body .u26-lane > b, html body .u26-chain b { color: var(--cyan); }
+html body .u26-row time { color: var(--ink-dim); }
+html body .u26-quote { border-left-color: var(--line-strong); background: var(--bg-inset); }
+html body .u26-src a { color: var(--ink-mid); }
+html body .u26-chip { border-radius: 999px; }
+html body .nf-grid { align-items: start; }
+
+/* 13.9 详情页（papers / hardware / chain 共用 .ms-page + .fx-entry-*）*/
+html body .ms-page { padding-top: 32px; }
+html body .fx-crumb { font-size: var(--fs-micro); }
+html body .fx-entry .fx-specs { border-radius: var(--r-sm); }
+html body .fx-evidence {
+  border-left: 2px solid var(--brand);
+  background: var(--bg-panel);
+  border-radius: 0 var(--r-xs) var(--r-xs) 0;
+}
+html body .fx-entry-sec p { margin: 0 0 .75em; line-height: 1.72; }
+html body .fx-entry-sec p:last-child { margin-bottom: 0; }
+html body .detail-body p { line-height: 1.72; }
+html body .fx-evidence blockquote { font-size: var(--fs-sm); }
+html body .fx-evidence figcaption { font-size: var(--fs-micro); color: var(--ink-dim); }
+
+
+/* ════════════════════════════════════════════════════════════════════════════
+   14 · 页脚（foot-single：一行式）
+   ════════════════════════════════════════════════════════════════════════════ */
+html body .site-footer { font-size: var(--fs-micro); }
+html body .site-footer.foot-single { padding: 20px 0 22px; border-top: 1px solid var(--line); }
+html body .site-footer.foot-single .foot-license,
+html body .site-footer.foot-single .foot-license .sep { font-size: 12px; line-height: 1.45; }
+html body .site-footer.foot-single .foot-license a { border-bottom-color: var(--line-mid); }
+html body .site-footer.foot-single .foot-sites a,
+html body .site-footer.foot-single .foot-legal a { font-size: var(--fs-micro); font-weight: 600; }
+html body .site-footer.foot-single .foot-legal { border-left-color: var(--line); }
+html body .foot-legal-links > a, html body .foot-links > a { border-radius: 999px; }
+
+
+/* ════════════════════════════════════════════════════════════════════════════
+   15 · 焦点 / 选中 / 动效底线
+   ════════════════════════════════════════════════════════════════════════════ */
+html body ::selection { background: var(--brand-soft); color: var(--ink); }
+html body a { text-underline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  html body :is(a.t-card, a.t-pathcard, a.t-guidecard, .hp-route, a.pa-card, a.m-famcard,
+    a.fx-card, .dm-card, .scene-card, .repo-card, .sec-card, .bw-metric, .u26-card,
+    .hm-news-card, .hm-news-featured, .card, .t-btn, .fx-chip, .dm-chip):hover {
+    transform: none;
+  }
+}
+
+
+/* ════════════════════════════════════════════════════════════════════════════
+   16 · 回归修补（2026-12-15 二轮，全量回归之后追加；上文 1–15 节一字未改）
+   ----------------------------------------------------------------------------
+   只追加。每条对应回归实测里由本层引起的偏差，或二轮自查发现的失档项：
+   16.1  ≤640 输入控件 16px：§12 的 `html body :is(select, input[type=…]){font-size:var(--fs-xs)}`
+         在 ux §10.1 之后加载且特异性更高，把 16px 压回 15px（iOS 聚焦放大整页）。
+         同特异性、后位重述，只在 ≤640 生效。
+   16.2  `.fx-entry-sec h2` 是 papers/hardware/chain 详情页的「页内主节」，与首页
+         `.vz-title / .section > h2` 同级 → 落 `--h2`（28）。一轮误留在 24。
+         `.dm-play-info h2` 一轮按眉标压成 13px（比正文小）→ 回块内标 `--fs-lg`（20）。
+   16.3  `.reset-btn`：§13.7 的 `min-height:40px` 只适合鼠标桌面；粗指针（含触屏
+         笔记本，ux §2 用 any-pointer:coarse）要让 44px 生效。
+   16.4  二轮自查补档（不改规则语义，只把遗漏的 11–12px 小字与一处标题倒挂归位）。
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* 16.1 · 移动端表单控件 16px（覆盖 §12 的 --fs-xs，压过 ux 后仍以本层为准） */
+@media (max-width: 640px) {
+  html body :is(input[type="search"], input[type="text"], input[type="email"], input[type="url"],
+    input[type="number"], input[type="tel"], input[type="password"], input:not([type]),
+    select, textarea) {
+    font-size: 16px;
+  }
+}
+
+/* 16.2 · 详情页主节标题回区块档；播放页信息栏标题回块内档（20px/1.3，宽栏 1.4fr 与
+   右栏 minmax(240px,.6fr) 都放得下「这件作品 / 关于这个演示」这类 4–6 字标题） */
+html body .fx-entry-sec h2 { font-size: var(--h2); line-height: 1.2; }
+html body .dm-play-info h2 {
+  font-size: var(--fs-lg);
+  line-height: 1.3;
+  letter-spacing: -.012em;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+
+/* 16.3 · 粗指针下 reset-btn 取 44px（与 ux §2 / §14.2 同值；鼠标桌面仍是 40px） */
+@media (any-pointer: coarse) {
+  html body .reset-btn { min-height: var(--ux-tap, 44px); }
+}
+
+/* 16.4a · u26 归档页：ux §2.1 未覆盖的 11–12px 小标（lane 图 / 链路 / 序号 / 块标签）
+   与「行标题 14px 小于说明 15px」的倒挂。全部用既有档位 13 / 15 / 16。 */
+html body .u26-block b,
+html body .u26-lane > b,
+html body .u26-lane > span,
+html body .u26-lane a,
+html body .u26-lane a time,
+html body .u26-list div,
+html body .u26-row a,
+html body .u26-chain b { font-size: var(--fs-micro); }
+html body .u26-chain span { font-size: var(--fs-xs); }
+html body .u26-row b { font-size: var(--fs-sm); line-height: 1.4; font-weight: 650; }
+
+/* 16.4b · benchmark：指标卡「最优 xx」徽章 12.6px（.72em）→ 13；卡片小节 h3 18.4 → 20。
+   注：矩阵表单元格 <span style="font-size:.8em"> 是内联样式（12px 数据标签），
+   本层不为它加 !important —— 放大 6 列矩阵会跨境加宽，留给后续在生成端调整。 */
+html body .bw-metric h3 em { font-size: var(--fs-micro); }
+html body .bw-card h3 { font-size: var(--fs-lg); line-height: 1.3; }
+
+/* 16.4c · learn 课程页：正文里的行内 code 12px → 13；目录序号 11px → 13 */
+html body .narr code,
+html body .ch-visual code,
+html body .rail-card.toc i { font-size: var(--fs-micro); }
