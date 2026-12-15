@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>字节 Seed3D 3.0：3D 生成大模型，最高 4K 几何 + 8K 纹理，部件级精修 · Specul</title>
+<meta content="字节跳动 Seed 团队 12-14 发布新一代 3D 生成大模型 Seed3D 3.0：最高 4K 几何分辨率 + 8K 纹理分辨率，五档几何精度（Low→Ultra），支持 1–6 张多视角参考图约束结构；新增语义部件拆分与部件级精修（未选中区域严格保留、原位回装），输出符合物理规律的 PBR 材质。已在即梦上线，火山引擎 API 后续提供。120 位 3D 建模评审员对比五款主流模型，Seed3D 3.0 偏好率最高。来源：字节 Seed 官方公告。" name="description"/>
+<link href="https://specul.com/news/seed3d-3-0.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/seed3d-3-0.html" property="og:url"/>
+<meta content="字节 Seed3D 3.0：3D 生成大模型，最高 4K 几何 + 8K 纹理，部件级精修" property="og:title"/>
+<meta content="字节跳动 Seed 团队 12-14 发布新一代 3D 生成大模型 Seed3D 3.0：最高 4K 几何分辨率 + 8K 纹理分辨率，五档几何精度（Low→Ultra），支持 1–6 张多视角参考图约束结构；新增语义部件拆分与部件级精修（未选中区域严格保留、原位回装），输出符合物理规律的 PBR 材质。已在即梦上线，火山引擎 API 后续提供。120 位 3D 建模评审员对比五款主流模型，Seed3D 3.0 偏好率最高。来源：字节 Seed 官方公告。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<head>
+<meta charset="utf-8"/>
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>最近更新 · Specul</title>
+<meta content="Specul 全站更新档案：98 条模型、硬件算力、工具、链、论文、作品与本站更新，按日期倒序，真实作品图优先。" name="description"/>
+<link href="https://specul.com/updates.html" rel="canonical"/>
+<link href="/sitemap.xml" rel="sitemap" type="application/xml"/>
+<meta content="website" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/updates.html" property="og:url"/>
+<meta content="最近更新 · Specul" property="og:title"/>
+<meta content="98 条全站更新，按日期倒序；模型、硬件、工具、链、论文、作品与本站。" property="og:description"/>
+<meta content="https://specul.com/home-shots/og-home.jpg?v=20261123d" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Specul 更新档案" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="最近更新 · Specul" name="twitter:title"/>
+<meta content="58 条全站更新，按日期倒序。" name="twitter:description"/>
+<meta content="https://specul.com/home-shots/og-home.jpg?v=20261123d" name="twitter:image"/>
+<link href="assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<script src="brand.js?v=37d1072be69b"></script>
+<link href="brand.css?v=37d1072be69b" rel="stylesheet"/>
+<link href="updates.css?v=20261126a" rel="stylesheet"/>
+
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"最近更新","url":"https://specul.com/updates.html","inLanguage":"zh-Hans","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"},"description":"58 条全站更新，按日期倒序。"}</script>
+<link href="https://specul.com/updates.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/updates.html" hreflang="en" rel="alternate"/><link href="https://specul.com/updates.html" hreflang="x-default" rel="alternate"/>
+<link href="../brand.css" rel="stylesheet"/>
+<link href="../home-news.css" rel="stylesheet"/>
+<style>
+/* 2026-12-15 — 新闻详情页 */
+.news-page { background: var(--bg); color: var(--ink); }
+.news-hero { position: relative; overflow: hidden; padding: 54px 0 34px; border-bottom: 1px solid var(--line); background: radial-gradient(900px 340px at 78% 8%, rgba(139, 124, 248, .16), transparent 70%); }
+.news-kicker { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
+.news-kicker .news-date { color: var(--ink-dim); font-weight: 600; }
+.news-hero h1 { margin: 0 0 12px; font-size: clamp(24px, 3.4vw, 38px); line-height: 1.22; letter-spacing: -.015em; }
+.news-deck { margin: 0; max-width: 760px; color: var(--ink-mid); font-size: 1rem; line-height: 1.7; }
+.news-body { padding: 30px 0 70px; }
+.news-figure { margin: 0 0 26px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); }
+.news-figure img { display: block; width: 100%; height: auto; }
+.news-figure figcaption { padding: 10px 16px; color: var(--ink-dim); font-size: .8rem; line-height: 1.5; border-top: 1px solid var(--line); }
+.news-body .u26-card { border: none; padding: 0; margin: 0 0 26px; background: transparent; }
+.news-back { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 18px; color: var(--brand); font-size: .88rem; text-decoration: none; }
+.news-back:hover { text-decoration: underline; }
+.news-related { margin: 30px 0 0; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+.news-related h2 { margin: 0 0 12px; font-size: 1rem; }
+.news-related a { display: block; padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: .9rem; }
+.news-related a:last-child { border-bottom: none; }
+.news-related a:hover { color: var(--brand); }
+</style>
+</head>
+<body class="brand-ambient news-page">
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<a aria-label="Switch to English" class="icon-btn" href="/en/updates.html" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<main id="main">
+<section class="news-hero">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-14</span><span>·</span><span data-zh="模型">模型</span><span data-en="Models">Models</span></p>
+<h1><span data-zh="字节 Seed3D 3.0：3D 生成大模型，最高 4K 几何 + 8K 纹理，部件级精修">字节 Seed3D 3.0：3D 生成大模型，最高 4K 几何 + 8K 纹理，部件级精修</span><span data-en="ByteDance Seed3D 3.0: 3D generation model with up to 4K geometry + 8K texture and part-level refinement">ByteDance Seed3D 3.0: 3D generation model with up to 4K geometry + 8K texture and part-level refinement</span></h1>
+<p class="news-deck"><span data-zh="字节跳动 Seed 团队 12-14 发布新一代 3D 生成大模型 Seed3D 3.0：最高 4K 几何分辨率 + 8K 纹理分辨率，五档几何精度（Low→Ultra），支持 1–6 张多视角参考图约束结构；新增语义部件拆分与部件级精修（未选中区域严格保留、原位回装），输出符合物理规律的 PBR 材质。已在即梦上线，火山引擎 API 后续提供。120 位 3D 建模评审员对比五款主流模型，Seed3D 3.0 偏好率最高。来源：字节 Seed 官方公告。">字节跳动 Seed 团队 12-14 发布新一代 3D 生成大模型 Seed3D 3.0：最高 4K 几何分辨率 + 8K 纹理分辨率，五档几何精度（Low→Ultra），支持 1–6 张多视角参考图约束结构；新增语义部件拆分与部件级精修（未选中区域严格保留、原位回装），输出符合物理规律的 PBR 材质。已在即梦上线，火山引擎 API 后续提供。120 位 3D 建模评审员对比五款主流模型，Seed3D 3.0 偏好率最高。来源：字节 Seed 官方公告。</span><span data-en="ByteDance Seed released Seed3D 3.0 on 14 December: up to 4K geometry and 8K texture resolution, five geometry tiers (Low→Ultra), 1–6 multi-view reference images to constrain structure; adds semantic part splitting and part-level refinement (untouched regions preserved, reassemble in place), outputs physically-consistent PBR materials. Live on Jimeng; Volcano Engine API to follow. In a 120-expert comparison against five mainstream models, Seed3D 3.0 had the highest preference rate. Source: ByteDance Seed official announcement.">ByteDance Seed released Seed3D 3.0 on 14 December: up to 4K geometry and 8K texture resolution, five geometry tiers (Low→Ultra), 1–6 multi-view reference images to constrain structure; adds semantic part splitting and part-level refinement (untouched regions preserved, reassemble in place), outputs physically-consistent PBR materials. Live on Jimeng; Volcano Engine API to follow. In a 120-expert comparison against five mainstream models, Seed3D 3.0 had the highest preference rate. Source: ByteDance Seed official announcement.</span></p>
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="返回更新档案">Back to updates</span></a>
+<figure class="news-figure" data-news-img="seed3d-3-0">
+<img alt="字节 Seed3D 3.0：3D 生成大模型，最高 4K 几何 + 8K 纹理，部件级精修" decoding="async" loading="lazy" src="../assets/updates/seed3d-3-0.webp"/>
+<figcaption><span data-zh="配图：官方来源，免费商用许可。">Image: official source, free for commercial use.</span><span data-en="Image: official source, free for commercial use."></span></figcaption>
+</figure>
+<article class="u26-card" id="seed3d-3-0"><div class="u26-meta"><span class="u26-badge">2026-12-14</span><span class="u26-tag"><span data-zh>3D 生成 / 发布</span><span data-en>3D generation / release</span></span></div><h2><span data-zh>字节 Seed3D 3.0：3D 生成大模型，最高 4K 几何 + 8K 纹理，部件级精修</span><span data-en>ByteDance Seed3D 3.0: 3D generation model with up to 4K geometry + 8K texture and part-level refinement</span></h2><p class="u26-p"><span data-zh>字节跳动 Seed 团队 12-14 发布新一代 3D 生成大模型 Seed3D 3.0：最高 4K 几何分辨率 + 8K 纹理分辨率，五档几何精度（Low→Ultra），支持 1–6 张多视角参考图约束结构；新增语义部件拆分与部件级精修（未选中区域严格保留、原位回装），输出符合物理规律的 PBR 材质。已在即梦上线，火山引擎 API 后续提供。</span><span data-en>ByteDance Seed released Seed3D 3.0 on 14 December: up to 4K geometry and 8K texture resolution, five geometry tiers (Low→Ultra), 1–6 multi-view reference images to constrain structure; adds semantic part splitting and part-level refinement (untouched regions preserved, reassemble in place), outputs physically-consistent PBR materials. Live on Jimeng; Volcano Engine API to follow.</span></p><dl class="u26-dl"><dt><span data-zh>几何 / geometry</span><span data-en>Geometry</span></dt><dd>{ zh: "最高 4K，五档精度 Low→Ultra", en: "Up to 4K, five tiers Low→Ultra" }</dd><dt><span data-zh>纹理 / texture</span><span data-en>Texture</span></dt><dd>{ zh: "4K / 8K 两档，PBR 材质", en: "4K / 8K tiers, PBR materials" }</dd><dt><span data-zh>参考 / reference</span><span data-en>Reference</span></dt><dd>{ zh: "1–6 张多视角参考图", en: "1–6 multi-view reference images" }</dd><dt><span data-zh>部件 / parts</span><span data-en>Parts</span></dt><dd>{ zh: "语义拆分 + 部件级精修，原位回装", en: "Semantic splitting + part-level refinement, in-place reassembly" }</dd></dl><div class="u26-block"><b><span data-zh>为什么值得看</span><span data-en>Why it matters</span></b><p><span data-zh>3D 生成从「只能看」走向「能用」：4K 几何 + 8K 纹理解决粗模进不了生产管线的痛点，部件级精修对接真实设计工作流的局部修改；120 位评审员对比五款主流模型偏好率最高。</span><span data-en>3D generation moves from watchable to usable: 4K geometry + 8K texture fixes coarse models that cannot enter production pipelines; part-level refinement matches real design workflows; highest preference rate among five models in a 120-expert comparison.</span></p></div><div class="u26-block u26-boundary"><b><span data-zh>边界 / 它没主张什么</span><span data-en>Boundary / what it does not claim</span></b><p><span data-zh>偏好率为官方内部评测口径（120 位评审员），本站未复现；即梦已上线但 API 未开放；拓扑/UV/绑定衔接下游需实际验证。</span><span data-en>Preference rates are official internal evaluation figures (120 reviewers), not reproduced here; Jimeng is live but the API is not open; downstream topology/UV/rigging handoff needs real-world validation.</span></p></div><p class="u26-src"><span data-zh>来源</span><span data-en>Sources</span>：<a href="https://seed.bytedance.com/zh/blog/%E7%BB%86%E8%8A%82%E6%9B%B4%E6%B8%85%E6%99%B0-%E7%94%9F%E6%88%90%E6%9B%B4%E5%8F%AF%E6%8E%A7-seed3d-3-0-%E6%AD%A3%E5%BC%8F%E5%8F%91%E5%B8%83" target="_blank" rel="noopener"><span data-zh>字节 Seed 官方公告</span><span data-en>ByteDance Seed official announcement</span></a></p></article>
+<div class="news-related">
+<h2><span data-zh="同日其他更新">More that day</span><span data-en="More that day"></span></h2>
+<a href="openai-skydive.html"><span class="news-date">12-14</span> · OpenAI Skydive：ChatGPT macOS 语音操控电脑，响应快 17–26 倍</a>
+<a href="gemini-agent.html"><span class="news-date">12-14</span> · 谷歌 Gemini agent：个人智能体上线，连续对话 + 主动简报 + 代打电话</a>
+<a href="kling-4-5-preview.html"><span class="news-date">12-14</span> · 快手可灵 Kling 4.5 Preview：45 秒单次直出，16K 提示词，样片模式</a>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<script src="../brand.js?v=37d1072be69b"></script>
+</body>
+</html>
