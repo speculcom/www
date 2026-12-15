@@ -60,3 +60,8 @@
   .hm-news-card-body b { font-size: 13px; }
   .hm-news-card-body small { font-size: 11.5px; }
 }
+
+/* 2026-12-15 — 首页改版：新闻区标题（去 hero 后第一屏锚点） */
+.hm-news-title { margin: 0 0 14px; }
+.hm-news-title h2 { margin: 0 0 4px; font-size: clamp(20px, 2.2vw, 26px); letter-spacing: -.01em; }
+.hm-news-sub { margin: 0 0 14px; color: var(--ink-dim); font-size: .88rem; line-height: 1.5; }
