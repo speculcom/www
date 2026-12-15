@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>腾讯混元上线 Hy3D 3.6 flash：20 秒出几何模型，调用成本省 60% · Specul</title>
+<meta content="腾讯混元 12-15 上线 3D 生成模型 Hy3D 3.6 flash：20 秒出几何、60 秒纹理，耗时不到 Hy3D 3.6 的 1/3、成本省 60%；内部盲测称优于同类；已上 TokenHub/LAP。" name="description"/>
+<link href="https://specul.com/news/hy3d-3-6-flash.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/hy3d-3-6-flash.html" property="og:url"/>
+<meta content="腾讯混元上线 Hy3D 3.6 flash：20 秒出几何模型，调用成本省 60%" property="og:title"/>
+<meta content="腾讯混元 12-15 上线 3D 生成模型 Hy3D 3.6 flash：20 秒出几何、60 秒纹理，耗时不到 Hy3D 3.6 的 1/3、成本省 60%；内部盲测称优于同类；已上 TokenHub/LAP。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css" rel="stylesheet"/>
+<link href="../home-news.css" rel="stylesheet"/>
+<style>
+/* 2026-12-15 — 新闻详情页 */
+.news-page { background: var(--bg); color: var(--ink); }
+.news-hero { position: relative; overflow: hidden; padding: 54px 0 34px; border-bottom: 1px solid var(--line); background: radial-gradient(900px 340px at 78% 8%, rgba(139, 124, 248, .16), transparent 70%); }
+.news-kicker { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
+.news-kicker .news-date { color: var(--ink-dim); font-weight: 600; }
+.news-hero h1 { margin: 0 0 12px; font-size: clamp(24px, 3.4vw, 38px); line-height: 1.22; letter-spacing: -.015em; }
+.news-deck { margin: 0; max-width: 760px; color: var(--ink-mid); font-size: 1rem; line-height: 1.7; }
+.news-body { padding: 30px 0 70px; }
+.news-figure { margin: 0 0 26px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); }
+.news-figure img { display: block; width: 100%; height: auto; }
+.news-figure figcaption { padding: 10px 16px; color: var(--ink-dim); font-size: .8rem; line-height: 1.5; border-top: 1px solid var(--line); }
+.news-body .u26-card { border: none; padding: 0; margin: 0 0 26px; background: transparent; }
+.news-back { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 18px; color: var(--brand); font-size: .88rem; text-decoration: none; }
+.news-back:hover { text-decoration: underline; }
+.news-related { margin: 30px 0 0; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+.news-related h2 { margin: 0 0 12px; font-size: 1rem; }
+.news-related a { display: block; padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: .9rem; }
+.news-related a:last-child { border-bottom: none; }
+.news-related a:hover { color: var(--brand); }
+</style>
+</head>
+<body class="brand-ambient news-page">
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<a aria-label="Switch to English" class="icon-btn" href="/en/updates.html" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<main id="main">
+<section class="news-hero">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-15</span><span>·</span><span data-zh="模型">模型</span><span data-en="Models">Models</span></p>
+<h1><span data-zh="腾讯混元上线 Hy3D 3.6 flash：20 秒出几何模型，调用成本省 60%">腾讯混元上线 Hy3D 3.6 flash：20 秒出几何模型，调用成本省 60%</span><span data-en="Tencent Hunyuan launches Hy3D 3.6 flash: geometry in 20 seconds, 60% cheaper calls">Tencent Hunyuan launches Hy3D 3.6 flash: geometry in 20 seconds, 60% cheaper calls</span></h1>
+<p class="news-deck"><span data-zh="腾讯混元 12-15 上线 3D 生成模型 Hy3D 3.6 flash：20 秒出几何、60 秒纹理，耗时不到 Hy3D 3.6 的 1/3、成本省 60%；内部盲测称优于同类；已上 TokenHub/LAP。">腾讯混元 12-15 上线 3D 生成模型 Hy3D 3.6 flash：20 秒出几何、60 秒纹理，耗时不到 Hy3D 3.6 的 1/3、成本省 60%；内部盲测称优于同类；已上 TokenHub/LAP。</span><span data-en="Tencent Hunyuan launched Hy3D 3.6 flash on Dec 15: geometry in 20s, texture in 60s, under a third of Hy3D 3.6 time with 60% cheaper calls; internal blind tests rate it above peers; live on TokenHub and LAP.">Tencent Hunyuan launched Hy3D 3.6 flash on Dec 15: geometry in 20s, texture in 60s, under a third of Hy3D 3.6 time with 60% cheaper calls; internal blind tests rate it above peers; live on TokenHub and LAP.</span></p>
+</div>
+</section>
+<article class="u26-card" id="hy3d-3-6-flash">
+    <div class="u26-meta"><span class="u26-badge">2026-12-15</span><span class="u26-tag"><span data-zh>3D 生成 / 发布</span><span data-en>3D generation / release</span></span></div>
+    <h2><span data-zh>腾讯混元上线 Hy3D 3.6 flash：20 秒出几何模型，调用成本省 60%</span><span data-en>Tencent Hunyuan launches Hy3D 3.6 flash: geometry in 20 seconds, 60% cheaper calls</span></h2>
+    <p class="u26-p"><span data-zh>腾讯混元 12-15 上线 3D 生成模型 Hy3D 3.6 flash：20 秒出几何、60 秒纹理，耗时不到 Hy3D 3.6 的 1/3、调用成本省 60%；内部盲测称优于同类；已上 TokenHub / LAP。</span><span data-en>Tencent Hunyuan launched Hy3D 3.6 flash on 15 December: geometry in 20s, texture in 60s — under a third of Hy3D 3.6's time with 60% cheaper calls; internal blind tests rate it above peers; live on TokenHub and LAP.</span></p>
+    <dl class="u26-dl"><dt><span data-zh>速度 / speed</span><span data-en>Speed</span></dt><dd>20 秒几何 / 60 秒纹理</dd><dt><span data-zh>成本 / cost</span><span data-en>Cost</span></dt><dd>调用成本省 60%</dd><dt><span data-zh>耗时对比 / vs 3.6</span><span data-en>vs Hy3D 3.6</span></dt><dd>不到 1/3</dd><dt><span data-zh>上线 / live on</span><span data-en>Live on</span></dt><dd>TokenHub / LAP</dd></dl>
+    <div class="u26-block"><b><span data-zh>为什么值得看</span><span data-en>Why it matters</span></b><p><span data-zh>3D 生成的「快与省」档位：批量出粗模、快速验证创意时不必等完整版 Hy3D 3.6；成本降 60% 对 API 集成方是直接的钱。</span><span data-en>A fast-and-cheap tier for 3D generation: batch coarse models and quick concept validation without waiting for full Hy3D 3.6; 60% cheaper calls are direct savings for API integrators.</span></p></div>
+    
+    <div class="u26-block u26-boundary"><b><span data-zh>边界 / 它没主张什么</span><span data-en>Boundary / what it does not claim</span></b><p><span data-zh>「优于同类」为腾讯内部盲测口径，未独立复现；官网未检索到独立产品页、HF 无模型卡，一手页未直证（凤凰网科技/腾讯新闻转述官方公告）；规格未实测。</span><span data-en>&quot;Above peers&quot; is Tencent's internal blind-test claim, not independently reproduced; no standalone product page on the official site and no HF model card — first-hand page unverified (Phoronix-style reports of the official announcement); specs not measured.</span></p></div>
+    <p class="u26-src"><span data-zh>来源</span><span data-en>Sources</span>：<a href="https://news.qq.com/rain/a/20261215A0BIYE00" target="_blank" rel="noopener"><span data-zh>凤凰网科技 / 腾讯新闻（12-15 转述腾讯混元官方公告）</span><span data-en>Tencent News report of Hunyuan announcement (12-15)</span></a></p>
+  </article>
+
+</div>
+</section>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<script src="../brand.js?v=37d1072be69b"></script>
+</body>
+</html>
