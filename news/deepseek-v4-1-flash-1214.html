@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>DeepSeek-V4.1-Flash-1214：基准大幅跃升 + CUA 自主操作电脑，权重 MIT 开源 · Specul</title>
+<meta content="DeepSeek 12-14 晚发布 V4.1-Flash 迭代版 V4.1-Flash-1214（架构不变、权重更新）：英伟达 GPU 与昇腾 950DT 联合训练；五项基准较 1017 大幅跃升——Terminal-Bench 4.1 39.2→61.1、Terminal-Bench Science 11.3→46.5、SWE-sweep 4.9→13.1、OSWorld V2.1 74.9→83.3、THU-ResearchMath 42.7→65.7（官方口径，Claude Code 框架测 Coding、THU 为清华 65 题私有集）；并行工具调用压缩端到端耗时；强化 CUA 自主操作电脑（Harness 0.3.0-rc2 / Codex / Claude Code / OpenCode 可调用）；内部评测 Internal-RSI-Infra-Bench 41.5%→48.1%、Internal-Ascend-Kernel-Bench 50.0%→65.3%。API 价格不变，权重 HF/ModelScope MIT 开源。来源：HF 官方模型卡 / DeepSeek 官方公告。" name="description"/>
+<link href="https://specul.com/news/deepseek-v4-1-flash-1214.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/deepseek-v4-1-flash-1214.html" property="og:url"/>
+<meta content="DeepSeek-V4.1-Flash-1214：基准大幅跃升 + CUA 自主操作电脑，权重 MIT 开源" property="og:title"/>
+<meta content="DeepSeek 12-14 晚发布 V4.1-Flash 迭代版 V4.1-Flash-1214（架构不变、权重更新）：英伟达 GPU 与昇腾 950DT 联合训练；五项基准较 1017 大幅跃升——Terminal-Bench 4.1 39.2→61.1、Terminal-Bench Science 11.3→46.5、SWE-sweep 4.9→13.1、OSWorld V2.1 74.9→83.3、THU-ResearchMath 42.7→65.7（官方口径，Claude Code 框架测 Coding、THU 为清华 65 题私有集）；并行工具调用压缩端到端耗时；强化 CUA 自主操作电脑（Harness 0.3.0-rc2 / Codex / Claude Code / OpenCode 可调用）；内部评测 Internal-RSI-Infra-Bench 41.5%→48.1%、Internal-Ascend-Kernel-Bench 50.0%→65.3%。API 价格不变，权重 HF/ModelScope MIT 开源。来源：HF 官方模型卡 / DeepSeek 官方公告。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<head>
+<meta charset="utf-8"/>
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>最近更新 · Specul</title>
+<meta content="Specul 全站更新档案：98 条模型、硬件算力、工具、链、论文、作品与本站更新，按日期倒序，真实作品图优先。" name="description"/>
+<link href="https://specul.com/updates.html" rel="canonical"/>
+<link href="/sitemap.xml" rel="sitemap" type="application/xml"/>
+<meta content="website" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/updates.html" property="og:url"/>
+<meta content="最近更新 · Specul" property="og:title"/>
+<meta content="98 条全站更新，按日期倒序；模型、硬件、工具、链、论文、作品与本站。" property="og:description"/>
+<meta content="https://specul.com/home-shots/og-home.jpg?v=20261123d" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Specul 更新档案" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="最近更新 · Specul" name="twitter:title"/>
+<meta content="58 条全站更新，按日期倒序。" name="twitter:description"/>
+<meta content="https://specul.com/home-shots/og-home.jpg?v=20261123d" name="twitter:image"/>
+<link href="assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<script src="brand.js?v=37d1072be69b"></script>
+<link href="brand.css?v=37d1072be69b" rel="stylesheet"/>
+<link href="updates.css?v=20261126a" rel="stylesheet"/>
+
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"最近更新","url":"https://specul.com/updates.html","inLanguage":"zh-Hans","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"},"description":"58 条全站更新，按日期倒序。"}</script>
+<link href="https://specul.com/updates.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/updates.html" hreflang="en" rel="alternate"/><link href="https://specul.com/updates.html" hreflang="x-default" rel="alternate"/>
+<link href="../brand.css" rel="stylesheet"/>
+<link href="../home-news.css" rel="stylesheet"/>
+<style>
+/* 2026-12-15 — 新闻详情页 */
+.news-page { background: var(--bg); color: var(--ink); }
+.news-hero { position: relative; overflow: hidden; padding: 54px 0 34px; border-bottom: 1px solid var(--line); background: radial-gradient(900px 340px at 78% 8%, rgba(139, 124, 248, .16), transparent 70%); }
+.news-kicker { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
+.news-kicker .news-date { color: var(--ink-dim); font-weight: 600; }
+.news-hero h1 { margin: 0 0 12px; font-size: clamp(24px, 3.4vw, 38px); line-height: 1.22; letter-spacing: -.015em; }
+.news-deck { margin: 0; max-width: 760px; color: var(--ink-mid); font-size: 1rem; line-height: 1.7; }
+.news-body { padding: 30px 0 70px; }
+.news-figure { margin: 0 0 26px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); }
+.news-figure img { display: block; width: 100%; height: auto; }
+.news-figure figcaption { padding: 10px 16px; color: var(--ink-dim); font-size: .8rem; line-height: 1.5; border-top: 1px solid var(--line); }
+.news-body .u26-card { border: none; padding: 0; margin: 0 0 26px; background: transparent; }
+.news-back { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 18px; color: var(--brand); font-size: .88rem; text-decoration: none; }
+.news-back:hover { text-decoration: underline; }
+.news-related { margin: 30px 0 0; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+.news-related h2 { margin: 0 0 12px; font-size: 1rem; }
+.news-related a { display: block; padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: .9rem; }
+.news-related a:last-child { border-bottom: none; }
+.news-related a:hover { color: var(--brand); }
+</style>
+</head>
+<body class="brand-ambient news-page">
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<a aria-label="Switch to English" class="icon-btn" href="/en/updates.html" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<main id="main">
+<section class="news-hero">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-14</span><span>·</span><span data-zh="模型">模型</span><span data-en="Models">Models</span></p>
+<h1><span data-zh="DeepSeek-V4.1-Flash-1214：基准大幅跃升 + CUA 自主操作电脑，权重 MIT 开源">DeepSeek-V4.1-Flash-1214：基准大幅跃升 + CUA 自主操作电脑，权重 MIT 开源</span><span data-en="DeepSeek-V4.1-Flash-1214: big benchmark jumps plus computer-use agents, MIT weights">DeepSeek-V4.1-Flash-1214: big benchmark jumps plus computer-use agents, MIT weights</span></h1>
+<p class="news-deck"><span data-zh="DeepSeek 12-14 晚发布 V4.1-Flash 迭代版 V4.1-Flash-1214（架构不变、权重更新）：英伟达 GPU 与昇腾 950DT 联合训练；五项基准较 1017 大幅跃升——Terminal-Bench 4.1 39.2→61.1、Terminal-Bench Science 11.3→46.5、SWE-sweep 4.9→13.1、OSWorld V2.1 74.9→83.3、THU-ResearchMath 42.7→65.7（官方口径，Claude Code 框架测 Coding、THU 为清华 65 题私有集）；并行工具调用压缩端到端耗时；强化 CUA 自主操作电脑（Harness 0.3.0-rc2 / Codex / Claude Code / OpenCode 可调用）；内部评测 Internal-RSI-Infra-Bench 41.5%→48.1%、Internal-Ascend-Kernel-Bench 50.0%→65.3%。API 价格不变，权重 HF/ModelScope MIT 开源。来源：HF 官方模型卡 / DeepSeek 官方公告。">DeepSeek 12-14 晚发布 V4.1-Flash 迭代版 V4.1-Flash-1214（架构不变、权重更新）：英伟达 GPU 与昇腾 950DT 联合训练；五项基准较 1017 大幅跃升——Terminal-Bench 4.1 39.2→61.1、Terminal-Bench Science 11.3→46.5、SWE-sweep 4.9→13.1、OSWorld V2.1 74.9→83.3、THU-ResearchMath 42.7→65.7（官方口径，Claude Code 框架测 Coding、THU 为清华 65 题私有集）；并行工具调用压缩端到端耗时；强化 CUA 自主操作电脑（Harness 0.3.0-rc2 / Codex / Claude Code / OpenCode 可调用）；内部评测 Internal-RSI-Infra-Bench 41.5%→48.1%、Internal-Ascend-Kernel-Bench 50.0%→65.3%。API 价格不变，权重 HF/ModelScope MIT 开源。来源：HF 官方模型卡 / DeepSeek 官方公告。</span><span data-en="DeepSeek released V4.1-Flash-1214 on the evening of 14 December (same architecture, new weights): jointly trained on NVIDIA GPUs and Ascend 950DT; five benchmarks jump vs 1017 — Terminal-Bench 4.1 39.2→61.1, Terminal-Bench Science 11.3→46.5, SWE-sweep 4.9→13.1, OSWorld V2.1 74.9→83.3, THU-ResearchMath 42.7→65.7 (official figures; coding tested in the Claude Code harness, THU is a private 65-problem Tsinghua set); parallel tool calling cuts end-to-end time; stronger computer-use agents (Harness 0.3.0-rc2 / Codex / Claude Code / OpenCode); internal evals Internal-RSI-Infra-Bench 41.5%→48.1%, Internal-Ascend-Kernel-Bench 50.0%→65.3%. API price unchanged; MIT weights on HF/ModelScope. Source: official HF model card / DeepSeek announcement.">DeepSeek released V4.1-Flash-1214 on the evening of 14 December (same architecture, new weights): jointly trained on NVIDIA GPUs and Ascend 950DT; five benchmarks jump vs 1017 — Terminal-Bench 4.1 39.2→61.1, Terminal-Bench Science 11.3→46.5, SWE-sweep 4.9→13.1, OSWorld V2.1 74.9→83.3, THU-ResearchMath 42.7→65.7 (official figures; coding tested in the Claude Code harness, THU is a private 65-problem Tsinghua set); parallel tool calling cuts end-to-end time; stronger computer-use agents (Harness 0.3.0-rc2 / Codex / Claude Code / OpenCode); internal evals Internal-RSI-Infra-Bench 41.5%→48.1%, Internal-Ascend-Kernel-Bench 50.0%→65.3%. API price unchanged; MIT weights on HF/ModelScope. Source: official HF model card / DeepSeek announcement.</span></p>
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="返回更新档案">Back to updates</span></a>
+<figure class="news-figure" data-news-img="deepseek-v4-1-flash-1214">
+<img alt="DeepSeek-V4.1-Flash-1214：基准大幅跃升 + CUA 自主操作电脑，权重 MIT 开源" decoding="async" loading="lazy" src="../assets/updates/deepseek-v4-1-flash-1214.webp"/>
+<figcaption><span data-zh="配图：官方来源，免费商用许可。">Image: official source, free for commercial use.</span><span data-en="Image: official source, free for commercial use."></span></figcaption>
+</figure>
+<article class="u26-card" id="deepseek-v4-1-flash-1214"><div class="u26-meta"><span class="u26-badge">2026-12-14</span><span class="u26-tag"><span data-zh>开放权重 / 检查点更新</span><span data-en>Open weights / checkpoint update</span></span></div><h2><span data-zh>DeepSeek-V4.1-Flash-1214：基准大幅跃升 + CUA 自主操作电脑，权重 MIT 开源</span><span data-en>DeepSeek-V4.1-Flash-1214: big benchmark jumps plus computer-use agents, MIT weights</span></h2><p class="u26-p"><span data-zh>DeepSeek 12-14 晚发布 V4.1-Flash 迭代版 V4.1-Flash-1214：架构不变、权重更新，英伟达 GPU 与昇腾 950DT 联合训练。五项基准较 1017 大幅跃升——Terminal-Bench 4.1 39.2→61.1、Terminal-Bench Science 11.3→46.5、SWE-sweep 4.9→13.1、OSWorld V2.1 74.9→83.3、THU-ResearchMath 42.7→65.7；并行工具调用压缩端到端耗时；强化 CUA 自主操作电脑。API 价格不变，权重 HF/ModelScope MIT 开源。</span><span data-en>DeepSeek released V4.1-Flash-1214 on the evening of 14 December: same architecture, new weights, jointly trained on NVIDIA GPUs and Ascend 950DT. Five benchmarks jump vs 1017 — Terminal-Bench 4.1 39.2→61.1, Terminal-Bench Science 11.3→46.5, SWE-sweep 4.9→13.1, OSWorld V2.1 74.9→83.3, THU-ResearchMath 42.7→65.7; parallel tool calling cuts end-to-end time; stronger computer-use agents. API price unchanged; MIT weights on HF/ModelScope.</span></p><dl class="u26-dl"><dt><span data-zh>基准 / benchmark</span><span data-en>Benchmark</span></dt><dd>{ zh: "Terminal-Bench 4.1 61.1 / Science 46.5 / SWE-sweep 13.1 / OSWorld V2.1 83.3 / THU-ResearchMath 65.7", en: "Terminal-Bench 4.1 61.1 / Science 46.5 / SWE-sweep 13.1 / OSWorld V2.1 83.3 / THU-ResearchMath 65.7" }</dd><dt><span data-zh>内部评测 / internal</span><span data-en>Internal</span></dt><dd>{ zh: "RSI-Infra 41.5%→48.1% / Ascend-Kernel 50.0%→65.3%（官方口径）", en: "RSI-Infra 41.5%→48.1% / Ascend-Kernel 50.0%→65.3% (official)" }</dd><dt><span data-zh>训练 / training</span><span data-en>Training</span></dt><dd>{ zh: "英伟达 GPU + 昇腾 950DT 联合", en: "NVIDIA GPUs + Ascend 950DT jointly" }</dd><dt><span data-zh>许可 / licence</span><span data-en>Licence</span></dt><dd>MIT（权重 HF/ModelScope 开源）</dd><dt><span data-zh>CUA 框架 / frameworks</span><span data-en>Frameworks</span></dt><dd>{ zh: "Harness 0.3.0-rc2 / Codex / Claude Code / OpenCode", en: "Harness 0.3.0-rc2 / Codex / Claude Code / OpenCode" }</dd></dl><div class="u26-block"><b><span data-zh>为什么值得看</span><span data-en>Why it matters</span></b><p><span data-zh>同一架构只换权重就拿到大幅基准跃升，且并行工具调用把「等工具返回」的时间省出来——对跑长程 Agent 任务的团队，这是少等几轮、快几倍的直接收益；CUA 与昇腾算子评测也显示国产算力生态在 DeepSeek 路线里的分量。</span><span data-en>Swapping weights on the same architecture yields large benchmark jumps, and parallel tool calling removes the time spent waiting for tool returns — for teams running long-horizon agent tasks it is a direct win of fewer waits and faster runs; CUA and Ascend kernel evals also show how much domestic compute weighs in DeepSeek’s route.</span></p></div><div class="u26-block u26-boundary"><b><span data-zh>边界 / 它没主张什么</span><span data-en>Boundary / what it does not claim</span></b><p><span data-zh>全部分数为官方口径，本站未复现；Coding Agent 分数经 Claude Code 框架测得，THU-ResearchMath 是清华 65 题私有集，外部无法独立重跑；「媲美数倍参数开源模型、仍落后顶尖闭源」是官方自评；内部评测集未公开。</span><span data-en>All scores are official figures, not reproduced here; coding-agent scores were measured in the Claude Code harness, THU-ResearchMath is a private 65-problem Tsinghua set that outside labs cannot re-run; "on par with much larger open models, still behind top closed" is the vendor’s own framing; the internal eval sets are not public.</span></p></div><p class="u26-src"><span data-zh>来源</span><span data-en>Sources</span>：<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noopener"><span data-zh>Hugging Face 官方模型卡</span><span data-en>Official Hugging Face model card</span></a> · <a href="https://m.ithome.com/html/1041764.htm" target="_blank" rel="noopener"><span data-zh>IT之家（12-14）</span><span data-en>IT Home (12-14)</span></a></p></article>
+<div class="news-related">
+<h2><span data-zh="同日其他更新">More that day</span><span data-en="More that day"></span></h2>
+<a href="nanolize.html"><span class="news-date">12-14</span> · Nanolize：英伟达开源代码精简方法，平均砍掉 45%–59% 代码</a>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<script src="../brand.js?v=37d1072be69b"></script>
+</body>
+</html>
