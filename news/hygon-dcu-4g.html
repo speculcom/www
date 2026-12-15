@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>海光信息发布深算四号 DCU-4G 与配套超节点方案：多芯粒、HSL 互联、P/D 分离部署 · Specul</title>
+<meta content="海光信息 12-14 晚公告发布深算四号 DCU-4G 与超节点方案：多芯粒、HSL 互联、P/D 分离部署；已向重点客户送样，12-15 HAIC 大会正式发布。" name="description"/>
+<link href="https://specul.com/news/hygon-dcu-4g.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/hygon-dcu-4g.html" property="og:url"/>
+<meta content="海光信息发布深算四号 DCU-4G 与配套超节点方案：多芯粒、HSL 互联、P/D 分离部署" property="og:title"/>
+<meta content="海光信息 12-14 晚公告发布深算四号 DCU-4G 与超节点方案：多芯粒、HSL 互联、P/D 分离部署；已向重点客户送样，12-15 HAIC 大会正式发布。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css" rel="stylesheet"/>
+<link href="../home-news.css" rel="stylesheet"/>
+<style>
+/* 2026-12-15 — 新闻详情页 */
+.news-page { background: var(--bg); color: var(--ink); }
+.news-hero { position: relative; overflow: hidden; padding: 54px 0 34px; border-bottom: 1px solid var(--line); background: radial-gradient(900px 340px at 78% 8%, rgba(139, 124, 248, .16), transparent 70%); }
+.news-kicker { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
+.news-kicker .news-date { color: var(--ink-dim); font-weight: 600; }
+.news-hero h1 { margin: 0 0 12px; font-size: clamp(24px, 3.4vw, 38px); line-height: 1.22; letter-spacing: -.015em; }
+.news-deck { margin: 0; max-width: 760px; color: var(--ink-mid); font-size: 1rem; line-height: 1.7; }
+.news-body { padding: 30px 0 70px; }
+.news-figure { margin: 0 0 26px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); }
+.news-figure img { display: block; width: 100%; height: auto; }
+.news-figure figcaption { padding: 10px 16px; color: var(--ink-dim); font-size: .8rem; line-height: 1.5; border-top: 1px solid var(--line); }
+.news-body .u26-card { border: none; padding: 0; margin: 0 0 26px; background: transparent; }
+.news-back { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 18px; color: var(--brand); font-size: .88rem; text-decoration: none; }
+.news-back:hover { text-decoration: underline; }
+.news-related { margin: 30px 0 0; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+.news-related h2 { margin: 0 0 12px; font-size: 1rem; }
+.news-related a { display: block; padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: .9rem; }
+.news-related a:last-child { border-bottom: none; }
+.news-related a:hover { color: var(--brand); }
+</style>
+</head>
+<body class="brand-ambient news-page">
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<a aria-label="Switch to English" class="icon-btn" href="/en/updates.html" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<main id="main">
+<section class="news-hero">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-14</span><span>·</span><span data-zh="硬件">硬件</span><span data-en="Compute">Compute</span></p>
+<h1><span data-zh="海光信息发布深算四号 DCU-4G 与配套超节点方案：多芯粒、HSL 互联、P/D 分离部署">海光信息发布深算四号 DCU-4G 与配套超节点方案：多芯粒、HSL 互联、P/D 分离部署</span><span data-en="Hygon announces Shensuan-4 DCU-4G and super-node design: chiplet architecture, HSL interconnect, P/D-separated deployment">Hygon announces Shensuan-4 DCU-4G and super-node design: chiplet architecture, HSL interconnect, P/D-separated deployment</span></h1>
+<p class="news-deck"><span data-zh="海光信息 12-14 晚公告发布深算四号 DCU-4G 与超节点方案：多芯粒、HSL 互联、P/D 分离部署；已向重点客户送样，12-15 HAIC 大会正式发布。">海光信息 12-14 晚公告发布深算四号 DCU-4G 与超节点方案：多芯粒、HSL 互联、P/D 分离部署；已向重点客户送样，12-15 HAIC 大会正式发布。</span><span data-en="Hygon's Dec 14 announcement: Shensuan-4 DCU-4G with a super-node design — chiplets, expanded memory bandwidth, HSL coherent interconnect, P/D-separated deployment; samples shipped, formal launch at HAIC on Dec 15.">Hygon's Dec 14 announcement: Shensuan-4 DCU-4G with a super-node design — chiplets, expanded memory bandwidth, HSL coherent interconnect, P/D-separated deployment; samples shipped, formal launch at HAIC on Dec 15.</span></p>
+</div>
+</section>
+<article class="u26-card" id="hygon-dcu-4g">
+    <div class="u26-meta"><span class="u26-badge">2026-12-14</span><span class="u26-tag"><span data-zh>国产算力 / 公告</span><span data-en>Domestic compute / announcement</span></span></div>
+    <h2><span data-zh>海光信息发布深算四号 DCU-4G 与配套超节点方案：多芯粒、HSL 互联、P/D 分离部署</span><span data-en>Hygon announces Shensuan-4 DCU-4G and super-node design: chiplet architecture, HSL interconnect, P/D-separated deployment</span></h2>
+    <p class="u26-p"><span data-zh>海光信息 12-14 晚公告发布深算四号 DCU-4G 与超节点方案：多芯粒、HSL 互联、P/D 分离部署；已向重点客户送样，12-15 HAIC 大会正式发布。</span><span data-en>Hygon's 14 December announcement: Shensuan-4 DCU-4G with a super-node design — chiplets, expanded memory bandwidth, HSL coherent interconnect, P/D-separated deployment; samples shipped, formal launch at HAIC on 15 December.</span></p>
+    <dl class="u26-dl"><dt><span data-zh>架构 / architecture</span><span data-en>Architecture</span></dt><dd>多芯粒（chiplet）</dd><dt><span data-zh>互联 / interconnect</span><span data-en>Interconnect</span></dt><dd>HSL 一致性互联</dd><dt><span data-zh>部署 / deployment</span><span data-en>Deployment</span></dt><dd>P/D 分离部署</dd><dt><span data-zh>状态 / status</span><span data-en>Status</span></dt><dd>已送样；12-15 HAIC 正式发布</dd></dl>
+    <div class="u26-block"><b><span data-zh>为什么值得看</span><span data-en>Why it matters</span></b><p><span data-zh>国产 DCU 路线图的新一代节点：P/D 分离与超节点方案对齐当前大模型推理的主流部署形态；对关注国产替代的算力采购方是明确的下一代选项。</span><span data-en>A next-generation node in the domestic DCU roadmap: P/D separation and the super-node design match mainstream LLM inference deployment; a clear next option for buyers tracking domestic alternatives.</span></p></div>
+    
+    <div class="u26-block u26-boundary"><b><span data-zh>边界 / 它没主张什么</span><span data-en>Boundary / what it does not claim</span></b><p><span data-zh>公告为自愿披露口径，规格细节（容量 / 带宽 / 功耗）未随公告给出；「送样」不等于量产交付；性能对比未提供。</span><span data-en>The announcement is voluntary disclosure; spec details (capacity / bandwidth / power) are not given; 'samples shipped' does not mean production delivery; no performance comparisons provided.</span></p></div>
+    <p class="u26-src"><span data-zh>来源</span><span data-en>Sources</span>：<a href="https://static.cninfo.com.cn/finalpage/2026-12-15/1225725460.PDF" target="_blank" rel="noopener"><span data-zh>海光信息自愿披露公告（巨潮资讯 PDF，12-15 落款）</span><span data-en>Hygon voluntary disclosure announcement (CNINFO PDF, dated 15 Dec)</span></a></p>
+  </article>
+<div class="news-related">
+<h2><span data-zh="同日其他更新">More that day</span><span data-en="More that day"></span></h2>
+<a href="nanolize.html"><span class="news-date">12-14</span> · Nanolize：英伟达开源代码精简方法，平均砍掉 45%–59% 代码</a>
+<a href="deepseek-v4-1-flash-1214.html"><span class="news-date">12-14</span> · DeepSeek-V4.1-Flash-1214：基准大幅跃升 + CUA 自主操作电脑，权重 MIT 开源</a>
+<a href="openai-skydive.html"><span class="news-date">12-14</span> · OpenAI Skydive：ChatGPT macOS 语音操控电脑，响应快 17–26 倍</a>
+<a href="seed3d-3-0.html"><span class="news-date">12-14</span> · 字节 Seed3D 3.0：3D 生成大模型，最高 4K 几何 + 8K 纹理，部件级精修</a>
+<a href="gemini-agent.html"><span class="news-date">12-14</span> · 谷歌 Gemini agent：个人智能体上线，连续对话 + 主动简报 + 代打电话</a>
+<a href="kling-4-5-preview.html"><span class="news-date">12-14</span> · 快手可灵 Kling 4.5 Preview：45 秒单次直出，16K 提示词，样片模式</a>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<script src="../brand.js?v=37d1072be69b"></script>
+</body>
+</html>
