@@ -863,3 +863,5 @@ body.brand-ambient {
   }
   .hm-show { width: 100%; flex: none; }
 }
+
+.hm-lead{max-width:1120px;margin:18px auto 0;padding:0 24px;color:var(--ink-mid);font-size:var(--fs-md);line-height:1.7}
