@@ -123,7 +123,9 @@
     get lang() { return lang; }, get theme() { return theme; },
     setLanguage: function (value) {
       var btn = document.getElementById('langBtn');
-      if (btn && btn.tagName === 'A' && btn.href) { rememberLang(value); location.href = btn.href; }
+      /* 中文页仍带 data-zh/data-en 双语槽位：程序化切换可原地生效，不打断页面状态。
+       * 独立英文页已无中文槽位，只能走 #langBtn 路径返回对应中文页。 */
+      if (!document.querySelector('[data-zh]') && btn && btn.tagName === 'A' && btn.href) { rememberLang(value); location.href = btn.href; }
       else updateLang(value);
     },
     setTheme: function (value) { updateTheme(value); },
@@ -143,8 +145,20 @@
     }, true);
     var langButton = document.getElementById('langBtn'), themeButton = document.getElementById('themeBtn');
     if (langButton && langButton.tagName === 'A') {
+      // 语言切换走站内 /en/ 路径；带上当前查询串（路线 ?path=、筛选 ?vram= 等），
+      // 切换语言不丢上下文。无查询串时保持生成的干净链接。
+      if (location.search) {
+        try {
+          var langUrl = new URL(langButton.getAttribute('href') || '', location.href);
+          langUrl.search = location.search;
+          langButton.setAttribute('href', langUrl.pathname + langUrl.search);
+        } catch (_) {}
+      }
       langButton.addEventListener('click', function () {
-        rememberLang(lang === 'en' ? 'zh' : 'en');
+        try {
+          var target = new URL(langButton.getAttribute('href') || '', location.href);
+          rememberLang(/\/en(?:\/|$)/.test(target.pathname) ? 'en' : 'zh');
+        } catch (_) { rememberLang(lang === 'en' ? 'zh' : 'en'); }
       });
     } else if (langButton) {
       langButton.addEventListener('click', function () { updateLang(lang === 'en' ? 'zh' : 'en'); });
@@ -152,6 +166,19 @@
     if (themeButton) themeButton.addEventListener('click', function () { updateTheme(theme === 'light' ? 'dark' : 'light'); });
     window.addEventListener('storage', function (e) {
       if (e.key === 'specul-theme') updateTheme(stored('specul-theme'));
+    });
+    /* bfcache 返回：本页脚本状态是冻住前的旧值，而用户在别的子域可能改了偏好；
+     * 共享 cookie（specul.com）与本地存储为准，恢复时重新同步语言与主题。 */
+    window.addEventListener('pageshow', function (e) {
+      if (!e.persisted) return;
+      var c = cookieEnabled ? shared() : {};
+      var nextChosen = c.lang || stored('specul-lang');
+      var nextTheme = c.theme || stored('specul-theme');
+      var nextLang = isEnPath ? 'en' : (isHome && (nextChosen ? nextChosen === 'en' : browserLang() === 'en') ? 'en' : 'zh');
+      var changed = false;
+      if (nextLang !== lang) { lang = nextLang; changed = true; }
+      if (validTheme(nextTheme) && nextTheme !== theme) { theme = nextTheme; changed = true; }
+      if (changed) { paint(); labels(); syncLinks(); document.dispatchEvent(new CustomEvent('specul:preferences', { detail: { lang: lang, theme: theme } })); }
     });
     setupDrawer();
   }
