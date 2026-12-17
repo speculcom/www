@@ -235,7 +235,7 @@
   --c-use:     #0b7c72;  --c-use-on:     #ffffff;
   --c-state:   #15803d;  --c-state-on:   #ffffff;
 
-  --c-quant:   #906807;  --c-quant-on:   #ffffff;
+  --c-quant:   #7f5c00;  --c-quant-on:   #ffffff;
   --c-class:   #c2410c;  --c-class-on:   #ffffff;
   --c-form-soft:  rgba(31, 111, 196, .10);
   --c-layer-soft: rgba(109, 79, 214, .10);
@@ -250,7 +250,7 @@
   --q-conserv:  #1a5fae;  --q-conserv-soft:  rgba(26, 95, 174, .10);
   --q-balance:  #0f766e;  --q-balance-soft:  rgba(15, 118, 110, .10);
   --q-ctx:      #8a6209;  --q-ctx-soft:      rgba(138, 98, 9, .10);
-  --q-extreme:  #b8460f;  --q-extreme-soft:  rgba(184, 70, 15, .10);
+  --q-extreme:  #a13a08;  --q-extreme-soft:  rgba(184, 70, 15, .10);
 
   --shadow: 0 2px 6px -2px rgba(60, 25, 90, .1), 0 12px 28px -20px rgba(60, 25, 90, .28);
   --shadow-hi: 0 4px 10px -4px rgba(60, 25, 90, .14), 0 20px 40px -24px rgba(60, 25, 90, .34);
@@ -729,6 +729,7 @@ a.t-card:hover, .t-card.is-link:hover {
 .level-filter button { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-panel); color: var(--ink-mid); font: inherit; font-size: var(--fs-xs); cursor: pointer; }
 .level-filter button span { color: var(--ink-dim); font-variant-numeric: tabular-nums; }
 .level-filter button[aria-pressed="true"] { border-color: var(--accent); color: var(--ink); background: var(--bg-inset); }
+.level-filter button[aria-pressed="true"] span { color: inherit; }
 .level-filter button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .t-pathsteps { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; counter-reset: tp; }
 .t-pathsteps li { counter-increment: tp; min-width: 0; }

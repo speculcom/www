@@ -1,7 +1,8 @@
 <!DOCTYPE html>
+
 <html data-lang="en" lang="en">
 <head>
-<script src="/brand.js?v=2348e91866d3"></script>
+<script src="/brand.js?v=56ca1930681b"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Site map | Specul</title>
@@ -14,7 +15,7 @@
 <meta content="Ten sites, their entry points, current scale and the three pages to open first. Start here when you are lost." property="og:description"/>
 <link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="/brand.css?v=2348e91866d3" rel="stylesheet"/>
+<link href="/brand.css?v=56ca1930681b" rel="stylesheet"/>
 <link href="/legal.css" rel="stylesheet"/>
 <!-- B5（2026-10-09）：法律页的结构性数据。用 WebPage（不是 WebSite）——
        它是站群里的一个子页，不是站点本身。 -->
@@ -25,14 +26,14 @@
 <!-- SPECUL:HEADER:START -->
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/en/" title="投机取巧">
+<a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" id="markName">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
-<nav aria-label="站点导航" class="nav-links">
+<nav aria-label="Site navigation" class="nav-links">
 <a aria-current="page" href="https://specul.com/en/">Home</a>
 <a href="https://learn.specul.com/en/">Learn</a>
 <a href="https://tools.specul.com/en/">Tools</a>
@@ -50,24 +51,24 @@
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
-<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
-<a aria-label="切换到中文" class="icon-btn" href="/map.html" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="切换到中文">中文</a>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
            无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
            「导航被藏进一个点了没反应的按钮」。 -->
-<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
 <i></i><i></i><i></i>
 </button>
 </div>
 </header>
 <div class="nav-scrim"></div>
-<aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
 <span class="brand-name">Speculative Speculation</span>
 <span class="brand-sub"></span>
-<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
 <a aria-current="page" href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
@@ -111,37 +112,37 @@
 <line marker-end="url(#sm-arrow)" stroke="var(--line)" stroke-width="1.5" x1="544" x2="560" y1="150" y2="150"></line>
 <line marker-end="url(#sm-arrow)" stroke="var(--line)" stroke-width="1.5" x1="822" x2="838" y1="150" y2="150"></line>
 <g class="sm-zh">
-<text fill="var(--ink)" font-size="16" font-weight="800" x="30" y="58">1 · 搞懂</text>
-<text fill="var(--ink-dim)" font-size="11" x="30" y="78">先有词，再谈选</text>
+<text fill="var(--ink)" font-size="16" font-weight="800" x="30" y="58">1 · Understand</text>
+<text fill="var(--ink-dim)" font-size="11" x="30" y="78">Words First, Then Choose</text>
 <rect fill="var(--bg)" height="124" rx="12" stroke="var(--line)" width="230" x="24" y="126"></rect>
-<text fill="var(--ink)" font-size="17" font-weight="800" x="42" y="158">学 AI</text>
-<text fill="var(--ink-dim)" font-size="11" x="42" y="180">名词、原理、学习顺序</text>
-<text fill="var(--ink-dim)" font-size="11" x="42" y="210">300 个词条 · 111 篇指南</text>
-<text fill="var(--ink-dim)" font-size="11" x="42" y="232">16 条学习路径</text>
-<text fill="var(--ink)" font-size="16" font-weight="800" x="308" y="58">2 · 选</text>
-<text fill="var(--ink-dim)" font-size="11" x="308" y="78">拿一个具体任务去比</text>
+<text fill="var(--ink)" font-size="17" font-weight="800" x="42" y="158">Learn AI</text>
+<text fill="var(--ink-dim)" font-size="11" x="42" y="180">Terms, principles, learning sequence</text>
+<text fill="var(--ink-dim)" font-size="11" x="42" y="210">300 Entries · 111 Guides</text>
+<text fill="var(--ink-dim)" font-size="11" x="42" y="232">16 Learning Paths</text>
+<text fill="var(--ink)" font-size="16" font-weight="800" x="308" y="58">2 · Selected</text>
+<text fill="var(--ink-dim)" font-size="11" x="308" y="78">Compare using a specific task</text>
 <rect fill="var(--bg)" height="58" rx="12" stroke="var(--line)" width="230" x="302" y="100"></rect>
-<text fill="var(--ink)" font-size="15" font-weight="800" x="320" y="134">工具</text>
+<text fill="var(--ink)" font-size="15" font-weight="800" x="320" y="134">Tools</text>
 <rect fill="var(--bg)" height="58" rx="12" stroke="var(--line)" width="230" x="302" y="170"></rect>
-<text fill="var(--ink)" font-size="15" font-weight="800" x="320" y="204">模型</text>
+<text fill="var(--ink)" font-size="15" font-weight="800" x="320" y="204">Model</text>
 <rect fill="var(--bg)" height="58" rx="12" stroke="var(--line)" width="230" x="302" y="240"></rect>
-<text fill="var(--ink)" font-size="15" font-weight="800" x="320" y="274">硬件算力</text>
-<text fill="var(--ink)" font-size="16" font-weight="800" x="586" y="58">3 · 深读</text>
-<text fill="var(--ink-dim)" font-size="11" x="586" y="78">看原文，不看二手结论</text>
+<text fill="var(--ink)" font-size="15" font-weight="800" x="320" y="274">Hardware Computing Power</text>
+<text fill="var(--ink)" font-size="16" font-weight="800" x="586" y="58">3 · Deep Read</text>
+<text fill="var(--ink-dim)" font-size="11" x="586" y="78">Look at the original text, not second-hand conclusions</text>
 <rect fill="var(--bg)" height="58" rx="12" stroke="var(--line)" width="230" x="580" y="100"></rect>
-<text fill="var(--ink)" font-size="15" font-weight="800" x="598" y="134">AI 论文</text>
+<text fill="var(--ink)" font-size="15" font-weight="800" x="598" y="134">AI papers</text>
 <rect fill="var(--bg)" height="58" rx="12" stroke="var(--line)" width="230" x="580" y="170"></rect>
-<text fill="var(--ink)" font-size="15" font-weight="800" x="598" y="204">开源库</text>
+<text fill="var(--ink)" font-size="15" font-weight="800" x="598" y="204">Open Source Library</text>
 <rect fill="var(--bg)" height="58" rx="12" stroke="var(--line)" width="230" x="580" y="240"></rect>
-<text fill="var(--ink)" font-size="15" font-weight="800" x="598" y="274">链</text>
-<text fill="var(--ink)" font-size="16" font-weight="800" x="864" y="58">4 · 验证</text>
-<text fill="var(--ink-dim)" font-size="11" x="864" y="78">做出来，再回头核对</text>
+<text fill="var(--ink)" font-size="15" font-weight="800" x="598" y="274">Chain</text>
+<text fill="var(--ink)" font-size="16" font-weight="800" x="864" y="58">4 · Verify</text>
+<text fill="var(--ink-dim)" font-size="11" x="864" y="78">Do it first, then go back and check</text>
 <rect fill="var(--bg)" height="58" rx="12" stroke="var(--line)" width="230" x="858" y="100"></rect>
-<text fill="var(--ink)" font-size="15" font-weight="800" x="876" y="134">作品演示</text>
+<text fill="var(--ink)" font-size="15" font-weight="800" x="876" y="134">Project Demo</text>
 <rect fill="var(--bg)" height="58" rx="12" stroke="var(--line)" width="230" x="858" y="170"></rect>
-<text fill="var(--ink)" font-size="15" font-weight="800" x="876" y="204">AI 导航</text>
+<text fill="var(--ink)" font-size="15" font-weight="800" x="876" y="204">AI Navigation</text>
 <rect fill="var(--bg)" height="58" rx="12" stroke="var(--line)" width="230" x="858" y="240"></rect>
-<text fill="var(--ink)" font-size="15" font-weight="800" x="876" y="274">本站</text>
+<text fill="var(--ink)" font-size="15" font-weight="800" x="876" y="274">This site</text>
 </g>
 <g class="sm-en">
 <text fill="var(--ink)" font-size="16" font-weight="800" x="30" y="58">1 · Understand</text>
@@ -188,7 +189,7 @@
 <tr><td><a href="https://tools.specul.com/en/">Tools</a></td><td>283 profiles · 12 categories · 78 guides · 12 Skills</td><td><a href="https://tools.specul.com/en/office/">Office and writing</a> · <a href="https://tools.specul.com/en/coding/">AI coding</a> · <a href="https://tools.specul.com/en/skills/">Skills</a></td></tr>
 <tr><td><a href="https://models.specul.com/en/">Models</a></td><td>21 families · 40 datasets · 40 evals · 18 guides</td><td><a href="https://models.specul.com/en/data/">Datasets</a> · <a href="https://models.specul.com/en/evals/">Evaluations</a> · <a href="https://models.specul.com/en/">Guides</a></td></tr>
 <tr><td><a href="https://demos.specul.com/en/">Playground</a></td><td>375 pieces · 32 source groups · 31 models</td><td><a href="https://demos.specul.com/en/prompts.html">Office prompt lab</a> · <a href="https://demos.specul.com/en/works/data-teacher-lab-001-lesson-plan.html">Data and teaching lab</a> · <a href="https://demos.specul.com/en/2026.html">2026 additions</a></td></tr>
-<tr><td><a href="https://oss.specul.com/en/">OSS</a></td><td>136 repos · 7 scenes</td><td><a href="https://oss.specul.com/en/scenes/agent-frameworks.html">Agent frameworks</a> · <a href="https://oss.specul.com/en/scenes/rag-knowledge.html">RAG and knowledge</a> · <a href="https://oss.specul.com/en/scenes/local-inference.html">Local inference</a></td></tr>
+<tr><td><a href="https://oss.specul.com/en/">OSS</a></td><td>152 repos · 7 scenes</td><td><a href="https://oss.specul.com/en/scenes/agent-frameworks.html">Agent frameworks</a> · <a href="https://oss.specul.com/en/scenes/rag-knowledge.html">RAG and knowledge</a> · <a href="https://oss.specul.com/en/scenes/local-inference.html">Local inference</a></td></tr>
 <tr><td><a href="https://hardware.specul.com/en/">Compute</a></td><td>74 profiles: 42 accelerators · 8 clouds · 10 systems · 8 edge · 3 sensors · 3 robot bodies</td><td><a href="https://hardware.specul.com/en/cloud/">Cloud compute</a> · <a href="https://hardware.specul.com/en/cloud/guides/billing-modes.html">Selection guides</a> · <a href="https://hardware.specul.com/en/">Accelerator index</a></td></tr>
 <tr><td><a href="https://papers.specul.com/en/">AI Papers</a></td><td>110 papers · 14 lineages</td><td><a href="https://papers.specul.com/en/">Method lineages</a> · <a href="https://papers.specul.com/en/">Paper index</a> · <a href="https://papers.specul.com/en/">Agents and tools</a></td></tr>
 <tr><td><a href="https://chain.specul.com/en/">Chain</a></td><td>46 profiles · 6 categories</td><td><a href="https://chain.specul.com/en/">Intersection index</a> · <a href="https://chain.specul.com/en/">Verifiable inference</a> · <a href="https://chain.specul.com/en/">Provenance and credentials</a></td></tr>
@@ -200,32 +201,32 @@
 <figure class="sm-figure">
 <svg aria-label="Pages by content site" class="sm-svg" role="img" viewbox="-12 0 1132 360" xmlns="http://www.w3.org/2000/svg">
 <g class="sm-zh">
-<text fill="var(--ink-dim)" font-size="13" x="0" y="22">八个内容站的页数。AI 导航与全站搜索单位不同，不放在同一根轴上。</text>
-<text fill="var(--ink)" font-size="13" font-weight="700" x="0" y="58">学 AI</text>
+<text fill="var(--ink-dim)" font-size="13" x="0" y="22">Number of pages for eight content sites. AI navigation and site-wide search units are different, so they’re not on the same axis.</text>
+<text fill="var(--ink)" font-size="13" font-weight="700" x="0" y="58">Learn AI</text>
 <rect fill="var(--cat-teal)" height="18" opacity=".85" rx="7" width="800" x="170" y="46"></rect>
-<text fill="var(--ink)" font-size="12" font-weight="700" x="986" y="60">424 页</text>
-<text fill="var(--ink)" font-size="13" font-weight="700" x="0" y="90">工具</text>
+<text fill="var(--ink)" font-size="12" font-weight="700" x="986" y="60">424 pages</text>
+<text fill="var(--ink)" font-size="13" font-weight="700" x="0" y="90">Tools</text>
 <rect fill="var(--cat-amber)" height="18" opacity=".85" rx="7" width="700" x="170" y="78"></rect>
-<text fill="var(--ink)" font-size="12" font-weight="700" x="886" y="92">371 页</text>
-<text fill="var(--ink)" font-size="13" font-weight="700" x="0" y="122">作品演示</text>
+<text fill="var(--ink)" font-size="12" font-weight="700" x="886" y="92">371 pages</text>
+<text fill="var(--ink)" font-size="13" font-weight="700" x="0" y="122">Project Demo</text>
 <rect fill="var(--cat-rose)" height="18" opacity=".85" rx="7" width="436" x="170" y="110"></rect>
-<text fill="var(--ink)" font-size="12" font-weight="700" x="622" y="124">231 页</text>
-<text fill="var(--ink)" font-size="13" font-weight="700" x="0" y="154">模型</text>
+<text fill="var(--ink)" font-size="12" font-weight="700" x="622" y="124">231 pages</text>
+<text fill="var(--ink)" font-size="13" font-weight="700" x="0" y="154">Model</text>
 <rect fill="var(--cat-violet)" height="18" opacity=".85" rx="7" width="291" x="170" y="142"></rect>
-<text fill="var(--ink)" font-size="12" font-weight="700" x="477" y="156">154 页</text>
-<text fill="var(--ink)" font-size="13" font-weight="700" x="0" y="186">开源库</text>
+<text fill="var(--ink)" font-size="12" font-weight="700" x="477" y="156">154 pages</text>
+<text fill="var(--ink)" font-size="13" font-weight="700" x="0" y="186">Open Source Library</text>
 <rect fill="var(--cat-teal)" height="18" opacity=".85" rx="7" width="181" x="170" y="174"></rect>
-<text fill="var(--ink)" font-size="12" font-weight="700" x="367" y="188">96 页</text>
-<text fill="var(--ink)" font-size="13" font-weight="700" x="0" y="218">硬件算力</text>
+<text fill="var(--ink)" font-size="12" font-weight="700" x="367" y="188">96 pages</text>
+<text fill="var(--ink)" font-size="13" font-weight="700" x="0" y="218">Hardware Computing Power</text>
 <rect fill="var(--cat-lime)" height="18" opacity=".85" rx="7" width="126" x="170" y="206"></rect>
-<text fill="var(--ink)" font-size="12" font-weight="700" x="312" y="220">67 页</text>
-<text fill="var(--ink)" font-size="13" font-weight="700" x="0" y="250">AI 论文</text>
+<text fill="var(--ink)" font-size="12" font-weight="700" x="312" y="220">67 pages</text>
+<text fill="var(--ink)" font-size="13" font-weight="700" x="0" y="250">AI papers</text>
 <rect fill="var(--cat-rose)" height="18" opacity=".85" rx="7" width="121" x="170" y="238"></rect>
-<text fill="var(--ink)" font-size="12" font-weight="700" x="307" y="252">64 页</text>
-<text fill="var(--ink)" font-size="13" font-weight="700" x="0" y="282">链</text>
+<text fill="var(--ink)" font-size="12" font-weight="700" x="307" y="252">64 pages</text>
+<text fill="var(--ink)" font-size="13" font-weight="700" x="0" y="282">Chain</text>
 <rect fill="var(--cat-violet)" height="18" opacity=".85" rx="7" width="74" x="170" y="270"></rect>
-<text fill="var(--ink)" font-size="12" font-weight="700" x="260" y="284">39 页</text>
-<text fill="var(--ink-dim)" font-size="12" x="0" y="330">数字来自 2026-11-20 构建产物；站点页数含详情页、索引页与站内指南。</text>
+<text fill="var(--ink)" font-size="12" font-weight="700" x="260" y="284">39 pages</text>
+<text fill="var(--ink-dim)" font-size="12" x="0" y="330">Numbers are from the build on 2026-11-20; site pages include detail pages, index pages, and in-site guides</text>
 </g>
 <g class="sm-en">
 <text fill="var(--ink-dim)" font-size="13" x="0" y="22">Pages in eight content sites. AI Directory and search use different units, so they are not on this axis.</text>
@@ -267,7 +268,7 @@
 <tr><td>AI Directory</td><td>816 entries, 633 on-site, in 12 categories, with search and filters.</td><td><a href="https://nav.specul.com/en/">nav.specul.com</a></td></tr>
 <tr><td>Hub home</td><td>Ten site entry points, 16 topic pages, corrections and search.</td><td><a href="https://specul.com/en/">specul.com</a></td></tr>
 <tr><td>Corrections</td><td>Found an error? Generate a correction draft you can send.</td><td><a href="https://specul.com/en/correct.html">correct.html</a></td></tr>
-<tr><td>Search</td><td>Search 2,465 records across pages, profile cards and directory entries.</td><td><a href="https://specul.com/en/search.html">search.html</a></td></tr>
+<tr><td>Search</td><td>Search 4,714 records across pages, profile cards and directory entries.</td><td><a href="https://specul.com/en/search.html">search.html</a></td></tr>
 <tr><td>Legal and privacy</td><td>Content CC BY 4.0, code MIT, third-party content, disclaimers and local-storage notes.</td><td><a href="https://specul.com/en/legal.html">legal.html</a></td></tr>
 </tbody>
 </table></div>
@@ -322,7 +323,7 @@
 <!-- SPECUL:FOOTER:END -->
 <!-- 底部 tab bar（手机端 App 式固定导航）—— 与首页同一份标记，legal 页也保留。 -->
 <!-- SPECUL:TABBAR:START -->
-<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<nav aria-label="Quick navigation" class="nav-tabbar nav-tabbar-1row">
 <a aria-current="page" href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
 <a href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
 <a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>

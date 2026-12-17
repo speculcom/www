@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<script src="../brand.js?v=2348e91866d3"></script>
+<script src="../brand.js?v=56ca1930681b"></script>
 <meta charset="utf-8"/>
 <meta content="#16121f" name="theme-color"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
@@ -16,7 +16,7 @@
 <meta content="summary_large_image" name="twitter:card"/>
 <link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="../brand.css?v=2348e91866d3" rel="stylesheet"/>
+<link href="../brand.css?v=56ca1930681b" rel="stylesheet"/>
 <link href="../home-news.css" rel="stylesheet"/>
 <style>
 /* 2026-12-15 — 新闻详情页 */
@@ -25,7 +25,7 @@
 .news-kicker { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
 .news-kicker .news-date { color: var(--ink-dim); font-weight: 600; }
 .news-hero h1 { margin: 0 0 12px; font-size: clamp(24px, 3.4vw, 38px); line-height: 1.22; letter-spacing: -.015em; }
-.news-deck { margin: 0; max-width: 760px; color: var(--ink-mid); font-size: 1rem; line-height: 1.7; }
+.news-deck { margin: 0; max-width: 68ch; color: var(--ink-mid); font-size: 1rem; line-height: 1.7; }
 .news-body { padding: 30px 0 70px; }
 .news-figure { margin: 0 0 26px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); }
 .news-figure img { display: block; width: 100%; height: auto; }
@@ -39,6 +39,7 @@
 .news-related a:last-child { border-bottom: none; }
 .news-related a:hover { color: var(--brand); }
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"PyRUA-Coder 1.0：北大开源 27B 机器人智能体，纯仿真零样本上真机 · Specul","description":"北大 DAGroup 开源 27B 机器人智能体 PyRUA-Coder 1.0，用 Python 代码而非动作 token 描述操作，纯仿真训练即可零样本部署到未见过的双臂 Franka。来源：Pandaily 转述。","url":"https://specul.com/news/pyrua-coder-1.html","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
 </head>
 <body class="brand-ambient news-page has-tabbar">
 <!-- SPECUL:HEADER:START -->
@@ -70,7 +71,7 @@
 <span class="nav-tools">
 <a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
 <button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="/en/updates.html" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
+<button class="icon-btn" id="langBtn" type="button" aria-label="Switch language" title="Switch language">EN</button>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
