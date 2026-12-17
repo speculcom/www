@@ -3,7 +3,7 @@
 
   <url>
     <loc>https://specul.com/</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -34,7 +34,7 @@
   <url><loc>https://specul.com/topic-eval.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://specul.com/topics.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://specul.com/three-stars.html</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://specul.com/updates.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://specul.com/updates.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://specul.com/updates-2026-11.html</loc><lastmod>2026-11-19</lastmod></url>
   <url><loc>https://specul.com/about.html</loc><lastmod>2026-11-22</lastmod><priority>0.4</priority></url>
   <url><loc>https://specul.com/map.html</loc><lastmod>2026-11-22</lastmod><priority>0.4</priority></url>
@@ -117,7 +117,7 @@
   <url><loc>https://specul.com/en/topic-speech.html</loc></url>
   <url><loc>https://specul.com/en/topic-video.html</loc></url>
   <url><loc>https://specul.com/en/topics.html</loc></url>
-  <url><loc>https://specul.com/en/updates.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://specul.com/en/updates.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://specul.com/en/updates-2026-11.html</loc></url>
   <url><loc>https://specul.com/news/abstain-r1.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://specul.com/news/ace-music-flash.html</loc><lastmod>2026-12-17</lastmod></url>
@@ -259,4 +259,20 @@
   <url><loc>https://specul.com/news/x402-svm-splits.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://specul.com/news/x402-transaction-proof.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://specul.com/news/yisixin-c3000-dpu.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://specul.com/news/ai2-molmoweb-2.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://specul.com/news/cursor-live-apps.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://specul.com/news/diffusers-js.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://specul.com/news/evoinf.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://specul.com/news/fengji-almost-there.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://specul.com/news/gemini-live-1-duplex-1.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://specul.com/news/gemini-titanium.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://specul.com/news/hygon-dcu-4g-launch.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://specul.com/news/meta-muse-video-2-image-2.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://specul.com/news/molmoweb2-paper.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://specul.com/news/nemotron-3-5-decision.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://specul.com/news/perplexity-hydra-1-flash.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://specul.com/news/programmatic-inference.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://specul.com/news/samsung-hbm4e-2027q1.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://specul.com/news/seedance-2-6-seed-world-1-0.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://specul.com/news/shibarium-first-x402.html</loc><lastmod>2026-12-17</lastmod></url>
 </urlset>
