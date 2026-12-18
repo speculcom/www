@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<script src="../brand.js?v=ddc9b84ca3c0"></script>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=0f5068992789"></script>
 <meta charset="utf-8"/>
 <meta content="#16121f" name="theme-color"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
@@ -16,29 +17,8 @@
 <meta content="summary_large_image" name="twitter:card"/>
 <link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="../brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
-<link href="../home-news.css" rel="stylesheet"/>
-<style>
-/* 2026-12-15 — 新闻详情页 */
-.news-page { background: var(--bg); color: var(--ink); }
-.news-hero { position: relative; overflow: hidden; padding: 54px 0 34px; border-bottom: 1px solid var(--line); background: radial-gradient(900px 340px at 78% 8%, rgba(139, 124, 248, .16), transparent 70%); }
-.news-kicker { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
-.news-kicker .news-date { color: var(--ink-dim); font-weight: 600; }
-.news-hero h1 { margin: 0 0 12px; font-size: clamp(24px, 3.4vw, 38px); line-height: 1.22; letter-spacing: -.015em; }
-.news-deck { margin: 0; max-width: 68ch; color: var(--ink-mid); font-size: 1rem; line-height: 1.7; }
-.news-body { padding: 30px 0 70px; }
-.news-figure { margin: 0 0 26px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); }
-.news-figure img { display: block; width: 100%; height: auto; }
-.news-figure figcaption { padding: 10px 16px; color: var(--ink-dim); font-size: .8rem; line-height: 1.5; border-top: 1px solid var(--line); }
-.news-body .u26-card { border: none; padding: 0; margin: 0 0 26px; background: transparent; }
-.news-back { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 18px; color: var(--brand); font-size: .88rem; text-decoration: none; }
-.news-back:hover { text-decoration: underline; }
-.news-related { margin: 30px 0 0; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
-.news-related h2 { margin: 0 0 12px; font-size: 1rem; }
-.news-related a { display: block; padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: .9rem; }
-.news-related a:last-child { border-bottom: none; }
-.news-related a:hover { color: var(--brand); }
-</style>
+<link href="../brand.css?v=0f5068992789" rel="stylesheet"/>
+<link href="../home-news.css?v=20261218a" rel="stylesheet"/>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Spec2Repo：从行为规格生成整个仓库，最强模型完整解出 8.7% · Specul", "description": "arXiv:2612.13254：150 任务、5 语言、16,597 个测试用例只按公共接口判分，归组 1,962 个能力点。6 个前沿模型能力完成率最高 73.2%，但完整解出的问题只有 8.7%；错误集中在组件交接处。预印本作者自评。", "url": "https://specul.com/news/spec2repo.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
 </head>
 <body class="brand-ambient news-page has-tabbar">
@@ -105,27 +85,28 @@
       <nav><a href="https://specul.com/legal.html"><span data-zh>法律条款</span><span data-en>Legal terms</span></a></nav>
     </div>
   </aside>
+<a class="t-skip" href="#main"><span data-zh>跳到主要内容</span><span data-en>Skip to main content</span></a>
 <main id="main">
-<section class="news-hero">
+<section class="news-hero news-hero-compact">
 <div class="container">
-<p class="news-kicker"><span class="news-date">12-08</span><span>·</span><span data-zh="论文">论文</span><span data-en="Papers">Papers</span></p>
+<p class="news-kicker"><span class="news-date">12-08</span><span>·</span><span data-zh="">论文</span><span data-en="">Papers</span><span>·</span><span data-zh="">arXiv / 代码生成评测</span><span data-en="">arXiv / code generation evaluation</span></p>
 <h1><span data-zh="Spec2Repo：从行为规格生成整个仓库，最强模型完整解出 8.7%">Spec2Repo：从行为规格生成整个仓库，最强模型完整解出 8.7%</span><span data-en="Spec2Repo: whole repos from behavioral specs; the best fully resolves 8.7%">Spec2Repo: whole repos from behavioral specs; the best fully resolves 8.7%</span></h1>
-<p class="news-deck"><span data-zh="arXiv:2612.13254：150 任务、5 语言、16,597 个测试用例只按公共接口判分，归组 1,962 个能力点。6 个前沿模型能力完成率最高 73.2%，但完整解出的问题只有 8.7%；错误集中在组件交接处。预印本作者自评。">arXiv:2612.13254：150 任务、5 语言、16,597 个测试用例只按公共接口判分，归组 1,962 个能力点。6 个前沿模型能力完成率最高 73.2%，但完整解出的问题只有 8.7%；错误集中在组件交接处。预印本作者自评。</span><span data-en="arXiv:2612.13254: 150 tasks in five languages, 16,597 test cases grading only through public interfaces, grouped into 1,962 capabilities. Across six frontier models, capability completion reaches 73.2% but only 8.7% of problems are fully resolved; errors cluster at component hand-offs. Preprint, authors’ results.">arXiv:2612.13254: 150 tasks in five languages, 16,597 test cases grading only through public interfaces, grouped into 1,962 capabilities. Across six frontier models, capability completion reaches 73.2% but only 8.7% of problems are fully resolved; errors cluster at component hand-offs. Preprint, authors’ results.</span></p>
 </div>
 </section>
 <section class="news-body">
 <div class="container">
 <a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
-<article class="u26-card" id="spec2repo">
-<div class="u26-meta"><span class="u26-badge">2026-12-08</span><span class="u26-tag"><span data-zh="论文">论文</span><span data-en="Papers">Papers</span></span></div>
-<h2><span data-zh="Spec2Repo：从行为规格生成整个仓库，最强模型完整解出 8.7%">Spec2Repo：从行为规格生成整个仓库，最强模型完整解出 8.7%</span><span data-en="Spec2Repo: whole repos from behavioral specs; the best fully resolves 8.7%">Spec2Repo: whole repos from behavioral specs; the best fully resolves 8.7%</span></h2>
-<p class="u26-p"><span data-zh="arXiv:2612.13254：150 任务、5 语言、16,597 个测试用例只按公共接口判分，归组 1,962 个能力点。6 个前沿模型能力完成率最高 73.2%，但完整解出的问题只有 8.7%；错误集中在组件交接处。预印本作者自评。">arXiv:2612.13254：150 任务、5 语言、16,597 个测试用例只按公共接口判分，归组 1,962 个能力点。6 个前沿模型能力完成率最高 73.2%，但完整解出的问题只有 8.7%；错误集中在组件交接处。预印本作者自评。</span><span data-en="arXiv:2612.13254: 150 tasks in five languages, 16,597 test cases grading only through public interfaces, grouped into 1,962 capabilities. Across six frontier models, capability completion reaches 73.2% but only 8.7% of problems are fully resolved; errors cluster at component hand-offs. Preprint, authors’ results.">arXiv:2612.13254: 150 tasks in five languages, 16,597 test cases grading only through public interfaces, grouped into 1,962 capabilities. Across six frontier models, capability completion reaches 73.2% but only 8.7% of problems are fully resolved; errors cluster at component hand-offs. Preprint, authors’ results.</span></p>
-<p class="u26-p"><span data-zh>这是一条更新摘要卡：内容来自 Specul 更新档案（2026-12-08），完整上下文、数据与核验来源请回原始入口或对应站点的 2026 年增补页。</span><span data-en>A brief update card from the Specul update archive (2026-12-08). For full context, data and verification sources, open the original entry or the 2026 supplement on the relevant site.</span></p>
-<p class="u26-src"><a href="https://papers.specul.com/2026.html#spec2repo" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+<article class="u26-card news-card" id="spec2repo">
+<p class="u26-p news-lead"><span data-zh="">arXiv:2612.13254（v2 12-09）给 coding agent 一份行为规格加一个空工作区，让它自己做所有设计决定、生成整个软件仓库：150 个任务、5 种编程语言，16,597 个测试用例只通过声明的公共接口验证正确性；用例归组为 1,962 个能力点，用功能完成率（FCR）计分。</span><span data-en="">arXiv:2612.13254 (v2 on 9 Dec) gives a coding agent a behavioral specification and an empty workspace and asks it to make every design decision and generate a whole software repository: 150 tasks across five programming languages, 16,597 test cases verifying correctness through the declared public interface alone; cases are grouped into 1,962 capabilities and scored by functional completion rate (FCR).</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">arXiv / 提交</span><span data-en="">arXiv / submitted</span></dt><dd>2612.13254；2026-12-08（v2 12-09）；cs.SE</dd><dt><span data-zh="">规模 / scale</span><span data-en="">Scale</span></dt><dd><span data-zh="">150 任务 / 5 语言 / 16,597 测试用例 / 1,962 能力点</span><span data-en="">150 tasks / 5 languages / 16,597 test cases / 1,962 capabilities</span></dd><dt><span data-zh="">评测 / evaluation</span><span data-en="">Evaluation</span></dt><dd><span data-zh="">6 个前沿模型 × 2 种 agent scaffold；最高的能力完成率 73.2%，完整解出的问题只有 8.7%</span><span data-en="">6 frontier models x 2 agent scaffolds; the best reaches 73.2% capability completion but fully resolves only 8.7% of problems</span></dd><dt><span data-zh="">失败模式 / failure mode</span><span data-en="">Failure mode</span></dt><dd><span data-zh="">错误集中在组件交接处：一个能力只差一两个行为，代码多半在但写错了</span><span data-en="">Errors cluster at component hand-offs: a capability misses one or two behaviors, and the code usually exists but is wrong</span></dd><dt><span data-zh="">自评陷阱 / self-check trap</span><span data-en="">Self-check trap</span></dt><dd><span data-zh="">agent 用与实现同一份规格理解写的单测验证代码，测试过了就停，不是代码对了才停</span><span data-en="">Agents verify with unit tests written from the same reading of the spec as the implementation, so they stop when tests pass, not when the code is correct</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">仓库级代码生成的老基准要么把模块布局、函数签名塞进输入，要么拿参考答案比对。Spec2Repo 把设计权完全留给 agent、只按公共接口判分；73.2% 与 8.7% 的差距正好量出「差一点」和「做完」之间的距离，交接处是主要失分点。</span><span data-en="">Older repo-level benchmarks either hand the agent the module layout and signatures or compare against a reference solution. Spec2Repo leaves design entirely to the agent and grades through public interfaces only; the 73.2%-vs-8.7% gap measures the distance between "almost there" and "done", with hand-offs as the main loss point.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 · 它没主张什么</span><span data-en="">Boundary · what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">arXiv 预印本，未经同行评审；成绩为作者实验，本站未复现。FCR 按能力点计分，与「整个仓库可直接运行」不是同一口径；两种 scaffold 之外的 agent 框架未测。测试用例由作者团队编写，对规格的覆盖以论文附录为准。</span><span data-en="">arXiv preprint, not peer reviewed; results are the authors’ experiments, not reproduced here. FCR scores capabilities, which is not the same bar as "a directly runnable whole repo"; scaffolds beyond the two tested were not covered. The test suite is authored by the team; its spec coverage follows the paper’s appendix.</span></p></div></section>
+<section class="news-sec news-sources"><h2 class="news-h2"><span data-zh="">一手来源</span><span data-en="">Primary sources</span></h2><ul class="news-source-list"><li><a href="https://arxiv.org/abs/2612.13254" rel="noopener noreferrer" target="_blank"><span data-zh="">arXiv:2612.13254 原文</span><span data-en="">arXiv:2612.13254 paper</span></a></li><li><a href="https://openenvision.github.io/Spec2Repo" rel="noopener noreferrer" target="_blank"><span data-zh="">项目主页</span><span data-en="">Project page</span></a></li></ul></section>
+<section class="news-sec news-related"><h2 class="news-h2"><span data-zh="">相关站内页</span><span data-en="">Related on Specul</span></h2><ul class="news-rel-list"><li><a href="https://papers.specul.com/2026.html#spec2repo"><span data-zh="">2026 增补原文</span><span data-en="">Full 2026 supplement entry</span></a></li><li><a href="https://papers.specul.com/"><span data-zh="">论文 首页</span><span data-en="">Papers home</span></a></li><li><a href="https://specul.com/updates.html"><span data-zh="">Specul 更新档案</span><span data-en="">Specul update archive</span></a></li><li><a href="https://specul.com/"><span data-zh="">Specul 首页</span><span data-en="">Specul home</span></a></li></ul></section>
 </article>
 </div>
 </section>
-</main></main>
+</main></main></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">

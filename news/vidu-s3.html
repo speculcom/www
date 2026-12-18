@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<script src="../brand.js?v=ddc9b84ca3c0"></script>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=0f5068992789"></script>
 <meta charset="utf-8"/>
 <meta content="#16121f" name="theme-color"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
@@ -16,29 +17,8 @@
 <meta content="summary_large_image" name="twitter:card"/>
 <link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="../brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
-<link href="../home-news.css" rel="stylesheet"/>
-<style>
-/* 2026-12-15 — 新闻详情页 */
-.news-page { background: var(--bg); color: var(--ink); }
-.news-hero { position: relative; overflow: hidden; padding: 54px 0 34px; border-bottom: 1px solid var(--line); background: radial-gradient(900px 340px at 78% 8%, rgba(139, 124, 248, .16), transparent 70%); }
-.news-kicker { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
-.news-kicker .news-date { color: var(--ink-dim); font-weight: 600; }
-.news-hero h1 { margin: 0 0 12px; font-size: clamp(24px, 3.4vw, 38px); line-height: 1.22; letter-spacing: -.015em; }
-.news-deck { margin: 0; max-width: 68ch; color: var(--ink-mid); font-size: 1rem; line-height: 1.7; }
-.news-body { padding: 30px 0 70px; }
-.news-figure { margin: 0 0 26px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); }
-.news-figure img { display: block; width: 100%; height: auto; }
-.news-figure figcaption { padding: 10px 16px; color: var(--ink-dim); font-size: .8rem; line-height: 1.5; border-top: 1px solid var(--line); }
-.news-body .u26-card { border: none; padding: 0; margin: 0 0 26px; background: transparent; }
-.news-back { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 18px; color: var(--brand); font-size: .88rem; text-decoration: none; }
-.news-back:hover { text-decoration: underline; }
-.news-related { margin: 30px 0 0; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
-.news-related h2 { margin: 0 0 12px; font-size: 1rem; }
-.news-related a { display: block; padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: .9rem; }
-.news-related a:last-child { border-bottom: none; }
-.news-related a:hover { color: var(--brand); }
-</style>
+<link href="../brand.css?v=0f5068992789" rel="stylesheet"/>
+<link href="../home-news.css?v=20261218a" rel="stylesheet"/>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Vidu S3：实时数字人与视频流编辑整套开源 · Specul", "description": "生数科技开源 Vidu S3：S3-Avatar 与 S3-Editing 各有 Pro（MoE，最高 132.8B 总参）和 Mini 稠密版，音频按约 0.5 秒切块。实时档仓库建议 8 张 32GB 显卡；许可排除美欧英韩默认商用授权。", "url": "https://specul.com/news/vidu-s3.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
 </head>
 <body class="brand-ambient news-page has-tabbar">
@@ -105,27 +85,28 @@
       <nav><a href="https://specul.com/legal.html"><span data-zh>法律条款</span><span data-en>Legal terms</span></a></nav>
     </div>
   </aside>
+<a class="t-skip" href="#main"><span data-zh>跳到主要内容</span><span data-en>Skip to main content</span></a>
 <main id="main">
-<section class="news-hero">
+<section class="news-hero news-hero-compact">
 <div class="container">
-<p class="news-kicker"><span class="news-date">12-07</span><span>·</span><span data-zh="演示">演示</span><span data-en="Demos">Demos</span></p>
+<p class="news-kicker"><span class="news-date">12-07</span><span>·</span><span data-zh="">演示</span><span data-en="">Demos</span><span>·</span><span data-zh="">作品 / 实时视频</span><span data-en="">Work / real-time video</span></p>
 <h1><span data-zh="Vidu S3：实时数字人与视频流编辑整套开源">Vidu S3：实时数字人与视频流编辑整套开源</span><span data-en="Vidu S3: real-time avatars and video editing, open-sourced as a pipeline">Vidu S3: real-time avatars and video editing, open-sourced as a pipeline</span></h1>
-<p class="news-deck"><span data-zh="生数科技开源 Vidu S3：S3-Avatar 与 S3-Editing 各有 Pro（MoE，最高 132.8B 总参）和 Mini 稠密版，音频按约 0.5 秒切块。实时档仓库建议 8 张 32GB 显卡；许可排除美欧英韩默认商用授权。">生数科技开源 Vidu S3：S3-Avatar 与 S3-Editing 各有 Pro（MoE，最高 132.8B 总参）和 Mini 稠密版，音频按约 0.5 秒切块。实时档仓库建议 8 张 32GB 显卡；许可排除美欧英韩默认商用授权。</span><span data-en="Shengshu open-sourced Vidu S3: S3-Avatar and S3-Editing each have Pro (MoE, up to 132.8B total) and dense Mini variants, with audio streamed in ~0.5 s blocks. The real-time recipe suggests eight 32GB GPUs; the licence excludes default commercial use in the US, EU, UK and South Korea.">Shengshu open-sourced Vidu S3: S3-Avatar and S3-Editing each have Pro (MoE, up to 132.8B total) and dense Mini variants, with audio streamed in ~0.5 s blocks. The real-time recipe suggests eight 32GB GPUs; the licence excludes default commercial use in the US, EU, UK and South Korea.</span></p>
 </div>
 </section>
 <section class="news-body">
 <div class="container">
 <a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
-<article class="u26-card" id="vidu-s3">
-<div class="u26-meta"><span class="u26-badge">2026-12-07</span><span class="u26-tag"><span data-zh="演示">演示</span><span data-en="Demos">Demos</span></span></div>
-<h2><span data-zh="Vidu S3：实时数字人与视频流编辑整套开源">Vidu S3：实时数字人与视频流编辑整套开源</span><span data-en="Vidu S3: real-time avatars and video editing, open-sourced as a pipeline">Vidu S3: real-time avatars and video editing, open-sourced as a pipeline</span></h2>
-<p class="u26-p"><span data-zh="生数科技开源 Vidu S3：S3-Avatar 与 S3-Editing 各有 Pro（MoE，最高 132.8B 总参）和 Mini 稠密版，音频按约 0.5 秒切块。实时档仓库建议 8 张 32GB 显卡；许可排除美欧英韩默认商用授权。">生数科技开源 Vidu S3：S3-Avatar 与 S3-Editing 各有 Pro（MoE，最高 132.8B 总参）和 Mini 稠密版，音频按约 0.5 秒切块。实时档仓库建议 8 张 32GB 显卡；许可排除美欧英韩默认商用授权。</span><span data-en="Shengshu open-sourced Vidu S3: S3-Avatar and S3-Editing each have Pro (MoE, up to 132.8B total) and dense Mini variants, with audio streamed in ~0.5 s blocks. The real-time recipe suggests eight 32GB GPUs; the licence excludes default commercial use in the US, EU, UK and South Korea.">Shengshu open-sourced Vidu S3: S3-Avatar and S3-Editing each have Pro (MoE, up to 132.8B total) and dense Mini variants, with audio streamed in ~0.5 s blocks. The real-time recipe suggests eight 32GB GPUs; the licence excludes default commercial use in the US, EU, UK and South Korea.</span></p>
-<p class="u26-p"><span data-zh>这是一条更新摘要卡：内容来自 Specul 更新档案（2026-12-07），完整上下文、数据与核验来源请回原始入口或对应站点的 2026 年增补页。</span><span data-en>A brief update card from the Specul update archive (2026-12-07). For full context, data and verification sources, open the original entry or the 2026 supplement on the relevant site.</span></p>
-<p class="u26-src"><a href="https://demos.specul.com/2026.html#vidu-s3" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+<article class="u26-card news-card" id="vidu-s3">
+<p class="u26-p news-lead"><span data-zh="">生数科技 12-07 在 GitHub、Hugging Face 与 ModelScope 同步开源 Vidu S3：S3-Avatar 做实时互动数字人，S3-Editing 做实时视频编辑。Pro 版为 MoE（Avatar 132.8B 总参 / 23.6B 激活，Editing 125B / 15.8B），Mini 为 19.2B 与 12.8B 稠密模型，音频按约 0.5 秒切块流式生成。</span><span data-en="">Shengshu released Vidu S3 on GitHub, Hugging Face and ModelScope on 7 December: S3-Avatar for real-time interactive avatars and S3-Editing for live video editing. Pro models are MoE (Avatar 132.8B total / 23.6B active; Editing 125B / 15.8B), Mini models are dense at 19.2B and 12.8B, and audio is streamed in roughly 0.5-second blocks.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">家族 / family</span><span data-en="">Family</span></dt><dd><span data-zh="">S3-Avatar、S3-Editing，各有 Pro（MoE）与 Mini（稠密）</span><span data-en="">S3-Avatar and S3-Editing, each with Pro (MoE) and Mini (dense)</span></dd><dt><span data-zh="">技术报告 / paper</span><span data-en="">Paper</span></dt><dd>arXiv:2612.05429</dd><dt><span data-zh="">榜单 / leaderboard</span><span data-en="">Leaderboard</span></dt><dd><span data-zh="">官方查询 12-07：StreamEval 数字人对话、表演、指令编辑、参考编辑四项综合第一</span><span data-en="">Checked by the publisher on 7 Dec: first overall in four StreamEval tracks for avatar dialogue, performance, instruction editing and reference editing</span></dd><dt><span data-zh="">实时配置 / real-time setup</span><span data-en="">Real-time setup</span></dt><dd><span data-zh="">仓库建议 8 张 32GB 以上显卡；单模型首次下载 70–150GB</span><span data-en="">Repository suggests 8 GPUs with 32GB+ each; 70–150GB download per model</span></dd><dt><span data-zh="">许可 / licence</span><span data-en="">Licence</span></dt><dd><span data-zh="">Vidu S3 Community Model License，非 Apache/MIT</span><span data-en="">Vidu S3 Community Model License, not Apache/MIT</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">它把流式数字人、实时换装换景以及调度、推流和工作台一起放进仓库，做互动内容的团队不用从零拼管线。代码生成游戏的 S3-Game 只在论文里，本次没有放权重。</span><span data-en="">It packages the streaming avatar, live editing, orchestration, streaming server and studio together, so teams building interactive content do not have to assemble a pipeline from scratch. The code-driven S3-Game branch is described in the paper but no weights were released for it.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 · 它没主张什么</span><span data-en="">Boundary · what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">「消费级 GPU 实时 1080p」在发布帖、仓库与产品页有三种口径（1080p、多卡 1080p、原生 768p）；仓库的实时演示建议 8 张 32GB 显卡，不是单卡。榜单分数由生数自跑、部分由 Gemini 代评，未见第三方复现。许可排除美国、欧盟、英国与韩国的默认商用授权，年毛收入超 100 万美元需另行书面授权，商业产品界面须标注 Vidu S3。</span><span data-en="">Real-time 1080p on consumer GPUs is described three ways — 1080p, multi-GPU 1080p and native 768p — across the announcement, repo and product page; the real-time demo recipe suggests eight 32GB GPUs, not one. Leaderboard numbers were run by Shengshu with some scoring by Gemini, with no third-party reproduction. The licence excludes the US, EU, UK and South Korea from default commercial use, requires written permission above $1M annual gross revenue, and requires Vidu S3 labelling in commercial products.</span></p></div></section>
+<section class="news-sec news-sources"><h2 class="news-h2"><span data-zh="">一手来源</span><span data-en="">Primary sources</span></h2><ul class="news-source-list"><li><a href="https://github.com/shengshu-ai/Vidu-S3" rel="noopener noreferrer" target="_blank"><span data-zh="">GitHub 官方仓库</span><span data-en="">Official GitHub repository</span></a></li><li><a href="https://arxiv.org/abs/2612.05429" rel="noopener noreferrer" target="_blank"><span data-zh="">arXiv:2612.05429 技术报告</span><span data-en="">arXiv:2612.05429 paper</span></a></li><li><a href="https://huggingface.co/GensPI/Vidu-S3" rel="noopener noreferrer" target="_blank"><span data-zh="">Hugging Face 官方模型</span><span data-en="">Official Hugging Face model</span></a></li></ul></section>
+<section class="news-sec news-related"><h2 class="news-h2"><span data-zh="">相关站内页</span><span data-en="">Related on Specul</span></h2><ul class="news-rel-list"><li><a href="https://demos.specul.com/2026.html#vidu-s3"><span data-zh="">2026 增补原文</span><span data-en="">Full 2026 supplement entry</span></a></li><li><a href="https://demos.specul.com/"><span data-zh="">演示 首页</span><span data-en="">Demos home</span></a></li><li><a href="https://specul.com/updates.html"><span data-zh="">Specul 更新档案</span><span data-en="">Specul update archive</span></a></li><li><a href="https://specul.com/"><span data-zh="">Specul 首页</span><span data-en="">Specul home</span></a></li></ul></section>
 </article>
 </div>
 </section>
-</main></main>
+</main></main></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">

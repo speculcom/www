@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<script src="../brand.js?v=ddc9b84ca3c0"></script>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=0f5068992789"></script>
 <meta charset="utf-8"/>
 <meta content="#16121f" name="theme-color"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
@@ -16,29 +17,8 @@
 <meta content="summary_large_image" name="twitter:card"/>
 <link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="../brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
-<link href="../home-news.css" rel="stylesheet"/>
-<style>
-/* 2026-12-15 — 新闻详情页 */
-.news-page { background: var(--bg); color: var(--ink); }
-.news-hero { position: relative; overflow: hidden; padding: 54px 0 34px; border-bottom: 1px solid var(--line); background: radial-gradient(900px 340px at 78% 8%, rgba(139, 124, 248, .16), transparent 70%); }
-.news-kicker { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
-.news-kicker .news-date { color: var(--ink-dim); font-weight: 600; }
-.news-hero h1 { margin: 0 0 12px; font-size: clamp(24px, 3.4vw, 38px); line-height: 1.22; letter-spacing: -.015em; }
-.news-deck { margin: 0; max-width: 68ch; color: var(--ink-mid); font-size: 1rem; line-height: 1.7; }
-.news-body { padding: 30px 0 70px; }
-.news-figure { margin: 0 0 26px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); }
-.news-figure img { display: block; width: 100%; height: auto; }
-.news-figure figcaption { padding: 10px 16px; color: var(--ink-dim); font-size: .8rem; line-height: 1.5; border-top: 1px solid var(--line); }
-.news-body .u26-card { border: none; padding: 0; margin: 0 0 26px; background: transparent; }
-.news-back { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 18px; color: var(--brand); font-size: .88rem; text-decoration: none; }
-.news-back:hover { text-decoration: underline; }
-.news-related { margin: 30px 0 0; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
-.news-related h2 { margin: 0 0 12px; font-size: 1rem; }
-.news-related a { display: block; padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: .9rem; }
-.news-related a:last-child { border-bottom: none; }
-.news-related a:hover { color: var(--brand); }
-</style>
+<link href="../brand.css?v=0f5068992789" rel="stylesheet"/>
+<link href="../home-news.css?v=20261218a" rel="stylesheet"/>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Shibarium 完成首笔 x402 支付：0.01 WBONE 测试，facilitator 代付 gas · Specul", "description": "Shiba Inu 开发者 Mazrael 12-16 宣布 x402 支付在 Shibarium 上线，并于 02:19 UTC 结算首笔 0.01 wrapped BONE（WBONE）测试交易：由 facilitator 代付约 0.0001 BONE gas，payer 只签名、无需 gas", "url": "https://specul.com/news/shibarium-first-x402.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
 </head>
 <body class="brand-ambient news-page has-tabbar">
@@ -105,27 +85,28 @@
       <nav><a href="https://specul.com/legal.html"><span data-zh>法律条款</span><span data-en>Legal terms</span></a></nav>
     </div>
   </aside>
+<a class="t-skip" href="#main"><span data-zh>跳到主要内容</span><span data-en>Skip to main content</span></a>
 <main id="main">
-<section class="news-hero">
+<section class="news-hero news-hero-compact">
 <div class="container">
-<p class="news-kicker"><span class="news-date">12-16</span><span>·</span><span data-zh="链">链</span><span data-en="Chain">Chain</span></p>
+<p class="news-kicker"><span class="news-date">12-16</span><span>·</span><span data-zh="">链</span><span data-en="">Chain</span><span>·</span><span data-zh="">x402 / 支付</span><span data-en="">x402 / payments</span></p>
 <h1><span data-zh="">Shibarium 完成首笔 x402 支付：0.01 WBONE 测试，facilitator 代付 gas</span><span data-en="">Shibarium settles its first x402 payment: a 0.01 WBONE test with a gas-paying facilitator</span></h1>
-<p class="news-deck"><span data-zh="">Shiba Inu 开发者 Mazrael 12-16 宣布 x402 支付在 Shibarium 上线，并于 02:19 UTC 结算首笔 0.01 wrapped BONE（WBONE）测试交易：由 facilitator 代付约 0.0001 BONE gas，payer 只签名、无需 gas；支持 USDC/USDT/DAI/SHIB/TREAT/WBONE 六种 token，使用一次性 Permit2 授权；facilitator 代码使用 Permit2 + Coinbase x402 proxy 同地址，已发 GitHub。截至 12-16 早间尚无 SHIB 支付，也未确认付款方是 AI agent。背景：Coinbase 2025-05 推出 x402；Linux Foundation 2026-04 接管，x402 Foundation 7-14 启动、40 成员含 Google/Visa/Mastercard。</span><span data-en="">Shiba Inu developer Mazrael announced on 16 December that x402 payments are live on Shibarium, with the first 0.01 wrapped BONE (WBONE) test transaction settled at 02:19 UTC. A facilitator paid about 0.0001 BONE in gas, so the payer only signed and needed no gas. It supports six tokens — USDC, USDT, DAI, SHIB, TREAT and WBONE — with one-time Permit2 approval; the facilitator code uses Permit2 and the Coinbase x402 proxy at the same address and is on GitHub. As of the morning of 16 December there had been no SHIB payment and the payer was not confirmed to be an AI agent. Background: Coinbase launched x402 in May 2025; the Linux Foundation took it over in April 2026, and the x402 Foundation started on 14 July with 40 members including Google, Visa and Mastercard.</span></p>
 </div>
 </section>
 <section class="news-body">
 <div class="container">
 <a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
-<article class="u26-card" id="shibarium-first-x402">
-<div class="u26-meta"><span class="u26-badge">2026-12-16</span><span class="u26-tag"><span data-zh="">链</span><span data-en="">Chain</span></span></div>
-<h2><span data-zh="">Shibarium 完成首笔 x402 支付：0.01 WBONE 测试，facilitator 代付 gas</span><span data-en="">Shibarium settles its first x402 payment: a 0.01 WBONE test with a gas-paying facilitator</span></h2>
-<p class="u26-p"><span data-zh="">Shiba Inu 开发者 Mazrael 12-16 宣布 x402 支付在 Shibarium 上线，并于 02:19 UTC 结算首笔 0.01 wrapped BONE（WBONE）测试交易：由 facilitator 代付约 0.0001 BONE gas，payer 只签名、无需 gas；支持 USDC/USDT/DAI/SHIB/TREAT/WBONE 六种 token，使用一次性 Permit2 授权；facilitator 代码使用 Permit2 + Coinbase x402 proxy 同地址，已发 GitHub。截至 12-16 早间尚无 SHIB 支付，也未确认付款方是 AI agent。背景：Coinbase 2025-05 推出 x402；Linux Foundation 2026-04 接管，x402 Foundation 7-14 启动、40 成员含 Google/Visa/Mastercard。</span><span data-en="">Shiba Inu developer Mazrael announced on 16 December that x402 payments are live on Shibarium, with the first 0.01 wrapped BONE (WBONE) test transaction settled at 02:19 UTC. A facilitator paid about 0.0001 BONE in gas, so the payer only signed and needed no gas. It supports six tokens — USDC, USDT, DAI, SHIB, TREAT and WBONE — with one-time Permit2 approval; the facilitator code uses Permit2 and the Coinbase x402 proxy at the same address and is on GitHub. As of the morning of 16 December there had been no SHIB payment and the payer was not confirmed to be an AI agent. Background: Coinbase launched x402 in May 2025; the Linux Foundation took it over in April 2026, and the x402 Foundation started on 14 July with 40 members including Google, Visa and Mastercard.</span></p>
-<p class="u26-p"><span data-zh>这是一条更新摘要卡：内容来自 Specul 更新档案（2026-12-16），完整上下文、数据与核验来源请回原始入口或对应站点的 2026 年增补页。</span><span data-en="">A brief update card from the Specul update archive (2026-12-16). For full context, data and verification sources, open the original entry or the 2026 supplement on the relevant site.</span></p>
-<p class="u26-src"><a href="https://chain.specul.com/2026.html#shibarium-first-x402" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+<article class="u26-card news-card" id="shibarium-first-x402">
+<p class="u26-p news-lead"><span data-zh="">Shiba Inu 开发者 Mazrael 12-16 宣布 x402 支付在 Shibarium 上线，并于 02:19 UTC 结算首笔 0.01 wrapped BONE（WBONE）测试交易：由 facilitator 代付约 0.0001 BONE gas，payer 只签名、无需 gas；支持 USDC/USDT/DAI/SHIB/TREAT/WBONE 六种 token，使用一次性 Permit2 授权；facilitator 代码使用 Permit2 + Coinbase x402 proxy 同地址，已发 GitHub。截至 12-16 早间尚无 SHIB 支付，也未确认付款方是 AI agent。背景：Coinbase 2025-05 推出 x402；Linux Foundation 2026-04 接管，x402 Foundation 7-14 启动、40 成员含 Google/Visa/Mastercard。</span><span data-en="">Shiba Inu developer Mazrael announced on 16 December that x402 payments are live on Shibarium, with the first 0.01 wrapped BONE (WBONE) test transaction settled at 02:19 UTC. A facilitator paid about 0.0001 BONE in gas, so the payer only signed and needed no gas. It supports six tokens — USDC, USDT, DAI, SHIB, TREAT and WBONE — with one-time Permit2 approval; the facilitator code uses Permit2 and the Coinbase x402 proxy at the same address and is on GitHub. As of the morning of 16 December there had been no SHIB payment and the payer was not confirmed to be an AI agent. Background: Coinbase launched x402 in May 2025; the Linux Foundation took it over in April 2026, and the x402 Foundation started on 14 July with 40 members including Google, Visa and Mastercard.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">网络 / chain</span><span data-en="">Chain</span></dt><dd>Shibarium</dd><dt><span data-zh="">首笔 / first tx</span><span data-en="">First tx</span></dt><dd><span data-zh="">2026-12-16 02:19 UTC，0.01 WBONE（测试）</span><span data-en="">2026-12-16 02:19 UTC, 0.01 WBONE (test)</span></dd><dt><span data-zh="">Gas</span><span data-en="">Gas</span></dt><dd><span data-zh="">facilitator 代付约 0.0001 BONE；payer 仅签名</span><span data-en="">Facilitator pays ~0.0001 BONE; payer only signs</span></dd><dt><span data-zh="">代币 / tokens</span><span data-en="">Tokens</span></dt><dd>USDC / USDT / DAI / SHIB / TREAT / WBONE</dd><dt><span data-zh="">授权 / auth</span><span data-en="">Auth</span></dt><dd><span data-zh="">一次性 Permit2；facilitator 同地址用 Permit2 + Coinbase x402 proxy</span><span data-en="">One-time Permit2; facilitator uses Permit2 + Coinbase x402 proxy at the same address</span></dd><dt><span data-zh="">状态 / status</span><span data-en="">Status</span></dt><dd><span data-zh="">代码已发 GitHub；尚未确认 AI agent 付款方</span><span data-en="">Code on GitHub; AI-agent payer not confirmed</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">x402 把 HTTP 402 变成机器可调用的付费接口；Shibarium 的接入让 x402 多了一条 Layer-2 结算路径，也展示了“facilitator 代付 gas + Permit2”的典型钱包体验。</span><span data-en="">x402 turns HTTP 402 into a machine-callable paid endpoint; Shibarium adds a Layer-2 settlement path and demonstrates the typical wallet experience of facilitator-paid gas plus Permit2.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 · 它没主张什么</span><span data-en="">Boundary · what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">首笔是 0.01 WBONE 测试交易，尚无 SHIB 支付，无法据此判断真实需求；未确认付款方是否为 AI agent；代码/合约未经第三方审计，Permit2 与 facilitator 存在托管/滥用风险；Shibarium 生态流动性与跨链桥风险自评。</span><span data-en="">The first transaction is a 0.01 WBONE test and there has been no SHIB payment, so it says nothing yet about real demand; the payer is not confirmed to be an AI agent; the code/contracts have no third-party audit, and Permit2 and facilitators carry custody/abuse risk; assess Shibarium liquidity and bridge risk yourself.</span></p></div></section>
+<section class="news-sec news-sources"><h2 class="news-h2"><span data-zh="">一手来源</span><span data-en="">Primary sources</span></h2><ul class="news-source-list"><li><a href="https://coindesk.cc/story/2026/12/shibarium-first-x402-payment-shib-ai-rail" rel="noopener noreferrer" target="_blank"><span data-zh="">CoinDesk.cc 报道</span><span data-en="">CoinDesk.cc report</span></a></li><li><a href="https://cryptocompass.com/articles/shiba-inu-enters-ai-payment-economy-as-shibarium-settles-first-x402-transaction" rel="noopener noreferrer" target="_blank"><span data-zh="">CryptoCompass</span><span data-en="">CryptoCompass</span></a></li></ul></section>
+<section class="news-sec news-related"><h2 class="news-h2"><span data-zh="">相关站内页</span><span data-en="">Related on Specul</span></h2><ul class="news-rel-list"><li><a href="https://chain.specul.com/2026.html#shibarium-first-x402"><span data-zh="">2026 增补原文</span><span data-en="">Full 2026 supplement entry</span></a></li><li><a href="https://chain.specul.com/"><span data-zh="">链 首页</span><span data-en="">Chain home</span></a></li><li><a href="https://specul.com/updates.html"><span data-zh="">Specul 更新档案</span><span data-en="">Specul update archive</span></a></li><li><a href="https://specul.com/"><span data-zh="">Specul 首页</span><span data-en="">Specul home</span></a></li></ul></section>
 </article>
 </div>
 </section>
-</main></main>
+</main></main></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
