@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>开源库 完整目录 · Specul</title>
+  <meta name="description" content="开源库（OSS）全部 328 条内容目录，第 1/1 页：术语、指南、工具与专题页面的可点击列表。" />
+  <link rel="canonical" href="https://specul.com/search-directory-oss.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="开源库 完整目录 · Specul" />
+  <meta property="og:url" content="https://specul.com/search-directory-oss.html" />
+  <meta property="og:title" content="开源库 完整目录 · Specul" />
+  <meta property="og:description" content="开源库（OSS）全部 328 条内容目录，第 1/1 页：术语、指南、工具与专题页面的可点击列表。" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="theme-color" content="#16121f" />
+  <link rel="icon" type="image/png" href="assets/brand/dandelion-favicon-site.png" />
+  <link rel="apple-touch-icon" href="assets/brand/dandelion-apple-touch-site.png" />
+  <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+  <script defer src="brand.js?v=0f5068992789"></script>
+  <link rel="stylesheet" href="brand.css?v=0f5068992789" />
+  <link rel="stylesheet" href="site.css" />
+  <meta name="robots" content="noindex,follow"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"开源库 完整目录 · Specul","description":"开源库（OSS）全部 328 条内容目录，第 1/1 页：术语、指南、工具与专题页面的可点击列表。","url":"https://specul.com/search-directory-oss.html","inLanguage":["zh-CN","en"],"isPartOf":{"@type":"WebSite","url":"https://specul.com/"}}</script>
+</head>
+<!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
+     同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
+     而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
+     完全无效：vg 的引擎名在亮色主题下一直是 1.62:1 的金色，就是因为这条内联。
+     现在只保留头部那一处 —— 单一真相源，且可被主题覆盖。
+     ⚠ 这段注释里**不能出现反引号**：它在模板字符串内部，反引号会提前结束模板
+     （写这段时踩了第 4 次；pitfalls 里早有记录）。 -->
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+  <a class="t-skip" href="#main"><span data-zh>跳到主要内容</span><span data-en>Skip to main content</span></a>
+  <header class="site-header">
+    <div class="container site-bar">
+      <a class="brand" href="https://specul.com/" title="投机取巧">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">投机取巧</span>
+          <span class="brand-sub" id="markSub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="站点导航">
+        <a href="https://specul.com/" aria-current="page"><span data-zh>首页</span><span data-en>Home</span></a>
+        <a href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a>
+        <a href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a>
+        <a href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a>
+        <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
+        <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
+        <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
+        <a href="https://papers.specul.com/"><span data-zh>AI 论文</span><span data-en>AI Papers</span></a>
+        <a href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a>
+        <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
+      </nav>
+      <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+      <span class="nav-tools">
+        <a class="icon-btn" href="https://specul.com/search.html" aria-label="搜索" data-ui-aria-label-zh="搜索" data-ui-aria-label-en="Search" title="搜索全站" data-ui-title-zh="搜索全站" data-ui-title-en="Search all sites"><span aria-hidden="true">⌕</span></a>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="切换明暗主题" title="切换明暗主题">☾</button>
+        <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language" title="Switch language">EN</button>
+      </span>
+      <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+      <button class="nav-burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navDrawer">
+        <i></i><i></i><i></i>
+      </button>
+    </div>
+  </header>
+  <div class="nav-scrim"></div>
+  <aside class="nav-drawer" id="navDrawer" aria-hidden="true" aria-label="站点导航">
+    <div class="nav-drawer-h">
+      <span class="brand-name"><span data-zh>投机取巧</span><span data-en>Speculative Speculation</span></span>
+      <span class="brand-sub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
+      <button class="nav-dclose" type="button" aria-label="关闭">×</button>
+    </div>
+    <nav class="nav-drawer-list">
+      <a href="https://specul.com/" aria-current="page"><span><span data-zh>首页</span><span data-en>Home</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/"><span><span data-zh>学 AI</span><span data-en>Learn</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/"><span><span data-zh>工具</span><span data-en>Tools</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/"><span><span data-zh>模型</span><span data-en>Models</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://papers.specul.com/"><span><span data-zh>AI 论文</span><span data-en>AI Papers</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://chain.specul.com/"><span><span data-zh>链</span><span data-en>Chain</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="nav-drawer-foot">
+      <p><span data-zh>内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+      <nav><a href="https://specul.com/legal.html"><span data-zh>法律条款</span><span data-en>Legal terms</span></a></nav>
+    </div>
+  </aside>
+  <main id="main">
+<div class="container search-page search-directory-page"><p class="kicker"><a href="search.html">← <span data-zh>返回全站搜索</span><span data-en>Back to site search</span></a></p><h1><span data-zh>开源库 · 完整目录</span><span data-en>OSS · complete directory</span></h1><p><span data-zh>开源库 共 328 条，本页列出其中 328 条；点击任意条目直接打开原页。</span><span data-en>OSS: 328 entries in total, 328 on this page. Open any entry directly.</span></p><ul class="dir-list"><li><a href="https://oss.specul.com/2026.html">年末四条开源新库：从浏览器 WebGPU 到 Agent 研究栈 — Four late-2026 open-source releases:from browser WebGPU to agent research stacks</a></li>
+<li><a href="https://oss.specul.com/about.html">怎么挑这里面的仓库 — How to choose a repository here</a></li>
+<li><a href="https://oss.specul.com/all.html">全部仓库 — All repositories</a></li>
+<li><a href="https://oss.specul.com/compare.html">并排对比 — Compare side by side</a></li>
+<li><a href="https://oss.specul.com/en/2026.html">Four late-2026 open-source releases:from browser WebGPU to agent research stacks</a></li>
+<li><a href="https://oss.specul.com/en/about.html">How to choose a repository here</a></li>
+<li><a href="https://oss.specul.com/en/all.html">All repositories</a></li>
+<li><a href="https://oss.specul.com/en/compare.html">Compare side by side</a></li>
+<li><a href="https://oss.specul.com/en/">Open-source AI</a></li>
+<li><a href="https://oss.specul.com/en/repos/accelerate.html">Accelerate</a></li>
+<li><a href="https://oss.specul.com/en/repos/agno.html">Agno</a></li>
+<li><a href="https://oss.specul.com/en/repos/aider.html">Aider</a></li>
+<li><a href="https://oss.specul.com/en/repos/anythingllm.html">AnythingLLM</a></li>
+<li><a href="https://oss.specul.com/en/repos/argilla.html">Argilla</a></li>
+<li><a href="https://oss.specul.com/en/repos/autogen.html">AutoGen</a></li>
+<li><a href="https://oss.specul.com/en/repos/autogpt.html">AutoGPT</a></li>
+<li><a href="https://oss.specul.com/en/repos/axolotl.html">Axolotl</a></li>
+<li><a href="https://oss.specul.com/en/repos/browser-use.html">Browser Use</a></li>
+<li><a href="https://oss.specul.com/en/repos/candle.html">Candle</a></li>
+<li><a href="https://oss.specul.com/en/repos/chattts.html">ChatTTS</a></li>
+<li><a href="https://oss.specul.com/en/repos/chroma.html">Chroma</a></li>
+<li><a href="https://oss.specul.com/en/repos/cline.html">Cline</a></li>
+<li><a href="https://oss.specul.com/en/repos/codex-cli.html">Codex CLI</a></li>
+<li><a href="https://oss.specul.com/en/repos/cogvideo.html">CogVideo</a></li>
+<li><a href="https://oss.specul.com/en/repos/comfyui-manager.html">ComfyUI Manager</a></li>
+<li><a href="https://oss.specul.com/en/repos/comfyui.html">ComfyUI</a></li>
+<li><a href="https://oss.specul.com/en/repos/continue.html">Continue</a></li>
+<li><a href="https://oss.specul.com/en/repos/cosyvoice.html">CosyVoice</a></li>
+<li><a href="https://oss.specul.com/en/repos/crawl4ai.html">Crawl4AI</a></li>
+<li><a href="https://oss.specul.com/en/repos/crewai.html">CrewAI</a></li>
+<li><a href="https://oss.specul.com/en/repos/cvat.html">CVAT</a></li>
+<li><a href="https://oss.specul.com/en/repos/datasets.html">Datasets</a></li>
+<li><a href="https://oss.specul.com/en/repos/datatrove.html">DataTrove</a></li>
+<li><a href="https://oss.specul.com/en/repos/deepeval.html">DeepEval</a></li>
+<li><a href="https://oss.specul.com/en/repos/deepseek-harness.html">DeepSeek Harness</a></li>
+<li><a href="https://oss.specul.com/en/repos/deepseek-recipe.html">deepseek-recipe</a></li>
+<li><a href="https://oss.specul.com/en/repos/deepspeed.html">DeepSpeed</a></li>
+<li><a href="https://oss.specul.com/en/repos/diffusers.html">Diffusers</a></li>
+<li><a href="https://oss.specul.com/en/repos/dify.html">Dify</a></li>
+<li><a href="https://oss.specul.com/en/repos/docling.html">Docling</a></li>
+<li><a href="https://oss.specul.com/en/repos/dspy.html">DSPy</a></li>
+<li><a href="https://oss.specul.com/en/repos/evidently.html">Evidently</a></li>
+<li><a href="https://oss.specul.com/en/repos/f5-tts.html">F5-TTS</a></li>
+<li><a href="https://oss.specul.com/en/repos/faster-whisper.html">faster-whisper</a></li>
+<li><a href="https://oss.specul.com/en/repos/fastmcp.html">FastMCP</a></li>
+<li><a href="https://oss.specul.com/en/repos/firecrawl.html">Firecrawl</a></li>
+<li><a href="https://oss.specul.com/en/repos/fish-speech.html">Fish Speech</a></li>
+<li><a href="https://oss.specul.com/en/repos/flux1.html">FLUX.1</a></li>
+<li><a href="https://oss.specul.com/en/repos/fooocus.html">Fooocus</a></li>
+<li><a href="https://oss.specul.com/en/repos/forma.html">Forma</a></li>
+<li><a href="https://oss.specul.com/en/repos/formal-papers.html">Formal Papers</a></li>
+<li><a href="https://oss.specul.com/en/repos/framepack.html">FramePack</a></li>
+<li><a href="https://oss.specul.com/en/repos/funasr.html">FunASR</a></li>
+<li><a href="https://oss.specul.com/en/repos/giskard.html">Giskard</a></li>
+<li><a href="https://oss.specul.com/en/repos/google-adk.html">Google ADK</a></li>
+<li><a href="https://oss.specul.com/en/repos/goose.html">Goose</a></li>
+<li><a href="https://oss.specul.com/en/repos/gpt-sovits.html">GPT-SoVITS</a></li>
+<li><a href="https://oss.specul.com/en/repos/graphify.html">Graphify</a></li>
+<li><a href="https://oss.specul.com/en/repos/graphrag.html">GraphRAG</a></li>
+<li><a href="https://oss.specul.com/en/repos/haystack.html">Haystack</a></li>
+<li><a href="https://oss.specul.com/en/repos/hermes-agent.html">Hermes Agent</a></li>
+<li><a href="https://oss.specul.com/en/repos/hunyuan3d-2.html">Hunyuan3D-2</a></li>
+<li><a href="https://oss.specul.com/en/repos/hunyuanvideo.html">HunyuanVideo</a></li>
+<li><a href="https://oss.specul.com/en/repos/index-tts.html">IndexTTS</a></li>
+<li><a href="https://oss.specul.com/en/repos/inspect-ai.html">Inspect AI</a></li>
+<li><a href="https://oss.specul.com/en/repos/instructor.html">Instructor</a></li>
+<li><a href="https://oss.specul.com/en/repos/invokeai.html">InvokeAI</a></li>
+<li><a href="https://oss.specul.com/en/repos/kohya-ss.html">kohya_ss</a></li>
+<li><a href="https://oss.specul.com/en/repos/kokoro.html">Kokoro</a></li>
+<li><a href="https://oss.specul.com/en/repos/ktransformers.html">KTransformers</a></li>
+<li><a href="https://oss.specul.com/en/repos/label-studio.html">Label Studio</a></li>
+<li><a href="https://oss.specul.com/en/repos/lancedb.html">LanceDB</a></li>
+<li><a href="https://oss.specul.com/en/repos/langchain.html">LangChain</a></li>
+<li><a href="https://oss.specul.com/en/repos/langfuse.html">Langfuse</a></li>
+<li><a href="https://oss.specul.com/en/repos/langgraph.html">LangGraph</a></li>
+<li><a href="https://oss.specul.com/en/repos/lerobot.html">LeRobot</a></li>
+<li><a href="https://oss.specul.com/en/repos/letta.html">Letta</a></li>
+<li><a href="https://oss.specul.com/en/repos/lighteval.html">LightEval</a></li>
+<li><a href="https://oss.specul.com/en/repos/lightrag.html">LightRAG</a></li>
+<li><a href="https://oss.specul.com/en/repos/litellm.html">LiteLLM</a></li>
+<li><a href="https://oss.specul.com/en/repos/litgpt.html">LitGPT</a></li>
+<li><a href="https://oss.specul.com/en/repos/livekit-agents.html">LiveKit Agents</a></li>
+<li><a href="https://oss.specul.com/en/repos/llama-cpp.html">llama.cpp</a></li>
+<li><a href="https://oss.specul.com/en/repos/llama-index.html">LlamaIndex</a></li>
+<li><a href="https://oss.specul.com/en/repos/llamafactory.html">LLaMA-Factory</a></li>
+<li><a href="https://oss.specul.com/en/repos/llamafile.html">llamafile</a></li>
+<li><a href="https://oss.specul.com/en/repos/lm-evaluation-harness.html">LM Evaluation Harness</a></li>
+<li><a href="https://oss.specul.com/en/repos/lmdeploy.html">LMDeploy</a></li>
+<li><a href="https://oss.specul.com/en/repos/localai.html">LocalAI</a></li>
+<li><a href="https://oss.specul.com/en/repos/loopforge.html">LoopForge</a></li>
+<li><a href="https://oss.specul.com/en/repos/ltx-video.html">LTX-Video</a></li>
+<li><a href="https://oss.specul.com/en/repos/marker.html">Marker</a></li>
+<li><a href="https://oss.specul.com/en/repos/markitdown.html">MarkItDown</a></li>
+<li><a href="https://oss.specul.com/en/repos/mcp-toolbox.html">MCP Toolbox for Databases</a></li>
+<li><a href="https://oss.specul.com/en/repos/megatron-lm.html">Megatron-LM</a></li>
+<li><a href="https://oss.specul.com/en/repos/mem0.html">Mem0</a></li>
+<li><a href="https://oss.specul.com/en/repos/milvus.html">Milvus</a></li>
+<li><a href="https://oss.specul.com/en/repos/mlc-llm.html">MLC LLM</a></li>
+<li><a href="https://oss.specul.com/en/repos/mlflow.html">MLflow</a></li>
+<li><a href="https://oss.specul.com/en/repos/ms-swift.html">ms-swift</a></li>
+<li><a href="https://oss.specul.com/en/repos/nanotron.html">Nanotron</a></li>
+<li><a href="https://oss.specul.com/en/repos/ollama.html">Ollama</a></li>
+<li><a href="https://oss.specul.com/en/repos/open-interpreter.html">Open Interpreter</a></li>
+<li><a href="https://oss.specul.com/en/repos/open-r1.html">Open-R1</a></li>
+<li><a href="https://oss.specul.com/en/repos/open-sora.html">Open-Sora</a></li>
+<li><a href="https://oss.specul.com/en/repos/open-webui.html">Open WebUI</a></li>
+<li><a href="https://oss.specul.com/en/repos/openai-agents.html">OpenAI Agents SDK</a></li>
+<li><a href="https://oss.specul.com/en/repos/openclaw.html">OpenClaw</a></li>
+<li><a href="https://oss.specul.com/en/repos/opencode.html">OpenCode</a></li>
+<li><a href="https://oss.specul.com/en/repos/openhands.html">OpenHands</a></li>
+<li><a href="https://oss.specul.com/en/repos/openrlhf.html">OpenRLHF</a></li>
+<li><a href="https://oss.specul.com/en/repos/opik.html">Opik</a></li>
+<li><a href="https://oss.specul.com/en/repos/orca.html">Orca</a></li>
+<li><a href="https://oss.specul.com/en/repos/outlines.html">Outlines</a></li>
+<li><a href="https://oss.specul.com/en/repos/peft.html">PEFT</a></li>
+<li><a href="https://oss.specul.com/en/repos/pgvector.html">pgvector</a></li>
+<li><a href="https://oss.specul.com/en/repos/phoenix.html">Arize Phoenix</a></li>
+<li><a href="https://oss.specul.com/en/repos/pipecat.html">Pipecat</a></li>
+<li><a href="https://oss.specul.com/en/repos/promptfoo.html">promptfoo</a></li>
+<li><a href="https://oss.specul.com/en/repos/pyannote-audio.html">pyannote.audio</a></li>
+<li><a href="https://oss.specul.com/en/repos/pydantic-ai.html">Pydantic AI</a></li>
+<li><a href="https://oss.specul.com/en/repos/qdrant.html">Qdrant</a></li>
+<li><a href="https://oss.specul.com/en/repos/qwen-image.html">Qwen-Image</a></li>
+<li><a href="https://oss.specul.com/en/repos/r2r.html">R2R</a></li>
+<li><a href="https://oss.specul.com/en/repos/ragas.html">Ragas</a></li>
+<li><a href="https://oss.specul.com/en/repos/ragflow.html">RAGFlow</a></li>
+<li><a href="https://oss.specul.com/en/repos/ray.html">Ray</a></li>
+<li><a href="https://oss.specul.com/en/repos/real-esrgan.html">Real-ESRGAN</a></li>
+<li><a href="https://oss.specul.com/en/repos/sakana-code.html">Sakana Code</a></li>
+<li><a href="https://oss.specul.com/en/repos/sd-webui.html">Stable Diffusion WebUI</a></li>
+<li><a href="https://oss.specul.com/en/repos/sdnext.html">SD.Next</a></li>
+<li><a href="https://oss.specul.com/en/repos/semantic-kernel.html">Semantic Kernel</a></li>
+<li><a href="https://oss.specul.com/en/repos/sensevoice.html">SenseVoice</a></li>
+<li><a href="https://oss.specul.com/en/repos/sglang.html">SGLang</a></li>
+<li><a href="https://oss.specul.com/en/repos/smolagents.html">smolagents</a></li>
+<li><a href="https://oss.specul.com/en/repos/speech-to-speech.html">Speech-to-Speech</a></li>
+<li><a href="https://oss.specul.com/en/repos/stagehand.html">Stagehand</a></li>
+<li><a href="https://oss.specul.com/en/repos/steel-browser.html">Steel Browser</a></li>
+<li><a href="https://oss.specul.com/en/repos/swe-agent.html">SWE-agent</a></li>
+<li><a href="https://oss.specul.com/en/repos/swe-bench.html">SWE-bench</a></li>
+<li><a href="https://oss.specul.com/en/repos/tei.html">Text Embeddings Inference</a></li>
+<li><a href="https://oss.specul.com/en/repos/tensorrt-llm.html">TensorRT-LLM</a></li>
+<li><a href="https://oss.specul.com/en/repos/textgen-webui.html">Text Generation WebUI</a></li>
+<li><a href="https://oss.specul.com/en/repos/tgi.html">Text Generation Inference</a></li>
+<li><a href="https://oss.specul.com/en/repos/tokenizers.html">Tokenizers</a></li>
+<li><a href="https://oss.specul.com/en/repos/torchtitan.html">TorchTitan</a></li>
+<li><a href="https://oss.specul.com/en/repos/torchtune.html">torchtune</a></li>
+<li><a href="https://oss.specul.com/en/repos/transformers.html">Transformers</a></li>
+<li><a href="https://oss.specul.com/en/repos/trellis.html">TRELLIS</a></li>
+<li><a href="https://oss.specul.com/en/repos/trl.html">TRL</a></li>
+<li><a href="https://oss.specul.com/en/repos/trulens.html">TruLens</a></li>
+<li><a href="https://oss.specul.com/en/repos/unsloth.html">Unsloth</a></li>
+<li><a href="https://oss.specul.com/en/repos/unstructured.html">Unstructured</a></li>
+<li><a href="https://oss.specul.com/en/repos/verl.html">verl</a></li>
+<li><a href="https://oss.specul.com/en/repos/vibevoice.html">VibeVoice</a></li>
+<li><a href="https://oss.specul.com/en/repos/vllm.html">vLLM</a></li>
+<li><a href="https://oss.specul.com/en/repos/wan21.html">Wan2.1</a></li>
+<li><a href="https://oss.specul.com/en/repos/weaviate.html">Weaviate</a></li>
+<li><a href="https://oss.specul.com/en/repos/whisper.html">Whisper</a></li>
+<li><a href="https://oss.specul.com/en/repos/whisperx.html">WhisperX</a></li>
+<li><a href="https://oss.specul.com/en/repos/zep.html">Zep</a></li>
+<li><a href="https://oss.specul.com/en/scenes/agent-frameworks.html">Agent Frameworks &amp; Orchestration</a></li>
+<li><a href="https://oss.specul.com/en/scenes/eval-observability.html">Evaluation &amp; Observability</a></li>
+<li><a href="https://oss.specul.com/en/scenes/local-inference.html">Local Inference &amp; Serving</a></li>
+<li><a href="https://oss.specul.com/en/scenes/multimodal-visual.html">Multimodal, Image &amp; Video</a></li>
+<li><a href="https://oss.specul.com/en/scenes/rag-knowledge.html">RAG &amp; Knowledge Bases</a></li>
+<li><a href="https://oss.specul.com/en/scenes/speech-audio.html">Speech &amp; Audio</a></li>
+<li><a href="https://oss.specul.com/en/scenes/training-finetune.html">Training &amp; Fine-tuning</a></li>
+<li><a href="https://oss.specul.com/">开源 AI — Open-source AI</a></li>
+<li><a href="https://oss.specul.com/repos/accelerate.html">Accelerate</a></li>
+<li><a href="https://oss.specul.com/repos/agno.html">Agno</a></li>
+<li><a href="https://oss.specul.com/repos/aider.html">Aider</a></li>
+<li><a href="https://oss.specul.com/repos/anythingllm.html">AnythingLLM</a></li>
+<li><a href="https://oss.specul.com/repos/argilla.html">Argilla</a></li>
+<li><a href="https://oss.specul.com/repos/autogen.html">AutoGen</a></li>
+<li><a href="https://oss.specul.com/repos/autogpt.html">AutoGPT</a></li>
+<li><a href="https://oss.specul.com/repos/axolotl.html">Axolotl</a></li>
+<li><a href="https://oss.specul.com/repos/browser-use.html">Browser Use</a></li>
+<li><a href="https://oss.specul.com/repos/candle.html">Candle</a></li>
+<li><a href="https://oss.specul.com/repos/chattts.html">ChatTTS</a></li>
+<li><a href="https://oss.specul.com/repos/chroma.html">Chroma</a></li>
+<li><a href="https://oss.specul.com/repos/cline.html">Cline</a></li>
+<li><a href="https://oss.specul.com/repos/codex-cli.html">Codex CLI</a></li>
+<li><a href="https://oss.specul.com/repos/cogvideo.html">CogVideo</a></li>
+<li><a href="https://oss.specul.com/repos/comfyui-manager.html">ComfyUI Manager</a></li>
+<li><a href="https://oss.specul.com/repos/comfyui.html">ComfyUI</a></li>
+<li><a href="https://oss.specul.com/repos/continue.html">Continue</a></li>
+<li><a href="https://oss.specul.com/repos/cosyvoice.html">CosyVoice</a></li>
+<li><a href="https://oss.specul.com/repos/crawl4ai.html">Crawl4AI</a></li>
+<li><a href="https://oss.specul.com/repos/crewai.html">CrewAI</a></li>
+<li><a href="https://oss.specul.com/repos/cvat.html">CVAT</a></li>
+<li><a href="https://oss.specul.com/repos/datasets.html">Datasets</a></li>
+<li><a href="https://oss.specul.com/repos/datatrove.html">DataTrove</a></li>
+<li><a href="https://oss.specul.com/repos/deepeval.html">DeepEval</a></li>
+<li><a href="https://oss.specul.com/repos/deepseek-harness.html">DeepSeek Harness</a></li>
+<li><a href="https://oss.specul.com/repos/deepseek-recipe.html">deepseek-recipe</a></li>
+<li><a href="https://oss.specul.com/repos/deepspeed.html">DeepSpeed</a></li>
+<li><a href="https://oss.specul.com/repos/diffusers.html">Diffusers</a></li>
+<li><a href="https://oss.specul.com/repos/dify.html">Dify</a></li>
+<li><a href="https://oss.specul.com/repos/docling.html">Docling</a></li>
+<li><a href="https://oss.specul.com/repos/dspy.html">DSPy</a></li>
+<li><a href="https://oss.specul.com/repos/evidently.html">Evidently</a></li>
+<li><a href="https://oss.specul.com/repos/f5-tts.html">F5-TTS</a></li>
+<li><a href="https://oss.specul.com/repos/faster-whisper.html">faster-whisper</a></li>
+<li><a href="https://oss.specul.com/repos/fastmcp.html">FastMCP</a></li>
+<li><a href="https://oss.specul.com/repos/firecrawl.html">Firecrawl</a></li>
+<li><a href="https://oss.specul.com/repos/fish-speech.html">Fish Speech</a></li>
+<li><a href="https://oss.specul.com/repos/flux1.html">FLUX.1</a></li>
+<li><a href="https://oss.specul.com/repos/fooocus.html">Fooocus</a></li>
+<li><a href="https://oss.specul.com/repos/forma.html">Forma</a></li>
+<li><a href="https://oss.specul.com/repos/formal-papers.html">Formal Papers</a></li>
+<li><a href="https://oss.specul.com/repos/framepack.html">FramePack</a></li>
+<li><a href="https://oss.specul.com/repos/funasr.html">FunASR</a></li>
+<li><a href="https://oss.specul.com/repos/giskard.html">Giskard</a></li>
+<li><a href="https://oss.specul.com/repos/google-adk.html">Google ADK</a></li>
+<li><a href="https://oss.specul.com/repos/goose.html">Goose</a></li>
+<li><a href="https://oss.specul.com/repos/gpt-sovits.html">GPT-SoVITS</a></li>
+<li><a href="https://oss.specul.com/repos/graphify.html">Graphify</a></li>
+<li><a href="https://oss.specul.com/repos/graphrag.html">GraphRAG</a></li>
+<li><a href="https://oss.specul.com/repos/haystack.html">Haystack</a></li>
+<li><a href="https://oss.specul.com/repos/hermes-agent.html">Hermes Agent</a></li>
+<li><a href="https://oss.specul.com/repos/hunyuan3d-2.html">Hunyuan3D-2</a></li>
+<li><a href="https://oss.specul.com/repos/hunyuanvideo.html">HunyuanVideo</a></li>
+<li><a href="https://oss.specul.com/repos/index-tts.html">IndexTTS</a></li>
+<li><a href="https://oss.specul.com/repos/inspect-ai.html">Inspect AI</a></li>
+<li><a href="https://oss.specul.com/repos/instructor.html">Instructor</a></li>
+<li><a href="https://oss.specul.com/repos/invokeai.html">InvokeAI</a></li>
+<li><a href="https://oss.specul.com/repos/kohya-ss.html">kohya_ss</a></li>
+<li><a href="https://oss.specul.com/repos/kokoro.html">Kokoro</a></li>
+<li><a href="https://oss.specul.com/repos/ktransformers.html">KTransformers</a></li>
+<li><a href="https://oss.specul.com/repos/label-studio.html">Label Studio</a></li>
+<li><a href="https://oss.specul.com/repos/lancedb.html">LanceDB</a></li>
+<li><a href="https://oss.specul.com/repos/langchain.html">LangChain</a></li>
+<li><a href="https://oss.specul.com/repos/langfuse.html">Langfuse</a></li>
+<li><a href="https://oss.specul.com/repos/langgraph.html">LangGraph</a></li>
+<li><a href="https://oss.specul.com/repos/lerobot.html">LeRobot</a></li>
+<li><a href="https://oss.specul.com/repos/letta.html">Letta</a></li>
+<li><a href="https://oss.specul.com/repos/lighteval.html">LightEval</a></li>
+<li><a href="https://oss.specul.com/repos/lightrag.html">LightRAG</a></li>
+<li><a href="https://oss.specul.com/repos/litellm.html">LiteLLM</a></li>
+<li><a href="https://oss.specul.com/repos/litgpt.html">LitGPT</a></li>
+<li><a href="https://oss.specul.com/repos/livekit-agents.html">LiveKit Agents</a></li>
+<li><a href="https://oss.specul.com/repos/llama-cpp.html">llama.cpp</a></li>
+<li><a href="https://oss.specul.com/repos/llama-index.html">LlamaIndex</a></li>
+<li><a href="https://oss.specul.com/repos/llamafactory.html">LLaMA-Factory</a></li>
+<li><a href="https://oss.specul.com/repos/llamafile.html">llamafile</a></li>
+<li><a href="https://oss.specul.com/repos/lm-evaluation-harness.html">LM Evaluation Harness</a></li>
+<li><a href="https://oss.specul.com/repos/lmdeploy.html">LMDeploy</a></li>
+<li><a href="https://oss.specul.com/repos/localai.html">LocalAI</a></li>
+<li><a href="https://oss.specul.com/repos/loopforge.html">LoopForge</a></li>
+<li><a href="https://oss.specul.com/repos/ltx-video.html">LTX-Video</a></li>
+<li><a href="https://oss.specul.com/repos/marker.html">Marker</a></li>
+<li><a href="https://oss.specul.com/repos/markitdown.html">MarkItDown</a></li>
+<li><a href="https://oss.specul.com/repos/mcp-toolbox.html">MCP Toolbox for Databases</a></li>
+<li><a href="https://oss.specul.com/repos/megatron-lm.html">Megatron-LM</a></li>
+<li><a href="https://oss.specul.com/repos/mem0.html">Mem0</a></li>
+<li><a href="https://oss.specul.com/repos/milvus.html">Milvus</a></li>
+<li><a href="https://oss.specul.com/repos/mlc-llm.html">MLC LLM</a></li>
+<li><a href="https://oss.specul.com/repos/mlflow.html">MLflow</a></li>
+<li><a href="https://oss.specul.com/repos/ms-swift.html">ms-swift</a></li>
+<li><a href="https://oss.specul.com/repos/nanotron.html">Nanotron</a></li>
+<li><a href="https://oss.specul.com/repos/ollama.html">Ollama</a></li>
+<li><a href="https://oss.specul.com/repos/open-interpreter.html">Open Interpreter</a></li>
+<li><a href="https://oss.specul.com/repos/open-r1.html">Open-R1</a></li>
+<li><a href="https://oss.specul.com/repos/open-sora.html">Open-Sora</a></li>
+<li><a href="https://oss.specul.com/repos/open-webui.html">Open WebUI</a></li>
+<li><a href="https://oss.specul.com/repos/openai-agents.html">OpenAI Agents SDK</a></li>
+<li><a href="https://oss.specul.com/repos/openclaw.html">OpenClaw</a></li>
+<li><a href="https://oss.specul.com/repos/opencode.html">OpenCode</a></li>
+<li><a href="https://oss.specul.com/repos/openhands.html">OpenHands</a></li>
+<li><a href="https://oss.specul.com/repos/openrlhf.html">OpenRLHF</a></li>
+<li><a href="https://oss.specul.com/repos/opik.html">Opik</a></li>
+<li><a href="https://oss.specul.com/repos/orca.html">Orca</a></li>
+<li><a href="https://oss.specul.com/repos/outlines.html">Outlines</a></li>
+<li><a href="https://oss.specul.com/repos/peft.html">PEFT</a></li>
+<li><a href="https://oss.specul.com/repos/pgvector.html">pgvector</a></li>
+<li><a href="https://oss.specul.com/repos/phoenix.html">Arize Phoenix</a></li>
+<li><a href="https://oss.specul.com/repos/pipecat.html">Pipecat</a></li>
+<li><a href="https://oss.specul.com/repos/promptfoo.html">promptfoo</a></li>
+<li><a href="https://oss.specul.com/repos/pyannote-audio.html">pyannote.audio</a></li>
+<li><a href="https://oss.specul.com/repos/pydantic-ai.html">Pydantic AI</a></li>
+<li><a href="https://oss.specul.com/repos/qdrant.html">Qdrant</a></li>
+<li><a href="https://oss.specul.com/repos/qwen-image.html">Qwen-Image</a></li>
+<li><a href="https://oss.specul.com/repos/r2r.html">R2R</a></li>
+<li><a href="https://oss.specul.com/repos/ragas.html">Ragas</a></li>
+<li><a href="https://oss.specul.com/repos/ragflow.html">RAGFlow</a></li>
+<li><a href="https://oss.specul.com/repos/ray.html">Ray</a></li>
+<li><a href="https://oss.specul.com/repos/real-esrgan.html">Real-ESRGAN</a></li>
+<li><a href="https://oss.specul.com/repos/sakana-code.html">Sakana Code</a></li>
+<li><a href="https://oss.specul.com/repos/sd-webui.html">Stable Diffusion WebUI</a></li>
+<li><a href="https://oss.specul.com/repos/sdnext.html">SD.Next</a></li>
+<li><a href="https://oss.specul.com/repos/semantic-kernel.html">Semantic Kernel</a></li>
+<li><a href="https://oss.specul.com/repos/sensevoice.html">SenseVoice</a></li>
+<li><a href="https://oss.specul.com/repos/sglang.html">SGLang</a></li>
+<li><a href="https://oss.specul.com/repos/smolagents.html">smolagents</a></li>
+<li><a href="https://oss.specul.com/repos/speech-to-speech.html">Speech-to-Speech</a></li>
+<li><a href="https://oss.specul.com/repos/stagehand.html">Stagehand</a></li>
+<li><a href="https://oss.specul.com/repos/steel-browser.html">Steel Browser</a></li>
+<li><a href="https://oss.specul.com/repos/swe-agent.html">SWE-agent</a></li>
+<li><a href="https://oss.specul.com/repos/swe-bench.html">SWE-bench</a></li>
+<li><a href="https://oss.specul.com/repos/tei.html">Text Embeddings Inference</a></li>
+<li><a href="https://oss.specul.com/repos/tensorrt-llm.html">TensorRT-LLM</a></li>
+<li><a href="https://oss.specul.com/repos/textgen-webui.html">Text Generation WebUI</a></li>
+<li><a href="https://oss.specul.com/repos/tgi.html">Text Generation Inference</a></li>
+<li><a href="https://oss.specul.com/repos/tokenizers.html">Tokenizers</a></li>
+<li><a href="https://oss.specul.com/repos/torchtitan.html">TorchTitan</a></li>
+<li><a href="https://oss.specul.com/repos/torchtune.html">torchtune</a></li>
+<li><a href="https://oss.specul.com/repos/transformers.html">Transformers</a></li>
+<li><a href="https://oss.specul.com/repos/trellis.html">TRELLIS</a></li>
+<li><a href="https://oss.specul.com/repos/trl.html">TRL</a></li>
+<li><a href="https://oss.specul.com/repos/trulens.html">TruLens</a></li>
+<li><a href="https://oss.specul.com/repos/unsloth.html">Unsloth</a></li>
+<li><a href="https://oss.specul.com/repos/unstructured.html">Unstructured</a></li>
+<li><a href="https://oss.specul.com/repos/verl.html">verl</a></li>
+<li><a href="https://oss.specul.com/repos/vibevoice.html">VibeVoice</a></li>
+<li><a href="https://oss.specul.com/repos/vllm.html">vLLM</a></li>
+<li><a href="https://oss.specul.com/repos/wan21.html">Wan2.1</a></li>
+<li><a href="https://oss.specul.com/repos/weaviate.html">Weaviate</a></li>
+<li><a href="https://oss.specul.com/repos/whisper.html">Whisper</a></li>
+<li><a href="https://oss.specul.com/repos/whisperx.html">WhisperX</a></li>
+<li><a href="https://oss.specul.com/repos/zep.html">Zep</a></li>
+<li><a href="https://oss.specul.com/scenes/agent-frameworks.html">Agent 框架与编排 — Agent Frameworks &amp; Orchestration</a></li>
+<li><a href="https://oss.specul.com/scenes/eval-observability.html">评测与可观测 — Evaluation &amp; Observability</a></li>
+<li><a href="https://oss.specul.com/scenes/local-inference.html">本地推理与部署 — Local Inference &amp; Serving</a></li>
+<li><a href="https://oss.specul.com/scenes/multimodal-visual.html">多模态与图像视频 — Multimodal, Image &amp; Video</a></li>
+<li><a href="https://oss.specul.com/scenes/rag-knowledge.html">RAG 与知识库 — RAG &amp; Knowledge Bases</a></li>
+<li><a href="https://oss.specul.com/scenes/speech-audio.html">语音与音频 — Speech &amp; Audio</a></li>
+<li><a href="https://oss.specul.com/scenes/training-finetune.html">训练与微调 — Training &amp; Fine-tuning</a></li></ul></div>
+  </main>
+    <footer class="site-footer foot-single">
+    <div class="container foot-line">
+      <div class="foot-brand">
+        <span class="foot-brand-main">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="foot-copy"><span data-zh>投机取巧 · specul.com</span><span data-en>Specul · specul.com</span></span>
+        </span>
+        <span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh>内容 CC BY 4.0</span><span data-en>Content CC BY 4.0</span></a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh>代码 MIT</span><span data-en>Code MIT</span></a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener"><span data-zh>源码</span><span data-en>Source</span></a></span>
+      </div>
+      <nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://papers.specul.com/"><span data-zh>论文</span><span data-en>Papers</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
+      </nav>
+      <nav class="foot-legal" aria-label="Legal and corrections">
+        <a href="https://specul.com/legal.html"><span data-zh>法律</span><span data-en>Legal</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/legal.html#s8"><span data-zh>隐私</span><span data-en>Privacy</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/correct.html"><span data-zh>纠错</span><span data-en>Corrections</span></a>
+      </nav>
+    </div>
+  </footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
+    <a href="https://specul.com/" aria-current="page"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
+    <a href="https://learn.specul.com/"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
+    <a href="https://tools.specul.com/"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
+    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
+    <a href="https://demos.specul.com/"><span class="ti" aria-hidden="true">▷</span><span data-zh>演示</span><span data-en>Demos</span></a>
+    <a href="https://oss.specul.com/"><span class="ti" aria-hidden="true">▧</span><span data-zh>开源</span><span data-en>OSS</span></a>
+    <a href="https://hardware.specul.com/"><span class="ti" aria-hidden="true">▣</span><span data-zh>算力</span><span data-en>Chips</span></a>
+    <a href="https://papers.specul.com/"><span class="ti" aria-hidden="true">▥</span><span data-zh>论文</span><span data-en>Papers</span></a>
+    <a href="https://chain.specul.com/"><span class="ti" aria-hidden="true">◇</span><span data-zh>链</span><span data-en>Chain</span></a>
+    <a href="https://nav.specul.com/" data-nav-group="external"><span class="ti" aria-hidden="true">↗</span><span data-zh>导航</span><span data-en>Nav</span></a>
+</nav>
+</body>
+</html>

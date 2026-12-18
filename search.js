@@ -1,4 +1,4 @@
-/* Static lexical search. The index is fetched once; filtering stays in the browser. */
+/* Static lexical search. The index loads lazily on first focus/input; filtering stays in the browser. */
 (()=>{'use strict';
  const form=document.getElementById('search-form');if(!form)return;
  const q=document.getElementById('search-query'),scope=document.getElementById('search-scope'),status=document.getElementById('search-status'),list=document.getElementById('search-results'),more=document.getElementById('search-more'),fallback=document.getElementById('browse-index');
@@ -15,12 +15,17 @@
  /* 主题域的中英标签直接从服务端渲染的胶囊上读，避免前端再抄一份词表。 */
  const domainLabel={};
  for(const b of facetButtons){const zh=b.querySelector('[data-zh]'),en=b.querySelector('[data-en]');domainLabel[b.dataset.filterDomain]=[zh?zh.textContent.trim():b.dataset.filterDomain,en?en.textContent.trim():b.dataset.filterDomain];}
- let entries=[],matches=[],limit=40,ready=false,domain='all';
+ let entries=[],matches=[],limit=40,ready=false,domain='all',indexPromise=null,loadFailed=false;
  const params=new URLSearchParams(location.search);q.value=(params.get('q')||'').slice(0,300);scope.value=labels[params.get('site')]?params.get('site'):'all';
  if(params.get('domain')&&domainLabel[params.get('domain')])domain=params.get('domain');
+ /* JavaScript 可用时先收起静态分站目录；索引失败再放出来，无脚本用户则始终看到它。 */
+ fallback.hidden=true;
  function tokens(value){const query=normalize(value);const terms=new Set(query.match(/[\p{Script=Latin}\p{N}][\p{Script=Latin}\p{N}]*/gu)||[]);for(const run of query.replace(/怎么|如何|我想|我要|请问|可以|一个|一下|进行|做成|是否|使用|把/g,'').match(/\p{Script=Han}+/gu)||[]){if(run.length===1)terms.add(run);else for(let i=0;i<run.length-1;i++)terms.add(run.slice(i,i+2));}const optional=new Set();for(const term of[...terms]){for(const[key,values]of Object.entries(SYNONYMS)){if(term===key||term.includes(key)||key.includes(term))values.forEach(v=>{terms.add(v);optional.add(v);});}}return{query,terms:[...terms],optional};}
  function score(e,parts){const corpus=[e._title,e._aliases,e._keywords,e._summary].join(' '),stop=new Set(['a','the','to','of','and','for','with','how','do','can','i','my','on','in']);const required=parts.terms.filter(t=>!parts.optional?.has(t));const latin=required.filter(t=>! /\p{Script=Han}/u.test(t)&&!stop.has(t)),han=required.filter(t=>/\p{Script=Han}/u.test(t));if(latin.some(t=>!corpus.includes(t)))return 0;if(han.length&&han.filter(t=>corpus.includes(t)).length<Math.min(2,han.length))return 0;let n=0;const fields=[[e._title,12],[e._aliases,7],[e._keywords,9],[e._summary,2]];for(const[t,w]of fields){if(t.includes(parts.query))n+=w*5;for(const word of parts.terms)if(t.includes(word))n+=w;}if(e._title===parts.query)n+=120;return n;}
  function updateUrl(){try{const u=new URL(location.href);for(const[key,value]of[['q',q.value.trim()],['site',scope.value==='all'?'':scope.value],['domain',domain==='all'?'':domain]]){if(value)u.searchParams.set(key,value);else u.searchParams.delete(key);}history.replaceState(null,'',u);}catch{}}
+ function updateFacetPressed(){for(const b of facetButtons)b.setAttribute('aria-pressed',b.dataset.filterDomain===domain?'true':'false');for(const p of leads)p.hidden=p.dataset.leadFor!==domain;}
+ /* 索引还没到之前，先用服务端预算好的十域计数更新选中态和可见条数，避免点击后数值闪回。 */
+ function paintStaticFacet(){updateFacetPressed();if(!shownCount)return;const active=facetButtons.find(b=>b.dataset.filterDomain===domain);const badge=active?.querySelector('.fx-n');if(badge)shownCount.textContent=badge.textContent.trim();}
  /* 域内计数按「当前关键词 + 站点」重算，且不把已选的域算进分母——
     否则选了「基础与概念」以后其余域会全变 0，读者看不出「换一个域能看到多少」。 */
  function refreshFacets(){if(!facetBar)return;const parts=tokens(q.value);const inScope=entries.filter(e=>scope.value==='all'||e.site===scope.value);const pool=parts.query?inScope.filter(e=>score(e,parts)>0):inScope;let any=0;for(const b of facetButtons){const id=b.dataset.filterDomain;const n=id==='all'?pool.length:pool.filter(e=>(e.domains||[]).includes(id)).length;const badge=b.querySelector('.fx-n');if(badge)badge.textContent=String(n);b.setAttribute('aria-pressed',id===domain?'true':'false');if(id==='all')any=pool.length;}if(shownCount)shownCount.textContent=String(matches.length||any);for(const p of leads)p.hidden=p.dataset.leadFor!==domain;}
@@ -39,14 +44,28 @@
   }
   more.hidden=matches.length<=limit;more.textContent=tr('再显示 40 项','Show 40 more');refreshFacets();updateUrl();
  }
- form.addEventListener('submit',e=>{e.preventDefault();render();});q.addEventListener('input',()=>render());scope.addEventListener('change',()=>render());
- for(const b of facetButtons)b.addEventListener('click',()=>{domain=b.dataset.filterDomain;render();});
- form.addEventListener('reset',()=>{setTimeout(()=>{q.value='';scope.value='all';domain='all';render();q.focus();},0);});more.addEventListener('click',()=>{limit+=40;render(false);});
+ function ensureIndex(){
+  if(ready)return Promise.resolve(true);
+  if(indexPromise)return indexPromise;
+  loadFailed=false;status.textContent=tr('正在加载搜索索引…','Loading the search index…');
+  indexPromise=fetch(form.dataset.index,{cache:'default'}).then(r=>{if(!r.ok)throw Error('index');return r.json();}).then(data=>{
+   if(data.schema!==1||!Array.isArray(data.entries))throw Error('schema');
+   entries=data.entries.filter(e=>labels[e.site]&&/^https:\/\/(?:specul\.com|(?:learn|tools|models|demos|oss|hardware|papers|chain|nav)\.specul\.com)\//.test(e.url)).map(e=>({...e,_title:normalize(e.zh+' '+e.en),_aliases:normalize(e.aliases),_keywords:normalize(e.keywords),_summary:normalize(e.summaryZh+' '+e.summaryEn)}));
+   ready=true;fallback.hidden=true;return true;
+  }).catch(()=>{loadFailed=true;indexPromise=null;status.textContent=tr('搜索索引未加载，请使用下方完整目录。','The search index did not load. Use the complete directory below.');more.hidden=true;fallback.hidden=false;return false;});
+  return indexPromise;
+ }
+ function whenReady(fn){ensureIndex().then(ok=>{if(ok)fn();});}
+ form.addEventListener('submit',e=>{e.preventDefault();whenReady(()=>render());});
+ q.addEventListener('focus',()=>{ensureIndex().then(ok=>{if(ok&&!q.value.trim()&&!list.childElementCount)render();});});
+ q.addEventListener('input',()=>whenReady(()=>render()));
+ scope.addEventListener('change',()=>whenReady(()=>render()));
+ for(const b of facetButtons)b.addEventListener('click',()=>{domain=b.dataset.filterDomain;paintStaticFacet();whenReady(()=>render());});
+ form.addEventListener('reset',()=>{setTimeout(()=>{q.value='';scope.value='all';domain='all';paintStaticFacet();whenReady(()=>render());q.focus();},0);});
+ more.addEventListener('click',()=>{if(!ready)return;limit+=40;render(false);});
  document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)&&!document.activeElement?.isContentEditable){e.preventDefault();q.focus();}});
- new MutationObserver(()=>render(false)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
- fetch(form.dataset.index,{cache:'default'}).then(r=>{if(!r.ok)throw Error('index');return r.json();}).then(data=>{
-  if(data.schema!==1||!Array.isArray(data.entries))throw Error('schema');
-  entries=data.entries.filter(e=>labels[e.site]&&/^https:\/\/(?:specul\.com|(?:learn|tools|models|demos|oss|hardware|papers|chain|nav)\.specul\.com)\//.test(e.url)).map(e=>({...e,_title:normalize(e.zh+' '+e.en),_aliases:normalize(e.aliases),_keywords:normalize(e.keywords),_summary:normalize(e.summaryZh+' '+e.summaryEn)}));
-  ready=true;fallback.hidden=true;render();
- }).catch(()=>{status.textContent=tr('搜索索引未加载，请使用下方完整目录。','The search index did not load. Use the complete directory below.');more.hidden=true;fallback.hidden=false;});
+ new MutationObserver(()=>{if(ready)render(false);}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ if(domain!=='all')paintStaticFacet();
+ /* 带查询/筛选参数的分享链接直接恢复结果；普通访问不预取索引。 */
+ if(params.get('q')||params.get('site')||params.get('domain')){ensureIndex().then(ok=>{if(ok)render();});}
 })();
