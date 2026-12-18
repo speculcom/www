@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=0f5068992789"></script>
+<meta charset="utf-8"/>
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Sui Agent Payments 主网公测：x402 + USDC 自托管金库，链上合约强制执行预算 · Specul</title>
+<meta content="Sui 12-17 在 Sui 主网上线 Agent Payments public beta：以 x402 为支付标准，用户把 USDC 存入自托管金库，由 Sui 智能合约在结算时强制执行总预算、单笔上限与到期时间，并通过 MCP server 接入 agent；每次支付产生链上收据，gas 由" name="description"/>
+<link href="https://specul.com/news/sui-agent-payments.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/sui-agent-payments.html" property="og:url"/>
+<meta content="Sui Agent Payments 主网公测：x402 + USDC 自托管金库，链上合约强制执行预算" property="og:title"/>
+<meta content="Sui 12-17 在 Sui 主网上线 Agent Payments public beta：以 x402 为支付标准，用户把 USDC 存入自托管金库，由 Sui 智能合约在结算时强制执行总预算、单笔上限与到期时间，并通过 MCP server 接入 agent；每次支付产生链上收据，gas 由赞助方承担。官方称上线目录有 50+ 个按次付费服务（列出 54 个），包括阿里云百炼、Walrus、OpenRouter、Groq、Mistral 等。第三方分析提醒，目前 x402 交易中真实 agent 采购占比仍低，Sui 这条线的实际使用量需持续观察。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=0f5068992789" rel="stylesheet"/>
+<link href="../home-news.css?v=20261218c" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Sui Agent Payments 主网公测：x402 + USDC 自托管金库，链上合约强制执行预算 · Specul", "description": "Sui 12-17 在 Sui 主网上线 Agent Payments public beta：以 x402 为支付标准，用户把 USDC 存入自托管金库，由 Sui 智能合约在结算时强制执行总预算、单笔上限与到期时间，并通过 MCP server 接入 agent；每次支付产生链上收据，gas 由", "url": "https://specul.com/news/sui-agent-payments.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<meta content="https://specul.com/assets/updates/sui-agent-payments.webp" property="og:image"/>
+<meta content="https://specul.com/assets/updates/sui-agent-payments.webp" name="twitter:image"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-17</span><span>·</span><span data-zh="链">链</span><span data-en="Chain">Chain</span></p>
+<h1><span data-zh="">Sui Agent Payments 主网公测：x402 + USDC 自托管金库，链上合约强制执行预算</span><span data-en="">Sui Agent Payments enters mainnet public beta: x402 with a self-custodied USDC vault and on-chain budget limits</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="sui-agent-payments">
+<figure class="u26-card-fig"><img alt="移动支付示意（非 Sui 产品界面）；Sui Agent Payments 用 USDC 与链上预算合约让 agent 按次付费。" decoding="async" height="450" loading="lazy" src="../assets/updates/sui-agent-payments.webp" width="800"/><figcaption><span class="u26-fig-cap"><span data-zh="">移动支付示意（非 Sui 产品界面）；Sui Agent Payments 用 USDC 与链上预算合约让 agent 按次付费。</span><span data-en="">Mobile payment for illustration (not the Sui product UI); Sui Agent Payments uses USDC and on-chain budget contracts for pay-per-call agents.</span></span><span class="u26-credit"><a href="https://commons.wikimedia.org/wiki/File:Mobile_Payment.jpg" rel="noopener" target="_blank">Richard Tanzer Fotografie / VeroPay</a> · CC BY-SA 3.0 · Wikimedia Commons</span></figcaption></figure>
+<div class="u26-meta"><span class="u26-badge">2026-12-17</span><span class="u26-tag"><span data-zh="">链</span><span data-en="">Chain</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">Sui 12-17 在 Sui 主网上线 Agent Payments public beta：以 x402 为支付标准，用户把 USDC 存入自托管金库，由 Sui 智能合约在结算时强制执行总预算、单笔上限与到期时间，并通过 MCP server 接入 agent；每次支付产生链上收据，gas 由赞助方承担。官方称上线目录有 50+ 个按次付费服务（列出 54 个），包括阿里云百炼、Walrus、OpenRouter、Groq、Mistral 等。第三方分析提醒，目前 x402 交易中真实 agent 采购占比仍低，Sui 这条线的实际使用量需持续观察。</span><span data-en="">Sui launched Agent Payments in public beta on its mainnet on 17 December: using x402 as the payment standard, users deposit USDC into a self-custodied vault and Sui smart contracts enforce total budget, per-transaction caps and expiry at settlement, with agents connecting through an MCP server; every payment produces an on-chain receipt and gas is sponsored. The launch catalogue lists 50+ pay-per-call services (54 named), including Alibaba Cloud Model Studio, Walrus, OpenRouter, Groq and Mistral. Third-party analysts caution that real agent purchasing is still a small share of x402 transactions, so actual usage on Sui needs continued observation.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">状态 / status</span><span data-en="">Status</span></dt><dd><span data-zh="">Sui 主网 public beta；基于 x402 标准</span><span data-en="">Sui mainnet public beta; built on the x402 standard</span></dd><dt><span data-zh="">资金 / funds</span><span data-en="">Funds</span></dt><dd><span data-zh="">自托管 USDC 金库；Sui 智能合约结算</span><span data-en="">Self-custodied USDC vault; settled by Sui smart contracts</span></dd><dt><span data-zh="">限额 / limits</span><span data-en="">Limits</span></dt><dd><span data-zh="">合约强制执行总预算、单笔上限、到期时间</span><span data-en="">Contract-enforced total budget, per-payment cap and expiry</span></dd><dt><span data-zh="">接入 / access</span><span data-en="">Access</span></dt><dd><span data-zh="">MCP server；gas 赞助；每次支付有链上收据</span><span data-en="">MCP server; sponsored gas; on-chain receipt per payment</span></dd><dt><span data-zh="">服务 / catalogue</span><span data-en="">Catalogue</span></dt><dd><span data-zh="">上线目录 50+ 个按次付费服务（列出 54 个）</span><span data-en="">50+ pay-per-call services at launch (54 listed)</span></dd><dt><span data-zh="">代表 / examples</span><span data-en="">Examples</span></dt><dd><span data-zh="">阿里云百炼、Walrus、OpenRouter、Groq、Mistral 等</span><span data-en="">Alibaba Cloud Model Studio, Walrus, OpenRouter, Groq, Mistral and more</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">把“按次付费”从 API key 预充值推进到链上授权：agent 可以拿到一张有总额、单笔上限和过期时间的预算凭证，商家不需要为每个 agent 建账户。</span><span data-en="">It moves pay-per-call from prepaid API keys to on-chain authorisation: an agent can hold a budget credential with a total cap, per-payment limit and expiry, and merchants no longer need an account for every agent.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">公测阶段的交易量与真实需求未被验证；x402 生态存在刷量与女巫交易质疑；中国内地对虚拟货币相关业务有严格监管，不能把该试点视为境内合规支付方案。</span><span data-en="">Public-beta volume and real demand are unproven; the x402 ecosystem faces wash-trading and Sybil concerns; mainland China strictly regulates virtual-currency business, so this pilot should not be treated as a compliant domestic payment scheme.</span></p></div></section>
+
+<p class="u26-src"><a href="https://chain.specul.com/2026.html#sui-agent-payments" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>

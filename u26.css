@@ -61,3 +61,14 @@
 .u26-figure .vz-svg .vz-t-strong{font-size:12px}
 .u26-figure .vz-svg .vz-t-dim{font-size:11px}
 .u26-figure .vz-svg .vz-axis{font-size:10px}
+
+/* 2026-12-18: 2026 增补卡与 news 详情页配图 */
+.u26-card-fig{margin:0 0 12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg-inset)}
+.u26-card-fig img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.u26-card-fig--logo img,.u26-card-fig--diagram img{object-fit:contain}
+.u26-card-fig figcaption{display:flex;flex-wrap:wrap;gap:3px 10px;align-items:baseline;padding:7px 10px;border-top:1px solid var(--line);color:var(--ink-faint);font-size:11px;line-height:1.5}
+.u26-card-fig .u26-fig-cap{flex:1 1 220px}
+.u26-card-fig .u26-credit{white-space:nowrap;opacity:.86;font-size:10px}
+.u26-card-fig .u26-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.u26-card--media h2{margin-top:2px}
+@media(max-width:640px){.u26-card-fig .u26-credit{white-space:normal}}
