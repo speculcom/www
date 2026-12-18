@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<script src="../brand.js?v=ddc9b84ca3c0"></script>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=0f5068992789"></script>
 <meta charset="utf-8"/>
 <meta content="#16121f" name="theme-color"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
@@ -16,29 +17,8 @@
 <meta content="summary_large_image" name="twitter:card"/>
 <link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="../brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
-<link href="../home-news.css" rel="stylesheet"/>
-<style>
-/* 2026-12-15 — 新闻详情页 */
-.news-page { background: var(--bg); color: var(--ink); }
-.news-hero { position: relative; overflow: hidden; padding: 54px 0 34px; border-bottom: 1px solid var(--line); background: radial-gradient(900px 340px at 78% 8%, rgba(139, 124, 248, .16), transparent 70%); }
-.news-kicker { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
-.news-kicker .news-date { color: var(--ink-dim); font-weight: 600; }
-.news-hero h1 { margin: 0 0 12px; font-size: clamp(24px, 3.4vw, 38px); line-height: 1.22; letter-spacing: -.015em; }
-.news-deck { margin: 0; max-width: 68ch; color: var(--ink-mid); font-size: 1rem; line-height: 1.7; }
-.news-body { padding: 30px 0 70px; }
-.news-figure { margin: 0 0 26px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); }
-.news-figure img { display: block; width: 100%; height: auto; }
-.news-figure figcaption { padding: 10px 16px; color: var(--ink-dim); font-size: .8rem; line-height: 1.5; border-top: 1px solid var(--line); }
-.news-body .u26-card { border: none; padding: 0; margin: 0 0 26px; background: transparent; }
-.news-back { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 18px; color: var(--brand); font-size: .88rem; text-decoration: none; }
-.news-back:hover { text-decoration: underline; }
-.news-related { margin: 30px 0 0; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
-.news-related h2 { margin: 0 0 12px; font-size: 1rem; }
-.news-related a { display: block; padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: .9rem; }
-.news-related a:last-child { border-bottom: none; }
-.news-related a:hover { color: var(--brand); }
-</style>
+<link href="../brand.css?v=0f5068992789" rel="stylesheet"/>
+<link href="../home-news.css?v=20261218a" rel="stylesheet"/>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "FireAnt：把手机 App 当 API，别再截图 · Specul", "description": "arXiv:2612.06285（Qualcomm）：把 App 模拟成轻量 FastAPI 服务，agent 只在结构化 API 上行动， Portable Action Layer 让同一策略零重训迁移到真机；两个移动基准上 Pareto 优于 GUI 对照。", "url": "https://specul.com/news/fireant.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
 </head>
 <body class="brand-ambient news-page has-tabbar">
@@ -105,27 +85,28 @@
       <nav><a href="https://specul.com/legal.html"><span data-zh>法律条款</span><span data-en>Legal terms</span></a></nav>
     </div>
   </aside>
+<a class="t-skip" href="#main"><span data-zh>跳到主要内容</span><span data-en>Skip to main content</span></a>
 <main id="main">
-<section class="news-hero">
+<section class="news-hero news-hero-compact">
 <div class="container">
-<p class="news-kicker"><span class="news-date">12-03</span><span>·</span><span data-zh="论文">论文</span><span data-en="Papers">Papers</span></p>
+<p class="news-kicker"><span class="news-date">12-03</span><span>·</span><span data-zh="">论文</span><span data-en="">Papers</span><span>·</span><span data-zh="">arXiv / 端侧 Agent</span><span data-en="">arXiv / on-device agents</span></p>
 <h1><span data-zh="FireAnt：把手机 App 当 API，别再截图">FireAnt：把手机 App 当 API，别再截图</span><span data-en="FireAnt: treat phone apps as APIs, not screenshots">FireAnt: treat phone apps as APIs, not screenshots</span></h1>
-<p class="news-deck"><span data-zh="arXiv:2612.06285（Qualcomm）：把 App 模拟成轻量 FastAPI 服务，agent 只在结构化 API 上行动， Portable Action Layer 让同一策略零重训迁移到真机；两个移动基准上 Pareto 优于 GUI 对照。">arXiv:2612.06285（Qualcomm）：把 App 模拟成轻量 FastAPI 服务，agent 只在结构化 API 上行动， Portable Action Layer 让同一策略零重训迁移到真机；两个移动基准上 Pareto 优于 GUI 对照。</span><span data-en="arXiv:2612.06285 (Qualcomm): apps are mocked as lightweight FastAPI servers and the agent acts only over structured APIs; a Portable Action Layer moves the same policy to real devices without retraining, Pareto-dominating GUI baselines on two benchmarks.">arXiv:2612.06285 (Qualcomm): apps are mocked as lightweight FastAPI servers and the agent acts only over structured APIs; a Portable Action Layer moves the same policy to real devices without retraining, Pareto-dominating GUI baselines on two benchmarks.</span></p>
 </div>
 </section>
 <section class="news-body">
 <div class="container">
 <a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
-<article class="u26-card" id="fireant">
-<div class="u26-meta"><span class="u26-badge">2026-12-03</span><span class="u26-tag"><span data-zh="论文">论文</span><span data-en="Papers">Papers</span></span></div>
-<h2><span data-zh="FireAnt：把手机 App 当 API，别再截图">FireAnt：把手机 App 当 API，别再截图</span><span data-en="FireAnt: treat phone apps as APIs, not screenshots">FireAnt: treat phone apps as APIs, not screenshots</span></h2>
-<p class="u26-p"><span data-zh="arXiv:2612.06285（Qualcomm）：把 App 模拟成轻量 FastAPI 服务，agent 只在结构化 API 上行动， Portable Action Layer 让同一策略零重训迁移到真机；两个移动基准上 Pareto 优于 GUI 对照。">arXiv:2612.06285（Qualcomm）：把 App 模拟成轻量 FastAPI 服务，agent 只在结构化 API 上行动， Portable Action Layer 让同一策略零重训迁移到真机；两个移动基准上 Pareto 优于 GUI 对照。</span><span data-en="arXiv:2612.06285 (Qualcomm): apps are mocked as lightweight FastAPI servers and the agent acts only over structured APIs; a Portable Action Layer moves the same policy to real devices without retraining, Pareto-dominating GUI baselines on two benchmarks.">arXiv:2612.06285 (Qualcomm): apps are mocked as lightweight FastAPI servers and the agent acts only over structured APIs; a Portable Action Layer moves the same policy to real devices without retraining, Pareto-dominating GUI baselines on two benchmarks.</span></p>
-<p class="u26-p"><span data-zh>这是一条更新摘要卡：内容来自 Specul 更新档案（2026-12-03），完整上下文、数据与核验来源请回原始入口或对应站点的 2026 年增补页。</span><span data-en>A brief update card from the Specul update archive (2026-12-03). For full context, data and verification sources, open the original entry or the 2026 supplement on the relevant site.</span></p>
-<p class="u26-src"><a href="https://papers.specul.com/2026.html#fireant" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+<article class="u26-card news-card" id="fireant">
+<p class="u26-p news-lead"><span data-zh="">arXiv:2612.06285（Qualcomm AI Research）主张效率是「环境与 agent 的联合属性」：把目标 App 模拟成轻量 FastAPI 服务，agent 只在结构化 API 上规划行动，从不看像素；再用 Portable Action Layer 消除模拟环境与真机接口的差异，同一策略零重训部署。</span><span data-en="">arXiv:2612.06285 (Qualcomm AI Research) argues efficiency is a joint property of environment and agent: target apps are mocked as lightweight FastAPI servers, the agent plans over structured APIs and never over pixels, and a Portable Action Layer reconciles mock and on-device interfaces so the same policy deploys without retraining.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">arXiv / 提交</span><span data-en="">arXiv / submitted</span></dt><dd>2612.06285；2026-12-03；cs.AI</dd><dt><span data-zh="">对照 / baselines</span><span data-en="">Baselines</span></dt><dd><span data-zh="">GUI-grounded 与前沿通用 agent</span><span data-en="">GUI-grounded and frontier general-purpose agents</span></dd><dt><span data-zh="">结果 / result</span><span data-en="">Result</span></dt><dd><span data-zh="">在 MobileWorld 与 MobileGym++ 上，成功率—效率两维 Pareto 优于对照</span><span data-en="">Pareto-dominates baselines on success rate versus efficiency on MobileWorld and MobileGym++</span></dd><dt><span data-zh="">部署 / deployment</span><span data-en="">Deployment</span></dt><dd><span data-zh="">在内存与延迟受限的真机上实现高效控制</span><span data-en="">Efficient control on real devices under memory and latency constraints</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">截图—定位—点击的 GUI 路线在端侧又慢又贵。FireAnt 提供了另一条：如果 App 有结构化接口就让 agent 直接用，把效率从「模型做小」扩展成「环境也一起设计」。</span><span data-en="">The screenshot-locate-click loop is slow and expensive on device. FireAnt offers the alternative: when an app exposes structured APIs, let the agent use them directly, treating efficiency as something to design into the environment as well as the model.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 · 它没主张什么</span><span data-en="">Boundary · what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">arXiv 预印本，未经同行评审；结论在作者搭建的 mock 环境和两个基准里成立，依赖目标 App 有可用结构化接口——屏幕上有但 API 没暴露的信息，agent 拿不到。媒体转述的「4B 打赢 27B、47.5% vs 42.1%」不在 arXiv 摘要中，本站不采用。</span><span data-en="">arXiv preprint, not peer reviewed; results hold in the authors’ mock environments and two benchmarks and depend on target apps exposing structured APIs — information on screen but absent from the API is invisible to the agent. Widely reported "4B beats 27B, 47.5% vs 42.1%" figures are not in the abstract and are not used here.</span></p></div></section>
+<section class="news-sec news-sources"><h2 class="news-h2"><span data-zh="">一手来源</span><span data-en="">Primary sources</span></h2><ul class="news-source-list"><li><a href="https://arxiv.org/abs/2612.06285" rel="noopener noreferrer" target="_blank"><span data-zh="">arXiv:2612.06285 原文</span><span data-en="">arXiv:2612.06285 paper</span></a></li><li><a href="https://qualcomm-ai-research.github.io/device-api-agent" rel="noopener noreferrer" target="_blank"><span data-zh="">项目主页</span><span data-en="">Project page</span></a></li></ul></section>
+<section class="news-sec news-related"><h2 class="news-h2"><span data-zh="">相关站内页</span><span data-en="">Related on Specul</span></h2><ul class="news-rel-list"><li><a href="https://papers.specul.com/2026.html#fireant"><span data-zh="">2026 增补原文</span><span data-en="">Full 2026 supplement entry</span></a></li><li><a href="https://papers.specul.com/"><span data-zh="">论文 首页</span><span data-en="">Papers home</span></a></li><li><a href="https://specul.com/updates.html"><span data-zh="">Specul 更新档案</span><span data-en="">Specul update archive</span></a></li><li><a href="https://specul.com/"><span data-zh="">Specul 首页</span><span data-en="">Specul home</span></a></li></ul></section>
 </article>
 </div>
 </section>
-</main></main>
+</main></main></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">

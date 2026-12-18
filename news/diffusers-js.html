@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<script src="../brand.js?v=ddc9b84ca3c0"></script>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=0f5068992789"></script>
 <meta charset="utf-8"/>
 <meta content="#16121f" name="theme-color"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
@@ -16,29 +17,8 @@
 <meta content="summary_large_image" name="twitter:card"/>
 <link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="../brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
-<link href="../home-news.css" rel="stylesheet"/>
-<style>
-/* 2026-12-15 — 新闻详情页 */
-.news-page { background: var(--bg); color: var(--ink); }
-.news-hero { position: relative; overflow: hidden; padding: 54px 0 34px; border-bottom: 1px solid var(--line); background: radial-gradient(900px 340px at 78% 8%, rgba(139, 124, 248, .16), transparent 70%); }
-.news-kicker { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
-.news-kicker .news-date { color: var(--ink-dim); font-weight: 600; }
-.news-hero h1 { margin: 0 0 12px; font-size: clamp(24px, 3.4vw, 38px); line-height: 1.22; letter-spacing: -.015em; }
-.news-deck { margin: 0; max-width: 68ch; color: var(--ink-mid); font-size: 1rem; line-height: 1.7; }
-.news-body { padding: 30px 0 70px; }
-.news-figure { margin: 0 0 26px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); }
-.news-figure img { display: block; width: 100%; height: auto; }
-.news-figure figcaption { padding: 10px 16px; color: var(--ink-dim); font-size: .8rem; line-height: 1.5; border-top: 1px solid var(--line); }
-.news-body .u26-card { border: none; padding: 0; margin: 0 0 26px; background: transparent; }
-.news-back { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 18px; color: var(--brand); font-size: .88rem; text-decoration: none; }
-.news-back:hover { text-decoration: underline; }
-.news-related { margin: 30px 0 0; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
-.news-related h2 { margin: 0 0 12px; font-size: 1rem; }
-.news-related a { display: block; padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: .9rem; }
-.news-related a:last-child { border-bottom: none; }
-.news-related a:hover { color: var(--brand); }
-</style>
+<link href="../brand.css?v=0f5068992789" rel="stylesheet"/>
+<link href="../home-news.css?v=20261218a" rel="stylesheet"/>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Hugging Face Diffusers.js 预览版：WebGPU 在浏览器本地跑扩散模型 · Specul", "description": "Hugging Face 12-15 发布 Diffusers.js 预览版（npm @huggingface/diffusers@preview，0.0.1-preview.1）：JavaScript 库，直接调用浏览器 WebGPU 本地运行扩散模型，支持图像生成/编辑/放大、短视频与音乐；覆盖", "url": "https://specul.com/news/diffusers-js.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
 </head>
 <body class="brand-ambient news-page has-tabbar">
@@ -105,27 +85,28 @@
       <nav><a href="https://specul.com/legal.html"><span data-zh>法律条款</span><span data-en>Legal terms</span></a></nav>
     </div>
   </aside>
+<a class="t-skip" href="#main"><span data-zh>跳到主要内容</span><span data-en>Skip to main content</span></a>
 <main id="main">
-<section class="news-hero">
+<section class="news-hero news-hero-compact">
 <div class="container">
-<p class="news-kicker"><span class="news-date">12-16</span><span>·</span><span data-zh="开源">开源</span><span data-en="OSS">OSS</span></p>
+<p class="news-kicker"><span class="news-date">12-16</span><span>·</span><span data-zh="">开源库</span><span data-en="">OSS</span><span>·</span><span data-zh="">开源库 / 浏览器推理</span><span data-en="">Open source / in-browser inference</span></p>
 <h1><span data-zh="">Hugging Face Diffusers.js 预览版：WebGPU 在浏览器本地跑扩散模型</span><span data-en="">Hugging Face Diffusers.js preview: running diffusion models locally in the browser via WebGPU</span></h1>
-<p class="news-deck"><span data-zh="">Hugging Face 12-15 发布 Diffusers.js 预览版（npm @huggingface/diffusers@preview，0.0.1-preview.1）：JavaScript 库，直接调用浏览器 WebGPU 本地运行扩散模型，支持图像生成/编辑/放大、短视频与音乐；覆盖 8 个模型家族（Qwen-Image 2.1、FLUX.3 Klein、Ideogram 4.6、DreamLite、Bonsai Image、Kandinsky ImageSR 2.0、Wan 2.1、ACE-Step 1.5），含 257 个优化 WebGPU kernels（@huggingface/kernels）；可从 Hub 直接加载 safetensors / GGUF / MLX / bitsandbytes NF4，无需转换；API 对齐 Python Diffusers（from_pretrained、LoRA、scheduler、CPU offload、seeded generator 与 PyTorch 一致）。无服务器、无 API key，prompts 与输出不离设备；库 Apache-2.0，模型许可各自不同；首次下载 3.6–13.1GB，需 WebGPU（Chrome/Edge 推荐）。</span><span data-en="">Hugging Face released Diffusers.js in preview on 15 December (npm @huggingface/diffusers@preview, 0.0.1-preview.1): a JavaScript library that runs diffusion models locally through browser WebGPU for image generation, editing and upscaling, short video and music. It covers eight model families (Qwen-Image 2.1, FLUX.3 Klein, Ideogram 4.6, DreamLite, Bonsai Image, Kandinsky ImageSR 2.0, Wan 2.1, ACE-Step 1.5) with 257 optimised WebGPU kernels (@huggingface/kernels); it loads safetensors, GGUF, MLX and bitsandbytes NF4 directly from the Hub without conversion. The API mirrors Python Diffusers (from_pretrained, LoRA, scheduler, CPU offload, seeded generator matching PyTorch). No server or API key: prompts and outputs stay on the device. The library is Apache-2.0, model licences vary, the first download is 3.6–13.1GB and WebGPU is required (Chrome/Edge recommended).</span></p>
 </div>
 </section>
 <section class="news-body">
 <div class="container">
 <a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
-<article class="u26-card" id="diffusers-js">
-<div class="u26-meta"><span class="u26-badge">2026-12-16</span><span class="u26-tag"><span data-zh="">开源</span><span data-en="">OSS</span></span></div>
-<h2><span data-zh="">Hugging Face Diffusers.js 预览版：WebGPU 在浏览器本地跑扩散模型</span><span data-en="">Hugging Face Diffusers.js preview: running diffusion models locally in the browser via WebGPU</span></h2>
-<p class="u26-p"><span data-zh="">Hugging Face 12-15 发布 Diffusers.js 预览版（npm @huggingface/diffusers@preview，0.0.1-preview.1）：JavaScript 库，直接调用浏览器 WebGPU 本地运行扩散模型，支持图像生成/编辑/放大、短视频与音乐；覆盖 8 个模型家族（Qwen-Image 2.1、FLUX.3 Klein、Ideogram 4.6、DreamLite、Bonsai Image、Kandinsky ImageSR 2.0、Wan 2.1、ACE-Step 1.5），含 257 个优化 WebGPU kernels（@huggingface/kernels）；可从 Hub 直接加载 safetensors / GGUF / MLX / bitsandbytes NF4，无需转换；API 对齐 Python Diffusers（from_pretrained、LoRA、scheduler、CPU offload、seeded generator 与 PyTorch 一致）。无服务器、无 API key，prompts 与输出不离设备；库 Apache-2.0，模型许可各自不同；首次下载 3.6–13.1GB，需 WebGPU（Chrome/Edge 推荐）。</span><span data-en="">Hugging Face released Diffusers.js in preview on 15 December (npm @huggingface/diffusers@preview, 0.0.1-preview.1): a JavaScript library that runs diffusion models locally through browser WebGPU for image generation, editing and upscaling, short video and music. It covers eight model families (Qwen-Image 2.1, FLUX.3 Klein, Ideogram 4.6, DreamLite, Bonsai Image, Kandinsky ImageSR 2.0, Wan 2.1, ACE-Step 1.5) with 257 optimised WebGPU kernels (@huggingface/kernels); it loads safetensors, GGUF, MLX and bitsandbytes NF4 directly from the Hub without conversion. The API mirrors Python Diffusers (from_pretrained, LoRA, scheduler, CPU offload, seeded generator matching PyTorch). No server or API key: prompts and outputs stay on the device. The library is Apache-2.0, model licences vary, the first download is 3.6–13.1GB and WebGPU is required (Chrome/Edge recommended).</span></p>
-<p class="u26-p"><span data-zh>这是一条更新摘要卡：内容来自 Specul 更新档案（2026-12-16），完整上下文、数据与核验来源请回原始入口或对应站点的 2026 年增补页。</span><span data-en="">A brief update card from the Specul update archive (2026-12-16). For full context, data and verification sources, open the original entry or the 2026 supplement on the relevant site.</span></p>
-<p class="u26-src"><a href="https://oss.specul.com/2026.html#diffusers-js" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+<article class="u26-card news-card" id="diffusers-js">
+<p class="u26-p news-lead"><span data-zh="">Hugging Face 12-15 发布 Diffusers.js 预览版（npm @huggingface/diffusers@preview，0.0.1-preview.1）：JavaScript 库，直接调用浏览器 WebGPU 本地运行扩散模型，支持图像生成/编辑/放大、短视频与音乐；覆盖 8 个模型家族（Qwen-Image 2.1、FLUX.3 Klein、Ideogram 4.6、DreamLite、Bonsai Image、Kandinsky ImageSR 2.0、Wan 2.1、ACE-Step 1.5），含 257 个优化 WebGPU kernels（@huggingface/kernels）；可从 Hub 直接加载 safetensors / GGUF / MLX / bitsandbytes NF4，无需转换；API 对齐 Python Diffusers（from_pretrained、LoRA、scheduler、CPU offload、seeded generator 与 PyTorch 一致）。无服务器、无 API key，prompts 与输出不离设备；库 Apache-2.0，模型许可各自不同；首次下载 3.6–13.1GB，需 WebGPU（Chrome/Edge 推荐）。</span><span data-en="">Hugging Face released Diffusers.js in preview on 15 December (npm @huggingface/diffusers@preview, 0.0.1-preview.1): a JavaScript library that runs diffusion models locally through browser WebGPU for image generation, editing and upscaling, short video and music. It covers eight model families (Qwen-Image 2.1, FLUX.3 Klein, Ideogram 4.6, DreamLite, Bonsai Image, Kandinsky ImageSR 2.0, Wan 2.1, ACE-Step 1.5) with 257 optimised WebGPU kernels (@huggingface/kernels); it loads safetensors, GGUF, MLX and bitsandbytes NF4 directly from the Hub without conversion. The API mirrors Python Diffusers (from_pretrained, LoRA, scheduler, CPU offload, seeded generator matching PyTorch). No server or API key: prompts and outputs stay on the device. The library is Apache-2.0, model licences vary, the first download is 3.6–13.1GB and WebGPU is required (Chrome/Edge recommended).</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">仓库 / repo</span><span data-en="">Repo</span></dt><dd><span data-zh="">github.com/huggingface/diffusers.js；npm @huggingface/diffusers@preview（0.0.1-preview.1）</span><span data-en="">github.com/huggingface/diffusers.js; npm @huggingface/diffusers@preview (0.0.1-preview.1)</span></dd><dt><span data-zh="">许可 / licence</span><span data-en="">Licence</span></dt><dd><span data-zh="">Apache-2.0（库）；模型各自许可（非商用/research/Apache 混用）</span><span data-en="">Apache-2.0 (library); model licences vary (non-commercial/research/Apache)</span></dd><dt><span data-zh="">模型家族 / families</span><span data-en="">Families</span></dt><dd><span data-zh="">8 个：Qwen-Image 2.1、FLUX.3 Klein、Ideogram 4.6、DreamLite、Bonsai Image、Kandinsky ImageSR 2.0、Wan 2.1、ACE-Step 1.5</span><span data-en="">8: Qwen-Image 2.1, FLUX.3 Klein, Ideogram 4.6, DreamLite, Bonsai Image, Kandinsky ImageSR 2.0, Wan 2.1, ACE-Step 1.5</span></dd><dt><span data-zh="">内核 / kernels</span><span data-en="">Kernels</span></dt><dd>257 WebGPU kernels (@huggingface/kernels)</dd><dt><span data-zh="">格式 / formats</span><span data-en="">Formats</span></dt><dd><span data-zh="">safetensors / GGUF / MLX / bitsandbytes NF4，直接加载 Hub</span><span data-en="">safetensors / GGUF / MLX / bitsandbytes NF4 directly from Hub</span></dd><dt><span data-zh="">运行 / runtime</span><span data-en="">Runtime</span></dt><dd><span data-zh="">WebGPU（Chrome/Edge 推荐）；首次下载 3.6–13.1GB；无服务器/API key</span><span data-en="">WebGPU (Chrome/Edge recommended); 3.6–13.1GB first download; no server/API key</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">把扩散模型推理下沉到浏览器，意味着不必上传提示词和素材到云端，也省掉 GPU 服务器；API 对齐 Python Diffusers，让现有工作流迁移成本较低。</span><span data-en="">Moving diffusion inference into the browser means prompts and assets need not be uploaded and no GPU server is required. The Python Diffusers-aligned API lowers migration cost for existing workflows.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 · 它没主张什么</span><span data-en="">Boundary · what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">预览版（0.0.1-preview.1），API 与性能仍可能变化；模型许可各不相同（Qwen research、FLUX Kommunity、Ideogram 非商用 gated、DreamLite CC BY-NC 4.0、Bonsai/Wan Apache-2.0、Kandinsky/ACE-Step MIT），商用前逐个核对；首次下载 3.6–13.1GB，低显存/旧浏览器可能无法运行；WebGPU 与算子覆盖因 GPU/驱动而异。</span><span data-en="">Preview release (0.0.1-preview.1); API and performance may change. Model licences differ (Qwen research, FLUX Kommunity, Ideogram non-commercial gated, DreamLite CC BY-NC 4.0, Bonsai/Wan Apache-2.0, Kandinsky/ACE-Step MIT), so check each before commercial use. First download is 3.6–13.1GB; low-VRAM devices or old browsers may fail; WebGPU and kernel coverage vary by GPU and driver.</span></p></div></section>
+<section class="news-sec news-sources"><h2 class="news-h2"><span data-zh="">一手来源</span><span data-en="">Primary sources</span></h2><ul class="news-source-list"><li><a href="https://github.com/huggingface/diffusers.js" rel="noopener noreferrer" target="_blank"><span data-zh="">GitHub（官方仓库）</span><span data-en="">GitHub (official repo)</span></a></li><li><a href="https://techwhoknows.com/ai/hugging-face-diffusers-js-webgpu" rel="noopener noreferrer" target="_blank"><span data-zh="">TechWhoKnows 介绍</span><span data-en="">TechWhoKnows overview</span></a></li><li><a href="https://www.npmjs.com/package/@huggingface/diffusers" rel="noopener noreferrer" target="_blank"><span data-zh="">npm 包</span><span data-en="">npm package</span></a></li></ul></section>
+<section class="news-sec news-related"><h2 class="news-h2"><span data-zh="">相关站内页</span><span data-en="">Related on Specul</span></h2><ul class="news-rel-list"><li><a href="https://oss.specul.com/2026.html#diffusers-js"><span data-zh="">2026 增补原文</span><span data-en="">Full 2026 supplement entry</span></a></li><li><a href="https://oss.specul.com/"><span data-zh="">开源库 首页</span><span data-en="">OSS home</span></a></li><li><a href="https://specul.com/updates.html"><span data-zh="">Specul 更新档案</span><span data-en="">Specul update archive</span></a></li><li><a href="https://specul.com/"><span data-zh="">Specul 首页</span><span data-en="">Specul home</span></a></li></ul></section>
 </article>
 </div>
 </section>
-</main></main>
+</main></main></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">

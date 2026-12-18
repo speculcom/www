@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<script src="../brand.js?v=ddc9b84ca3c0"></script>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=0f5068992789"></script>
 <meta charset="utf-8"/>
 <meta content="#16121f" name="theme-color"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
@@ -16,29 +17,8 @@
 <meta content="summary_large_image" name="twitter:card"/>
 <link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="../brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
-<link href="../home-news.css" rel="stylesheet"/>
-<style>
-/* 2026-12-15 — 新闻详情页 */
-.news-page { background: var(--bg); color: var(--ink); }
-.news-hero { position: relative; overflow: hidden; padding: 54px 0 34px; border-bottom: 1px solid var(--line); background: radial-gradient(900px 340px at 78% 8%, rgba(139, 124, 248, .16), transparent 70%); }
-.news-kicker { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
-.news-kicker .news-date { color: var(--ink-dim); font-weight: 600; }
-.news-hero h1 { margin: 0 0 12px; font-size: clamp(24px, 3.4vw, 38px); line-height: 1.22; letter-spacing: -.015em; }
-.news-deck { margin: 0; max-width: 68ch; color: var(--ink-mid); font-size: 1rem; line-height: 1.7; }
-.news-body { padding: 30px 0 70px; }
-.news-figure { margin: 0 0 26px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); }
-.news-figure img { display: block; width: 100%; height: auto; }
-.news-figure figcaption { padding: 10px 16px; color: var(--ink-dim); font-size: .8rem; line-height: 1.5; border-top: 1px solid var(--line); }
-.news-body .u26-card { border: none; padding: 0; margin: 0 0 26px; background: transparent; }
-.news-back { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 18px; color: var(--brand); font-size: .88rem; text-decoration: none; }
-.news-back:hover { text-decoration: underline; }
-.news-related { margin: 30px 0 0; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
-.news-related h2 { margin: 0 0 12px; font-size: 1rem; }
-.news-related a { display: block; padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: .9rem; }
-.news-related a:last-child { border-bottom: none; }
-.news-related a:hover { color: var(--brand); }
-</style>
+<link href="../brand.css?v=0f5068992789" rel="stylesheet"/>
+<link href="../home-news.css?v=20261218a" rel="stylesheet"/>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Edit-based training：只教第一个失败点 · Specul", "description": "不再让模型模仿整条推理轨迹，也不只给整条轨迹一个奖励：编辑器先找出「第一个不符合要求的点」，只对最小替换片段做监督。方法可离线也可在线，在线时监督会跟着模型当前失败模式移动。作者在 Qwen3-32B 上用 ReasonIF 验证。", "url": "https://specul.com/news/edit-based-training.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
 </head>
 <body class="brand-ambient news-page has-tabbar">
@@ -105,27 +85,28 @@
       <nav><a href="https://specul.com/legal.html"><span data-zh>法律条款</span><span data-en>Legal terms</span></a></nav>
     </div>
   </aside>
+<a class="t-skip" href="#main"><span data-zh>跳到主要内容</span><span data-en>Skip to main content</span></a>
 <main id="main">
-<section class="news-hero">
+<section class="news-hero news-hero-compact">
 <div class="container">
-<p class="news-kicker"><span class="news-date">11-19</span><span>·</span><span data-zh="论文">论文</span><span data-en="Papers">Papers</span></p>
+<p class="news-kicker"><span class="news-date">11-19</span><span>·</span><span data-zh="">论文</span><span data-en="">Papers</span><span>·</span><span data-zh="">arXiv / 训练</span><span data-en="">arXiv / training</span></p>
 <h1><span data-zh="Edit-based training：只教第一个失败点">Edit-based training：只教第一个失败点</span><span data-en="Edit-based training: supervise only the first failure">Edit-based training: supervise only the first failure</span></h1>
-<p class="news-deck"><span data-zh="不再让模型模仿整条推理轨迹，也不只给整条轨迹一个奖励：编辑器先找出「第一个不符合要求的点」，只对最小替换片段做监督。方法可离线也可在线，在线时监督会跟着模型当前失败模式移动。作者在 Qwen3-32B 上用 ReasonIF 验证。">不再让模型模仿整条推理轨迹，也不只给整条轨迹一个奖励：编辑器先找出「第一个不符合要求的点」，只对最小替换片段做监督。方法可离线也可在线，在线时监督会跟着模型当前失败模式移动。作者在 Qwen3-32B 上用 ReasonIF 验证。</span><span data-en="Instead of imitating a full reasoning trajectory or rewarding the whole completion, an editor locates the first point of failure and supervises only a…">Instead of imitating a full reasoning trajectory or rewarding the whole completion, an editor locates the first point of failure and supervises only a…</span></p>
 </div>
 </section>
 <section class="news-body">
 <div class="container">
 <a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
-<article class="u26-card" id="edit-based-training">
-<div class="u26-meta"><span class="u26-badge">2026-11-19</span><span class="u26-tag"><span data-zh="论文">论文</span><span data-en="Papers">Papers</span></span></div>
-<h2><span data-zh="Edit-based training：只教第一个失败点">Edit-based training：只教第一个失败点</span><span data-en="Edit-based training: supervise only the first failure">Edit-based training: supervise only the first failure</span></h2>
-<p class="u26-p"><span data-zh="不再让模型模仿整条推理轨迹，也不只给整条轨迹一个奖励：编辑器先找出「第一个不符合要求的点」，只对最小替换片段做监督。方法可离线也可在线，在线时监督会跟着模型当前失败模式移动。作者在 Qwen3-32B 上用 ReasonIF 验证。">不再让模型模仿整条推理轨迹，也不只给整条轨迹一个奖励：编辑器先找出「第一个不符合要求的点」，只对最小替换片段做监督。方法可离线也可在线，在线时监督会跟着模型当前失败模式移动。作者在 Qwen3-32B 上用 ReasonIF 验证。</span><span data-en="Instead of imitating a full reasoning trajectory or rewarding the whole completion, an editor locates the first point of failure and supervises only a…">Instead of imitating a full reasoning trajectory or rewarding the whole completion, an editor locates the first point of failure and supervises only a…</span></p>
-<p class="u26-p"><span data-zh>这是一条更新摘要卡：内容来自 Specul 更新档案（2026-11-19），完整上下文、数据与核验来源请回原始入口或对应站点的 2026 年增补页。</span><span data-en>A brief update card from the Specul update archive (2026-11-19). For full context, data and verification sources, open the original entry or the 2026 supplement on the relevant site.</span></p>
-<p class="u26-src"><a href="https://papers.specul.com/2026.html#edit-based-training" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+<article class="u26-card news-card" id="edit-based-training">
+<p class="u26-p news-lead"><span data-zh="">不再让模型模仿整条推理轨迹，也不只给整条轨迹一个奖励：编辑器先找出「第一个不符合要求的点」，只对最小替换片段做监督。方法可离线也可在线，在线时监督会跟着模型当前失败模式移动。作者在 Qwen3-32B 上用 ReasonIF 验证。</span><span data-en="">Instead of imitating a full reasoning trajectory or rewarding the whole completion, an editor locates the first point of failure and supervises only a minimal replacement span. The method works offline or online, with supervision moving to the model’s current failure modes. The authors test it on Qwen3-32B with ReasonIF.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">arXiv</span><span data-en="">arXiv</span></dt><dd>2611.26342</dd><dt><span data-zh="">模型</span><span data-en="">model</span></dt><dd>Qwen3-32B</dd><dt><span data-zh="">基准</span><span data-en="">benchmark</span></dt><dd>ReasonIF</dd><dt><span data-zh="">会议</span><span data-en="">venue</span></dt><dd>NeurIPS 2026 workshop</dd><dt><span data-zh="">复现</span><span data-en="">reproduction</span></dt><dd>未复现</dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">摘要报告：相对全轨迹模仿与轨迹级 RL，edit-based training 明显提升对推理指令的遵循，同时大体保留未目标任务的能力；训练信号集中在失败点后的最小替换片段。</span><span data-en="">The abstract reports that, versus full-trajectory imitation and trajectory-level RL, edit-based training substantially improves compliance with reasoning instructions while largely preserving untargeted task skills; supervision concentrates on the minimal replacement span after the failure point.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 · 它没主张什么</span><span data-en="">Boundary · what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">只验证 Qwen3-32B 与 ReasonIF 一个基准，不能外推到所有模型与任务；「第一个失败点」依赖编辑器与判定标准，编辑质量决定上限；论文没有给生产规模或跨语言结果。它没主张「替代 RLHF」或「所有推理任务都适用」。</span><span data-en="">Only Qwen3-32B and one benchmark, ReasonIF, are tested; this does not generalise to all models or tasks. The “first failure” depends on the editor and criterion, and edit quality caps the gain; the paper gives no production-scale or cross-lingual results. It does not claim to replace RLHF or to work for every reasoning task.</span></p></div></section>
+<section class="news-sec news-sources"><h2 class="news-h2"><span data-zh="">一手来源</span><span data-en="">Primary sources</span></h2><ul class="news-source-list"><li><a href="https://arxiv.org/abs/2611.26342" rel="noopener noreferrer" target="_blank"><span data-zh="">arXiv</span><span data-en="">arXiv</span></a></li></ul></section>
+<section class="news-sec news-related"><h2 class="news-h2"><span data-zh="">相关站内页</span><span data-en="">Related on Specul</span></h2><ul class="news-rel-list"><li><a href="https://papers.specul.com/2026.html#edit-based-training"><span data-zh="">2026 增补原文</span><span data-en="">Full 2026 supplement entry</span></a></li><li><a href="https://papers.specul.com/"><span data-zh="">论文 首页</span><span data-en="">Papers home</span></a></li><li><a href="https://specul.com/updates.html"><span data-zh="">Specul 更新档案</span><span data-en="">Specul update archive</span></a></li><li><a href="https://specul.com/"><span data-zh="">Specul 首页</span><span data-en="">Specul home</span></a></li></ul></section>
 </article>
 </div>
 </section>
-</main></main>
+</main></main></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">

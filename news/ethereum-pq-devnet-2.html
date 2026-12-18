@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<script src="../brand.js?v=ddc9b84ca3c0"></script>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=0f5068992789"></script>
 <meta charset="utf-8"/>
 <meta content="#16121f" name="theme-color"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
@@ -16,29 +17,8 @@
 <meta content="summary_large_image" name="twitter:card"/>
 <link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="../brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
-<link href="../home-news.css" rel="stylesheet"/>
-<style>
-/* 2026-12-15 — 新闻详情页 */
-.news-page { background: var(--bg); color: var(--ink); }
-.news-hero { position: relative; overflow: hidden; padding: 54px 0 34px; border-bottom: 1px solid var(--line); background: radial-gradient(900px 340px at 78% 8%, rgba(139, 124, 248, .16), transparent 70%); }
-.news-kicker { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
-.news-kicker .news-date { color: var(--ink-dim); font-weight: 600; }
-.news-hero h1 { margin: 0 0 12px; font-size: clamp(24px, 3.4vw, 38px); line-height: 1.22; letter-spacing: -.015em; }
-.news-deck { margin: 0; max-width: 68ch; color: var(--ink-mid); font-size: 1rem; line-height: 1.7; }
-.news-body { padding: 30px 0 70px; }
-.news-figure { margin: 0 0 26px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); }
-.news-figure img { display: block; width: 100%; height: auto; }
-.news-figure figcaption { padding: 10px 16px; color: var(--ink-dim); font-size: .8rem; line-height: 1.5; border-top: 1px solid var(--line); }
-.news-body .u26-card { border: none; padding: 0; margin: 0 0 26px; background: transparent; }
-.news-back { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 18px; color: var(--brand); font-size: .88rem; text-decoration: none; }
-.news-back:hover { text-decoration: underline; }
-.news-related { margin: 30px 0 0; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
-.news-related h2 { margin: 0 0 12px; font-size: 1rem; }
-.news-related a { display: block; padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: .9rem; }
-.news-related a:last-child { border-bottom: none; }
-.news-related a:hover { color: var(--brand); }
-</style>
+<link href="../brand.css?v=0f5068992789" rel="stylesheet"/>
+<link href="../home-news.css?v=20261218a" rel="stylesheet"/>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Ethereum pq-devnet-2 上线：65,536 个验证者改用哈希签名 · Specul", "description": "以太坊后量子开发网 pq-devnet-2 于 12-08 上线：65,536 验证者、182 节点、8 种共识客户端，从第一个块起用 leanXMSS 哈希签名并由 leanVM 聚合，已持续出块达成 finality。未找到基金会一手公告页，数字来自多家媒体一致报道，以测试网浏览器为准。", "url": "https://specul.com/news/ethereum-pq-devnet-2.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
 </head>
 <body class="brand-ambient news-page has-tabbar">
@@ -105,27 +85,28 @@
       <nav><a href="https://specul.com/legal.html"><span data-zh>法律条款</span><span data-en>Legal terms</span></a></nav>
     </div>
   </aside>
+<a class="t-skip" href="#main"><span data-zh>跳到主要内容</span><span data-en>Skip to main content</span></a>
 <main id="main">
-<section class="news-hero">
+<section class="news-hero news-hero-compact">
 <div class="container">
-<p class="news-kicker"><span class="news-date">12-08</span><span>·</span><span data-zh="链">链</span><span data-en="Chain">Chain</span></p>
+<p class="news-kicker"><span class="news-date">12-08</span><span>·</span><span data-zh="">链</span><span data-en="">Chain</span><span>·</span><span data-zh="">后量子 / 测试网</span><span data-en="">Post-quantum / testnet</span></p>
 <h1><span data-zh="Ethereum pq-devnet-2 上线：65,536 个验证者改用哈希签名">Ethereum pq-devnet-2 上线：65,536 个验证者改用哈希签名</span><span data-en="Ethereum pq-devnet-2 live: 65,536 validators on hash-based signatures">Ethereum pq-devnet-2 live: 65,536 validators on hash-based signatures</span></h1>
-<p class="news-deck"><span data-zh="以太坊后量子开发网 pq-devnet-2 于 12-08 上线：65,536 验证者、182 节点、8 种共识客户端，从第一个块起用 leanXMSS 哈希签名并由 leanVM 聚合，已持续出块达成 finality。未找到基金会一手公告页，数字来自多家媒体一致报道，以测试网浏览器为准。">以太坊后量子开发网 pq-devnet-2 于 12-08 上线：65,536 验证者、182 节点、8 种共识客户端，从第一个块起用 leanXMSS 哈希签名并由 leanVM 聚合，已持续出块达成 finality。未找到基金会一手公告页，数字来自多家媒体一致报道，以测试网浏览器为准。</span><span data-en="Ethereum’s pq-devnet-2 went live on 8 December: 65,536 validators across 182 nodes and eight consensus clients, using leanXMSS hash signatures aggregated by leanVM from the first block, producing and finalizing blocks since. No first-party EF announcement page was found; figures come from consistent media reporting — the testnet explorer is the reference.">Ethereum’s pq-devnet-2 went live on 8 December: 65,536 validators across 182 nodes and eight consensus clients, using leanXMSS hash signatures aggregated by leanVM from the first block, producing and finalizing blocks since. No first-party EF announcement page was found; figures come from consistent media reporting — the testnet explorer is the reference.</span></p>
 </div>
 </section>
 <section class="news-body">
 <div class="container">
 <a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
-<article class="u26-card" id="ethereum-pq-devnet-2">
-<div class="u26-meta"><span class="u26-badge">2026-12-08</span><span class="u26-tag"><span data-zh="链">链</span><span data-en="Chain">Chain</span></span></div>
-<h2><span data-zh="Ethereum pq-devnet-2 上线：65,536 个验证者改用哈希签名">Ethereum pq-devnet-2 上线：65,536 个验证者改用哈希签名</span><span data-en="Ethereum pq-devnet-2 live: 65,536 validators on hash-based signatures">Ethereum pq-devnet-2 live: 65,536 validators on hash-based signatures</span></h2>
-<p class="u26-p"><span data-zh="以太坊后量子开发网 pq-devnet-2 于 12-08 上线：65,536 验证者、182 节点、8 种共识客户端，从第一个块起用 leanXMSS 哈希签名并由 leanVM 聚合，已持续出块达成 finality。未找到基金会一手公告页，数字来自多家媒体一致报道，以测试网浏览器为准。">以太坊后量子开发网 pq-devnet-2 于 12-08 上线：65,536 验证者、182 节点、8 种共识客户端，从第一个块起用 leanXMSS 哈希签名并由 leanVM 聚合，已持续出块达成 finality。未找到基金会一手公告页，数字来自多家媒体一致报道，以测试网浏览器为准。</span><span data-en="Ethereum’s pq-devnet-2 went live on 8 December: 65,536 validators across 182 nodes and eight consensus clients, using leanXMSS hash signatures aggregated by leanVM from the first block, producing and finalizing blocks since. No first-party EF announcement page was found; figures come from consistent media reporting — the testnet explorer is the reference.">Ethereum’s pq-devnet-2 went live on 8 December: 65,536 validators across 182 nodes and eight consensus clients, using leanXMSS hash signatures aggregated by leanVM from the first block, producing and finalizing blocks since. No first-party EF announcement page was found; figures come from consistent media reporting — the testnet explorer is the reference.</span></p>
-<p class="u26-p"><span data-zh>这是一条更新摘要卡：内容来自 Specul 更新档案（2026-12-08），完整上下文、数据与核验来源请回原始入口或对应站点的 2026 年增补页。</span><span data-en>A brief update card from the Specul update archive (2026-12-08). For full context, data and verification sources, open the original entry or the 2026 supplement on the relevant site.</span></p>
-<p class="u26-src"><a href="https://chain.specul.com/2026.html#ethereum-pq-devnet-2" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+<article class="u26-card news-card" id="ethereum-pq-devnet-2">
+<p class="u26-p news-lead"><span data-zh="">以太坊的后量子开发网 pq-devnet-2 于 12-08 上线，规模从第一轮的约 1 万验证者、20 节点扩到 65,536 验证者、182 节点、8 种共识客户端；验证者投票从第一个块起就用基于哈希的签名（leanXMSS），配合最小化 zkVM（leanVM）做聚合。测试网已持续出块并达成 finality。这一轮要看的不是哈希签名能不能用，而是当每一票都换上比 BLS 大得多的签名后，共识层的出块与最终性时序会怎样。</span><span data-en="">Ethereum’s second post-quantum development network, pq-devnet-2, went live on 8 December, scaling from roughly 10,000 validators on 20 nodes in the first round to 65,536 validators across 182 nodes and eight consensus clients. Validator votes use hash-based signatures (leanXMSS) from the first block, aggregated with a minimal zkVM (leanVM). The network has been producing blocks and reaching finality since launch. The question is not whether hash signatures work, but what block and finality timing do when every vote carries signatures far larger than BLS.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">规模 / scale</span><span data-en="">Scale</span></dt><dd><span data-zh="">65,536 验证者 / 182 节点 / 8 种共识客户端（第一轮约 1 万验证者 / 20 节点）</span><span data-en="">65,536 validators / 182 nodes / 8 consensus clients (first round: ~10,000 / 20)</span></dd><dt><span data-zh="">签名 / signatures</span><span data-en="">Signatures</span></dt><dd><span data-zh="">leanXMSS 哈希签名 + leanVM 最小 zkVM 聚合</span><span data-en="">leanXMSS hash-based signatures aggregated with the leanVM minimal zkVM</span></dd><dt><span data-zh="">状态 / status</span><span data-en="">Status</span></dt><dd><span data-zh="">已出块并达成 finality；开发测试网，不进主网</span><span data-en="">Producing blocks and reaching finality; a development testnet, not mainnet</span></dd><dt><span data-zh="">官方跟踪 / tracking</span><span data-en="">Tracking</span></dt><dd><span data-zh="">以太坊基金会后量子安全团队（2026-01 成立）在 pq.ethereum.org 公开跟踪，与 10 余个客户端团队每周互操作测试</span><span data-en="">The EF post-quantum security team (formed January 2026) tracks work publicly at pq.ethereum.org with weekly interop testing across 10+ client teams</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">签名体积直接吃块预算：聚合机制要在「投票全换哈希签名」之后仍然守住出块与 finality 时序，这一轮 6.5 万验证者的规模就是为压出这个边界。主网时间表未定，测试网数据是后续决策的输入。</span><span data-en="">Signature size eats directly into the block budget: the aggregation machinery has to hold block and finality timing after every vote switches to hash signatures, and this 65k-validator round exists to push that boundary. Mainnet timing is unset; testnet data feeds later decisions.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 · 它没主张什么</span><span data-en="">Boundary · what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">口径说明：未找到 blog.ethereum.org 或基金会博客的一手公告页；规模、客户端数、出块与 finality 来自 ChainCatcher、cryptonite.ae、AInvest 等多家媒体的一致报道，leanXMSS/leanVM 方向与每周互操作测试由 ethereum.org 路线图安全页佐证。具体数字以测试网浏览器与 pq.ethereum.org 为准。这是开发测试网，不构成主网升级时间表。</span><span data-en="">Sourcing note: no first-party blog.ethereum.org or EF blog announcement page was found; the scale, client count, block production and finality come from consistent reporting by ChainCatcher, cryptonite.ae, AInvest and others, with the leanXMSS/leanVM direction and weekly interop testing corroborated by the ethereum.org roadmap security page. Treat the testnet explorer and pq.ethereum.org as the reference. This is a development testnet, not a mainnet upgrade timetable.</span></p></div></section>
+<section class="news-sec news-sources"><h2 class="news-h2"><span data-zh="">一手来源</span><span data-en="">Primary sources</span></h2><ul class="news-source-list"><li><a href="https://www.chaincatcher.com/en/article/2311263" rel="noopener noreferrer" target="_blank"><span data-zh="">ChainCatcher 报道</span><span data-en="">ChainCatcher report</span></a></li><li><a href="https://ethereum.org/zh/roadmap/security/" rel="noopener noreferrer" target="_blank"><span data-zh="">ethereum.org 路线图：更安全的以太坊</span><span data-en="">ethereum.org roadmap: security</span></a></li></ul></section>
+<section class="news-sec news-related"><h2 class="news-h2"><span data-zh="">相关站内页</span><span data-en="">Related on Specul</span></h2><ul class="news-rel-list"><li><a href="https://chain.specul.com/2026.html#ethereum-pq-devnet-2"><span data-zh="">2026 增补原文</span><span data-en="">Full 2026 supplement entry</span></a></li><li><a href="https://chain.specul.com/"><span data-zh="">链 首页</span><span data-en="">Chain home</span></a></li><li><a href="https://specul.com/updates.html"><span data-zh="">Specul 更新档案</span><span data-en="">Specul update archive</span></a></li><li><a href="https://specul.com/"><span data-zh="">Specul 首页</span><span data-en="">Specul home</span></a></li></ul></section>
 </article>
 </div>
 </section>
-</main></main>
+</main></main></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
