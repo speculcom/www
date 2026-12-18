@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=0f5068992789"></script>
+<meta charset="utf-8"/>
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Google 发布 EmbeddingGemma for Biomedicine：医学影像、临床文本与单细胞嵌入 · Specul</title>
+<meta content="Google 12-17 发布 EmbeddingGemma for Biomedicine（官方称首个面向医疗健康开发者的开放权重多模态嵌入模型），把医学影像、临床文本和单细胞基因表达映射到同一个 768 维向量空间；用统一的 740M 参数 checkpoint 承载 270M 纯文本编码器与 " name="description"/>
+<link href="https://specul.com/news/embeddinggemma-biomedicine.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/embeddinggemma-biomedicine.html" property="og:url"/>
+<meta content="Google 发布 EmbeddingGemma for Biomedicine：把医学影像、临床文本与单细胞数据嵌入同一空间" property="og:title"/>
+<meta content="Google 12-17 发布 EmbeddingGemma for Biomedicine（官方称首个面向医疗健康开发者的开放权重多模态嵌入模型），把医学影像、临床文本和单细胞基因表达映射到同一个 768 维向量空间；用统一的 740M 参数 checkpoint 承载 270M 纯文本编码器与 440M 文本加图像编码器（另含 300M 音频编码器以兼容 Gemma 3n 生态），支持 8,192 token 上下文。部署上约 550MB（文本）或 880MB（文本加图像）权重，经 LiteRT-LM 量化后可低于 200MB，可离线或院内部署；模型在 Hugging Face、Gemini 平台和 Kaggle 以 Health AI Developer Foundations（HAI-DEF）条款提供。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=0f5068992789" rel="stylesheet"/>
+<link href="../home-news.css?v=20261218c" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Google 发布 EmbeddingGemma for Biomedicine：把医学影像、临床文本与单细胞数据嵌入同一空间 · Specul", "description": "Google 12-17 发布 EmbeddingGemma for Biomedicine（官方称首个面向医疗健康开发者的开放权重多模态嵌入模型），把医学影像、临床文本和单细胞基因表达映射到同一个 768 维向量空间；用统一的 740M 参数 checkpoint 承载 270M 纯文本编码器与 ", "url": "https://specul.com/news/embeddinggemma-biomedicine.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<meta content="https://specul.com/assets/updates/embeddinggemma-biomedicine.webp" property="og:image"/>
+<meta content="https://specul.com/assets/updates/embeddinggemma-biomedicine.webp" name="twitter:image"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-17</span><span>·</span><span data-zh="模型">模型</span><span data-en="Models">Models</span></p>
+<h1><span data-zh="">Google 发布 EmbeddingGemma for Biomedicine：把医学影像、临床文本与单细胞数据嵌入同一空间</span><span data-en="">Google releases EmbeddingGemma for Biomedicine: one embedding space for medical images, clinical text and single-cell data</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="embeddinggemma-biomedicine">
+<figure class="u26-card-fig"><img alt="公开领域胸部 X 光片示意；EmbeddingGemma for Biomedicine 可把医学影像、临床文本与单细胞数据映射到同一嵌入空间。" decoding="async" height="450" loading="lazy" src="../assets/updates/embeddinggemma-biomedicine.webp" width="800"/><figcaption><span class="u26-fig-cap"><span data-zh="">公开领域胸部 X 光片示意；EmbeddingGemma for Biomedicine 可把医学影像、临床文本与单细胞数据映射到同一嵌入空间。</span><span data-en="">Public-domain chest radiograph for illustration; EmbeddingGemma for Biomedicine embeds medical images, clinical text and single-cell data in one space.</span></span><span class="u26-credit"><a href="https://commons.wikimedia.org/wiki/File:Chest_radiograph_of_a_lung_with_Kerley_B_lines.jpg" rel="noopener" target="_blank">Mikael Häggström</a> · CC0 · Wikimedia Commons</span></figcaption></figure>
+<div class="u26-meta"><span class="u26-badge">2026-12-17</span><span class="u26-tag"><span data-zh="">模型</span><span data-en="">Models</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">Google 12-17 发布 EmbeddingGemma for Biomedicine（官方称首个面向医疗健康开发者的开放权重多模态嵌入模型），把医学影像、临床文本和单细胞基因表达映射到同一个 768 维向量空间；用统一的 740M 参数 checkpoint 承载 270M 纯文本编码器与 440M 文本加图像编码器（另含 300M 音频编码器以兼容 Gemma 3n 生态），支持 8,192 token 上下文。部署上约 550MB（文本）或 880MB（文本加图像）权重，经 LiteRT-LM 量化后可低于 200MB，可离线或院内部署；模型在 Hugging Face、Gemini 平台和 Kaggle 以 Health AI Developer Foundations（HAI-DEF）条款提供。</span><span data-en="">Google released EmbeddingGemma for Biomedicine on 17 December, billed as the first open-weight multimodal embedding model for health developers. It maps medical images, clinical text and single-cell gene expression into one 768-dimensional space, using a unified 740M-parameter checkpoint that holds a 270M text-only encoder and a 440M text+image encoder (plus a 300M audio encoder for Gemma 3n compatibility) with 8,192-token context. Footprint is about 550MB (text) or 880MB (text+image), dropping below 200MB when quantised with LiteRT-LM for offline or on-premise hospital deployment. Weights are available on Hugging Face, the Gemini platform and Kaggle under Health AI Developer Foundations (HAI-DEF) terms.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">参数 / parameters</span><span data-en="">Parameters</span></dt><dd><span data-zh="">740M 统一 checkpoint：270M 文本 / 440M 文本+图像（+300M 音频编码器）</span><span data-en="">740M unified checkpoint: 270M text / 440M text+image (+300M audio encoder)</span></dd><dt><span data-zh="">嵌入空间</span><span data-en="">Embedding space</span></dt><dd><span data-zh="">768 维；医学影像、临床文本、单细胞基因表达共用</span><span data-en="">768 dimensions; shared by medical images, clinical text and single-cell expression</span></dd><dt><span data-zh="">上下文 / context</span><span data-en="">Context</span></dt><dd><span data-zh="">8,192 token</span><span data-en="">8,192 tokens</span></dd><dt><span data-zh="">体积 / footprint</span><span data-en="">Footprint</span></dt><dd><span data-zh="">约 550MB / 880MB；LiteRT-LM 量化版低于 200MB</span><span data-en="">~550MB / 880MB; under 200MB quantised with LiteRT-LM</span></dd><dt><span data-zh="">获取 / access</span><span data-en="">Access</span></dt><dd><span data-zh="">Hugging Face、Gemini 平台、Kaggle；HAI-DEF 条款</span><span data-en="">Hugging Face, Gemini platform, Kaggle; HAI-DEF terms</span></dd><dt><span data-zh="">定位 / positioning</span><span data-en="">Positioning</span></dt><dd><span data-zh="">官方称首个面向医疗健康开发者的开放权重多模态嵌入模型</span><span data-en="">Billed as the first open-weight multimodal embedding model for health developers</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">医院与生命科学团队常被单一模态检索割裂；同一向量空间可以做跨模态检索、分诊、RAG 与单细胞注释，并可在院内离线量化部署。</span><span data-en="">Hospitals and life-science teams are often split by single-modality search; one embedding space enables cross-modal retrieval, triage, RAG and single-cell annotation, and can be quantised for offline on-premise deployment.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">不生成诊断结论，也不能替代临床验证；HAI-DEF 条款不等同于 Apache 或 MIT，商用与合规需逐条核对；官方未给完整外部临床 benchmark。</span><span data-en="">It does not generate diagnoses and cannot replace clinical validation; HAI-DEF terms are not Apache or MIT, so commercial and compliance review is required; Google published no full external clinical benchmark.</span></p></div></section>
+
+<p class="u26-src"><a href="https://models.specul.com/2026.html#embeddinggemma-biomedicine" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>
