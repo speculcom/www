@@ -15,12 +15,14 @@
 <meta content="一个工具能跑通，只证明技术可行。能不能上线，要分开回答：谁能用它做什么、数据会被送到哪里、你对代码、权重、数据和输出到底拥有什么权利、出错时谁负责。把这四件事压成一个“安全”标签，是常见的误判。" property="og:description"/>
 <link href="assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-  <script src="brand.js?v=ddc9b84ca3c0"></script>
-  <link href="brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
+  <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="brand.js?v=0f5068992789"></script>
+  <link href="brand.css?v=0f5068992789" rel="stylesheet"/>
 <link href="site.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"信任评审：能跑、能用、能负责，分开查","description":"一个工具能跑通，只证明技术可行。能不能上线，要分开回答：谁能用它做什么、数据会被送到哪里、你对代码、权重、数据和输出到底拥有什么权利、出错时谁负责。把这四件事压成一个“安全”标签，是常见的误判。","url":"https://specul.com/domain-trust.html","inLanguage":["zh-CN","en"],"isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
 <link href="https://specul.com/domain-trust.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/domain-trust.html" hreflang="en" rel="alternate"/><link href="https://specul.com/domain-trust.html" hreflang="x-default" rel="alternate"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row">
+<a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
 <!-- SPECUL:HEADER:START -->
   <header class="site-header">
     <div class="container site-bar">
@@ -120,7 +122,7 @@
 <p><span data-zh="">假设一个具体活：公司要接一个第三方写作工具，能读内部文档、能发邮件。先查它读什么、发到哪、许可允许什么、出事谁负责。</span><span data-en="">Take one concrete job: a third-party writing tool that can read internal documents and send email. Check what it reads, where it sends, what the licence allows and who owns a failure.</span></p>
 </div>
 <figure class="domain-fig">
-<div class="domain-fig-scroll"><img alt="信任评审三张表：权限、数据流、权利，各自需要不同证据 / Three trust tables: permission, data flow and rights, each with different evidence" loading="lazy" src="assets/figures/domain-trust.svg"/></div>
+<div class="domain-fig-scroll"><img alt="信任评审三张表：权限、数据流、权利，各自需要不同证据 / Three trust tables: permission, data flow and rights, each with different evidence" loading="lazy" src="assets/figures/domain-trust.svg" width="1200" height="600"/></div>
 <figcaption><span data-zh="">图 3 · 三张表。模型许可允许商用，不等于可以把客户数据发给它；本地部署，也不等于数据不会外发。</span><span data-en="">Figure 3 · Three tables. A commercial model licence does not mean customer data may be sent to it; local deployment does not mean data never leaves.</span></figcaption>
 </figure>
 <div class="domain-callout domain-thesis"><span data-zh="">不要用一个「安全 / 不安全」的结论同时回答权限、数据和许可。三张表各有各的证据，也各有各的失效方式。</span><span data-en="">Do not answer permission, data and licensing with one “safe / unsafe” verdict. Each table has its own evidence and its own failure modes.</span></div>

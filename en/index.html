@@ -2,7 +2,8 @@
 
 <html data-lang="en" lang="en">
 <head>
-<script src="/brand.js?v=ddc9b84ca3c0"></script>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="/brand.js?v=0f5068992789"></script>
 <meta charset="utf-8"/>
 <meta content="#16121f" name="theme-color"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
@@ -26,14 +27,15 @@
 <meta content="Specul 首页预览：一个搜索框、一组任务入口和三件作品图。" name="twitter:image:alt"/>
 <link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="/brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
-<link href="/home.css" rel="stylesheet"/>
-<link href="/home-news.css" rel="stylesheet"/>
+<link href="/brand.css?v=0f5068992789" rel="stylesheet"/>
+<link href="/home.css?v=20261218b" rel="stylesheet"/>
+<link href="/home-news.css?v=20261218a" rel="stylesheet"/>
 <!-- B5（2026-10-09）：结构性数据。枢纽站声明自己是什么、以及由哪几个站组成 ——
        这是「站群」这件事唯一能被机器读到的地方；hasPart 让搜索引擎知道十站是一个整体。 -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Learn · Use · Pick · Run | Specul","url":"https://specul.com/en/","description":"Got a job on your desk? Say the result you want, and go straight to the page that helps.","inLanguage":"en","hasPart":[{"@type":"WebSite","name":"Learn AI","url":"https://learn.specul.com/en/"},{"@type":"WebSite","name":"Tools","url":"https://tools.specul.com/en/"},{"@type":"WebSite","name":"Models","url":"https://models.specul.com/en/"},{"@type":"WebSite","name":"Playground","url":"https://demos.specul.com/en/"},{"@type":"WebSite","name":"OSS","url":"https://oss.specul.com/en/"},{"@type":"WebSite","name":"Compute","url":"https://hardware.specul.com/en/"},{"@type":"WebSite","name":"AI Papers","url":"https://papers.specul.com/en/"},{"@type":"WebSite","name":"Chain","url":"https://chain.specul.com/en/"},{"@type":"WebSite","name":"AI Directory","url":"https://nav.specul.com/en/"}]}</script>
 <meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><link href="https://specul.com/" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/" hreflang="en" rel="alternate"/><link href="https://specul.com/" hreflang="x-default" rel="alternate"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row">
+<a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
 <!-- SPECUL:HEADER:START -->
 <header class="site-header">
 <div class="container site-bar">
@@ -100,10 +102,10 @@
 </aside>
 <!-- SPECUL:HEADER:END -->
 <main id="main">
-<h1 class="u-sr-only">Specul · Learn, use, pick and run AI</h1>
+<h1 class="hm-h1">Specul · Learn, use, pick and run AI</h1>
 <section aria-label="Latest updates" class="hm-news-sec" id="latest"><div class="hm-c container">
 <a class="hm-news-featured" href="/news/gemini-titanium.html">
-<span class="hm-news-featured-img"><span class="hm-news-featured-ph">Gemini Titanium · Google DeepMind</span></span>
+<span class="hm-news-featured-img"><img alt="Google Gemini Titanium official shield graphic" decoding="async" height="506" loading="eager" src="/assets/updates/gemini-titanium.webp" width="900"/></span>
 <span class="hm-news-featured-body">
 <span class="hm-news-featured-meta"><span class="hm-news-featured-date">12-16</span><span class="hm-news-site hm-news-site-models">Models</span></span>
 <b>Google Gemini Titanium: a frontier cyber-defence model with 92.2% on SEC-bench Pro</b>
@@ -293,31 +295,10 @@
 </div>
 </section>
 <section aria-labelledby="bench-spot-title" class="bench-spot" data-scope="outer">
-<style>
-.bench-spot{font-family:inherit;color:inherit}
-.bench-spot .bs-inner{width:var(--container);margin-inline:auto;padding:30px 0 8px}
-.bench-spot[data-scope="inner"] .bs-inner{width:100%;padding:18px 0 8px}
-.bench-spot .bs-head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:28px;align-items:end;margin-bottom:18px}
-.bench-spot .bs-head h2{margin:0;font-size:clamp(22px,2.4vw,30px);line-height:1.22;letter-spacing:-.01em}
-.bench-spot .bs-kicker{display:inline-block;margin:0 0 .5em;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cat-teal-ink)}
-.bench-spot .bs-head p{margin:0;color:var(--ink-dim);font-size:.9rem;line-height:1.6}
-.bench-spot .bs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.bench-spot .bs-grid a{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
-.bench-spot .bs-grid a:hover{border-color:var(--brand);transform:translateY(-2px)}
-.bench-spot .bs-grid img{display:block;width:100%;height:auto;aspect-ratio:613/456;object-fit:cover}
-.bench-spot .bs-cap{display:block;padding:13px 18px 15px}
-.bench-spot .bs-cap small{font-size:.8rem;color:var(--ink-dim);letter-spacing:.02em;line-height:1.35}
-.bench-spot .bs-foot{margin:11px 0 0;font-size:.84rem;color:var(--ink-dim);line-height:1.6}
-.bench-spot .bs-foot a{color:var(--brand);text-decoration:none;font-weight:600}
-.bench-spot .bs-foot a:hover{text-decoration:underline}
-.bench-spot .bs-foot .bs-sep{color:var(--ink-dim);margin:0 .55em}
-@media(max-width:900px){.bench-spot .bs-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}}
-@media(max-width:620px){.bench-spot .bs-grid{grid-template-columns:1fr;gap:10px;max-width:none}}
-@media(max-width:760px){.bench-spot .bs-inner{padding:22px 0 6px}.bench-spot .bs-head{grid-template-columns:1fr;gap:8px}}
-</style>
+
 <div class="bs-inner">
 <div class="bs-head"><div><span class="bs-kicker">Local deployment · quant selection</span><h2 id="bench-spot-title">How to choose a quantized model for local deployment?</h2></div><p>Limited VRAM? These charts combine official benchmark scores with quant fidelity to estimate real quality — so you can see the size-vs-capability trade-off at a glance. Three benchmarks shown at random; open one for the full comparison.</p></div>
-<div class="bs-grid" id="benchShots"><a href="https://models.specul.com/en/benchmark/terminal-bench.html"><img alt="Terminal Bench 4.1" src="/home-shots/bench-tb-en-v4.png"/><span class="bs-cap"><small>Agentic terminal tasks</small></span></a><a href="https://models.specul.com/en/benchmark/deepswe.html"><img alt="DeepSWE v1.1" src="/home-shots/bench-ds-en-v4.png"/><span class="bs-cap"><small>Software engineering</small></span></a><a href="https://models.specul.com/en/benchmark/frontiercode.html"><img alt="FrontierCode 2.0" src="/home-shots/bench-fc-en-v4.png"/><span class="bs-cap"><small>Frontier code generation</small></span></a></div>
+<div class="bs-grid" id="benchShots"><a href="https://models.specul.com/en/benchmark/terminal-bench.html"><img alt="Terminal Bench 4.1" src="/home-shots/bench-tb-en-v4.png" width="694" height="511"/><span class="bs-cap"><small>Agentic terminal tasks</small></span></a><a href="https://models.specul.com/en/benchmark/deepswe.html"><img alt="DeepSWE v1.1" src="/home-shots/bench-ds-en-v4.png" width="694" height="511"/><span class="bs-cap"><small>Software engineering</small></span></a><a href="https://models.specul.com/en/benchmark/frontiercode.html"><img alt="FrontierCode 2.0" src="/home-shots/bench-fc-en-v4.png" width="694" height="511"/><span class="bs-cap"><small>Frontier code generation</small></span></a></div>
 <p class="bs-foot"><a href="https://models.specul.com/en/benchmark/index.html">Compare all 12 benchmarks →</a><span class="bs-sep">·</span><a href="https://models.specul.com/en/quant-frontier.html">How we pick a quant →</a></p>
 </div>
 <script>

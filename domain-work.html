@@ -15,12 +15,14 @@
 <meta content="你让 AI“帮我处理发票”，它回了一段看起来很顺的文字，但金额、税号、抬头全没核对。办公任务不是更快的聊天框，而是一条能验收的流水线：输入从哪来、谁做哪一步、什么必须人看、出错退给谁。把一件活拆开，AI 才有位置。" property="og:description"/>
 <link href="assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-  <script src="brand.js?v=ddc9b84ca3c0"></script>
-  <link href="brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
+  <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="brand.js?v=0f5068992789"></script>
+  <link href="brand.css?v=0f5068992789" rel="stylesheet"/>
 <link href="site.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"办公与业务流程：把一件活拆成 AI 能接的步骤","description":"你让 AI“帮我处理发票”，它回了一段看起来很顺的文字，但金额、税号、抬头全没核对。办公任务不是更快的聊天框，而是一条能验收的流水线：输入从哪来、谁做哪一步、什么必须人看、出错退给谁。把一件活拆开，AI 才有位置。","url":"https://specul.com/domain-work.html","inLanguage":["zh-CN","en"],"isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
 <link href="https://specul.com/domain-work.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/domain-work.html" hreflang="en" rel="alternate"/><link href="https://specul.com/domain-work.html" hreflang="x-default" rel="alternate"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row">
+<a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
 <!-- SPECUL:HEADER:START -->
   <header class="site-header">
     <div class="container site-bar">
@@ -120,7 +122,7 @@
 <p><span data-zh="">假设一个具体活：每天 50 张发票，AI 只做“读出金额、税号、抬头，填进表”，财务抽 10 张复核。先按这条跑一周。</span><span data-en="">Take one concrete job: 50 invoices a day. AI only extracts amount, tax ID and company name into a sheet; finance checks 10. Run that for a week.</span></p>
 </div>
 <figure class="domain-fig">
-<div class="domain-fig-scroll"><img alt="办公 AI 五段流程：输入、抽取、检查、人工复核、记录，以及异常队列 / Five-stage office AI workflow: input, extract, check, human review, record, plus an exception queue" loading="lazy" src="assets/figures/domain-work.svg"/></div>
+<div class="domain-fig-scroll"><img alt="办公 AI 五段流程：输入、抽取、检查、人工复核、记录，以及异常队列 / Five-stage office AI workflow: input, extract, check, human review, record, plus an exception queue" loading="lazy" src="assets/figures/domain-work.svg" width="1200" height="600"/></div>
 <figcaption><span data-zh="">图 2 · 五段流程与异常回路。模型负责抽取和候选，人负责越界判断与签字。</span><span data-en="">Figure 2 · Five stages and an exception loop. The model extracts and proposes; a human decides exceptions and signs off.</span></figcaption>
 </figure>
 <div class="domain-callout domain-thesis"><span data-zh="">先做一个可回滚的抽取任务，不要先做全自动审批。能回滚、能抽样复查，才谈得上规模化。</span><span data-en="">Start with a reversible extraction task, not fully automated approvals. Scale only after rollback and sample review exist.</span></div>
