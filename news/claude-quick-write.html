@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=0f5068992789"></script>
+<meta charset="utf-8"/>
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Anthropic 上线 Claude Quick Write 与实时翻译：桌面端任意应用按住即说，听写扩到 60 种语言 · Specul</title>
+<meta content="Anthropic 12-17 在 Claude 桌面端（Mac/Windows/Linux）推出 Quick Write beta：在几乎任何应用或网站中按住快捷键说话，即可把语音听写进输入框、让 Claude 起草或润色选中文本；听写语言从 23 种扩到 60 种，语音模式从 15 种扩到 50" name="description"/>
+<link href="https://specul.com/news/claude-quick-write.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/claude-quick-write.html" property="og:url"/>
+<meta content="Anthropic 上线 Claude Quick Write 与实时翻译：桌面端任意应用按住即说，听写扩到 60 种语言" property="og:title"/>
+<meta content="Anthropic 12-17 在 Claude 桌面端（Mac/Windows/Linux）推出 Quick Write beta：在几乎任何应用或网站中按住快捷键说话，即可把语音听写进输入框、让 Claude 起草或润色选中文本；听写语言从 23 种扩到 60 种，语音模式从 15 种扩到 50 种（非英语为 beta）。iOS/Android 的 Pro/Max/Ultra 同步上线实时翻译 beta，支持 50 种语音语言的双向口译，保留原说话人音色。Quick Write 覆盖 Free/Pro/Max/Ultra，不含 Team 与 Enterprise；只在按住快捷键时监听、不截屏，音频不存储，但转写文本与 Claude 请求会保存；不支持终端和密码输入框。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=0f5068992789" rel="stylesheet"/>
+<link href="../home-news.css?v=20261218c" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Anthropic 上线 Claude Quick Write 与实时翻译：桌面端任意应用按住即说，听写扩到 60 种语言 · Specul", "description": "Anthropic 12-17 在 Claude 桌面端（Mac/Windows/Linux）推出 Quick Write beta：在几乎任何应用或网站中按住快捷键说话，即可把语音听写进输入框、让 Claude 起草或润色选中文本；听写语言从 23 种扩到 60 种，语音模式从 15 种扩到 50", "url": "https://specul.com/news/claude-quick-write.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<meta content="https://specul.com/assets/updates/claude-quick-write.webp" property="og:image"/>
+<meta content="https://specul.com/assets/updates/claude-quick-write.webp" name="twitter:image"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-17</span><span>·</span><span data-zh="工具">工具</span><span data-en="Tools">Tools</span></p>
+<h1><span data-zh="">Anthropic 上线 Claude Quick Write 与实时翻译：桌面端任意应用按住即说，听写扩到 60 种语言</span><span data-en="">Anthropic launches Claude Quick Write and live translation: push-to-talk in any desktop app, dictation expands to 60 languages</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="claude-quick-write">
+<figure class="u26-card-fig u26-card-fig--logo"><img alt="Claude 标识；Quick Write 让桌面端在几乎任何应用中按住快捷键语音输入。" decoding="async" height="450" loading="lazy" src="../assets/updates/claude-quick-write.webp" width="800"/><figcaption><span class="u26-fig-cap"><span data-zh="">Claude 标识；Quick Write 让桌面端在几乎任何应用中按住快捷键语音输入。</span><span data-en="">Claude logo; Quick Write lets the desktop app dictate into almost any app via a shortcut.</span></span><span class="u26-credit"><a href="https://commons.wikimedia.org/wiki/File:Claude_AI_logo.svg" rel="noopener" target="_blank">Anthropic</a> · Public domain · Wikimedia Commons</span></figcaption></figure>
+<div class="u26-meta"><span class="u26-badge">2026-12-17</span><span class="u26-tag"><span data-zh="">工具</span><span data-en="">Tools</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">Anthropic 12-17 在 Claude 桌面端（Mac/Windows/Linux）推出 Quick Write beta：在几乎任何应用或网站中按住快捷键说话，即可把语音听写进输入框、让 Claude 起草或润色选中文本；听写语言从 23 种扩到 60 种，语音模式从 15 种扩到 50 种（非英语为 beta）。iOS/Android 的 Pro/Max/Ultra 同步上线实时翻译 beta，支持 50 种语音语言的双向口译，保留原说话人音色。Quick Write 覆盖 Free/Pro/Max/Ultra，不含 Team 与 Enterprise；只在按住快捷键时监听、不截屏，音频不存储，但转写文本与 Claude 请求会保存；不支持终端和密码输入框。</span><span data-en="">Anthropic launched Quick Write beta on the Claude desktop apps (Mac/Windows/Linux) on 17 December: hold a shortcut in almost any app or website to dictate into a field or ask Claude to draft or polish selected text. Dictation expands from 23 to 60 languages and voice mode from 15 to 50 (non-English in beta). On iOS/Android, Pro/Max/Ultra users get a live translation beta covering two-way interpretation in 50 voice languages while preserving the original speaker’s voice. Quick Write is available on Free/Pro/Max/Ultra but not Team or Enterprise; it listens only while the shortcut is held, takes no screenshots and does not store audio, though transcripts and Claude requests are saved; terminals and password fields are excluded.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">平台 / platforms</span><span data-en="">Platforms</span></dt><dd><span data-zh="">Claude 桌面端 Mac/Windows/Linux；iOS/Android 实时翻译同步</span><span data-en="">Claude desktop Mac/Windows/Linux; live translation also on iOS/Android</span></dd><dt><span data-zh="">听写语言</span><span data-en="">Dictation languages</span></dt><dd><span data-zh="">60 种（原 23）；语音模式 50 种（原 15，非英语 beta）</span><span data-en="">60 (from 23); voice mode 50 (from 15, non-English beta)</span></dd><dt><span data-zh="">实时翻译</span><span data-en="">Live translation</span></dt><dd><span data-zh="">50 种语言双向口译，保留说话人音色（Pro/Max/Ultra）</span><span data-en="">Two-way interpretation in 50 languages, preserves speaker voice (Pro/Max/Ultra)</span></dd><dt><span data-zh="">套餐 / plans</span><span data-en="">Plans</span></dt><dd><span data-zh="">Free / Pro / Max / Ultra；不含 Team / Enterprise</span><span data-en="">Free / Pro / Max / Ultra; not Team / Enterprise</span></dd><dt><span data-zh="">隐私 / privacy</span><span data-en="">Privacy</span></dt><dd><span data-zh="">仅按住快捷键时监听、不截屏、音频不存储；转写文本/请求会保存</span><span data-en="">Listens only while shortcut held, no screenshots, no audio storage; transcripts/requests saved</span></dd><dt><span data-zh="">禁用 / excluded</span><span data-en="">Excluded</span></dt><dd><span data-zh="">终端、密码输入框</span><span data-en="">Terminals and password fields</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">把语音输入从“Claude 聊天框里”扩展到整个桌面工作流，同时用 60 种听写语言和 50 种实时翻译把非英语用户的口述门槛拉低。</span><span data-en="">It extends voice input from the Claude chat box to the whole desktop workflow, while 60 dictation languages and 50 live-translation languages lower the spoken-input barrier for non-English users.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">仍为 beta，非英语语音模式与实时翻译有质量波动；Team/Enterprise 暂不可用；不是系统级全局听写，终端与密码框不可用；云端会保存文本请求。</span><span data-en="">It is still beta, with variable quality in non-English voice mode and live translation; Team/Enterprise are excluded; it is not a system-wide dictation layer and terminals/password fields are unsupported; text requests are saved in the cloud.</span></p></div></section>
+
+<p class="u26-src"><a href="https://tools.specul.com/2026.html#claude-quick-write" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>

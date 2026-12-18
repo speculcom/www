@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=0f5068992789"></script>
+<meta charset="utf-8"/>
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Anthropic Claude Conjectures：270 条 AI 挖掘的生物学猜想，设 1 亿美元验证基金 · Specul</title>
+<meta content="Anthropic 12-17 公布 Claude Conjectures：数千个 Claude 智能体在公开基因组与蛋白质结构数据中自主挖掘两个月，产出数万条候选，筛选出 270 条开放目录；其中 266 条仍为猜想，4 条已有初步湿实验证据（新型 RNA 引导 DNA 切割酶、困扰学界约 50 " name="description"/>
+<link href="https://specul.com/news/claude-conjectures.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/claude-conjectures.html" property="og:url"/>
+<meta content="Anthropic Claude Conjectures：270 条 AI 挖掘的生物学猜想，设 1 亿美元验证基金" property="og:title"/>
+<meta content="Anthropic 12-17 公布 Claude Conjectures：数千个 Claude 智能体在公开基因组与蛋白质结构数据中自主挖掘两个月，产出数万条候选，筛选出 270 条开放目录；其中 266 条仍为猜想，4 条已有初步湿实验证据（新型 RNA 引导 DNA 切割酶、困扰学界约 50 年的细菌酶功能、珊瑚来源 DNA 切割酶、或为动物首个自剪接蛋白）。研究者可申请每个项目 120,000 美元现金（含最高 20,000 美元间接费用）加 100,000 美元 Claude credits，若六个月内公开结果可申请追加；计划总额最高 1 亿美元。官方同步发布技术论文。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=0f5068992789" rel="stylesheet"/>
+<link href="../home-news.css?v=20261218c" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Anthropic Claude Conjectures：270 条 AI 挖掘的生物学猜想，设 1 亿美元验证基金 · Specul", "description": "Anthropic 12-17 公布 Claude Conjectures：数千个 Claude 智能体在公开基因组与蛋白质结构数据中自主挖掘两个月，产出数万条候选，筛选出 270 条开放目录；其中 266 条仍为猜想，4 条已有初步湿实验证据（新型 RNA 引导 DNA 切割酶、困扰学界约 50 ", "url": "https://specul.com/news/claude-conjectures.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<meta content="https://specul.com/assets/updates/claude-conjectures.webp" property="og:image"/>
+<meta content="https://specul.com/assets/updates/claude-conjectures.webp" name="twitter:image"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-18</span><span>·</span><span data-zh="论文">论文</span><span data-en="Papers">Papers</span></p>
+<h1><span data-zh="">Anthropic Claude Conjectures：270 条 AI 挖掘的生物学猜想，设 1 亿美元验证基金</span><span data-en="">Anthropic Claude Conjectures: 270 AI-mined biology conjectures and a $100M validation fund</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="claude-conjectures">
+<figure class="u26-card-fig u26-card-fig--diagram"><img alt="DNA 结构示意图；Claude Conjectures 公开了 270 条由 Claude 挖掘的生物学猜想待实验验证。" decoding="async" height="450" loading="lazy" src="../assets/updates/claude-conjectures.webp" width="800"/><figcaption><span class="u26-fig-cap"><span data-zh="">DNA 结构示意图；Claude Conjectures 公开了 270 条由 Claude 挖掘的生物学猜想待实验验证。</span><span data-en="">DNA structure illustration; Claude Conjectures publishes 270 Claude-derived biology conjectures for experimental testing.</span></span><span class="u26-credit"><a href="https://commons.wikimedia.org/wiki/File:DNA_Structure%2BKey%2BLabelled.pn_NoBB.png" rel="noopener" target="_blank">Zephyris</a> · CC BY-SA 3.0 · Wikimedia Commons</span></figcaption></figure>
+<div class="u26-meta"><span class="u26-badge">2026-12-18</span><span class="u26-tag"><span data-zh="">论文</span><span data-en="">Papers</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">Anthropic 12-17 公布 Claude Conjectures：数千个 Claude 智能体在公开基因组与蛋白质结构数据中自主挖掘两个月，产出数万条候选，筛选出 270 条开放目录；其中 266 条仍为猜想，4 条已有初步湿实验证据（新型 RNA 引导 DNA 切割酶、困扰学界约 50 年的细菌酶功能、珊瑚来源 DNA 切割酶、或为动物首个自剪接蛋白）。研究者可申请每个项目 120,000 美元现金（含最高 20,000 美元间接费用）加 100,000 美元 Claude credits，若六个月内公开结果可申请追加；计划总额最高 1 亿美元。官方同步发布技术论文。</span><span data-en="">Anthropic published Claude Conjectures on 17 December: thousands of Claude agents autonomously mined public genomic and protein-structure data for two months, producing tens of thousands of candidates that were narrowed to an open catalogue of 270. Of these, 266 remain conjectures while four have preliminary wet-lab evidence (a novel RNA-guided DNA-cutting enzyme, the function of a bacterial enzyme that puzzled researchers for about 50 years, a coral-derived DNA-cutting enzyme, and what may be the first self-splicing protein in animals). Researchers can apply for $120,000 in cash per project (including up to $20,000 indirect costs) plus $100,000 in Claude credits, with additional funding if results are made public within six months; the programme is capped at up to $100 million. A technical paper was released alongside the catalogue.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">规模 / scale</span><span data-en="">Scale</span></dt><dd><span data-zh="">数千个 Claude 智能体、两个月分析公开基因组/蛋白质结构数据；数万候选筛出 270 条</span><span data-en="">Thousands of Claude agents over two months on public genomic/protein data; tens of thousands of candidates narrowed to 270</span></dd><dt><span data-zh="">证据 / evidence</span><span data-en="">Evidence</span></dt><dd><span data-zh="">266 条仍为猜想；4 条已有初步湿实验证据</span><span data-en="">266 remain conjectures; 4 have preliminary wet-lab evidence</span></dd><dt><span data-zh="">四项初步发现</span><span data-en="">Four preliminary finds</span></dt><dd><span data-zh="">RNA 引导 DNA 切割酶、约 50 年细菌酶功能、珊瑚来源 DNA 切割酶、或为动物首个自剪接蛋白</span><span data-en="">RNA-guided DNA-cutting enzyme, ~50-year bacterial enzyme function, coral-derived DNA-cutting enzyme, possible first animal self-splicing protein</span></dd><dt><span data-zh="">资助 / funding</span><span data-en="">Funding</span></dt><dd><span data-zh="">每项目 $120,000 现金（含最高 $20,000 间接费用）+ $100,000 Claude credits</span><span data-en="">$120,000 cash per project (incl. up to $20,000 indirect) + $100,000 Claude credits</span></dd><dt><span data-zh="">追加 / follow-on</span><span data-en="">Follow-on</span></dt><dd><span data-zh="">六个月内公开结果可申请追加；计划总额最高 1 亿美元</span><span data-en="">More funding for public results within six months; up to $100M programme total</span></dd><dt><span data-zh="">状态 / status</span><span data-en="">Status</span></dt><dd><span data-zh="">预印本与公开目录；湿实验证据为初步，未经同行评审定论</span><span data-en="">Preprint and public catalogue; wet-lab evidence is preliminary, not peer-reviewed as settled</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">这是“AI 提出假设—人类湿实验验证”规模化分工的一次公开实验，并把资金直接挂到可证伪猜想上；对 AI for Science 的评测从解题转向发现新问题。</span><span data-en="">It is a public experiment in scaling the division of labour between AI-generated hypotheses and human wet-lab validation, with funding tied directly to falsifiable conjectures; evaluation for AI for Science shifts from solving problems to proposing new questions.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">270 条是模型生成候选，绝大多数尚未验证；4 条“初步证据”还未经过独立同行评审；Anthropic 既是资助方也是模型提供方，存在利益相关；不能等同于 AI 自主做出生物学发现。</span><span data-en="">The 270 entries are model-generated candidates and most remain unverified; the four “preliminary evidence” cases have not been independently peer-reviewed; Anthropic is both funder and model provider, a conflict of interest; this is not the same as AI independently making a biological discovery.</span></p></div></section>
+
+<p class="u26-src"><a href="https://papers.specul.com/2026.html#claude-conjectures" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>
