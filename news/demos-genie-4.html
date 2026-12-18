@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<script src="../brand.js?v=ddc9b84ca3c0"></script>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=0f5068992789"></script>
 <meta charset="utf-8"/>
 <meta content="#16121f" name="theme-color"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
@@ -16,29 +17,8 @@
 <meta content="summary_large_image" name="twitter:card"/>
 <link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="../brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
-<link href="../home-news.css" rel="stylesheet"/>
-<style>
-/* 2026-12-15 — 新闻详情页 */
-.news-page { background: var(--bg); color: var(--ink); }
-.news-hero { position: relative; overflow: hidden; padding: 54px 0 34px; border-bottom: 1px solid var(--line); background: radial-gradient(900px 340px at 78% 8%, rgba(139, 124, 248, .16), transparent 70%); }
-.news-kicker { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
-.news-kicker .news-date { color: var(--ink-dim); font-weight: 600; }
-.news-hero h1 { margin: 0 0 12px; font-size: clamp(24px, 3.4vw, 38px); line-height: 1.22; letter-spacing: -.015em; }
-.news-deck { margin: 0; max-width: 68ch; color: var(--ink-mid); font-size: 1rem; line-height: 1.7; }
-.news-body { padding: 30px 0 70px; }
-.news-figure { margin: 0 0 26px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); }
-.news-figure img { display: block; width: 100%; height: auto; }
-.news-figure figcaption { padding: 10px 16px; color: var(--ink-dim); font-size: .8rem; line-height: 1.5; border-top: 1px solid var(--line); }
-.news-body .u26-card { border: none; padding: 0; margin: 0 0 26px; background: transparent; }
-.news-back { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 18px; color: var(--brand); font-size: .88rem; text-decoration: none; }
-.news-back:hover { text-decoration: underline; }
-.news-related { margin: 30px 0 0; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
-.news-related h2 { margin: 0 0 12px; font-size: 1rem; }
-.news-related a { display: block; padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: .9rem; }
-.news-related a:last-child { border-bottom: none; }
-.news-related a:hover { color: var(--brand); }
-</style>
+<link href="../brand.css?v=0f5068992789" rel="stylesheet"/>
+<link href="../home-news.css?v=20261218a" rel="stylesheet"/>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Genie 4：在浏览器里实时改一个世界 · Specul", "description": "Google DeepMind 把 Genie 4 开放给符合条件的 Google AI Ultra 订阅者：用自然语言在运行中的世界里改天气、加角色、改镜头；首次带原生音频；Project Genie agent 用对话搭世界，社区画廊可发布与 remix。只链官方页，不复制视频。", "url": "https://specul.com/news/demos-genie-4.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
 </head>
 <body class="brand-ambient news-page has-tabbar">
@@ -105,27 +85,28 @@
       <nav><a href="https://specul.com/legal.html"><span data-zh>法律条款</span><span data-en>Legal terms</span></a></nav>
     </div>
   </aside>
+<a class="t-skip" href="#main"><span data-zh>跳到主要内容</span><span data-en>Skip to main content</span></a>
 <main id="main">
-<section class="news-hero">
+<section class="news-hero news-hero-compact">
 <div class="container">
-<p class="news-kicker"><span class="news-date">11-18</span><span>·</span><span data-zh="演示">演示</span><span data-en="Demos">Demos</span></p>
+<p class="news-kicker"><span class="news-date">11-18</span><span>·</span><span data-zh="">演示</span><span data-en="">Demos</span><span>·</span><span data-zh="">官方演示 / 1 件</span><span data-en="">Official demo / 1</span></p>
 <h1><span data-zh="Genie 4：在浏览器里实时改一个世界">Genie 4：在浏览器里实时改一个世界</span><span data-en="Genie 4: edit a world live in the browser">Genie 4: edit a world live in the browser</span></h1>
-<p class="news-deck"><span data-zh="Google DeepMind 把 Genie 4 开放给符合条件的 Google AI Ultra 订阅者：用自然语言在运行中的世界里改天气、加角色、改镜头；首次带原生音频；Project Genie agent 用对话搭世界，社区画廊可发布与 remix。只链官方页，不复制视频。">Google DeepMind 把 Genie 4 开放给符合条件的 Google AI Ultra 订阅者：用自然语言在运行中的世界里改天气、加角色、改镜头；首次带原生音频；Project Genie agent 用对话搭世界，社区画廊可发布与 remix。只链官方页，不复制视频。</span><span data-en="Google DeepMind opened Genie 4 to eligible Google AI Ultra subscribers: change weather, add characters or move the camera in a running world with natu…">Google DeepMind opened Genie 4 to eligible Google AI Ultra subscribers: change weather, add characters or move the camera in a running world with natu…</span></p>
 </div>
 </section>
 <section class="news-body">
 <div class="container">
 <a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
-<article class="u26-card" id="demos-genie-4">
-<div class="u26-meta"><span class="u26-badge">2026-11-18</span><span class="u26-tag"><span data-zh="演示">演示</span><span data-en="Demos">Demos</span></span></div>
-<h2><span data-zh="Genie 4：在浏览器里实时改一个世界">Genie 4：在浏览器里实时改一个世界</span><span data-en="Genie 4: edit a world live in the browser">Genie 4: edit a world live in the browser</span></h2>
-<p class="u26-p"><span data-zh="Google DeepMind 把 Genie 4 开放给符合条件的 Google AI Ultra 订阅者：用自然语言在运行中的世界里改天气、加角色、改镜头；首次带原生音频；Project Genie agent 用对话搭世界，社区画廊可发布与 remix。只链官方页，不复制视频。">Google DeepMind 把 Genie 4 开放给符合条件的 Google AI Ultra 订阅者：用自然语言在运行中的世界里改天气、加角色、改镜头；首次带原生音频；Project Genie agent 用对话搭世界，社区画廊可发布与 remix。只链官方页，不复制视频。</span><span data-en="Google DeepMind opened Genie 4 to eligible Google AI Ultra subscribers: change weather, add characters or move the camera in a running world with natu…">Google DeepMind opened Genie 4 to eligible Google AI Ultra subscribers: change weather, add characters or move the camera in a running world with natu…</span></p>
-<p class="u26-p"><span data-zh>这是一条更新摘要卡：内容来自 Specul 更新档案（2026-11-18），完整上下文、数据与核验来源请回原始入口或对应站点的 2026 年增补页。</span><span data-en>A brief update card from the Specul update archive (2026-11-18). For full context, data and verification sources, open the original entry or the 2026 supplement on the relevant site.</span></p>
-<p class="u26-src"><a href="https://demos.specul.com/2026.html#demos-genie-4" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+<article class="u26-card news-card" id="demos-genie-4">
+<p class="u26-p news-lead"><span data-zh="">Google DeepMind 把 Genie 4 开放给符合条件的 Google AI Ultra 订阅者：用自然语言在运行中的世界里改天气、加角色、改镜头；首次带原生音频；Project Genie agent 用对话搭世界，社区画廊可发布与 remix。只链官方页，不复制视频。</span><span data-en="">Google DeepMind opened Genie 4 to eligible Google AI Ultra subscribers: change weather, add characters or move the camera in a running world with natural language; native audio for the first time; a Project Genie agent builds worlds through conversation, and a community gallery publishes and remixes them. Official page linked; no video copied.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">演示</span><span data-en="">Demos</span></dt><dd>1</dd><dt><span data-zh="">类型</span><span data-en="">Type</span></dt><dd><span data-zh="">实时世界 / 原生音频</span><span data-en="">Live world / native audio</span></dd><dt><span data-zh="">运行</span><span data-en="">Run</span></dt><dd><span data-zh="">浏览器（Ultra）</span><span data-en="">Browser (Ultra)</span></dd><dt><span data-zh="">许可</span><span data-en="">Licence</span></dt><dd>official-media 1</dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">它展示的是「模型输出不是一段视频，而是一个可被继续改的世界」：mid-session prompting 把生成从一次性请求变成持续交互，原生音频让画面与声音同步变化。对做游戏、空间设计、互动教学与机器人仿真的团队，这是 2026 年最接近「可玩世界模型」的公开演示。</span><span data-en="">It shows a model output that is not a video but a world you can keep editing: mid-session prompting turns generation from a one-shot request into continuous interaction, while native audio changes with the scene. For games, spatial design, interactive learning and robotics simulation, it is 2026’s closest public demo of a playable world model.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 · 它没主张什么</span><span data-en="">Boundary · what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">目前只对符合条件的 AI Ultra 订阅者开放，Pro 只能候补；官方没有披露参数量、基准分、上下文或 API 价格，开发者不能直接调用。官方把延迟、物理精度、音频精度与场景持久性列为未解决问题；所有生成内容带 SynthID。它没主张「可用于生产级仿真」或「已替代传统 3D 管线」。</span><span data-en="">Currently limited to eligible AI Ultra subscribers, with Pro on a waitlist; no parameter count, benchmark, context or API price is disclosed, and developers cannot call it directly. Google lists latency, physics fidelity, audio precision and scene persistence as open problems; all output carries SynthID. It does not claim production-grade simulation or replacement of the traditional 3D pipeline.</span></p></div></section>
+<section class="news-sec news-sources"><h2 class="news-h2"><span data-zh="">一手来源</span><span data-en="">Primary sources</span></h2><ul class="news-source-list"><li><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie/" rel="noopener noreferrer" target="_blank"><span data-zh="">Google 官方博客（2026-11-18）</span><span data-en="">Google official blog (2026-11-18)</span></a></li><li><a href="https://deepmind.google/models/genie/" rel="noopener noreferrer" target="_blank"><span data-zh="">DeepMind Genie 4 模型页</span><span data-en="">DeepMind Genie 4 model page</span></a></li></ul></section>
+<section class="news-sec news-related"><h2 class="news-h2"><span data-zh="">相关站内页</span><span data-en="">Related on Specul</span></h2><ul class="news-rel-list"><li><a href="https://demos.specul.com/2026.html#demos-genie-4"><span data-zh="">2026 增补原文</span><span data-en="">Full 2026 supplement entry</span></a></li><li><a href="https://demos.specul.com/"><span data-zh="">演示 首页</span><span data-en="">Demos home</span></a></li><li><a href="https://specul.com/updates.html"><span data-zh="">Specul 更新档案</span><span data-en="">Specul update archive</span></a></li><li><a href="https://specul.com/"><span data-zh="">Specul 首页</span><span data-en="">Specul home</span></a></li></ul></section>
 </article>
 </div>
 </section>
-</main></main>
+</main></main></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">

@@ -24,10 +24,11 @@
 <meta content="Specul 首页预览：一个搜索框、一组任务入口和三件作品图。" name="twitter:image:alt"/>
 <link href="assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-  <script src="brand.js?v=ddc9b84ca3c0"></script>
-  <link href="brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
-<link href="home.css?v=20261124c" rel="stylesheet"/>
-<link href="home-news.css?v=20261126a" rel="stylesheet"/>
+  <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="brand.js?v=0f5068992789"></script>
+  <link href="brand.css?v=0f5068992789" rel="stylesheet"/>
+<link href="home.css?v=20261218b" rel="stylesheet"/>
+<link href="home-news.css?v=20261218a" rel="stylesheet"/>
 <!-- B5（2026-10-09）：结构性数据。枢纽站声明自己是什么、以及由哪几个站组成 ——
        这是「站群」这件事唯一能被机器读到的地方；hasPart 让搜索引擎知道十站是一个整体。 -->
 <script type="application/ld+json">
@@ -53,6 +54,7 @@
   </script>
 <link href="https://specul.com/" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/" hreflang="en" rel="alternate"/><link href="https://specul.com/" hreflang="x-default" rel="alternate"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row">
+<a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
 <!-- SPECUL:HEADER:START -->
   <header class="site-header">
     <div class="container site-bar">
@@ -119,15 +121,15 @@
   </aside>
 <!-- SPECUL:HEADER:END -->
 <main id="main">
-<h1 class="u-sr-only"><span data-zh="">投机取巧 · 学 AI、找工具、选模型，从一页开始</span><span data-en="">Specul · learn AI, find tools and choose models from one page</span></h1>
+<h1 class="hm-h1"><span data-zh="">投机取巧 · 学 AI、找工具、选模型，从一页开始</span><span data-en="">Specul · learn AI, find tools and choose models from one page</span></h1>
 <p class="hm-lead"><span data-zh="">按最近的更新和实测先用起来，再挑顺手的工具。</span><span data-en="">Start with the latest updates and hands-on tests, then pick the tool that fits.</span></p>
 
 
 
 <section aria-label="最近更新" class="hm-news-sec" data-ui-aria-label-en="Latest updates" data-ui-aria-label-zh="最近更新" id="latest"><div class="hm-c container">
 <a class="hm-news-featured" href="news/gemini-titanium.html">
-      <span class="hm-news-featured-img"><span class="hm-news-featured-ph"><span data-zh="">Gemini Titanium · Google DeepMind</span><span data-en="">Gemini Titanium · Google DeepMind</span></span></span>
-      <span class="hm-news-featured-body">
+      <span class="hm-news-featured-img"><img alt="Google Gemini Titanium official shield graphic" decoding="async" height="506" loading="eager" src="assets/updates/gemini-titanium.webp" width="900"/></span>
+<span class="hm-news-featured-body">
         <span class="hm-news-featured-meta"><span class="hm-news-featured-date">12-16</span><span class="hm-news-site hm-news-site-models"><span data-zh="">模型</span><span data-en="">Models</span></span></span>
         <b><span data-zh="">Google Gemini Titanium：面向网络防御的前沿模型，SEC-bench Pro 92.2%</span><span data-en="">Google Gemini Titanium: a frontier cyber-defence model with 92.2% on SEC-bench Pro</span></b>
         <small><span data-zh="">Google DeepMind 12-16 发布 Gemini Titanium，面向漏洞发现、利用验证、修补、恶意软件逆向与安全运营的防御模型；仅通过新设 Fairwind Beacon 层级向审核通过的伙伴、关键基础设施…</span><span data-en="">Google DeepMind released Gemini Titanium on 16 December, a defence-oriented model for vulnerability discovery, exploit validation, patching, malware reverse…</span></small>
@@ -317,31 +319,10 @@
 </div>
 </section>
 <section class="bench-spot" data-scope="outer" aria-labelledby="bench-spot-title">
-<style>
-.bench-spot{font-family:inherit;color:inherit}
-.bench-spot .bs-inner{width:var(--container);margin-inline:auto;padding:30px 0 8px}
-.bench-spot[data-scope="inner"] .bs-inner{width:100%;padding:18px 0 8px}
-.bench-spot .bs-head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:28px;align-items:end;margin-bottom:18px}
-.bench-spot .bs-head h2{margin:0;font-size:clamp(22px,2.4vw,30px);line-height:1.22;letter-spacing:-.01em}
-.bench-spot .bs-kicker{display:inline-block;margin:0 0 .5em;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cat-teal-ink)}
-.bench-spot .bs-head p{margin:0;color:var(--ink-dim);font-size:.9rem;line-height:1.6}
-.bench-spot .bs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.bench-spot .bs-grid a{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
-.bench-spot .bs-grid a:hover{border-color:var(--brand);transform:translateY(-2px)}
-.bench-spot .bs-grid img{display:block;width:100%;height:auto;aspect-ratio:613/456;object-fit:cover}
-.bench-spot .bs-cap{display:block;padding:13px 18px 15px}
-.bench-spot .bs-cap small{font-size:.8rem;color:var(--ink-dim);letter-spacing:.02em;line-height:1.35}
-.bench-spot .bs-foot{margin:11px 0 0;font-size:.84rem;color:var(--ink-dim);line-height:1.6}
-.bench-spot .bs-foot a{color:var(--brand);text-decoration:none;font-weight:600}
-.bench-spot .bs-foot a:hover{text-decoration:underline}
-.bench-spot .bs-foot .bs-sep{color:var(--ink-dim);margin:0 .55em}
-@media(max-width:900px){.bench-spot .bs-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}}
-@media(max-width:620px){.bench-spot .bs-grid{grid-template-columns:1fr;gap:10px;max-width:none}}
-@media(max-width:760px){.bench-spot .bs-inner{padding:22px 0 6px}.bench-spot .bs-head{grid-template-columns:1fr;gap:8px}}
-</style>
+
 <div class="bs-inner">
 <div class="bs-head"><div><span class="bs-kicker">本地部署 · 量化选型</span><h2 id="bench-spot-title">本地部署量化模型，怎么选？</h2></div><p>显存有限，该下哪个模型、哪个量化档？这里用官方跑分 × 量化保真度估算真实质量，一眼看清体积与能力的取舍。每次随机展示 3 项基准——点开看完整对比。</p></div>
-<div class="bs-grid" id="benchShots"><a href="https://models.specul.com/benchmark/terminal-bench.html"><img src="/home-shots/bench-tb-v4.png" alt="Terminal Bench 4.1"><span class="bs-cap"><small>终端智能体任务</small></span></a><a href="https://models.specul.com/benchmark/deepswe.html"><img src="/home-shots/bench-ds-v4.png" alt="DeepSWE v1.1"><span class="bs-cap"><small>软件工程修复</small></span></a><a href="https://models.specul.com/benchmark/frontiercode.html"><img src="/home-shots/bench-fc-v4.png" alt="FrontierCode 2.0"><span class="bs-cap"><small>前沿代码生成</small></span></a></div>
+<div class="bs-grid" id="benchShots"><a href="https://models.specul.com/benchmark/terminal-bench.html"><img src="/home-shots/bench-tb-v4.png" alt="Terminal Bench 4.1" width="694" height="511"><span class="bs-cap"><small>终端智能体任务</small></span></a><a href="https://models.specul.com/benchmark/deepswe.html"><img src="/home-shots/bench-ds-v4.png" alt="DeepSWE v1.1" width="694" height="511"><span class="bs-cap"><small>软件工程修复</small></span></a><a href="https://models.specul.com/benchmark/frontiercode.html"><img src="/home-shots/bench-fc-v4.png" alt="FrontierCode 2.0" width="694" height="511"><span class="bs-cap"><small>前沿代码生成</small></span></a></div>
 <p class="bs-foot"><a href="https://models.specul.com/benchmark/index.html">对比全部 12 项基准 →</a><span class="bs-sep">·</span><a href="https://models.specul.com/quant-frontier.html">怎么选量化档 →</a></p>
 </div>
 <script>

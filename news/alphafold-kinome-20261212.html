@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<script src="../brand.js?v=ddc9b84ca3c0"></script>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=0f5068992789"></script>
 <meta charset="utf-8"/>
 <meta content="#16121f" name="theme-color"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
@@ -16,29 +17,8 @@
 <meta content="summary_large_image" name="twitter:card"/>
 <link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="../brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
-<link href="../home-news.css" rel="stylesheet"/>
-<style>
-/* 2026-12-15 — 新闻详情页 */
-.news-page { background: var(--bg); color: var(--ink); }
-.news-hero { position: relative; overflow: hidden; padding: 54px 0 34px; border-bottom: 1px solid var(--line); background: radial-gradient(900px 340px at 78% 8%, rgba(139, 124, 248, .16), transparent 70%); }
-.news-kicker { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
-.news-kicker .news-date { color: var(--ink-dim); font-weight: 600; }
-.news-hero h1 { margin: 0 0 12px; font-size: clamp(24px, 3.4vw, 38px); line-height: 1.22; letter-spacing: -.015em; }
-.news-deck { margin: 0; max-width: 68ch; color: var(--ink-mid); font-size: 1rem; line-height: 1.7; }
-.news-body { padding: 30px 0 70px; }
-.news-figure { margin: 0 0 26px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); }
-.news-figure img { display: block; width: 100%; height: auto; }
-.news-figure figcaption { padding: 10px 16px; color: var(--ink-dim); font-size: .8rem; line-height: 1.5; border-top: 1px solid var(--line); }
-.news-body .u26-card { border: none; padding: 0; margin: 0 0 26px; background: transparent; }
-.news-back { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 18px; color: var(--brand); font-size: .88rem; text-decoration: none; }
-.news-back:hover { text-decoration: underline; }
-.news-related { margin: 30px 0 0; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
-.news-related h2 { margin: 0 0 12px; font-size: 1rem; }
-.news-related a { display: block; padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: .9rem; }
-.news-related a:last-child { border-bottom: none; }
-.news-related a:hover { color: var(--brand); }
-</style>
+<link href="../brand.css?v=0f5068992789" rel="stylesheet"/>
+<link href="../home-news.css?v=20261218a" rel="stylesheet"/>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "AlphaFold Kinome：预测细胞激酶开关，1.5 亿条跨物种预测入库 · Specul", "description": "Google DeepMind 12-11 发布 AlphaFold Kinome（基于 AlphaFold 3，联合 EMBL-EBI），预测激酶如何通过磷酸化开关靶标蛋白，已在 AlphaFold 数据库公开覆盖人类、小鼠、果蝇、线虫、芽殖酵母、裂殖酵母 6 物种超 1.5 亿条预测。零样本测试", "url": "https://specul.com/news/alphafold-kinome-20261212.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
 </head>
 <body class="brand-ambient news-page has-tabbar">
@@ -105,27 +85,28 @@
       <nav><a href="https://specul.com/legal.html"><span data-zh>法律条款</span><span data-en>Legal terms</span></a></nav>
     </div>
   </aside>
+<a class="t-skip" href="#main"><span data-zh>跳到主要内容</span><span data-en>Skip to main content</span></a>
 <main id="main">
-<section class="news-hero">
+<section class="news-hero news-hero-compact">
 <div class="container">
-<p class="news-kicker"><span class="news-date">12-12</span><span>·</span><span data-zh="模型">模型</span><span data-en="Models">Models</span></p>
+<p class="news-kicker"><span class="news-date">12-12</span><span>·</span><span data-zh="">模型</span><span data-en="">Models</span><span>·</span><span data-zh="">生命科学 / 分子生物学</span><span data-en="">Life science / molecular biology</span></p>
 <h1><span data-zh="AlphaFold Kinome：预测细胞激酶开关，1.5 亿条跨物种预测入库">AlphaFold Kinome：预测细胞激酶开关，1.5 亿条跨物种预测入库</span><span data-en="AlphaFold Kinome: predicting kinase switches, 150M cross-species predictions released">AlphaFold Kinome: predicting kinase switches, 150M cross-species predictions released</span></h1>
-<p class="news-deck"><span data-zh="Google DeepMind 12-11 发布 AlphaFold Kinome（基于 AlphaFold 3，联合 EMBL-EBI），预测激酶如何通过磷酸化开关靶标蛋白，已在 AlphaFold 数据库公开覆盖人类、小鼠、果蝇、线虫、芽殖酵母、裂殖酵母 6 物种超 1.5 亿条预测。零样本测试中对演化距离超 10 亿年的裂殖酵母仍优于肽段筛选；联合 Francis Crick 研究所完成活体验证（关闭 Ark1 激酶数分钟内靶标蛋白丢失磷酸修饰）。另推出适配 Google Antigravity 平台的科学技能。来源：IT之家转述 DeepMind。">Google DeepMind 12-11 发布 AlphaFold Kinome（基于 AlphaFold 3，联合 EMBL-EBI），预测激酶如何通过磷酸化开关靶标蛋白，已在 AlphaFold 数据库公开覆盖人类、小鼠、果蝇、线虫、芽殖酵母、裂殖酵母 6 物种超 1.5 亿条预测。零样本测试中对演化距离超 10 亿年的裂殖酵母仍优于肽段筛选；联合 Francis Crick 研究所完成活体验证（关闭 Ark1 激酶数分钟内靶标蛋白丢失磷酸修饰）。另推出适配 Google Antigravity 平台的科学技能。来源：IT之家转述 DeepMind。</span><span data-en="Google DeepMind released AlphaFold Kinome on 11 Dec (based on AlphaFold 3, with EMBL-EBI), predicting how kinases switch target proteins via phosphorylation; 150M+ predictions across 6 species are public in the AlphaFold DB. Zero-shot tests beat peptide screening on fission yeast (&gt;1B years divergence), validated in vivo with the Francis Crick Institute.">Google DeepMind released AlphaFold Kinome on 11 Dec (based on AlphaFold 3, with EMBL-EBI), predicting how kinases switch target proteins via phosphorylation; 150M+ predictions across 6 species are public in the AlphaFold DB. Zero-shot tests beat peptide screening on fission yeast (&gt;1B years divergence), validated in vivo with the Francis Crick Institute.</span></p>
 </div>
 </section>
 <section class="news-body">
 <div class="container">
 <a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
-<article class="u26-card" id="alphafold-kinome-20261212">
-<div class="u26-meta"><span class="u26-badge">2026-12-12</span><span class="u26-tag"><span data-zh="模型">模型</span><span data-en="Models">Models</span></span></div>
-<h2><span data-zh="AlphaFold Kinome：预测细胞激酶开关，1.5 亿条跨物种预测入库">AlphaFold Kinome：预测细胞激酶开关，1.5 亿条跨物种预测入库</span><span data-en="AlphaFold Kinome: predicting kinase switches, 150M cross-species predictions released">AlphaFold Kinome: predicting kinase switches, 150M cross-species predictions released</span></h2>
-<p class="u26-p"><span data-zh="Google DeepMind 12-11 发布 AlphaFold Kinome（基于 AlphaFold 3，联合 EMBL-EBI），预测激酶如何通过磷酸化开关靶标蛋白，已在 AlphaFold 数据库公开覆盖人类、小鼠、果蝇、线虫、芽殖酵母、裂殖酵母 6 物种超 1.5 亿条预测。零样本测试中对演化距离超 10 亿年的裂殖酵母仍优于肽段筛选；联合 Francis Crick 研究所完成活体验证（关闭 Ark1 激酶数分钟内靶标蛋白丢失磷酸修饰）。另推出适配 Google Antigravity 平台的科学技能。来源：IT之家转述 DeepMind。">Google DeepMind 12-11 发布 AlphaFold Kinome（基于 AlphaFold 3，联合 EMBL-EBI），预测激酶如何通过磷酸化开关靶标蛋白，已在 AlphaFold 数据库公开覆盖人类、小鼠、果蝇、线虫、芽殖酵母、裂殖酵母 6 物种超 1.5 亿条预测。零样本测试中对演化距离超 10 亿年的裂殖酵母仍优于肽段筛选；联合 Francis Crick 研究所完成活体验证（关闭 Ark1 激酶数分钟内靶标蛋白丢失磷酸修饰）。另推出适配 Google Antigravity 平台的科学技能。来源：IT之家转述 DeepMind。</span><span data-en="Google DeepMind released AlphaFold Kinome on 11 Dec (based on AlphaFold 3, with EMBL-EBI), predicting how kinases switch target proteins via phosphorylation; 150M+ predictions across 6 species are public in the AlphaFold DB. Zero-shot tests beat peptide screening on fission yeast (&gt;1B years divergence), validated in vivo with the Francis Crick Institute.">Google DeepMind released AlphaFold Kinome on 11 Dec (based on AlphaFold 3, with EMBL-EBI), predicting how kinases switch target proteins via phosphorylation; 150M+ predictions across 6 species are public in the AlphaFold DB. Zero-shot tests beat peptide screening on fission yeast (&gt;1B years divergence), validated in vivo with the Francis Crick Institute.</span></p>
-<p class="u26-p"><span data-zh>这是一条更新摘要卡：内容来自 Specul 更新档案（2026-12-12），完整上下文、数据与核验来源请回原始入口或对应站点的 2026 年增补页。</span><span data-en>A brief update card from the Specul update archive (2026-12-12). For full context, data and verification sources, open the original entry or the 2026 supplement on the relevant site.</span></p>
-<p class="u26-src"><a href="https://models.specul.com/2026.html#alphafold-kinome" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+<article class="u26-card news-card" id="alphafold-kinome-20261212">
+<p class="u26-p news-lead"><span data-zh="">Google DeepMind 12-11 发布 AlphaFold Kinome（基于 AlphaFold 3，联合 EMBL-EBI）：预测激酶如何通过磷酸化开关靶标蛋白。已在 AlphaFold 数据库公开覆盖人类、小鼠、果蝇、线虫、芽殖酵母、裂殖酵母 6 物种的超 1.5 亿条激酶信号预测，并推出适配 Google Antigravity 平台的科学技能。</span><span data-en="">Google DeepMind released AlphaFold Kinome on 11 December (built on AlphaFold 3 with EMBL-EBI): it predicts how kinases switch target proteins via phosphorylation. Over 150 million kinase-signal predictions across six species are public in the AlphaFold DB, plus an Antigravity-compatible science skill.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">底座 / base</span><span data-en="">Base</span></dt><dd>AlphaFold 3</dd><dt><span data-zh="">覆盖 / coverage</span><span data-en="">Coverage</span></dt><dd>人类 / 小鼠 / 果蝇 / 线虫 / 芽殖酵母 / 裂殖酵母，&gt;1.5 亿条</dd><dt><span data-zh="">跨物种 / cross-species</span><span data-en="">Cross-species</span></dt><dd>裂殖酵母零样本优于肽段筛选</dd><dt><span data-zh="">活体验证 / validation</span><span data-en="">Validation</span></dt><dd>Francis Crick 研究所：关闭 Ark1 数分钟靶标失磷酸化</dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">激酶决定细胞信号开关，学界此前对 95% 磷酸位点无法定位对应激酶。这是 AlphaFold 系列首次进入信号通路层面，且零样本跨物种成立——对做细胞生物学、疾病机制研究的人，是 12 月生命科学侧最值得看的开源预测资源。</span><span data-en="">Kinases gate cell signalling, and for over 95% of phospho-sites the responsible kinase was unknown. This is the AlphaFold line's first move into pathway-level signalling, and zero-shot cross-species generalisation holds — the December life-science highlight for cell biology and disease-mechanism researchers.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 · 它没主张什么</span><span data-en="">Boundary · what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">零样本成立基于演化距离超 10 亿年的裂殖酵母，正确激酶中位排名 4；活体验证只覆盖酵母中 Ark1 一条通路。1.5 亿条是预测结果不是实验确证，靶标蛋白功能仍需湿实验验证。</span><span data-en="">Zero-shot holds on fission yeast (&gt;1B years divergence) with a median rank of 4; in-vivo validation covers only the Ark1 pathway in yeast. The 150M predictions are computational, not experimentally confirmed; targets still need wet-lab validation.</span></p></div></section>
+<section class="news-sec news-sources"><h2 class="news-h2"><span data-zh="">一手来源</span><span data-en="">Primary sources</span></h2><ul class="news-source-list"><li><a href="https://www.ithome.com/" rel="noopener noreferrer" target="_blank"><span data-zh="">IT之家（12-12 转述）</span><span data-en="">IT Home (second-hand, 12-12)</span></a></li><li><a href="https://daily.ai225.com/daily/2026-12-13" rel="noopener noreferrer" target="_blank"><span data-zh="">AI225 AI 日报</span><span data-en="">AI225 AI Daily</span></a></li></ul></section>
+<section class="news-sec news-related"><h2 class="news-h2"><span data-zh="">相关站内页</span><span data-en="">Related on Specul</span></h2><ul class="news-rel-list"><li><a href="https://models.specul.com/2026.html#alphafold-kinome"><span data-zh="">2026 增补原文</span><span data-en="">Full 2026 supplement entry</span></a></li><li><a href="https://models.specul.com/"><span data-zh="">模型 首页</span><span data-en="">Models home</span></a></li><li><a href="https://specul.com/updates.html"><span data-zh="">Specul 更新档案</span><span data-en="">Specul update archive</span></a></li><li><a href="https://specul.com/"><span data-zh="">Specul 首页</span><span data-en="">Specul home</span></a></li></ul></section>
 </article>
 </div>
 </section>
-</main></main>
+</main></main></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">

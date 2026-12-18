@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<script src="../brand.js?v=ddc9b84ca3c0"></script>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=0f5068992789"></script>
 <meta charset="utf-8"/>
 <meta content="#16121f" name="theme-color"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
@@ -16,29 +17,8 @@
 <meta content="summary_large_image" name="twitter:card"/>
 <link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="../brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
-<link href="../home-news.css" rel="stylesheet"/>
-<style>
-/* 2026-12-15 — 新闻详情页 */
-.news-page { background: var(--bg); color: var(--ink); }
-.news-hero { position: relative; overflow: hidden; padding: 54px 0 34px; border-bottom: 1px solid var(--line); background: radial-gradient(900px 340px at 78% 8%, rgba(139, 124, 248, .16), transparent 70%); }
-.news-kicker { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
-.news-kicker .news-date { color: var(--ink-dim); font-weight: 600; }
-.news-hero h1 { margin: 0 0 12px; font-size: clamp(24px, 3.4vw, 38px); line-height: 1.22; letter-spacing: -.015em; }
-.news-deck { margin: 0; max-width: 68ch; color: var(--ink-mid); font-size: 1rem; line-height: 1.7; }
-.news-body { padding: 30px 0 70px; }
-.news-figure { margin: 0 0 26px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); }
-.news-figure img { display: block; width: 100%; height: auto; }
-.news-figure figcaption { padding: 10px 16px; color: var(--ink-dim); font-size: .8rem; line-height: 1.5; border-top: 1px solid var(--line); }
-.news-body .u26-card { border: none; padding: 0; margin: 0 0 26px; background: transparent; }
-.news-back { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 18px; color: var(--brand); font-size: .88rem; text-decoration: none; }
-.news-back:hover { text-decoration: underline; }
-.news-related { margin: 30px 0 0; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
-.news-related h2 { margin: 0 0 12px; font-size: 1rem; }
-.news-related a { display: block; padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: .9rem; }
-.news-related a:last-child { border-bottom: none; }
-.news-related a:hover { color: var(--brand); }
-</style>
+<link href="../brand.css?v=0f5068992789" rel="stylesheet"/>
+<link href="../home-news.css?v=20261218a" rel="stylesheet"/>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "AP2：v0.2 + 捐给 FIDO Alliance · Specul", "description": "Google 把 Agent Payments Protocol 捐给 FIDO，同时发布 v0.2，新增 Human Not Present 自主支付；Checkout / Payment 两类 mandate，open / closed 两种，SD-JWT 签名。", "url": "https://specul.com/news/ap2.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
 </head>
 <body class="brand-ambient news-page has-tabbar">
@@ -105,27 +85,28 @@
       <nav><a href="https://specul.com/legal.html"><span data-zh>法律条款</span><span data-en>Legal terms</span></a></nav>
     </div>
   </aside>
+<a class="t-skip" href="#main"><span data-zh>跳到主要内容</span><span data-en>Skip to main content</span></a>
 <main id="main">
-<section class="news-hero">
+<section class="news-hero news-hero-compact">
 <div class="container">
-<p class="news-kicker"><span class="news-date">04-28</span><span>·</span><span data-zh="链">链</span><span data-en="Chain">Chain</span></p>
+<p class="news-kicker"><span class="news-date">04-28</span><span>·</span><span data-zh="">链</span><span data-en="">Chain</span><span>·</span><span data-zh="">协议 / 支付</span><span data-en="">Protocol / payments</span></p>
 <h1><span data-zh="AP2：v0.2 + 捐给 FIDO Alliance">AP2：v0.2 + 捐给 FIDO Alliance</span><span data-en="AP2: v0.2 and donation to the FIDO Alliance">AP2: v0.2 and donation to the FIDO Alliance</span></h1>
-<p class="news-deck"><span data-zh="Google 把 Agent Payments Protocol 捐给 FIDO，同时发布 v0.2，新增 Human Not Present 自主支付；Checkout / Payment 两类 mandate，open / closed 两种，SD-JWT 签名。">Google 把 Agent Payments Protocol 捐给 FIDO，同时发布 v0.2，新增 Human Not Present 自主支付；Checkout / Payment 两类 mandate，open / closed 两种，SD-JWT 签名。</span><span data-en="Google donated AP2 to FIDO and released v0.2 with Human Not Present autonomous payments;">Google donated AP2 to FIDO and released v0.2 with Human Not Present autonomous payments;</span></p>
 </div>
 </section>
 <section class="news-body">
 <div class="container">
 <a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
-<article class="u26-card" id="ap2">
-<div class="u26-meta"><span class="u26-badge">2026-04-28</span><span class="u26-tag"><span data-zh="链">链</span><span data-en="Chain">Chain</span></span></div>
-<h2><span data-zh="AP2：v0.2 + 捐给 FIDO Alliance">AP2：v0.2 + 捐给 FIDO Alliance</span><span data-en="AP2: v0.2 and donation to the FIDO Alliance">AP2: v0.2 and donation to the FIDO Alliance</span></h2>
-<p class="u26-p"><span data-zh="Google 把 Agent Payments Protocol 捐给 FIDO，同时发布 v0.2，新增 Human Not Present 自主支付；Checkout / Payment 两类 mandate，open / closed 两种，SD-JWT 签名。">Google 把 Agent Payments Protocol 捐给 FIDO，同时发布 v0.2，新增 Human Not Present 自主支付；Checkout / Payment 两类 mandate，open / closed 两种，SD-JWT 签名。</span><span data-en="Google donated AP2 to FIDO and released v0.2 with Human Not Present autonomous payments;">Google donated AP2 to FIDO and released v0.2 with Human Not Present autonomous payments;</span></p>
-<p class="u26-p"><span data-zh>这是一条更新摘要卡：内容来自 Specul 更新档案（2026-04-28），完整上下文、数据与核验来源请回原始入口或对应站点的 2026 年增补页。</span><span data-en>A brief update card from the Specul update archive (2026-04-28). For full context, data and verification sources, open the original entry or the 2026 supplement on the relevant site.</span></p>
-<p class="u26-src"><a href="https://chain.specul.com/2026.html#ap2" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+<article class="u26-card news-card" id="ap2">
+<p class="u26-p news-lead"><span data-zh="">Google 把 Agent Payments Protocol 捐给 FIDO，同时发布 v0.2，新增 Human Not Present 自主支付；Checkout / Payment 两类 mandate，open / closed 两种，SD-JWT 签名。</span><span data-en="">Google donated AP2 to FIDO and released v0.2 with Human Not Present autonomous payments; Checkout / Payment mandates, each open or closed, signed with SD-JWT.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">提出</span><span data-en="">introduced</span></dt><dd>2025-09</dd><dt><span data-zh="">v0.2</span><span data-en="">v0.2</span></dt><dd>2026-04-28</dd><dt><span data-zh="">治理</span><span data-en="">governance</span></dt><dd>FIDO Alliance</dd><dt><span data-zh="">生产</span><span data-en="">production</span></dt><dd>截至 2026-10 未确认</dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">它把「Agent 代付」的授权范围写成可验证的 mandate，而不是传一张卡号；对做 Agent 结账、订阅与争议处理的团队，这是必须理解的协议层。</span><span data-en="">It writes the scope of agent payment authorisation into verifiable mandates instead of passing a card number; for agent checkout, subscriptions and disputes, it is a required protocol layer.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 · 它没主张什么</span><span data-en="">Boundary · what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">截至 2026-10 没有公开确认的生产交易；v0.2 只经历两个版本；AP2 不做 checkout / 目录 / 结算，要嵌在 UCP 等商业协议里；FIDO 接管刚开始。它没主张「已大规模落地」或「Agent 可无条件扣款」。</span><span data-en="">No publicly confirmed production transaction as of October 2026; v0.2 is only the second release; AP2 does no checkout, catalogue or settlement and must sit inside UCP or another commerce protocol; FIDO stewardship just began. It does not claim scale, or unconditional agent charging.</span></p></div></section>
+<section class="news-sec news-sources"><h2 class="news-h2"><span data-zh="">一手来源</span><span data-en="">Primary sources</span></h2><ul class="news-source-list"><li><a href="https://blog.google/products-and-platforms/platforms/google-pay/agent-payments-protocol-fido-alliance/" rel="noopener noreferrer" target="_blank"><span data-zh="">Google 博客</span><span data-en="">Google blog</span></a></li><li><a href="https://ap2-protocol.org/faq/" rel="noopener noreferrer" target="_blank"><span data-zh="">AP2 FAQ</span><span data-en="">AP2 FAQ</span></a></li></ul></section>
+<section class="news-sec news-related"><h2 class="news-h2"><span data-zh="">相关站内页</span><span data-en="">Related on Specul</span></h2><ul class="news-rel-list"><li><a href="https://chain.specul.com/2026.html#ap2"><span data-zh="">2026 增补原文</span><span data-en="">Full 2026 supplement entry</span></a></li><li><a href="https://chain.specul.com/"><span data-zh="">链 首页</span><span data-en="">Chain home</span></a></li><li><a href="https://specul.com/updates.html"><span data-zh="">Specul 更新档案</span><span data-en="">Specul update archive</span></a></li><li><a href="https://specul.com/"><span data-zh="">Specul 首页</span><span data-en="">Specul home</span></a></li></ul></section>
 </article>
 </div>
 </section>
-</main></main>
+</main></main></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">

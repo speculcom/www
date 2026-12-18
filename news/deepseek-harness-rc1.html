@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<script src="../brand.js?v=ddc9b84ca3c0"></script>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=0f5068992789"></script>
 <meta charset="utf-8"/>
 <meta content="#16121f" name="theme-color"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
@@ -16,29 +17,8 @@
 <meta content="summary_large_image" name="twitter:card"/>
 <link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="../brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
-<link href="../home-news.css" rel="stylesheet"/>
-<style>
-/* 2026-12-15 — 新闻详情页 */
-.news-page { background: var(--bg); color: var(--ink); }
-.news-hero { position: relative; overflow: hidden; padding: 54px 0 34px; border-bottom: 1px solid var(--line); background: radial-gradient(900px 340px at 78% 8%, rgba(139, 124, 248, .16), transparent 70%); }
-.news-kicker { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
-.news-kicker .news-date { color: var(--ink-dim); font-weight: 600; }
-.news-hero h1 { margin: 0 0 12px; font-size: clamp(24px, 3.4vw, 38px); line-height: 1.22; letter-spacing: -.015em; }
-.news-deck { margin: 0; max-width: 68ch; color: var(--ink-mid); font-size: 1rem; line-height: 1.7; }
-.news-body { padding: 30px 0 70px; }
-.news-figure { margin: 0 0 26px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); }
-.news-figure img { display: block; width: 100%; height: auto; }
-.news-figure figcaption { padding: 10px 16px; color: var(--ink-dim); font-size: .8rem; line-height: 1.5; border-top: 1px solid var(--line); }
-.news-body .u26-card { border: none; padding: 0; margin: 0 0 26px; background: transparent; }
-.news-back { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 18px; color: var(--brand); font-size: .88rem; text-decoration: none; }
-.news-back:hover { text-decoration: underline; }
-.news-related { margin: 30px 0 0; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
-.news-related h2 { margin: 0 0 12px; font-size: 1rem; }
-.news-related a { display: block; padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: .9rem; }
-.news-related a:last-child { border-bottom: none; }
-.news-related a:hover { color: var(--brand); }
-</style>
+<link href="../brand.css?v=0f5068992789" rel="stylesheet"/>
+<link href="../home-news.css?v=20261218a" rel="stylesheet"/>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "DeepSeek Harness 0.3.0-rc.1：代码审阅页 + 办公连接器 + QQ/飞书群聊派活 · Specul", "description": "DeepSeek 12-12 发布智能体框架 DeepSeek Harness（dsh）0.3.0 首个候选版：新增代码审阅页（与智能体协作审阅 PR）、MCP/CLI 连接器管理（Linear、Notion、腾讯文档、飞书、企业微信、腾讯会议、钉钉）、实验性 IM 插件（QQ、Telegram、飞", "url": "https://specul.com/news/deepseek-harness-rc1.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
 </head>
 <body class="brand-ambient news-page has-tabbar">
@@ -105,27 +85,28 @@
       <nav><a href="https://specul.com/legal.html"><span data-zh>法律条款</span><span data-en>Legal terms</span></a></nav>
     </div>
   </aside>
+<a class="t-skip" href="#main"><span data-zh>跳到主要内容</span><span data-en>Skip to main content</span></a>
 <main id="main">
-<section class="news-hero">
+<section class="news-hero news-hero-compact">
 <div class="container">
-<p class="news-kicker"><span class="news-date">12-12</span><span>·</span><span data-zh="工具">工具</span><span data-en="Tools">Tools</span></p>
+<p class="news-kicker"><span class="news-date">12-12</span><span>·</span><span data-zh="">工具</span><span data-en="">Tools</span><span>·</span><span data-zh="">智能体框架 / 开源</span><span data-en="">Agent harness / open source</span></p>
 <h1><span data-zh="DeepSeek Harness 0.3.0-rc.1：代码审阅页 + 办公连接器 + QQ/飞书群聊派活">DeepSeek Harness 0.3.0-rc.1：代码审阅页 + 办公连接器 + QQ/飞书群聊派活</span><span data-en="DeepSeek Harness 0.3.0-rc.1: code review page, office connectors, QQ/Feishu tasking">DeepSeek Harness 0.3.0-rc.1: code review page, office connectors, QQ/Feishu tasking</span></h1>
-<p class="news-deck"><span data-zh="DeepSeek 12-12 发布智能体框架 DeepSeek Harness（dsh）0.3.0 首个候选版：新增代码审阅页（与智能体协作审阅 PR）、MCP/CLI 连接器管理（Linear、Notion、腾讯文档、飞书、企业微信、腾讯会议、钉钉）、实验性 IM 插件（QQ、Telegram、飞书、Lark 群聊/私聊向智能体派活）。MIT 许可，仍属开发者预览（SAFETY.md 标注未审计）。来源：GitHub 官方 Release / IT之家。">DeepSeek 12-12 发布智能体框架 DeepSeek Harness（dsh）0.3.0 首个候选版：新增代码审阅页（与智能体协作审阅 PR）、MCP/CLI 连接器管理（Linear、Notion、腾讯文档、飞书、企业微信、腾讯会议、钉钉）、实验性 IM 插件（QQ、Telegram、飞书、Lark 群聊/私聊向智能体派活）。MIT 许可，仍属开发者预览（SAFETY.md 标注未审计）。来源：GitHub 官方 Release / IT之家。</span><span data-en="DeepSeek released dsh 0.3.0-rc.1 on 12 December: a code-review page for PRs with an agent, MCP/CLI connector management (Linear, Notion, Tencent Docs, Feishu, WeCom, Tencent Meeting, DingTalk), and experimental IM plugins for QQ/Telegram/Feishu/Lark group and private tasking. MIT-licensed, still an unaudited developer preview. Source: official GitHub release / IT Home.">DeepSeek released dsh 0.3.0-rc.1 on 12 December: a code-review page for PRs with an agent, MCP/CLI connector management (Linear, Notion, Tencent Docs, Feishu, WeCom, Tencent Meeting, DingTalk), and experimental IM plugins for QQ/Telegram/Feishu/Lark group and private tasking. MIT-licensed, still an unaudited developer preview. Source: official GitHub release / IT Home.</span></p>
 </div>
 </section>
 <section class="news-body">
 <div class="container">
 <a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
-<article class="u26-card" id="deepseek-harness-rc1">
-<div class="u26-meta"><span class="u26-badge">2026-12-12</span><span class="u26-tag"><span data-zh="工具">工具</span><span data-en="Tools">Tools</span></span></div>
-<h2><span data-zh="DeepSeek Harness 0.3.0-rc.1：代码审阅页 + 办公连接器 + QQ/飞书群聊派活">DeepSeek Harness 0.3.0-rc.1：代码审阅页 + 办公连接器 + QQ/飞书群聊派活</span><span data-en="DeepSeek Harness 0.3.0-rc.1: code review page, office connectors, QQ/Feishu tasking">DeepSeek Harness 0.3.0-rc.1: code review page, office connectors, QQ/Feishu tasking</span></h2>
-<p class="u26-p"><span data-zh="DeepSeek 12-12 发布智能体框架 DeepSeek Harness（dsh）0.3.0 首个候选版：新增代码审阅页（与智能体协作审阅 PR）、MCP/CLI 连接器管理（Linear、Notion、腾讯文档、飞书、企业微信、腾讯会议、钉钉）、实验性 IM 插件（QQ、Telegram、飞书、Lark 群聊/私聊向智能体派活）。MIT 许可，仍属开发者预览（SAFETY.md 标注未审计）。来源：GitHub 官方 Release / IT之家。">DeepSeek 12-12 发布智能体框架 DeepSeek Harness（dsh）0.3.0 首个候选版：新增代码审阅页（与智能体协作审阅 PR）、MCP/CLI 连接器管理（Linear、Notion、腾讯文档、飞书、企业微信、腾讯会议、钉钉）、实验性 IM 插件（QQ、Telegram、飞书、Lark 群聊/私聊向智能体派活）。MIT 许可，仍属开发者预览（SAFETY.md 标注未审计）。来源：GitHub 官方 Release / IT之家。</span><span data-en="DeepSeek released dsh 0.3.0-rc.1 on 12 December: a code-review page for PRs with an agent, MCP/CLI connector management (Linear, Notion, Tencent Docs, Feishu, WeCom, Tencent Meeting, DingTalk), and experimental IM plugins for QQ/Telegram/Feishu/Lark group and private tasking. MIT-licensed, still an unaudited developer preview. Source: official GitHub release / IT Home.">DeepSeek released dsh 0.3.0-rc.1 on 12 December: a code-review page for PRs with an agent, MCP/CLI connector management (Linear, Notion, Tencent Docs, Feishu, WeCom, Tencent Meeting, DingTalk), and experimental IM plugins for QQ/Telegram/Feishu/Lark group and private tasking. MIT-licensed, still an unaudited developer preview. Source: official GitHub release / IT Home.</span></p>
-<p class="u26-p"><span data-zh>这是一条更新摘要卡：内容来自 Specul 更新档案（2026-12-12），完整上下文、数据与核验来源请回原始入口或对应站点的 2026 年增补页。</span><span data-en>A brief update card from the Specul update archive (2026-12-12). For full context, data and verification sources, open the original entry or the 2026 supplement on the relevant site.</span></p>
-<p class="u26-src"><a href="https://tools.specul.com/2026.html#deepseek-harness-rc1" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+<article class="u26-card news-card" id="deepseek-harness-rc1">
+<p class="u26-p news-lead"><span data-zh="">DeepSeek 12-12 发布智能体框架 DeepSeek Harness（dsh）0.3.0 首个候选版：新增代码审阅页（与智能体协作审阅 PR）、MCP/CLI 连接器管理（Linear、Notion、腾讯文档、飞书、企业微信、腾讯会议、钉钉）、实验性 IM 插件（QQ、Telegram、飞书、Lark 群聊/私聊向智能体派活）。MIT 许可，仍属开发者预览。</span><span data-en="">DeepSeek released dsh 0.3.0-rc.1 on 12 December: a code-review page for PRs with an agent, MCP/CLI connector management (Linear, Notion, Tencent Docs, Feishu, WeCom, Tencent Meeting, DingTalk), and experimental IM plugins for QQ/Telegram/Feishu/Lark group and private tasking. MIT-licensed, still a developer preview.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">版本 / version</span><span data-en="">Version</span></dt><dd>0.3.0-rc.1（12-12）</dd><dt><span data-zh="">新能力 / new</span><span data-en="">New</span></dt><dd>代码审阅页 / 连接器管理 / IM 插件</dd><dt><span data-zh="">许可 / licence</span><span data-en="">Licence</span></dt><dd>MIT（未审计开发者预览）</dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">把智能体从编辑器聊天框推进到「办公系统 + 群聊」工作台：扫码绑机器人、群聊派活、办公连接器统一管理，对国内办公场景（QQ/飞书/企微/钉钉）是低门槛接入路径。</span><span data-en="">Moving the agent from an editor chat box to an office-and-group-chat workbench — QR-bound bots, group-chat tasking and unified office connectors give domestic workflows (QQ/Feishu/WeCom/DingTalk) a low-friction entry path.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 · 它没主张什么</span><span data-en="">Boundary · what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">候选版仍有兼容性变化；SAFETY.md 标注未审计，连接器授权与插件权限需按生产系统审查；IM 插件为实验性。</span><span data-en="">The RC still has compatibility changes; SAFETY.md marks it unaudited — connector grants and plugin permissions must be reviewed like production systems; IM plugins are experimental.</span></p></div></section>
+<section class="news-sec news-sources"><h2 class="news-h2"><span data-zh="">一手来源</span><span data-en="">Primary sources</span></h2><ul class="news-source-list"><li><a href="https://github.com/deepseek-ai/deepseek-harness/releases" rel="noopener noreferrer" target="_blank"><span data-zh="">GitHub 官方 Release</span><span data-en="">Official GitHub release</span></a></li><li><a href="https://www.ithome.com/1/041/036.htm" rel="noopener noreferrer" target="_blank"><span data-zh="">IT之家（12-12）</span><span data-en="">IT Home (12-12)</span></a></li></ul></section>
+<section class="news-sec news-related"><h2 class="news-h2"><span data-zh="">相关站内页</span><span data-en="">Related on Specul</span></h2><ul class="news-rel-list"><li><a href="https://tools.specul.com/2026.html#deepseek-harness-rc1"><span data-zh="">2026 增补原文</span><span data-en="">Full 2026 supplement entry</span></a></li><li><a href="https://tools.specul.com/"><span data-zh="">工具 首页</span><span data-en="">Tools home</span></a></li><li><a href="https://specul.com/updates.html"><span data-zh="">Specul 更新档案</span><span data-en="">Specul update archive</span></a></li><li><a href="https://specul.com/"><span data-zh="">Specul 首页</span><span data-en="">Specul home</span></a></li></ul></section>
 </article>
 </div>
 </section>
-</main></main>
+</main></main></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">

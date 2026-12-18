@@ -865,3 +865,30 @@ body.brand-ambient {
 }
 
 .hm-lead{max-width:1120px;margin:18px auto 0;padding:0 24px;color:var(--ink-mid);font-size:var(--fs-md);line-height:1.7}
+
+/* 2026-12-18: visible home headline (replaces sr-only h1) */
+.hm-h1{max-width:1120px;margin:22px auto 0;padding:0 24px;font-size:clamp(26px,3.4vw,44px);line-height:1.1;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+.hm-lead{margin-top:8px}
+@media(max-width:640px){.hm-h1{margin-top:16px;padding:0 16px}.hm-lead{padding:0 16px;margin-top:6px}}
+
+/* moved from www index inline <style> (2026-12-18) */
+.bench-spot{font-family:inherit;color:inherit}
+.bench-spot .bs-inner{width:var(--container);margin-inline:auto;padding:30px 0 8px}
+.bench-spot[data-scope="inner"] .bs-inner{width:100%;padding:18px 0 8px}
+.bench-spot .bs-head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:28px;align-items:end;margin-bottom:18px}
+.bench-spot .bs-head h2{margin:0;font-size:clamp(22px,2.4vw,30px);line-height:1.22;letter-spacing:-.01em}
+.bench-spot .bs-kicker{display:inline-block;margin:0 0 .5em;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cat-teal-ink)}
+.bench-spot .bs-head p{margin:0;color:var(--ink-dim);font-size:.9rem;line-height:1.6}
+.bench-spot .bs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bench-spot .bs-grid a{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
+.bench-spot .bs-grid a:hover{border-color:var(--brand);transform:translateY(-2px)}
+.bench-spot .bs-grid img{display:block;width:100%;height:auto;aspect-ratio:613/456;object-fit:cover}
+.bench-spot .bs-cap{display:block;padding:13px 18px 15px}
+.bench-spot .bs-cap small{font-size:.8rem;color:var(--ink-dim);letter-spacing:.02em;line-height:1.35}
+.bench-spot .bs-foot{margin:11px 0 0;font-size:.84rem;color:var(--ink-dim);line-height:1.6}
+.bench-spot .bs-foot a{color:var(--brand);text-decoration:none;font-weight:600}
+.bench-spot .bs-foot a:hover{text-decoration:underline}
+.bench-spot .bs-foot .bs-sep{color:var(--ink-dim);margin:0 .55em}
+@media(max-width:900px){.bench-spot .bs-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}}
+@media(max-width:620px){.bench-spot .bs-grid{grid-template-columns:1fr;gap:10px;max-width:none}}
+@media(max-width:760px){.bench-spot .bs-inner{padding:22px 0 6px}.bench-spot .bs-head{grid-template-columns:1fr;gap:8px}}

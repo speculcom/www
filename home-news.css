@@ -103,3 +103,28 @@
 /* 2026-12-15 — 批次4：删标题块后补顶部间距 + featured→grid 分组缝（视觉架构师核对） */
 html body .hm-news-sec { padding-top: var(--sp-6); }
 html body .hm-news-featured { margin-bottom: 20px; }
+
+/* 2026-12-18 — news detail template upgrade: compact hero, structured sections, sources, related internal links */
+.news-hero-compact { padding: 42px 0 26px; background: radial-gradient(760px 260px at 82% 0%, var(--brand-soft), transparent 72%); }
+.news-hero-compact h1 { margin: 0; max-width: 36ch; font-size: clamp(24px, 3vw, 36px); line-height: 1.24; }
+.news-hero-compact .news-kicker { flex-wrap: wrap; row-gap: 4px; }
+.news-card { display: grid; gap: 20px; max-width: 860px; }
+.news-card .news-lead { margin: 0; font-size: clamp(1rem, 1.3vw, 1.08rem); line-height: 1.8; color: var(--ink); }
+.news-sec { padding-top: 18px; border-top: 1px solid var(--line); }
+.news-h2 { margin: 0 0 10px; font-size: .78rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--brand); }
+.news-prose p { margin: 0 0 10px; color: var(--ink-mid); line-height: 1.78; }
+.news-prose p:last-child { margin-bottom: 0; }
+.news-prose h3 { margin: 14px 0 6px; font-size: .96rem; color: var(--ink); }
+.news-facts .u26-dl { margin: 0; }
+.news-facts .u26-dl dt { color: var(--ink-dim); }
+.news-facts .u26-dl dd { color: var(--ink); }
+.news-boundary { padding-left: 14px; border-left: 2px solid var(--brand-line); }
+.news-source-list, .news-rel-list, .news-glance { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.news-source-list a, .news-glance a { color: var(--brand); text-decoration: none; line-height: 1.55; }
+.news-source-list a:hover, .news-glance a:hover { text-decoration: underline; }
+.news-glance li { display: flex; gap: 8px; color: var(--ink-mid); line-height: 1.65; }
+.news-glance li::before { content: "·"; color: var(--brand); font-weight: 700; }
+.news-rel-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.news-rel-list a { display: block; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-panel); color: var(--ink); text-decoration: none; font-size: .9rem; line-height: 1.45; transition: border-color .18s, color .18s; }
+.news-rel-list a:hover { border-color: var(--brand-line); color: var(--brand); }
+@media (max-width: 640px) { .news-hero-compact { padding: 30px 0 20px; } .news-rel-list { grid-template-columns: 1fr; } }

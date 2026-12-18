@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<script src="../brand.js?v=ddc9b84ca3c0"></script>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=0f5068992789"></script>
 <meta charset="utf-8"/>
 <meta content="#16121f" name="theme-color"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
@@ -16,29 +17,8 @@
 <meta content="summary_large_image" name="twitter:card"/>
 <link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="../brand.css?v=ddc9b84ca3c0" rel="stylesheet"/>
-<link href="../home-news.css" rel="stylesheet"/>
-<style>
-/* 2026-12-15 — 新闻详情页 */
-.news-page { background: var(--bg); color: var(--ink); }
-.news-hero { position: relative; overflow: hidden; padding: 54px 0 34px; border-bottom: 1px solid var(--line); background: radial-gradient(900px 340px at 78% 8%, rgba(139, 124, 248, .16), transparent 70%); }
-.news-kicker { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
-.news-kicker .news-date { color: var(--ink-dim); font-weight: 600; }
-.news-hero h1 { margin: 0 0 12px; font-size: clamp(24px, 3.4vw, 38px); line-height: 1.22; letter-spacing: -.015em; }
-.news-deck { margin: 0; max-width: 68ch; color: var(--ink-mid); font-size: 1rem; line-height: 1.7; }
-.news-body { padding: 30px 0 70px; }
-.news-figure { margin: 0 0 26px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); }
-.news-figure img { display: block; width: 100%; height: auto; }
-.news-figure figcaption { padding: 10px 16px; color: var(--ink-dim); font-size: .8rem; line-height: 1.5; border-top: 1px solid var(--line); }
-.news-body .u26-card { border: none; padding: 0; margin: 0 0 26px; background: transparent; }
-.news-back { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 18px; color: var(--brand); font-size: .88rem; text-decoration: none; }
-.news-back:hover { text-decoration: underline; }
-.news-related { margin: 30px 0 0; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
-.news-related h2 { margin: 0 0 12px; font-size: 1rem; }
-.news-related a { display: block; padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: .9rem; }
-.news-related a:last-child { border-bottom: none; }
-.news-related a:hover { color: var(--brand); }
-</style>
+<link href="../brand.css?v=0f5068992789" rel="stylesheet"/>
+<link href="../home-news.css?v=20261218a" rel="stylesheet"/>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Algorand x402：原子交易 + 赞助交易 · Specul", "description": "Algorand 把 x402 的支持从 2 月的技术接入推进到原子交易与赞助交易：多个动作可作为一组交易同时成功或同时失败；facilitator / 服务方可以代付网络费，实现 gasless 支付流。x402 用 CAIP-2 标识网络，Algorand 主网 USDC 为默认资产之一。", "url": "https://specul.com/news/algorand-x402.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
 </head>
 <body class="brand-ambient news-page has-tabbar">
@@ -105,27 +85,28 @@
       <nav><a href="https://specul.com/legal.html"><span data-zh>法律条款</span><span data-en>Legal terms</span></a></nav>
     </div>
   </aside>
+<a class="t-skip" href="#main"><span data-zh>跳到主要内容</span><span data-en>Skip to main content</span></a>
 <main id="main">
-<section class="news-hero">
+<section class="news-hero news-hero-compact">
 <div class="container">
-<p class="news-kicker"><span class="news-date">11-23</span><span>·</span><span data-zh="链">链</span><span data-en="Chain">Chain</span></p>
+<p class="news-kicker"><span class="news-date">11-23</span><span>·</span><span data-zh="">链</span><span data-en="">Chain</span><span>·</span><span data-zh="">协议 / 支付</span><span data-en="">Protocol / payments</span></p>
 <h1><span data-zh="Algorand x402：原子交易 + 赞助交易">Algorand x402：原子交易 + 赞助交易</span><span data-en="Algorand x402: atomic and sponsored transactions">Algorand x402: atomic and sponsored transactions</span></h1>
-<p class="news-deck"><span data-zh="Algorand 把 x402 的支持从 2 月的技术接入推进到原子交易与赞助交易：多个动作可作为一组交易同时成功或同时失败；facilitator / 服务方可以代付网络费，实现 gasless 支付流。x402 用 CAIP-2 标识网络，Algorand 主网 USDC 为默认资产之一。">Algorand 把 x402 的支持从 2 月的技术接入推进到原子交易与赞助交易：多个动作可作为一组交易同时成功或同时失败；facilitator / 服务方可以代付网络费，实现 gasless 支付流。x402 用 CAIP-2 标识网络，Algorand 主网 USDC 为默认资产之一。</span><span data-en="Algorand has extended its x402 support from the February technical integration to atomic and sponsored transactions: multiple actions settle together…">Algorand has extended its x402 support from the February technical integration to atomic and sponsored transactions: multiple actions settle together…</span></p>
 </div>
 </section>
 <section class="news-body">
 <div class="container">
 <a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
-<article class="u26-card" id="algorand-x402">
-<div class="u26-meta"><span class="u26-badge">2026-11-23</span><span class="u26-tag"><span data-zh="链">链</span><span data-en="Chain">Chain</span></span></div>
-<h2><span data-zh="Algorand x402：原子交易 + 赞助交易">Algorand x402：原子交易 + 赞助交易</span><span data-en="Algorand x402: atomic and sponsored transactions">Algorand x402: atomic and sponsored transactions</span></h2>
-<p class="u26-p"><span data-zh="Algorand 把 x402 的支持从 2 月的技术接入推进到原子交易与赞助交易：多个动作可作为一组交易同时成功或同时失败；facilitator / 服务方可以代付网络费，实现 gasless 支付流。x402 用 CAIP-2 标识网络，Algorand 主网 USDC 为默认资产之一。">Algorand 把 x402 的支持从 2 月的技术接入推进到原子交易与赞助交易：多个动作可作为一组交易同时成功或同时失败；facilitator / 服务方可以代付网络费，实现 gasless 支付流。x402 用 CAIP-2 标识网络，Algorand 主网 USDC 为默认资产之一。</span><span data-en="Algorand has extended its x402 support from the February technical integration to atomic and sponsored transactions: multiple actions settle together…">Algorand has extended its x402 support from the February technical integration to atomic and sponsored transactions: multiple actions settle together…</span></p>
-<p class="u26-p"><span data-zh>这是一条更新摘要卡：内容来自 Specul 更新档案（2026-11-23），完整上下文、数据与核验来源请回原始入口或对应站点的 2026 年增补页。</span><span data-en>A brief update card from the Specul update archive (2026-11-23). For full context, data and verification sources, open the original entry or the 2026 supplement on the relevant site.</span></p>
-<p class="u26-src"><a href="https://chain.specul.com/2026.html#algorand-x402" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+<article class="u26-card news-card" id="algorand-x402">
+<p class="u26-p news-lead"><span data-zh="">Algorand 把 x402 的支持从 2 月的技术接入推进到原子交易与赞助交易：多个动作可作为一组交易同时成功或同时失败；facilitator / 服务方可以代付网络费，实现 gasless 支付流。x402 用 CAIP-2 标识网络，Algorand 主网 USDC 为默认资产之一。</span><span data-en="">Algorand has extended its x402 support from the February technical integration to atomic and sponsored transactions: multiple actions settle together or fail together; a facilitator or service can cover network fees for gasless payment flows. x402 uses CAIP-2 network identifiers, with Algorand mainnet USDC among the default assets.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">网络</span><span data-en="">network</span></dt><dd>Algorand Mainnet / Testnet（CAIP-2）</dd><dt><span data-zh="">默认资产</span><span data-en="">asset</span></dt><dd>USDC（ASA 31566704）</dd><dt><span data-zh="">原子交易</span><span data-en="">atomic</span></dt><dd>分组交易全成或全败</dd><dt><span data-zh="">赞助</span><span data-en="">sponsored</span></dt><dd>facilitator 代付网络费</dd><dt><span data-zh="">状态</span><span data-en="">status</span></dt><dd>技术接入已上线；交易量未披露</dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">Agent 支付的难点不是「能付」，而是「付款、授权与用量记录要么一起成立、要么一起回滚」。Algorand 的原生原子分组把这三步压进一个结算单元；赞助交易则让没有 ALGO 的 Agent 也能先付款。对做按次 API、MCP 付费工具与机器对机器结算的人，这是 x402 多链化里值得看的一步。</span><span data-en="">The hard part of agent payments is not “can pay” but making payment, authorisation and usage accounting either all hold or all roll back. Algorand’s native atomic grouping puts them into one settlement unit; sponsored transactions let an agent without ALGO pay first. For pay-per-call APIs, paid MCP tools and M2M settlement, it is a notable step in x402’s multi-chain expansion.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 · 它没主张什么</span><span data-en="">Boundary · what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">原子分组是 Algorand 账本能力，不是 x402 新增的跨链标准；赞助交易仍由 facilitator 承担信用与合规风险。官方页面没有披露真实交易量、失败率或商户数，2026-11-23 的报道是二手来源。它没主张「x402 已在 Algorand 大规模生产」或「原子交易消除支付纠纷」。</span><span data-en="">Atomic grouping is an Algorand ledger capability, not a new cross-chain x402 standard; sponsored transactions still leave credit and compliance risk with the facilitator. Official pages disclose no live volume, failure rate or merchant count, and the 2026-11-23 report is secondary. It does not claim x402 is at large-scale production on Algorand, or that atomic transactions eliminate payment disputes.</span></p></div></section>
+<section class="news-sec news-sources"><h2 class="news-h2"><span data-zh="">一手来源</span><span data-en="">Primary sources</span></h2><ul class="news-source-list"><li><a href="https://algorand.co/agentic-commerce/x402" rel="noopener noreferrer" target="_blank"><span data-zh="">Algorand x402 官方页</span><span data-en="">Algorand x402 official page</span></a></li><li><a href="https://algorand.co/agentic-commerce/x402/developers" rel="noopener noreferrer" target="_blank"><span data-zh="">Algorand x402 开发者页</span><span data-en="">Algorand x402 developers</span></a></li><li><a href="https://coinmarketcap.com/community/articles/69f4ac0a7f48160f05edf0c4/" rel="noopener noreferrer" target="_blank"><span data-zh="">CoinMarketCap 报道（2026-11-23）</span><span data-en="">CoinMarketCap report (2026-11-23)</span></a></li></ul></section>
+<section class="news-sec news-related"><h2 class="news-h2"><span data-zh="">相关站内页</span><span data-en="">Related on Specul</span></h2><ul class="news-rel-list"><li><a href="https://chain.specul.com/2026.html#algorand-x402"><span data-zh="">2026 增补原文</span><span data-en="">Full 2026 supplement entry</span></a></li><li><a href="https://chain.specul.com/"><span data-zh="">链 首页</span><span data-en="">Chain home</span></a></li><li><a href="https://specul.com/updates.html"><span data-zh="">Specul 更新档案</span><span data-en="">Specul update archive</span></a></li><li><a href="https://specul.com/"><span data-zh="">Specul 首页</span><span data-en="">Specul home</span></a></li></ul></section>
 </article>
 </div>
 </section>
-</main></main>
+</main></main></main>
 <footer class="site-footer foot-single">
 <div class="container foot-line">
 <div class="foot-brand">
