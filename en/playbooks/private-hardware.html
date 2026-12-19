@@ -1,27 +1,28 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+
+<html data-lang="en" lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Hardware selection for private deployment · Task playbook — Specul</title>
-  <meta name="description" content="Size hardware from model size, context, concurrency and facilities—not quote sheets." />
-  <link rel="canonical" href="https://specul.com/en/playbooks/private-hardware.html" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Hardware selection for private deployment · Task playbook" />
-  <meta property="og:url" content="https://specul.com/en/playbooks/private-hardware.html" />
-  <meta property="og:title" content="Hardware selection for private deployment · Task playbook — Specul" />
-  <meta property="og:description" content="Size hardware from model size, context, concurrency and facilities—not quote sheets." />
-  <meta property="og:locale" content="en_US" />
-  <meta property="og:locale:alternate" content="zh_CN" />
-  <meta name="theme-color" content="#16121f" />
-  <link rel="icon" type="image/png" href="../../assets/brand/dandelion-favicon-site.png" />
-  <link rel="apple-touch-icon" href="../../assets/brand/dandelion-apple-touch-site.png" />
-  <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-  <script defer src="../../brand.js?v=0f5068992789"></script>
-  <link rel="stylesheet" href="../../brand.css?v=0f5068992789" />
-  <link rel="stylesheet" href="../../site.css?v=abb7a230c268" />
-  <link rel="alternate" hreflang="zh-CN" href="https://specul.com/playbooks/private-hardware.html" /><link rel="alternate" hreflang="en" href="https://specul.com/en/playbooks/private-hardware.html" /><link rel="alternate" hreflang="x-default" href="https://specul.com/playbooks/private-hardware.html" /><link rel="stylesheet" href="../../hub.css?v=5d747705c301" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Hardware selection for private dep… · Task playbook — Specul","description":"Size hardware from model size, context, concurrency and facilities—not quote sheets.","url":"https://specul.com/en/playbooks/private-hardware.html","inLanguage":["en","zh-CN"],"isPartOf":{"@type":"WebSite","url":"https://specul.com/"}}</script>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Hardware selection for private deployment · Task playbook — Specul</title>
+<meta content="Size hardware from model size, context, concurrency and facilities—not quote sheets." name="description"/>
+<link href="https://specul.com/en/playbooks/private-hardware.html" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Hardware selection for private deployment · Task playbook" property="og:site_name"/>
+<meta content="https://specul.com/en/playbooks/private-hardware.html" property="og:url"/>
+<meta content="Hardware selection for private deployment · Task playbook — Specul" property="og:title"/>
+<meta content="Size hardware from model size, context, concurrency and facilities—not quote sheets." property="og:description"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="zh_CN" property="og:locale:alternate"/>
+<meta content="#16121f" name="theme-color"/>
+<link href="../../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="../../brand.js?v=0f5068992789"></script>
+<link href="../../brand.css?v=0f5068992789" rel="stylesheet"/>
+<link href="../../site.css?v=abb7a230c268" rel="stylesheet"/>
+<link href="https://specul.com/playbooks/private-hardware.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/playbooks/private-hardware.html" hreflang="en" rel="alternate"/><link href="https://specul.com/playbooks/private-hardware.html" hreflang="x-default" rel="alternate"/><link href="../../hub.css?v=5d747705c301" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Hardware selection for private dep… · Task playbook — Specul","description":"Size hardware from model size, context, concurrency and facilities—not quote sheets.","url":"https://specul.com/en/playbooks/private-hardware.html","inLanguage":["en","zh-CN"],"isPartOf":{"@type":"WebSite","url":"https://specul.com/"}}</script>
 </head>
 <!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
      同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
@@ -31,129 +32,129 @@
      ⚠ 这段注释里**不能出现反引号**：它在模板字符串内部，反引号会提前结束模板
      （写这段时踩了第 4 次；pitfalls 里早有记录）。 -->
 <body class="brand-ambient has-tabbar has-tabbar-1row">
-  <a class="t-skip" href="#main"><span data-zh>跳到主要内容</span><span data-en>Skip to main content</span></a>
-  <header class="site-header">
-    <div class="container site-bar">
-      <a class="brand" href="https://specul.com/" title="投机取巧">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span class="brand-text">
-          <span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">投机取巧</span>
-          <span class="brand-sub" id="markSub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
-        </span>
-      </a>
-      <nav class="nav-links" aria-label="站点导航">
-        <a href="https://specul.com/" aria-current="page"><span data-zh>首页</span><span data-en>Home</span></a>
-        <a href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a>
-        <a href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a>
-        <a href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a>
-        <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
-        <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
-        <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
-        <a href="https://papers.specul.com/"><span data-zh>AI 论文</span><span data-en>AI Papers</span></a>
-        <a href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a>
-        <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
-      </nav>
-      <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+<a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="Specul">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Specul</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="Site navigation" class="nav-links">
+<a aria-current="page" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
-      <span class="nav-tools">
-        <a class="icon-btn" href="https://specul.com/search.html" aria-label="搜索" data-ui-aria-label-zh="搜索" data-ui-aria-label-en="Search" title="搜索全站" data-ui-title-zh="搜索全站" data-ui-title-en="Search all sites"><span aria-hidden="true">⌕</span></a>
-        <button class="icon-btn" id="themeBtn" type="button" aria-label="切换明暗主题" title="切换明暗主题">☾</button>
-        <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language" title="Switch language">EN</button>
-      </span>
-      <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+<span class="nav-tools">
+<a aria-label="Search" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="Search the site"><span aria-hidden="true">⌕</span></a>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
            无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
            「导航被藏进一个点了没反应的按钮」。 -->
-      <button class="nav-burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navDrawer">
-        <i></i><i></i><i></i>
-      </button>
-    </div>
-  </header>
-  <div class="nav-scrim"></div>
-  <aside class="nav-drawer" id="navDrawer" aria-hidden="true" aria-label="站点导航">
-    <div class="nav-drawer-h">
-      <span class="brand-name"><span data-zh>投机取巧</span><span data-en>Speculative Speculation</span></span>
-      <span class="brand-sub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
-      <button class="nav-dclose" type="button" aria-label="关闭">×</button>
-    </div>
-    <nav class="nav-drawer-list">
-      <a href="https://specul.com/" aria-current="page"><span><span data-zh>首页</span><span data-en>Home</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://learn.specul.com/"><span><span data-zh>学 AI</span><span data-en>Learn</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://tools.specul.com/"><span><span data-zh>工具</span><span data-en>Tools</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://models.specul.com/"><span><span data-zh>模型</span><span data-en>Models</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://papers.specul.com/"><span><span data-zh>AI 论文</span><span data-en>AI Papers</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://chain.specul.com/"><span><span data-zh>链</span><span data-en>Chain</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
-    </nav>
-    <div class="nav-drawer-foot">
-      <p><span data-zh>内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
-      <nav><a href="https://specul.com/legal.html"><span data-zh>法律条款</span><span data-en>Legal terms</span></a></nav>
-    </div>
-  </aside>
-  <main id="main">
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div>
+<aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
 <div class="hub-page">
 <header class="hub-hero">
-  <p class="hub-eyebrow"><span data-zh>任务方案页 · 决策与落地</span><span data-en>Task playbook · decisions and delivery</span></p>
-  <h1 class="hub-title"><span data-zh>私有化部署的硬件选型</span><span data-en>Hardware selection for private deployment</span></h1>
-  <p class="hub-lede"><span data-zh>按模型规模、上下文、并发与机房条件配硬件，不按报价单排序。</span><span data-en>Size hardware from model size, context, concurrency and facilities—not quote sheets.</span></p>
-  <p class="hub-meta"><span data-zh>适合谁：企业 IT、算力平台与采购技术负责人、准备自建推理服务的工程团队。最后核验：2026-12-19。</span><span data-en>Best for: Enterprise IT, compute platform and technical procurement leads, Teams building self-hosted inference. Last checked: 2026-12-19.</span></p>
+<p class="hub-eyebrow"><span data-zh="">任务方案页 · 决策与落地</span><span data-en="">Task playbook · decisions and delivery</span></p>
+<h1 class="hub-title"><span data-zh="">私有化部署的硬件选型</span><span data-en="">Hardware selection for private deployment</span></h1>
+<p class="hub-lede"><span data-zh="">按模型规模、上下文、并发与机房条件配硬件，不按报价单排序。</span><span data-en="">Size hardware from model size, context, concurrency and facilities—not quote sheets.</span></p>
+<p class="hub-meta"><span data-zh="">适合谁：企业 IT、算力平台与采购技术负责人、准备自建推理服务的工程团队。最后核验：2026-12-19。</span><span data-en="">Best for: Enterprise IT, compute platform and technical procurement leads, Teams building self-hosted inference. Last checked: 2026-12-19.</span></p>
 </header>
-<nav class="hub-toc" aria-label="On this page"><a href="#answer"><span data-zh>五分钟结论</span><span data-en>Five-minute answer</span></a><a href="#confirm"><span data-zh>开始前确认</span><span data-en>Confirm first</span></a><a href="#routes"><span data-zh>路线对照</span><span data-en>Compare routes</span></a><a href="#steps"><span data-zh>落地步骤</span><span data-en>Steps</span></a><a href="#check"><span data-zh>检查清单</span><span data-en>Checklist</span></a><a href="#fail"><span data-zh>常见失败</span><span data-en>Failure modes</span></a><a href="#sources"><span data-zh>来源</span><span data-en>Sources</span></a></nav>
-<section class="hub-answer" id="answer"><h2><span data-zh>五分钟结论</span><span data-en>Five-minute answer</span></h2><ul><li><span data-zh>先估显存与带宽，再选加速卡与整机。</span><span data-en>Estimate memory and bandwidth before choosing cards and systems.</span></li><li><span data-zh>机房供电散热与互联决定能否扩展。</span><span data-en>Rack power, cooling and interconnect decide scalability.</span></li><li><span data-zh>TCO 只看结构与利用率，不猜报价。</span><span data-en>TCO is structural and utilisation-based, not quote guessing.</span></li></ul></section>
-<section class="hub-section" id="confirm"><h2 class="hub-h2"><span data-zh>开始前先确认三件事</span><span data-en>Confirm three things first</span></h2><section class="hub-checklist"><h2><span data-zh>先确认</span><span data-en>Confirm first</span></h2><ul><li><span data-zh>目标模型参数量、量化精度、上下文长度与并发。</span><span data-en>Target model size, quantisation, context length and concurrency.</span></li><li><span data-zh>机房条件：单柜功率、供电接口、散热方式、网络与噪音。</span><span data-en>Facilities: rack power, connectors, cooling, network and noise.</span></li><li><span data-zh>用途是训练、微调还是推理，是否需要多机多卡。</span><span data-en>Training, fine-tuning or inference, and whether multi-node is needed.</span></li></ul></section></section>
-<section class="hub-section" id="routes"><h2 class="hub-h2"><span data-zh>两三条路线，各有适用条件</span><span data-en>Two or three routes, each with conditions</span></h2><div class="hub-table-wrap"><table class="hub-table"><thead><tr><th scope="col"><span data-zh>路线</span><span data-en>Route</span></th><th scope="col"><span data-zh>适用条件</span><span data-en>When it fits</span></th><th scope="col"><span data-zh>代价与边界</span><span data-en>Cost &amp; boundary</span></th></tr></thead><tbody><tr><td><span data-zh>单机推理服务器</span><span data-en>Single-node inference server</span></td><td><span data-zh>模型可在单机显存内运行，团队中小。</span><span data-en>Model fits one node and the team is modest.</span></td><td><span data-zh>部署简单，扩展受单机显存与带宽上限约束。</span><span data-en>Simple, but bounded by single-node memory and bandwidth.</span></td></tr><tr><td><span data-zh>多卡/多机集群</span><span data-en>Multi-GPU / multi-node cluster</span></td><td><span data-zh>大模型、高并发或需要训练。</span><span data-en>Large models, high concurrency or training.</span></td><td><span data-zh>需要高速互联、并行软件栈与专业运维。</span><span data-en>Needs high-speed interconnect, parallel stack and expert ops.</span></td></tr><tr><td><span data-zh>端侧/边缘设备</span><span data-en>Edge devices</span></td><td><span data-zh>低延迟、离线或现场部署。</span><span data-en>Low latency, offline or on-site deployment.</span></td><td><span data-zh>功耗与算力受限，模型要缩小或量化。</span><span data-en>Power and compute constrained; shrink or quantise models.</span></td></tr></tbody></table></div><article class="hub-card" style="margin:10px 0"><b><span data-zh>单机推理服务器</span><span data-en>Single-node inference server</span></b><span><span data-zh>按显存与带宽选卡型，优先考虑风冷兼容与备件。</span><span data-en>Pick cards by memory and bandwidth, favour air-cooling compatibility and spares.</span></span></article><article class="hub-card" style="margin:10px 0"><b><span data-zh>多卡/多机集群</span><span data-en>Multi-GPU / multi-node cluster</span></b><span><span data-zh>同时核对互联带宽、拓扑、存储吞吐与调度系统。</span><span data-en>Check interconnect, topology, storage throughput and schedulers.</span></span></article><article class="hub-card" style="margin:10px 0"><b><span data-zh>端侧/边缘设备</span><span data-en>Edge devices</span></b><span><span data-zh>核对内存、散热、接口、运行框架与远程更新能力。</span><span data-en>Check memory, thermals, interfaces, runtime and remote updates.</span></span></article></section>
-<section class="hub-section" id="steps"><h2 class="hub-h2"><span data-zh>落地步骤</span><span data-en>Delivery steps</span></h2><ol class="hub-steps"><li><span data-zh>建立模型—显存表：权重、KV 缓存、激活与并发余量。</span><span data-en>Build a model–memory table: weights, KV cache, activations and headroom.</span></li><li><span data-zh>计算带宽需求：目标生成速度 × 每 token 读取量。</span><span data-en>Estimate bandwidth from target generation speed and bytes read per token.</span></li><li><span data-zh>筛选官方规格页可核对的卡型与整机，记录来源日期。</span><span data-en>Shortlist cards and systems with official spec pages and checked dates.</span></li><li><span data-zh>核对机房电力、散热、尺寸、网络与存储。</span><span data-en>Check power, cooling, dimensions, network and storage.</span></li><li><span data-zh>申请试用或小批量验证：真实负载测吞吐、延迟与稳定性。</span><span data-en>Trial or small batch: measure throughput, latency and stability on real load.</span></li></ol></section>
-<section class="hub-checklist" id="check"><h2><span data-zh>上线前检查</span><span data-en>Pre-launch checklist</span></h2><ul><li><span data-zh>显存估算留出 20% 余量，长上下文与并发已计入。</span><span data-en>Memory estimate has 20% headroom including long context and concurrency.</span></li><li><span data-zh>带宽与互联满足目标吞吐与扩展。</span><span data-en>Bandwidth and interconnect meet throughput and scaling targets.</span></li><li><span data-zh>供电、散热、噪音与机柜尺寸已现场确认。</span><span data-en>Power, cooling, noise and rack size confirmed on site.</span></li><li><span data-zh>驱动、推理框架与模型格式兼容性已验证。</span><span data-en>Drivers, serving frameworks and formats verified.</span></li><li><span data-zh>有备件、监控与降级到云端或小模型的方案。</span><span data-en>Spares, monitoring and fallback to cloud or a smaller model exist.</span></li></ul></section>
-<section class="hub-section" id="fail"><h2 class="hub-h2"><span data-zh>常见失败与处理</span><span data-en>Common failures and fixes</span></h2><div class="hub-table-wrap"><table class="hub-table"><thead><tr><th scope="col"><span data-zh>症状</span><span data-en>Symptom</span></th><th scope="col"><span data-zh>先查什么</span><span data-en>Check first</span></th><th scope="col"><span data-zh>怎么处理</span><span data-en>Fix</span></th></tr></thead><tbody><tr><td><span data-zh>显存估少了，长上下文一开就崩</span><span data-en>Memory runs out once long context starts</span></td><td><span data-zh>检查 KV 缓存公式、上下文长度与并发设置。</span><span data-en>Check KV-cache formula, context length and concurrency.</span></td><td><span data-zh>降并发、量化 KV 或换更大显存卡。</span><span data-en>Cut concurrency, quantise KV or move to larger memory.</span></td></tr><tr><td><span data-zh>多卡扩展效率很低</span><span data-en>Multi-GPU scaling is poor</span></td><td><span data-zh>看互联拓扑、通信占比与并行切分。</span><span data-en>Inspect topology, communication share and parallelism.</span></td><td><span data-zh>改为合适并行策略或升级互联。</span><span data-en>Change parallelism strategy or upgrade interconnect.</span></td></tr><tr><td><span data-zh>机器进不了机房或频繁过热</span><span data-en>Machine does not fit or overheats</span></td><td><span data-zh>核对整机功耗、风道、环境温度与噪音限制。</span><span data-en>Check system power, airflow, ambient temperature and noise.</span></td><td><span data-zh>改风冷/液冷方案或选低功耗设备。</span><span data-en>Switch cooling design or choose lower-power hardware.</span></td></tr></tbody></table></div></section>
-<aside class="hub-boundary"><h2><span data-zh>边界与不适用</span><span data-en>Boundaries and non-goals</span></h2><p><span data-zh>不报价、不排名、不承诺性能；所有规格以厂商官方页与实测负载为准。</span><span data-en>No quotes, rankings or performance promises; rely on official specs and your own load tests.</span></p></aside>
-<section class="hub-section hub-related" id="related"><h2 class="hub-h2"><span data-zh>延伸阅读与相关主题</span><span data-en>Further reading and related topics</span></h2><div class="hub-cards"><a class="hub-card" href="https://hardware.specul.com/deep-reads/datacenter-power-cooling.html"><b><span data-zh>机房供电与散热：从单机到整机柜，AI 硬件的真实约束</span><span data-en>Rack power and cooling: the real constraints from single servers to full racks</span></b><span><span data-zh>硬件算力 · 传统企业机柜通常按每柜几千瓦设计，而面向大模型的加速服务器单机就是数千瓦级，整机柜方案（如 GB300 NVL…</span><span data-en>Compute · Traditional enterprise racks are designed for a few kilowatts; an LLM…</span></span></a><a class="hub-card" href="https://hardware.specul.com/en/deep-reads/datacenter-power-cooling.html"><b><span data-zh>机房供电与散热：从单机到整机柜，AI 硬件的真实约束</span><span data-en>Rack power and cooling: the real constraints from single servers to full racks</span></b><span><span data-zh>硬件算力 · 传统企业机柜通常按每柜几千瓦设计，而面向大模型的加速服务器单机就是数千瓦级，整机柜方案（如 GB300 NVL…</span><span data-en>Compute · Traditional enterprise racks are designed for a few kilowatts; an LLM…</span></span></a><a class="hub-card" href="https://learn.specul.com/course/compute-ledgers/"><b><span data-zh>算力三本账：FLOPs、显存与带宽</span><span data-en>The three ledgers of compute: FLOPs, memory, and bandwidth</span></b><span><span data-zh>学 AI · 「训这个模型要多少算力？」——这个问题有三个答案：要干多少活、装不装得下、搬得多快。这一课用三笔账互相换算，从…</span><span data-en>Learn · &#39;How much compute does training this model need?&#39; — the question has …</span></span></a><a class="hub-card" href="https://learn.specul.com/course/hardware-map/"><b><span data-zh>硬件地图：GPU、CPU、NPU、显存与带宽</span><span data-en>Hardware map: GPU, CPU, NPU, memory, and bandwidth</span></b><span><span data-zh>学 AI · 认识跑模型的硬件。这一课讲硬件地图：硬件分工（GPU 算/显存装/带宽喂）、显存账（7B fp16 要 14G…</span><span data-en>Learn · Knowing the hardware that runs models. This lesson covers the hardwar…</span></span></a><a class="hub-card" href="https://specul.com/comparisons/cloud-vs-local-compute.html"><b><span data-zh>云 GPU、自建算力与托管 API：部署方式对照</span><span data-en>Cloud GPUs, owned compute and hosted APIs</span></b><span><span data-zh>主站 · 选型对照 · 不含价格</span><span data-en>Home · Selection matrix · no pricing</span></span></a><a class="hub-card" href="https://specul.com/en/comparisons/cloud-vs-local-compute.html"><b><span data-zh>云 GPU、自建算力与托管 API：部署方式对照</span><span data-en>Cloud GPUs, owned compute and hosted APIs</span></b><span><span data-zh>主站 · 选型对照 · 不含价格</span><span data-en>Home · Selection matrix · no pricing</span></span></a><a class="hub-card" href="https://hardware.specul.com/cloud/guides/compare-gpu-price.html"><b><span data-zh>云 GPU 怎么比价：先统一口径</span><span data-en>Comparing cloud GPUs: align the units first</span></b><span><span data-zh>硬件算力 · Compute · Cloud · 指南</span><span data-en>Compute · Compute · Cloud · Guide</span></span></a><a class="hub-card" href="https://learn.specul.com/course/scaling-laws/"><b><span data-zh>缩放定律：参数、数据与算力的幂律</span><span data-en>Scaling laws: the power laws of parameters, data, and compute</span></b><span><span data-zh>学 AI · 为什么有些团队敢在开训之前就报出结果？因为损失随参数、数据、算力的下降是一条可以外推的幂律曲线。这一课学会在双…</span><span data-en>Learn · Why do some teams report results before training even starts? Because…</span></span></a></div></section>
-<section class="hub-sources" id="sources" aria-label="Sources"><h2><span data-zh>来源与核验</span><span data-en>Sources and verification</span></h2><p class="hub-meta"><span data-zh>来源等级：A/B（官方/论文一手优先）；最后核验：2026-12-19。外部页面内容可能更新，关键结论请回原文核对。</span><span data-en>Source grade: A/B (official/primary first); last checked: 2026-12-19. External pages may change; verify key claims at the original source.</span></p><ul><li><a href="https://www.nvidia.com/en-us/data-center/products/" rel="noopener" target="_blank">NVIDIA 数据中心产品</a></li><li><a href="https://www.amd.com/en/products/accelerators/instinct.html" rel="noopener" target="_blank">AMD Instinct 产品页</a></li><li><a href="https://mlcommons.org/benchmarks/" rel="noopener" target="_blank">MLCommons MLPerf</a></li></ul></section>
+<nav aria-label="On this page" class="hub-toc"><a href="#answer"><span data-zh="">五分钟结论</span><span data-en="">Five-minute answer</span></a><a href="#confirm"><span data-zh="">开始前确认</span><span data-en="">Confirm first</span></a><a href="#routes"><span data-zh="">路线对照</span><span data-en="">Compare routes</span></a><a href="#steps"><span data-zh="">落地步骤</span><span data-en="">Steps</span></a><a href="#check"><span data-zh="">检查清单</span><span data-en="">Checklist</span></a><a href="#fail"><span data-zh="">常见失败</span><span data-en="">Failure modes</span></a><a href="#sources"><span data-zh="">来源</span><span data-en="">Sources</span></a></nav>
+<section class="hub-answer" id="answer"><h2><span data-zh="">五分钟结论</span><span data-en="">Five-minute answer</span></h2><ul><li><span data-zh="">先估显存与带宽，再选加速卡与整机。</span><span data-en="">Estimate memory and bandwidth before choosing cards and systems.</span></li><li><span data-zh="">机房供电散热与互联决定能否扩展。</span><span data-en="">Rack power, cooling and interconnect decide scalability.</span></li><li><span data-zh="">TCO 只看结构与利用率，不猜报价。</span><span data-en="">TCO is structural and utilisation-based, not quote guessing.</span></li></ul></section>
+<section class="hub-section" id="confirm"><h2 class="hub-h2"><span data-zh="">开始前先确认三件事</span><span data-en="">Confirm three things first</span></h2><section class="hub-checklist"><h2><span data-zh="">先确认</span><span data-en="">Confirm first</span></h2><ul><li><span data-zh="">目标模型参数量、量化精度、上下文长度与并发。</span><span data-en="">Target model size, quantisation, context length and concurrency.</span></li><li><span data-zh="">机房条件：单柜功率、供电接口、散热方式、网络与噪音。</span><span data-en="">Facilities: rack power, connectors, cooling, network and noise.</span></li><li><span data-zh="">用途是训练、微调还是推理，是否需要多机多卡。</span><span data-en="">Training, fine-tuning or inference, and whether multi-node is needed.</span></li></ul></section></section>
+<section class="hub-section" id="routes"><h2 class="hub-h2"><span data-zh="">两三条路线，各有适用条件</span><span data-en="">Two or three routes, each with conditions</span></h2><div class="hub-table-wrap"><table class="hub-table"><thead><tr><th scope="col"><span data-zh="">路线</span><span data-en="">Route</span></th><th scope="col"><span data-zh="">适用条件</span><span data-en="">When it fits</span></th><th scope="col"><span data-zh="">代价与边界</span><span data-en="">Cost &amp; boundary</span></th></tr></thead><tbody><tr><td><span data-zh="">单机推理服务器</span><span data-en="">Single-node inference server</span></td><td><span data-zh="">模型可在单机显存内运行，团队中小。</span><span data-en="">Model fits one node and the team is modest.</span></td><td><span data-zh="">部署简单，扩展受单机显存与带宽上限约束。</span><span data-en="">Simple, but bounded by single-node memory and bandwidth.</span></td></tr><tr><td><span data-zh="">多卡/多机集群</span><span data-en="">Multi-GPU / multi-node cluster</span></td><td><span data-zh="">大模型、高并发或需要训练。</span><span data-en="">Large models, high concurrency or training.</span></td><td><span data-zh="">需要高速互联、并行软件栈与专业运维。</span><span data-en="">Needs high-speed interconnect, parallel stack and expert ops.</span></td></tr><tr><td><span data-zh="">端侧/边缘设备</span><span data-en="">Edge devices</span></td><td><span data-zh="">低延迟、离线或现场部署。</span><span data-en="">Low latency, offline or on-site deployment.</span></td><td><span data-zh="">功耗与算力受限，模型要缩小或量化。</span><span data-en="">Power and compute constrained; shrink or quantise models.</span></td></tr></tbody></table></div><article class="hub-card" style="margin:10px 0"><b><span data-zh="">单机推理服务器</span><span data-en="">Single-node inference server</span></b><span><span data-zh="">按显存与带宽选卡型，优先考虑风冷兼容与备件。</span><span data-en="">Pick cards by memory and bandwidth, favour air-cooling compatibility and spares.</span></span></article><article class="hub-card" style="margin:10px 0"><b><span data-zh="">多卡/多机集群</span><span data-en="">Multi-GPU / multi-node cluster</span></b><span><span data-zh="">同时核对互联带宽、拓扑、存储吞吐与调度系统。</span><span data-en="">Check interconnect, topology, storage throughput and schedulers.</span></span></article><article class="hub-card" style="margin:10px 0"><b><span data-zh="">端侧/边缘设备</span><span data-en="">Edge devices</span></b><span><span data-zh="">核对内存、散热、接口、运行框架与远程更新能力。</span><span data-en="">Check memory, thermals, interfaces, runtime and remote updates.</span></span></article></section>
+<section class="hub-section" id="steps"><h2 class="hub-h2"><span data-zh="">落地步骤</span><span data-en="">Delivery steps</span></h2><ol class="hub-steps"><li><span data-zh="">建立模型—显存表：权重、KV 缓存、激活与并发余量。</span><span data-en="">Build a model–memory table: weights, KV cache, activations and headroom.</span></li><li><span data-zh="">计算带宽需求：目标生成速度 × 每 token 读取量。</span><span data-en="">Estimate bandwidth from target generation speed and bytes read per token.</span></li><li><span data-zh="">筛选官方规格页可核对的卡型与整机，记录来源日期。</span><span data-en="">Shortlist cards and systems with official spec pages and checked dates.</span></li><li><span data-zh="">核对机房电力、散热、尺寸、网络与存储。</span><span data-en="">Check power, cooling, dimensions, network and storage.</span></li><li><span data-zh="">申请试用或小批量验证：真实负载测吞吐、延迟与稳定性。</span><span data-en="">Trial or small batch: measure throughput, latency and stability on real load.</span></li></ol></section>
+<section class="hub-checklist" id="check"><h2><span data-zh="">上线前检查</span><span data-en="">Pre-launch checklist</span></h2><ul><li><span data-zh="">显存估算留出 20% 余量，长上下文与并发已计入。</span><span data-en="">Memory estimate has 20% headroom including long context and concurrency.</span></li><li><span data-zh="">带宽与互联满足目标吞吐与扩展。</span><span data-en="">Bandwidth and interconnect meet throughput and scaling targets.</span></li><li><span data-zh="">供电、散热、噪音与机柜尺寸已现场确认。</span><span data-en="">Power, cooling, noise and rack size confirmed on site.</span></li><li><span data-zh="">驱动、推理框架与模型格式兼容性已验证。</span><span data-en="">Drivers, serving frameworks and formats verified.</span></li><li><span data-zh="">有备件、监控与降级到云端或小模型的方案。</span><span data-en="">Spares, monitoring and fallback to cloud or a smaller model exist.</span></li></ul></section>
+<section class="hub-section" id="fail"><h2 class="hub-h2"><span data-zh="">常见失败与处理</span><span data-en="">Common failures and fixes</span></h2><div class="hub-table-wrap"><table class="hub-table"><thead><tr><th scope="col"><span data-zh="">症状</span><span data-en="">Symptom</span></th><th scope="col"><span data-zh="">先查什么</span><span data-en="">Check first</span></th><th scope="col"><span data-zh="">怎么处理</span><span data-en="">Fix</span></th></tr></thead><tbody><tr><td><span data-zh="">显存估少了，长上下文一开就崩</span><span data-en="">Memory runs out once long context starts</span></td><td><span data-zh="">检查 KV 缓存公式、上下文长度与并发设置。</span><span data-en="">Check KV-cache formula, context length and concurrency.</span></td><td><span data-zh="">降并发、量化 KV 或换更大显存卡。</span><span data-en="">Cut concurrency, quantise KV or move to larger memory.</span></td></tr><tr><td><span data-zh="">多卡扩展效率很低</span><span data-en="">Multi-GPU scaling is poor</span></td><td><span data-zh="">看互联拓扑、通信占比与并行切分。</span><span data-en="">Inspect topology, communication share and parallelism.</span></td><td><span data-zh="">改为合适并行策略或升级互联。</span><span data-en="">Change parallelism strategy or upgrade interconnect.</span></td></tr><tr><td><span data-zh="">机器进不了机房或频繁过热</span><span data-en="">Machine does not fit or overheats</span></td><td><span data-zh="">核对整机功耗、风道、环境温度与噪音限制。</span><span data-en="">Check system power, airflow, ambient temperature and noise.</span></td><td><span data-zh="">改风冷/液冷方案或选低功耗设备。</span><span data-en="">Switch cooling design or choose lower-power hardware.</span></td></tr></tbody></table></div></section>
+<aside class="hub-boundary"><h2><span data-zh="">边界与不适用</span><span data-en="">Boundaries and non-goals</span></h2><p><span data-zh="">不报价、不排名、不承诺性能；所有规格以厂商官方页与实测负载为准。</span><span data-en="">No quotes, rankings or performance promises; rely on official specs and your own load tests.</span></p></aside>
+<section class="hub-section hub-related" id="related"><h2 class="hub-h2"><span data-zh="">延伸阅读与相关主题</span><span data-en="">Further reading and related topics</span></h2><div class="hub-cards"><a class="hub-card" href="https://hardware.specul.com/deep-reads/datacenter-power-cooling.html"><b><span data-zh="">机房供电与散热：从单机到整机柜，AI 硬件的真实约束</span><span data-en="">Rack power and cooling: the real constraints from single servers to full racks</span></b><span><span data-zh="">硬件算力 · 传统企业机柜通常按每柜几千瓦设计，而面向大模型的加速服务器单机就是数千瓦级，整机柜方案（如 GB300 NVL…</span><span data-en="">Compute · Traditional enterprise racks are designed for a few kilowatts; an LLM…</span></span></a><a class="hub-card" href="https://hardware.specul.com/en/deep-reads/datacenter-power-cooling.html"><b><span data-zh="">机房供电与散热：从单机到整机柜，AI 硬件的真实约束</span><span data-en="">Rack power and cooling: the real constraints from single servers to full racks</span></b><span><span data-zh="">硬件算力 · 传统企业机柜通常按每柜几千瓦设计，而面向大模型的加速服务器单机就是数千瓦级，整机柜方案（如 GB300 NVL…</span><span data-en="">Compute · Traditional enterprise racks are designed for a few kilowatts; an LLM…</span></span></a><a class="hub-card" href="https://learn.specul.com/course/compute-ledgers/"><b><span data-zh="">算力三本账：FLOPs、显存与带宽</span><span data-en="">The three ledgers of compute: FLOPs, memory, and bandwidth</span></b><span><span data-zh="">学 AI · 「训这个模型要多少算力？」——这个问题有三个答案：要干多少活、装不装得下、搬得多快。这一课用三笔账互相换算，从…</span><span data-en="">Learn · 'How much compute does training this model need?' — the question has …</span></span></a><a class="hub-card" href="https://learn.specul.com/course/hardware-map/"><b><span data-zh="">硬件地图：GPU、CPU、NPU、显存与带宽</span><span data-en="">Hardware map: GPU, CPU, NPU, memory, and bandwidth</span></b><span><span data-zh="">学 AI · 认识跑模型的硬件。这一课讲硬件地图：硬件分工（GPU 算/显存装/带宽喂）、显存账（7B fp16 要 14G…</span><span data-en="">Learn · Knowing the hardware that runs models. This lesson covers the hardwar…</span></span></a><a class="hub-card" href="https://specul.com/comparisons/cloud-vs-local-compute.html"><b><span data-zh="">云 GPU、自建算力与托管 API：部署方式对照</span><span data-en="">Cloud GPUs, owned compute and hosted APIs</span></b><span><span data-zh="">主站 · 选型对照 · 不含价格</span><span data-en="">Home · Selection matrix · no pricing</span></span></a><a class="hub-card" href="https://specul.com/en/comparisons/cloud-vs-local-compute.html"><b><span data-zh="">云 GPU、自建算力与托管 API：部署方式对照</span><span data-en="">Cloud GPUs, owned compute and hosted APIs</span></b><span><span data-zh="">主站 · 选型对照 · 不含价格</span><span data-en="">Home · Selection matrix · no pricing</span></span></a><a class="hub-card" href="https://hardware.specul.com/cloud/guides/compare-gpu-price.html"><b><span data-zh="">云 GPU 怎么比价：先统一口径</span><span data-en="">Comparing cloud GPUs: align the units first</span></b><span><span data-zh="">硬件算力 · Compute · Cloud · 指南</span><span data-en="">Compute · Compute · Cloud · Guide</span></span></a><a class="hub-card" href="https://learn.specul.com/course/scaling-laws/"><b><span data-zh="">缩放定律：参数、数据与算力的幂律</span><span data-en="">Scaling laws: the power laws of parameters, data, and compute</span></b><span><span data-zh="">学 AI · 为什么有些团队敢在开训之前就报出结果？因为损失随参数、数据、算力的下降是一条可以外推的幂律曲线。这一课学会在双…</span><span data-en="">Learn · Why do some teams report results before training even starts? Because…</span></span></a></div></section>
+<section aria-label="Sources" class="hub-sources" id="sources"><h2><span data-zh="">来源与核验</span><span data-en="">Sources and verification</span></h2><p class="hub-meta"><span data-zh="">来源等级：A/B（官方/论文一手优先）；最后核验：2026-12-19。外部页面内容可能更新，关键结论请回原文核对。</span><span data-en="">Source grade: A/B (official/primary first); last checked: 2026-12-19. External pages may change; verify key claims at the original source.</span></p><ul><li><a href="https://www.nvidia.com/en-us/data-center/products/" rel="noopener" target="_blank">NVIDIA 数据中心产品</a></li><li><a href="https://www.amd.com/en/products/accelerators/instinct.html" rel="noopener" target="_blank">AMD Instinct 产品页</a></li><li><a href="https://mlcommons.org/benchmarks/" rel="noopener" target="_blank">MLCommons MLPerf</a></li></ul></section>
 </div>
-  </main>
-  <footer class="site-footer foot-single">
-    <div class="container foot-line">
-      <div class="foot-brand">
-        <span class="foot-brand-main">
-          <span class="brand-dot" aria-hidden="true"></span>
-          <span class="foot-copy"><span data-zh>投机取巧 · specul.com</span><span data-en>Specul · specul.com</span></span>
-        </span>
-        <span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh>内容 CC BY 4.0</span><span data-en>Content CC BY 4.0</span></a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh>代码 MIT</span><span data-en>Code MIT</span></a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener"><span data-zh>源码</span><span data-en>Source</span></a></span>
-      </div>
-      <nav class="foot-sites" aria-label="Footer site links">
-        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://papers.specul.com/"><span data-zh>论文</span><span data-en>Papers</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
-      </nav>
-      <nav class="foot-legal" aria-label="Legal and corrections">
-        <a href="https://specul.com/legal.html"><span data-zh>法律</span><span data-en>Legal</span></a><span class="sep" aria-hidden="true">·</span>
-        <a href="https://specul.com/legal.html#s8"><span data-zh>隐私</span><span data-en>Privacy</span></a><span class="sep" aria-hidden="true">·</span>
-        <a href="https://specul.com/correct.html"><span data-zh>纠错</span><span data-en>Corrections</span></a>
-      </nav>
-    </div>
-  </footer>
-<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
-    <a href="https://specul.com/" aria-current="page"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
-    <a href="https://learn.specul.com/"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
-    <a href="https://tools.specul.com/"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
-    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
-    <a href="https://demos.specul.com/"><span class="ti" aria-hidden="true">▷</span><span data-zh>演示</span><span data-en>Demos</span></a>
-    <a href="https://oss.specul.com/"><span class="ti" aria-hidden="true">▧</span><span data-zh>开源</span><span data-en>OSS</span></a>
-    <a href="https://hardware.specul.com/"><span class="ti" aria-hidden="true">▣</span><span data-zh>算力</span><span data-en>Chips</span></a>
-    <a href="https://papers.specul.com/"><span class="ti" aria-hidden="true">▥</span><span data-zh>论文</span><span data-en>Papers</span></a>
-    <a href="https://chain.specul.com/"><span class="ti" aria-hidden="true">◇</span><span data-zh>链</span><span data-en>Chain</span></a>
-    <a href="https://nav.specul.com/" data-nav-group="external"><span class="ti" aria-hidden="true">↗</span><span data-zh>导航</span><span data-en>Nav</span></a>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="Quick navigation" class="nav-tabbar nav-tabbar-1row">
+<a aria-current="page" href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
 </nav>
 </body>
 </html>
