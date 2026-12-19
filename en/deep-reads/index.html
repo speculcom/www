@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>All deep reads — Specul</title>
+  <meta name="description" content="Mechanism-led long reads across the network: each gives a five-minute answer, principles, examples, failure boundaries, a decision table, next steps and source…" />
+  <link rel="canonical" href="https://specul.com/en/deep-reads/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="All deep reads" />
+  <meta property="og:url" content="https://specul.com/en/deep-reads/" />
+  <meta property="og:title" content="All deep reads — Specul" />
+  <meta property="og:description" content="Mechanism-led long reads across the network: each gives a five-minute answer, principles, examples, failure boundaries, a decision table, next steps and source…" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta name="theme-color" content="#16121f" />
+  <link rel="icon" type="image/png" href="../../assets/brand/dandelion-favicon-site.png" />
+  <link rel="apple-touch-icon" href="../../assets/brand/dandelion-apple-touch-site.png" />
+  <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+  <script defer src="../../brand.js?v=0f5068992789"></script>
+  <link rel="stylesheet" href="../../brand.css?v=0f5068992789" />
+  <link rel="stylesheet" href="../../site.css?v=abb7a230c268" />
+  <link rel="alternate" hreflang="zh-CN" href="https://specul.com/deep-reads/" /><link rel="alternate" hreflang="en" href="https://specul.com/en/deep-reads/" /><link rel="alternate" hreflang="x-default" href="https://specul.com/deep-reads/" /><link rel="stylesheet" href="../../hub.css?v=5d747705c301" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"All deep reads — Specul","description":"Mechanism-led long reads across the network: each gives a five-minute answer, principles, examples, failure boundaries, a decision table, next steps and source…","url":"https://specul.com/en/deep-reads/","inLanguage":["en","zh-CN"],"isPartOf":{"@type":"WebSite","url":"https://specul.com/"}}</script>
+</head>
+<!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
+     同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
+     而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
+     完全无效：vg 的引擎名在亮色主题下一直是 1.62:1 的金色，就是因为这条内联。
+     现在只保留头部那一处 —— 单一真相源，且可被主题覆盖。
+     ⚠ 这段注释里**不能出现反引号**：它在模板字符串内部，反引号会提前结束模板
+     （写这段时踩了第 4 次；pitfalls 里早有记录）。 -->
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+  <a class="t-skip" href="#main"><span data-zh>跳到主要内容</span><span data-en>Skip to main content</span></a>
+  <header class="site-header">
+    <div class="container site-bar">
+      <a class="brand" href="https://specul.com/" title="投机取巧">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">投机取巧</span>
+          <span class="brand-sub" id="markSub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="站点导航">
+        <a href="https://specul.com/" aria-current="page"><span data-zh>首页</span><span data-en>Home</span></a>
+        <a href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a>
+        <a href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a>
+        <a href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a>
+        <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
+        <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
+        <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
+        <a href="https://papers.specul.com/"><span data-zh>AI 论文</span><span data-en>AI Papers</span></a>
+        <a href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a>
+        <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
+      </nav>
+      <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+      <span class="nav-tools">
+        <a class="icon-btn" href="https://specul.com/search.html" aria-label="搜索" data-ui-aria-label-zh="搜索" data-ui-aria-label-en="Search" title="搜索全站" data-ui-title-zh="搜索全站" data-ui-title-en="Search all sites"><span aria-hidden="true">⌕</span></a>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="切换明暗主题" title="切换明暗主题">☾</button>
+        <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language" title="Switch language">EN</button>
+      </span>
+      <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+      <button class="nav-burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navDrawer">
+        <i></i><i></i><i></i>
+      </button>
+    </div>
+  </header>
+  <div class="nav-scrim"></div>
+  <aside class="nav-drawer" id="navDrawer" aria-hidden="true" aria-label="站点导航">
+    <div class="nav-drawer-h">
+      <span class="brand-name"><span data-zh>投机取巧</span><span data-en>Speculative Speculation</span></span>
+      <span class="brand-sub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
+      <button class="nav-dclose" type="button" aria-label="关闭">×</button>
+    </div>
+    <nav class="nav-drawer-list">
+      <a href="https://specul.com/" aria-current="page"><span><span data-zh>首页</span><span data-en>Home</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/"><span><span data-zh>学 AI</span><span data-en>Learn</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/"><span><span data-zh>工具</span><span data-en>Tools</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/"><span><span data-zh>模型</span><span data-en>Models</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://papers.specul.com/"><span><span data-zh>AI 论文</span><span data-en>AI Papers</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://chain.specul.com/"><span><span data-zh>链</span><span data-en>Chain</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="nav-drawer-foot">
+      <p><span data-zh>内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+      <nav><a href="https://specul.com/legal.html"><span data-zh>法律条款</span><span data-en>Legal terms</span></a></nav>
+    </div>
+  </aside>
+  <main id="main">
+<div class="hub-page">
+<header class="hub-hero">
+  <p class="hub-eyebrow"><span data-zh>Specul · 出版级深读</span><span data-en>Specul · Deep reads</span></p>
+  <h1 class="hub-title"><span data-zh>全部出版级深读</span><span data-en>All deep reads</span></h1>
+  <p class="hub-lede"><span data-zh>跨十站的机制长文：每篇给五分钟结论、原理、例子、失败边界、判断表、下一步与全部来源。</span><span data-en>Mechanism-led long reads across the network: each gives a five-minute answer, principles, examples, failure boundaries, a decision table, next steps and sources.</span></p>
+  <p class="hub-meta"><span data-zh>共 24 篇；最后核验：2026-12-19。</span><span data-en>24 pages; last checked: 2026-12-19.</span></p>
+</header>
+<section class="hub-answer" id="answer"><h2><span data-zh>五分钟结论</span><span data-en>Five-minute answer</span></h2><ul><li><span data-zh>每篇都标出来源、核验日期与边界，不写自测结论，不列具体价格。</span><span data-en>Every page lists sources, verification dates and boundaries; no first-party benchmark claims and no pricing.</span></li></ul></section>
+<section class="hub-section"><h2 class="hub-h2"><span data-zh>学 AI</span><span data-en>Learn</span></h2><div class="hub-index-grid"><a class="hub-card" href="https://learn.specul.com/deep-reads/agent-loop-and-tools.html"><b><span data-zh>Agent 循环与工具调用：模型如何从“会说”变成“会做”</span><span data-en>The agent loop and tool calling: how models go from talking to doing</span></b><span><span data-zh>拆解一个 Agent 每一步在做什么、为什么会出错，以及护栏应该加在哪些位置。</span><span data-en>Break down what an agent does at each step, why it fails and where guardrails belong.</span></span></a><a class="hub-card" href="https://learn.specul.com/deep-reads/ai-cost-structure.html"><b><span data-zh>AI 成本结构怎么读：token、算力与运维的口径</span><span data-en>Reading AI cost structure: tokens, compute and operations</span></b><span><span data-zh>不报价格，只讲成本由哪些部分构成、为什么变化快、以及为什么本站不追踪具体报价。</span><span data-en>No prices—just what makes up AI costs, why they move fast, and why we do not track quotes.</span></span></a><a class="hub-card" href="https://learn.specul.com/deep-reads/context-window-and-memory.html"><b><span data-zh>上下文窗口、KV 缓存与“记忆”：长任务为什么容易丢信息</span><span data-en>Context windows, KV cache and “memory”: why long tasks lose information</span></b><span><span data-zh>把“模型记不住”拆成四个具体问题：窗口上限、缓存显存、信息位置与跨会话存储。</span><span data-en>Break “the model forgets” into four concrete issues: window limit, cache memory, information position and cro…</span></span></a><a class="hub-card" href="https://learn.specul.com/deep-reads/evaluation-without-first-party-tests.html"><b><span data-zh>没有自测评测时，怎样读懂别人的评测与模型声明</span><span data-en>Without first-party benchmarks: how to read others’ evaluations and model claims</span></b><span><span data-zh>不测模型，也能靠来源、条件与口径判断一份评测或模型卡是否值得相信。</span><span data-en>Without testing models yourself, judge evaluations and model cards by source, conditions and definitions.</span></span></a><a class="hub-card" href="https://learn.specul.com/deep-reads/fine-tuning-vs-rag-vs-prompt.html"><b><span data-zh>提示、RAG 与微调怎么选：三种让模型适配业务的方式</span><span data-en>Prompting, RAG and fine-tuning: three ways to adapt a model to your business</span></b><span><span data-zh>按“缺知识、缺格式、缺风格、缺能力”四类问题，选择成本最低且可维护的方案。</span><span data-en>Match the missing piece—knowledge, format, style or capability—to the cheapest maintainable option.</span></span></a><a class="hub-card" href="https://learn.specul.com/deep-reads/how-llm-works.html"><b><span data-zh>大模型是怎么“想”的：从分词、注意力到逐字生成</span><span data-en>How a language model “thinks”: from tokens and attention to next-token generation</span></b><span><span data-zh>不写公式，也能把上下文窗口、注意力、采样和幻觉的因果关系讲清楚。</span><span data-en>Without formulas, see how context windows, attention, sampling and hallucination are causally linked.</span></span></a><a class="hub-card" href="https://learn.specul.com/deep-reads/inference-serving-metrics.html"><b><span data-zh>读懂推理服务指标：首 token 延迟、生成速度、吞吐与显存</span><span data-en>Understanding serving metrics: TTFT, token rate, throughput and memory</span></b><span><span data-zh>为什么同一模型不同引擎体验差很多？用四个指标把推理服务的瓶颈说清。</span><span data-en>Why the same model feels different across engines: four metrics that explain serving bottlenecks.</span></span></a><a class="hub-card" href="https://learn.specul.com/deep-reads/prompt-injection-and-guardrails.html"><b><span data-zh>提示注入与护栏分层：为什么“别听坏话”的提示没用</span><span data-en>Prompt injection and layered guardrails: why “ignore bad instructions” fails</span></b><span><span data-zh>把提示注入当作传统的不可信输入问题，用权限、隔离、确认与检测四层来防。</span><span data-en>Treat prompt injection as a classic untrusted-input problem, handled by permissions, isolation, confirmation …</span></span></a><a class="hub-card" href="https://learn.specul.com/deep-reads/quantisation-explained.html"><b><span data-zh>量化是什么：用更低的数值精度换显存和速度，代价在哪里</span><span data-en>What quantisation is: trading numeric precision for memory and speed—and what it costs</span></b><span><span data-zh>从 FP16 到 INT4/FP8，量化如何影响显存、速度和输出稳定性，以及什么时候不该量化。</span><span data-en>From FP16 to INT4/FP8: how quantisation affects memory, speed and output stability, and when not to quantise.</span></span></a><a class="hub-card" href="https://learn.specul.com/deep-reads/rag-from-scratch.html"><b><span data-zh>RAG 从零讲清：检索、拼上下文与引用各自解决什么问题</span><span data-en>RAG explained from scratch: what retrieval, context assembly and citations each solve</span></b><span><span data-zh>RAG 不是“接个向量库”这么简单，质量由解析、切分、检索、重排、生成与引用六个环节共同决定。</span><span data-en>RAG is not just “add a vector DB”: quality depends on parsing, chunking, retrieval, reranking, generation and…</span></span></a></div></section><section class="hub-section"><h2 class="hub-h2"><span data-zh>工具</span><span data-en>Tools</span></h2><div class="hub-index-grid"><a class="hub-card" href="https://tools.specul.com/deep-reads/coding-agent-architecture.html"><b><span data-zh>编码代理是怎么工作的：检索、编辑、运行与审查循环</span><span data-en>How coding agents work: retrieval, editing, running and review loops</span></b><span><span data-zh>拆解一个 AI 编程代理从理解仓库到提交补丁的全过程，以及每一环的失败模式。</span><span data-en>Trace an AI coding agent from understanding a repo to submitting a patch—and the failure modes at each stage.</span></span></a><a class="hub-card" href="https://tools.specul.com/deep-reads/document-ai-pipeline.html"><b><span data-zh>文档 AI 流水线：解析、布局、抽取与校验的工程细节</span><span data-en>Document AI pipelines: parsing, layout, extraction and validation engineering</span></b><span><span data-zh>为什么文档抽取项目一半时间花在解析与校验上，而不是模型上。</span><span data-en>Why half of a document extraction project goes into parsing and validation, not the model.</span></span></a><a class="hub-card" href="https://tools.specul.com/deep-reads/mcp-protocol-mechanism.html"><b><span data-zh>MCP 协议机制：把工具接入从“每家一套”变成统一接口</span><span data-en>How MCP works: a uniform interface for tool integration</span></b><span><span data-zh>讲清 MCP 的客户端/服务器模型、传输方式、能力协商与安全边界，以及企业该怎么接。</span><span data-en>Clients, servers, transports, capability negotiation and security boundaries—plus how enterprises should adop…</span></span></a></div></section><section class="hub-section"><h2 class="hub-h2"><span data-zh>硬件算力</span><span data-en>Compute</span></h2><div class="hub-index-grid"><a class="hub-card" href="https://hardware.specul.com/deep-reads/datacenter-power-cooling.html"><b><span data-zh>机房供电与散热：从单机到整机柜，AI 硬件的真实约束</span><span data-en>Rack power and cooling: the real constraints from single servers to full racks</span></b><span><span data-zh>AI 算力扩张的瓶颈常常不在芯片，而在电、冷和机房承重。</span><span data-en>AI compute expansion often bottlenecks on power, cooling and floor loading, not chips.</span></span></a><a class="hub-card" href="https://hardware.specul.com/deep-reads/edge-inference-tradeoffs.html"><b><span data-zh>端侧推理的取舍：把模型塞进手机、笔电与边缘盒子</span><span data-en>Edge inference trade-offs: fitting models into phones, laptops and edge boxes</span></b><span><span data-zh>端侧设备的功耗、内存与散热约束如何决定模型档位、量化方式与产品形态。</span><span data-en>How power, memory and thermal limits on devices decide model tier, quantisation and product shape.</span></span></a><a class="hub-card" href="https://hardware.specul.com/deep-reads/gpu-memory-bandwidth-roofline.html"><b><span data-zh>显存、带宽与 Roofline：为什么大模型推理总卡在“搬数据”</span><span data-en>Memory, bandwidth and roofline: why LLM inference is often data movement bound</span></b><span><span data-zh>不堆公式，把显存容量、显存带宽与算力这三个数字的关系讲清楚，用来做硬件判断。</span><span data-en>Without heavy formulas: how capacity, bandwidth and compute relate, and how to use them in hardware choices.</span></span></a></div></section><section class="hub-section"><h2 class="hub-h2"><span data-zh>模型</span><span data-en>Models</span></h2><div class="hub-index-grid"><a class="hub-card" href="https://models.specul.com/deep-reads/distillation-and-small-models.html"><b><span data-zh>蒸馏与小模型：为什么小尺寸模型值得认真看</span><span data-en>Distillation and small models: why small models deserve serious attention</span></b><span><span data-zh>从知识蒸馏到端侧部署，理解小模型的能力边界、训练路线与适用场景。</span><span data-en>From knowledge distillation to on-device deployment: small models’ limits, training routes and fit.</span></span></a><a class="hub-card" href="https://models.specul.com/deep-reads/model-release-reading.html"><b><span data-zh>如何读懂一个模型发布页：十个字段与三个陷阱</span><span data-en>How to read a model release page: ten fields and three traps</span></b><span><span data-zh>面对一份模型卡或发布博客，按固定字段提取信息，避免被营销词牵着走。</span><span data-en>Extract information from a model card or launch blog with a fixed set of fields and avoid marketing traps.</span></span></a><a class="hub-card" href="https://models.specul.com/deep-reads/moe-architecture-tradeoffs.html"><b><span data-zh>混合专家（MoE）为什么成了主流：总参数、激活参数与部署取舍</span><span data-en>Why mixture-of-experts became mainstream: total parameters, active parameters and deployment trade-offs</span></b><span><span data-zh>读懂“2.8T 总参 / 104B 激活”这类写法，理解 MoE 的收益、代价与推理特点。</span><span data-en>Read figures like “2.8T total / 104B active” and understand MoE’s gains, costs and serving behaviour.</span></span></a><a class="hub-card" href="https://models.specul.com/deep-reads/open-weights-licence-guide.html"><b><span data-zh>开放权重不等于开源：一份许可阅读指南</span><span data-en>Open weights is not open source: a guide to reading model licences</span></b><span><span data-zh>从 Apache-2.0 到社区许可和自定义许可，逐层拆解模型发布时最常遇到的条款。</span><span data-en>From Apache-2.0 to community and custom licences: unpacking the clauses seen in model releases.</span></span></a></div></section><section class="hub-section"><h2 class="hub-h2"><span data-zh>开源库</span><span data-en>OSS</span></h2><div class="hub-index-grid"><a class="hub-card" href="https://oss.specul.com/deep-reads/eval-harness-design.html"><b><span data-zh>评测框架怎么选怎么用：指标、数据与可复现性</span><span data-en>Choosing and using evaluation harnesses: metrics, data and reproducibility</span></b><span><span data-zh>开源评测工具很多，但可信评测的关键在数据集、提示、追踪与环境固定，而不在工具名。</span><span data-en>Many open evaluation tools exist, but trustworthy evaluation depends on fixed data, prompts, tracing and envi…</span></span></a><a class="hub-card" href="https://oss.specul.com/deep-reads/rag-stack-components.html"><b><span data-zh>开源 RAG 栈的组件地图：每一层有哪些可选项、怎么拼</span><span data-en>An open-source RAG stack map: options per layer and how to combine them</span></b><span><span data-zh>把 RAG 拆成解析、切分、嵌入、检索、重排、生成、评测七层，逐层看开源选择。</span><span data-en>Split RAG into parsing, chunking, embedding, retrieval, reranking, generation and evaluation—with open-source…</span></span></a></div></section><section class="hub-section"><h2 class="hub-h2"><span data-zh>AI 论文</span><span data-en>Papers</span></h2><div class="hub-index-grid"><a class="hub-card" href="https://papers.specul.com/deep-reads/reading-papers-evidence.html"><b><span data-zh>从论文到可用结论：证据等级、复现条件与引用边界</span><span data-en>From paper to usable conclusion: evidence grades, reproduction and citation limits</span></b><span><span data-zh>论文标题里的“突破”不等于你的业务能用。建立一套读论文的证据框架。</span><span data-en>“Breakthrough” in a title does not mean usable in your business. Build an evidence framework for reading pape…</span></span></a></div></section><section class="hub-section"><h2 class="hub-h2"><span data-zh>链</span><span data-en>Chain</span></h2><div class="hub-index-grid"><a class="hub-card" href="https://chain.specul.com/deep-reads/verifiable-credentials-for-agents.html"><b><span data-zh>可验证凭证与 Agent 授权：谁允许了这个 Agent 做什么</span><span data-en>Verifiable credentials and agent mandates: who allowed this agent to do what</span></b><span><span data-zh>当 Agent 代替人下单、付款或调用数据，授权证明比钱包签名更重要。</span><span data-en>When agents order, pay or access data for people, proof of authorisation matters more than a wallet signature.</span></span></a></div></section>
+<aside class="hub-boundary"><h2><span data-zh>边界与不适用</span><span data-en>Boundaries and non-goals</span></h2><p><span data-zh>本索引页只整理有来源的条目与稳定维度，不含具体价格、折扣或排名；各条目的适用边界见对应页面。</span><span data-en>This index only lists sourced entries on stable dimensions, with no pricing, discounts or rankings; see each page for its boundaries.</span></p></aside>
+<section class="hub-related" aria-label="Related"><h2><span data-zh>跨站下一步</span><span data-en>Next across the network</span></h2><div class="hub-cards"><a class="hub-card" href="https://specul.com/hubs/index.html"><b><span data-zh>主题聚合页</span><span data-en>Topic hubs</span></b><span><span data-zh></span><span data-en></span></span></a><a class="hub-card" href="https://specul.com/playbooks/index.html"><b><span data-zh>任务方案页</span><span data-en>Task playbooks</span></b><span><span data-zh></span><span data-en></span></span></a><a class="hub-card" href="https://specul.com/comparisons/index.html"><b><span data-zh>选型对照</span><span data-en>Selection matrices</span></b><span><span data-zh></span><span data-en></span></span></a></div></section>
+<section class="hub-sources" id="sources" aria-label="Sources"><h2><span data-zh>来源与核验</span><span data-en>Sources and verification</span></h2><p class="hub-meta"><span data-zh>来源等级：A/B（官方/论文一手优先）；最后核验：2026-12-19。外部页面内容可能更新，关键结论请回原文核对。</span><span data-en>Source grade: A/B (official/primary first); last checked: 2026-12-19. External pages may change; verify key claims at the original source.</span></p><ul><li><a href="https://specul.com/method.html" rel="noopener" target="_blank">Specul 内容图谱与页面族清单</a></li><li><a href="https://specul.com/method.html" rel="noopener" target="_blank">来源分级与核验说明</a></li></ul></section>
+</div>
+  </main>
+  <footer class="site-footer foot-single">
+    <div class="container foot-line">
+      <div class="foot-brand">
+        <span class="foot-brand-main">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="foot-copy"><span data-zh>投机取巧 · specul.com</span><span data-en>Specul · specul.com</span></span>
+        </span>
+        <span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh>内容 CC BY 4.0</span><span data-en>Content CC BY 4.0</span></a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh>代码 MIT</span><span data-en>Code MIT</span></a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener"><span data-zh>源码</span><span data-en>Source</span></a></span>
+      </div>
+      <nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://papers.specul.com/"><span data-zh>论文</span><span data-en>Papers</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
+      </nav>
+      <nav class="foot-legal" aria-label="Legal and corrections">
+        <a href="https://specul.com/legal.html"><span data-zh>法律</span><span data-en>Legal</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/legal.html#s8"><span data-zh>隐私</span><span data-en>Privacy</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/correct.html"><span data-zh>纠错</span><span data-en>Corrections</span></a>
+      </nav>
+    </div>
+  </footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
+    <a href="https://specul.com/" aria-current="page"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
+    <a href="https://learn.specul.com/"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
+    <a href="https://tools.specul.com/"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
+    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
+    <a href="https://demos.specul.com/"><span class="ti" aria-hidden="true">▷</span><span data-zh>演示</span><span data-en>Demos</span></a>
+    <a href="https://oss.specul.com/"><span class="ti" aria-hidden="true">▧</span><span data-zh>开源</span><span data-en>OSS</span></a>
+    <a href="https://hardware.specul.com/"><span class="ti" aria-hidden="true">▣</span><span data-zh>算力</span><span data-en>Chips</span></a>
+    <a href="https://papers.specul.com/"><span class="ti" aria-hidden="true">▥</span><span data-zh>论文</span><span data-en>Papers</span></a>
+    <a href="https://chain.specul.com/"><span class="ti" aria-hidden="true">◇</span><span data-zh>链</span><span data-en>Chain</span></a>
+    <a href="https://nav.specul.com/" data-nav-group="external"><span class="ti" aria-hidden="true">↗</span><span data-zh>导航</span><span data-en>Nav</span></a>
+</nav>
+</body>
+</html>
