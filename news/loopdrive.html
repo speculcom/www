@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+<meta charset="utf-8">
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
 <script defer src="../brand.js?v=0f5068992789"></script>
-<meta charset="utf-8"/>
+
 <meta content="#16121f" name="theme-color"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>LoopDrive：千里科技联合清华等开源 21M 参数端到端智驾模型 · Specul</title>
@@ -18,7 +19,7 @@
 <link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
 <link href="../brand.css?v=0f5068992789" rel="stylesheet"/>
-<link href="../home-news.css?v=20261218c" rel="stylesheet"/>
+<link href="../home-news.css?v=8f180e5a71c1" rel="stylesheet"/>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "LoopDrive：千里科技联合清华等开源 21M 参数端到端智驾模型 · Specul", "description": "千里科技联合清华 AIR、港理工、上交、同济 12-03 开源端到端智驾模型 LoopDrive（arXiv:2612.06316）：选择性循环 Transformer，12 层视觉编码器压成 5 个循环模块、4 层轨迹解码器并成 1 个共享模块，评分模块保持独立；相比 DrivoR 参数量 -48", "url": "https://specul.com/news/loopdrive.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
 </head>
 <body class="brand-ambient news-page has-tabbar">
@@ -33,7 +34,7 @@
 </span>
 </a>
 <nav aria-label="站点导航" class="nav-links">
-<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://specul.com/" aria-current="page"><span data-zh="">首页</span><span data-en="">Home</span></a>
 <a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
 <a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
 <a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
