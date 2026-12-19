@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>具身智能与机器人 · 主题聚合页 — Specul</title>
+  <meta name="description" content="具身智能与机器人：从感知到动作：数据、仿真、控制频率与安全约束决定机器人能不能落地。 按主题整理有来源的资料，只做整理与二次发布，不含具体价格与自测排名。" />
+  <link rel="canonical" href="https://specul.com/hubs/embodied-robotics.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="具身智能与机器人 · 主题聚合页" />
+  <meta property="og:url" content="https://specul.com/hubs/embodied-robotics.html" />
+  <meta property="og:title" content="具身智能与机器人 · 主题聚合页 — Specul" />
+  <meta property="og:description" content="具身智能与机器人：从感知到动作：数据、仿真、控制频率与安全约束决定机器人能不能落地。 按主题整理有来源的资料，只做整理与二次发布，不含具体价格与自测排名。" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="theme-color" content="#16121f" />
+  <link rel="icon" type="image/png" href="../assets/brand/dandelion-favicon-site.png" />
+  <link rel="apple-touch-icon" href="../assets/brand/dandelion-apple-touch-site.png" />
+  <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+  <script defer src="../brand.js?v=0f5068992789"></script>
+  <link rel="stylesheet" href="../brand.css?v=0f5068992789" />
+  <link rel="stylesheet" href="../site.css?v=abb7a230c268" />
+  <link rel="alternate" hreflang="zh-CN" href="https://specul.com/hubs/embodied-robotics.html" /><link rel="alternate" hreflang="en" href="https://specul.com/en/hubs/embodied-robotics.html" /><link rel="alternate" hreflang="x-default" href="https://specul.com/hubs/embodied-robotics.html" /><link rel="stylesheet" href="../hub.css?v=5d747705c301" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"具身智能与机器人 · 主题聚合页 — Specul","description":"具身智能与机器人：从感知到动作：数据、仿真、控制频率与安全约束决定机器人能不能落地。 按主题整理有来源的资料，只做整理与二次发布，不含具体价格与自测排名。","url":"https://specul.com/hubs/embodied-robotics.html","inLanguage":["zh-CN","en"],"isPartOf":{"@type":"WebSite","url":"https://specul.com/"}}</script>
+</head>
+<!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
+     同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
+     而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
+     完全无效：vg 的引擎名在亮色主题下一直是 1.62:1 的金色，就是因为这条内联。
+     现在只保留头部那一处 —— 单一真相源，且可被主题覆盖。
+     ⚠ 这段注释里**不能出现反引号**：它在模板字符串内部，反引号会提前结束模板
+     （写这段时踩了第 4 次；pitfalls 里早有记录）。 -->
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+  <a class="t-skip" href="#main"><span data-zh>跳到主要内容</span><span data-en>Skip to main content</span></a>
+  <header class="site-header">
+    <div class="container site-bar">
+      <a class="brand" href="https://specul.com/" title="投机取巧">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">投机取巧</span>
+          <span class="brand-sub" id="markSub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="站点导航">
+        <a href="https://specul.com/" aria-current="page"><span data-zh>首页</span><span data-en>Home</span></a>
+        <a href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a>
+        <a href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a>
+        <a href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a>
+        <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
+        <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
+        <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
+        <a href="https://papers.specul.com/"><span data-zh>AI 论文</span><span data-en>AI Papers</span></a>
+        <a href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a>
+        <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
+      </nav>
+      <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+      <span class="nav-tools">
+        <a class="icon-btn" href="https://specul.com/search.html" aria-label="搜索" data-ui-aria-label-zh="搜索" data-ui-aria-label-en="Search" title="搜索全站" data-ui-title-zh="搜索全站" data-ui-title-en="Search all sites"><span aria-hidden="true">⌕</span></a>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="切换明暗主题" title="切换明暗主题">☾</button>
+        <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language" title="Switch language">EN</button>
+      </span>
+      <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+      <button class="nav-burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navDrawer">
+        <i></i><i></i><i></i>
+      </button>
+    </div>
+  </header>
+  <div class="nav-scrim"></div>
+  <aside class="nav-drawer" id="navDrawer" aria-hidden="true" aria-label="站点导航">
+    <div class="nav-drawer-h">
+      <span class="brand-name"><span data-zh>投机取巧</span><span data-en>Speculative Speculation</span></span>
+      <span class="brand-sub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
+      <button class="nav-dclose" type="button" aria-label="关闭">×</button>
+    </div>
+    <nav class="nav-drawer-list">
+      <a href="https://specul.com/" aria-current="page"><span><span data-zh>首页</span><span data-en>Home</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/"><span><span data-zh>学 AI</span><span data-en>Learn</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/"><span><span data-zh>工具</span><span data-en>Tools</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/"><span><span data-zh>模型</span><span data-en>Models</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://papers.specul.com/"><span><span data-zh>AI 论文</span><span data-en>AI Papers</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://chain.specul.com/"><span><span data-zh>链</span><span data-en>Chain</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="nav-drawer-foot">
+      <p><span data-zh>内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+      <nav><a href="https://specul.com/legal.html"><span data-zh>法律条款</span><span data-en>Legal terms</span></a></nav>
+    </div>
+  </aside>
+  <main id="main">
+<div class="hub-page">
+<header class="hub-hero">
+  <p class="hub-eyebrow"><span data-zh>主题聚合页 · p0</span><span data-en>Topic hub · High-demand topic</span></p>
+  <h1 class="hub-title"><span data-zh>具身智能与机器人</span><span data-en>Embodied AI and robotics</span></h1>
+  <p class="hub-lede"><span data-zh>从感知到动作：数据、仿真、控制频率与安全约束决定机器人能不能落地。</span><span data-en>From perception to action: data, simulation, control frequency and safety constraints decide whether robots ship.</span></p>
+  <p class="hub-meta"><span data-zh>适合谁：评估机器人本体与传感器组合的工程团队、研究 VLA（视觉语言动作）模型的算法人员、关注机器人数据与仿真工具链的产品负责人。最后核验：2026-12-19。</span><span data-en>Best for: Engineering teams evaluating robot bodies and sensors, Researchers working on vision-language-action models, Product leads tracking robot data and simulation tooling. Last checked: 2026-12-19.</span></p>
+  <div class="hub-tags"><span class="hub-tag"><span data-zh>机器人</span><span data-en>机器人</span></span><span class="hub-tag"><span data-zh>具身</span><span data-en>具身</span></span><span class="hub-tag"><span data-zh>VLA</span><span data-en>VLA</span></span><span class="hub-tag"><span data-zh>RT-2</span><span data-en>RT-2</span></span><span class="hub-tag"><span data-zh>OpenVLA</span><span data-en>OpenVLA</span></span></div>
+</header>
+<nav class="hub-toc" aria-label="On this page"><a href="#answer"><span data-zh>五分钟概览</span><span data-en>Five-minute overview</span></a><a href="#start"><span data-zh>先看 3 条</span><span data-en>Start with three</span></a><a href="#questions"><span data-zh>关键选择问题</span><span data-en>Key questions</span></a><a href="#all"><span data-zh>按站点找资料</span><span data-en>Browse by site</span></a><a href="#sources"><span data-zh>来源与核验</span><span data-en>Sources</span></a></nav>
+<section class="hub-section" id="answer"><h2 class="hub-h2"><span data-zh>五分钟概览</span><span data-en>Five-minute overview</span></h2><p class="lede"><span data-zh>具身智能指模型在物理或仿真环境中感知并行动。典型链路是传感器输入 → 场景理解与任务规划 → 动作策略 → 控制器执行 → 反馈纠错。与纯软件 Agent 不同，它受实时性、硬件磨损与人身安全约束。</span><span data-en>Embodied AI means models perceive and act in physical or simulated environments. The loop is sensor input → scene understanding and planning → action policy → controller execution → feedback. Unlike software agents it faces real-time limits, hardware wear and physical safety.</span></p><p class="lede"><span data-zh>当前主流路线包括模块化机器人栈与端到端 VLA 模型。前者可解释、易调试，后者泛化潜力更大但依赖大规模机器人数据与仿真；多数团队从结构化任务或受限场景开始，逐步扩大自主性。</span><span data-en>Main routes are modular robot stacks and end-to-end vision-language-action models. Modular stacks are interpretable and debuggable; end-to-end VLA promises generalisation but depends on large robot datasets and simulation. Most teams start with structured tasks or constrained scenes and expand autonomy gradually.</span></p><p class="lede"><span data-zh>落地前先明确本体（臂、移动底盘、灵巧手）、传感器（RGB-D、力觉、触觉）、控制频率与安全急停。数据方面要记录采集条件、许可与失败样本，避免只展示成功演示。</span><span data-en>Before deployment define the body (arm, mobile base, dexterous hand), sensors (RGB-D, force, tactile), control frequency and emergency stop. For data, record collection conditions, licences and failure samples rather than only polished demos.</span></p></section>
+<section class="hub-answer" id="takeaways"><h2><span data-zh>先记住这几条</span><span data-en>What to remember</span></h2><ul><li><span data-zh>先限定场景与安全边界，再谈通用机器人。</span><span data-en>Define the scene and safety boundary before claiming general robots.</span></li><li><span data-zh>VLA 依赖数据与仿真，演示成功不等于稳定可用。</span><span data-en>VLA depends on data and simulation; a successful demo is not stable operation.</span></li><li><span data-zh>传感器与执行器接口、控制频率要一起选。</span><span data-en>Sensors, actuators, interfaces and control rate are chosen together.</span></li><li><span data-zh>保留失败样本与人工接管机制。</span><span data-en>Keep failure samples and a human takeover path.</span></li></ul></section>
+<section class="hub-section" id="start"><h2 class="hub-h2"><span data-zh>先看 3 条</span><span data-en>Start with three</span></h2><div class="hub-cards"><a class="hub-card" href="https://specul.com/domain-robot.html"><b><span data-zh>机器人与具身：先跑通一个能重复的动作</span><span data-en>Robotics and embodied AI: make one action repeatable first</span></b><span><span data-zh>主站 · 领域深度 · 机器人与具身</span><span data-en>Home · Field guide · Robotics &amp; embodied AI</span></span></a><a class="hub-card" href="https://papers.specul.com/en/qwen-vla-2026.html"><b><span data-zh>Qwen-VLA: Unifying Vision-Language-Action Modeling across Tasks, Environments, and Robot Embodiments</span><span data-en>Qwen-VLA: Unifying Vision-Language-Action Modeling across Tasks, Environments, and Robot Embodiments</span></b><span><span data-zh>AI 论文 · ← Back to AI Papers</span><span data-en>Papers · ← Back to AI Papers</span></span></a><a class="hub-card" href="https://papers.specul.com/en/rynnvla-latent-2026.html"><b><span data-zh>RynnVLA-Latent: Scaling Robotic Manipulation Foundation Models with 3D-Grounded Latent Actions</span><span data-en>RynnVLA-Latent: Scaling Robotic Manipulation Foundation Models with 3D-Grounded Latent Actions</span></b><span><span data-zh>AI 论文 · ← Back to AI Papers</span><span data-en>Papers · ← Back to AI Papers</span></span></a></div></section>
+<section class="hub-section" id="questions"><h2 class="hub-h2"><span data-zh>关键选择问题</span><span data-en>Key questions to settle first</span></h2><div class="hub-table-wrap"><table class="hub-table"><thead><tr><th scope="col"><span data-zh>判断问题</span><span data-en>Question</span></th><th scope="col"><span data-zh>怎么判断</span><span data-en>How to decide</span></th><th scope="col"><span data-zh>看什么</span><span data-en>What to read</span></th></tr></thead><tbody><tr><td><span data-zh>任务是固定工位还是开放环境？</span><span data-en>Fixed workstation or open environment?</span></td><td><span data-zh>固定工位优先模块化与专用夹具；开放环境才需要更强感知与泛化。</span><span data-en>Fixed workstations favour modular stacks and fixtures; open environments need stronger perception and generalisation.</span></td><td><span data-zh>机器人本体与传感器档案</span><span data-en>Robot body and sensor dossiers</span></td></tr><tr><td><span data-zh>数据从哪来？</span><span data-en>Where does training data come from?</span></td><td><span data-zh>真实遥操作、仿真合成或混合；核对许可、标注与分布差异。</span><span data-en>Teleoperation, simulation or both; check licences, labels and distribution gaps.</span></td><td><span data-zh>机器人学习数据集与论文</span><span data-en>Robot learning datasets and papers</span></td></tr><tr><td><span data-zh>安全怎么保证？</span><span data-en>How is safety ensured?</span></td><td><span data-zh>限速、力限、急停、人员检测与人工接管必须独立于模型。</span><span data-en>Speed limits, force limits, e-stop, people detection and takeover must be independent of the model.</span></td><td><span data-zh>机器人选型与安全清单</span><span data-en>Robot selection and safety checklist</span></td></tr></tbody></table></div></section>
+<aside class="hub-boundary"><h2><span data-zh>边界与不适用</span><span data-en>Boundaries and non-goals</span></h2><p><span data-zh>本站不提供机器人产品报价或采购建议，也不做硬件实测；论文与演示结果只在作者给定任务和条件下成立，不等于可直接部署。</span><span data-en>No robot prices or purchasing recommendations are provided and no hardware is tested here; paper and demo results hold only under the authors’ tasks and conditions, not as deployment guarantees.</span></p></aside>
+<section class="hub-section" id="all"><h2 class="hub-h2"><span data-zh>按站点找资料</span><span data-en>Browse by site</span></h2><div class="hub-cards"><a class="hub-card" href="https://specul.com/domain-robot.html"><b><span data-zh>机器人与具身：先跑通一个能重复的动作</span><span data-en>Robotics and embodied AI: make one action repeatable first</span></b><span><span data-zh>主站 · 领域深度 · 机器人与具身</span><span data-en>Home · Field guide · Robotics &amp; embodied AI</span></span></a><a class="hub-card" href="https://papers.specul.com/en/qwen-vla-2026.html"><b><span data-zh>Qwen-VLA: Unifying Vision-Language-Action Modeling across Tasks, Environments, and Robot Embodiments</span><span data-en>Qwen-VLA: Unifying Vision-Language-Action Modeling across Tasks, Environments, and Robot Embodiments</span></b><span><span data-zh>AI 论文 · ← Back to AI Papers</span><span data-en>Papers · ← Back to AI Papers</span></span></a><a class="hub-card" href="https://papers.specul.com/en/rynnvla-latent-2026.html"><b><span data-zh>RynnVLA-Latent: Scaling Robotic Manipulation Foundation Models with 3D-Grounded Latent Actions</span><span data-en>RynnVLA-Latent: Scaling Robotic Manipulation Foundation Models with 3D-Grounded Latent Actions</span></b><span><span data-zh>AI 论文 · ← Back to AI Papers</span><span data-en>Papers · ← Back to AI Papers</span></span></a><a class="hub-card" href="https://papers.specul.com/qwen-vla-2026.html"><b><span data-zh>Qwen-VLA: Unifying Vision-Language-Action Modeling across Tasks, Environments, and Robot Embodiments</span><span data-en>Qwen-VLA: Unifying Vision-Language-Action Modeling across Tasks, Environments, and Robot Embodiments</span></b><span><span data-zh>AI 论文 · 问题：具身智能常按任务训专用模型（操作、导航各一套），能力碎片化，跨任务/环境/本体泛化有限。证据位置：摘要给…</span><span data-en>Papers · 问题：具身智能常按任务训专用模型（操作、导航各一套），能力碎片化，跨任务/环境/本体泛化有限。证据位置：摘要给出 Qwen-VLA，把 Q…</span></span></a><a class="hub-card" href="https://specul.com/en/hubs/embodied-robotics.html"><b><span data-zh>具身智能与机器人</span><span data-en>Embodied AI and robotics</span></b><span><span data-zh>主站 · 具身智能指模型在物理或仿真环境中感知并行动。典型链路是传感器输入 → 场景理解与任务规划 → 动作策略 → 控…</span><span data-en>Home · Embodied AI means models perceive and act in physical or simulated en…</span></span></a><a class="hub-card" href="https://specul.com/en/playbooks/robot-vla-selection.html"><b><span data-zh>机器人/VLA 入门与选型</span><span data-en>Robot and VLA selection for beginners</span></b><span><span data-zh>主站 · 任务方案页 · 决策与落地</span><span data-en>Home · Task playbook · decisions and delivery</span></span></a><a class="hub-card" href="https://learn.specul.com/path/for-robotics/"><b><span data-zh>机器人软件与学习路线</span><span data-en>Robot software and learning route</span></b><span><span data-zh>学 AI · 先分清策略、示范与仿真，再看中间件、规划与迁移。目标是看懂机器人演示背后的软件与学习分层，不把遥操作或仿真成功…</span><span data-en>Learn · First separate policy, demonstration and simulation, then look at mid…</span></span></a><a class="hub-card" href="https://learn.specul.com/term/%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%B8%AD%E9%97%B4%E4%BB%B6/"><b><span data-zh>机器人中间件</span><span data-en>Robot Middleware</span></b><span><span data-zh>学 AI · 把机器人的驱动、算法与工具接成一套能互相通信的软件骨架。</span><span data-en>Learn · Connect robot drivers, algorithms and tools into a software skeleton …</span></span></a><a class="hub-card" href="https://learn.specul.com/term/%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%AD%96%E7%95%A5/"><b><span data-zh>机器人策略</span><span data-en>Robot Policy</span></b><span><span data-zh>学 AI · 说清机器人「看到什么就做什么」的那条映射。它才是机器人行为的直接来源。</span><span data-en>Learn · Name the mapping from what a robot observes to what it does — the dir…</span></span></a></div></section>
+<section class="hub-section" id="changes"><h2 class="hub-h2"><span data-zh>最近变化（更新档案）</span><span data-en>Recent changes (archive)</span></h2><div class="hub-cards"><a class="hub-card" href="https://hardware.specul.com/2026.html#amd-mi500"><b><span data-zh>AMD 预告 MI500：相对 MI300X 的千倍性能口号</span><span data-en>AMD teases MI500: a thousand-fold performance claim over MI300X</span></b><span><span data-zh>2026-12-01 · AMD 12-01 预告 MI500，宣称相对 MI300X 有 1000 倍 AI 性能提升，并展示商用 humanoid 机器人。该数字为公司口径，未见第三</span><span data-en>2026-12-01 · AMD teased MI500 on 1 December, claiming a 1,000x AI performance gain over MI300</span></span></a><a class="hub-card" href="https://models.specul.com/2026.html#molmo3-8b"><b><span data-zh>Ai2 Molmo 3：3D 几何与指向分割合进一个 VLM</span><span data-en>Ai2 Molmo 3: 3D geometry and pointing segmentation in one VLM</span></b><span><span data-zh>2026-12-02 · Allen Institute for AI 开放 Molmo 3（8B 12-02、4B 11-24，Apache-2.0）：相机 FOV、度量深度、表面法线</span><span data-en>2026-12-02 · Allen Institute for AI opened Molmo 3 (8B on 2 Dec, 4B on 24 Nov, Apache-2.0): c</span></span></a><a class="hub-card" href="https://oss.specul.com/all.html"><b><span data-zh>开源库站补 12 个一手核实的项目</span><span data-en>Twelve more verified open-source projects on the OSS site</span></b><span><span data-zh>2026-12-06 · 补充 Candle、Tokenizers、TEI、DataTrove、Nanotron、LightEval、LeRobot、Speech-to-Speech、O</span><span data-en>2026-12-06 · Added Candle, Tokenizers, TEI, DataTrove, Nanotron, LightEval, LeRobot, Speech-t</span></span></a><a class="hub-card" href="https://models.specul.com/2026.html#touchwam"><b><span data-zh>TouchWAM 全栈开源：统一跨本体触觉数据，十项真机任务平均成功 60.1%</span><span data-en>TouchWAM open-sourced: unified cross-embodiment tactile data, 60.1% average across ten real-robot tasks</span></b><span><span data-zh>2026-12-10 · 破晓智能与哈工大（深圳）杨朔团队 12-10 发布并全栈开源触觉灵巧世界动作模型 TouchWAM（arXiv:2612.09653，GitHub/HF 权重与</span><span data-en>2026-12-10 · Phanes AI and HIT Shenzhen&#39;s Yang Shuo team released and fully open-sourced Touc</span></span></a></div></section>
+<section class="hub-sources" id="sources" aria-label="Sources"><h2><span data-zh>来源与核验</span><span data-en>Sources and verification</span></h2><p class="hub-meta"><span data-zh>来源等级：A/B（官方/论文一手优先）；最后核验：2026-12-19。外部页面内容可能更新，关键结论请回原文核对。</span><span data-en>Source grade: A/B (official/primary first); last checked: 2026-12-19. External pages may change; verify key claims at the original source.</span></p><ul><li><a href="https://arxiv.org/abs/2310.08864" rel="noopener" target="_blank">Open X-Embodiment 论文与数据集</a></li><li><a href="https://arxiv.org/abs/2307.15818" rel="noopener" target="_blank">RT-2 原始论文</a></li><li><a href="https://github.com/openvla/openvla" rel="noopener" target="_blank">OpenVLA 官方仓库</a></li><li><a href="https://docs.ros.org/en/rolling/" rel="noopener" target="_blank">ROS 2 官方文档</a></li></ul></section>
+<section class="hub-related" aria-label="Related"><h2><span data-zh>跨站下一步</span><span data-en>Next across the network</span></h2><div class="hub-cards"><a class="hub-card" href="../hubs/index.html"><b><span data-zh>全部主题聚合页</span><span data-en>All topic hubs</span></b><span><span data-zh>按模型、应用、工程与治理分组</span><span data-en>Grouped by model, application, engineering and governance</span></span></a><a class="hub-card" href="../playbooks/index.html"><b><span data-zh>任务方案页</span><span data-en>Task playbooks</span></b><span><span data-zh>按要完成的事找路线与检查清单</span><span data-en>Find routes and checklists by job to be done</span></span></a></div></section>
+</div>
+  </main>
+  <footer class="site-footer foot-single">
+    <div class="container foot-line">
+      <div class="foot-brand">
+        <span class="foot-brand-main">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="foot-copy"><span data-zh>投机取巧 · specul.com</span><span data-en>Specul · specul.com</span></span>
+        </span>
+        <span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh>内容 CC BY 4.0</span><span data-en>Content CC BY 4.0</span></a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh>代码 MIT</span><span data-en>Code MIT</span></a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener"><span data-zh>源码</span><span data-en>Source</span></a></span>
+      </div>
+      <nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://papers.specul.com/"><span data-zh>论文</span><span data-en>Papers</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
+      </nav>
+      <nav class="foot-legal" aria-label="Legal and corrections">
+        <a href="https://specul.com/legal.html"><span data-zh>法律</span><span data-en>Legal</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/legal.html#s8"><span data-zh>隐私</span><span data-en>Privacy</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/correct.html"><span data-zh>纠错</span><span data-en>Corrections</span></a>
+      </nav>
+    </div>
+  </footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
+    <a href="https://specul.com/" aria-current="page"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
+    <a href="https://learn.specul.com/"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
+    <a href="https://tools.specul.com/"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
+    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
+    <a href="https://demos.specul.com/"><span class="ti" aria-hidden="true">▷</span><span data-zh>演示</span><span data-en>Demos</span></a>
+    <a href="https://oss.specul.com/"><span class="ti" aria-hidden="true">▧</span><span data-zh>开源</span><span data-en>OSS</span></a>
+    <a href="https://hardware.specul.com/"><span class="ti" aria-hidden="true">▣</span><span data-zh>算力</span><span data-en>Chips</span></a>
+    <a href="https://papers.specul.com/"><span class="ti" aria-hidden="true">▥</span><span data-zh>论文</span><span data-en>Papers</span></a>
+    <a href="https://chain.specul.com/"><span class="ti" aria-hidden="true">◇</span><span data-zh>链</span><span data-en>Chain</span></a>
+    <a href="https://nav.specul.com/" data-nav-group="external"><span class="ti" aria-hidden="true">↗</span><span data-zh>导航</span><span data-en>Nav</span></a>
+</nav>
+</body>
+</html>

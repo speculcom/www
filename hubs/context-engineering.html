@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>上下文工程 · 主题聚合页 — Specul</title>
+  <meta name="description" content="上下文工程：把“给模型看什么”当成系统设计：选材、排序、压缩与状态共同决定输出。 按主题整理有来源的资料，只做整理与二次发布，不含具体价格与自测排名。" />
+  <link rel="canonical" href="https://specul.com/hubs/context-engineering.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="上下文工程 · 主题聚合页" />
+  <meta property="og:url" content="https://specul.com/hubs/context-engineering.html" />
+  <meta property="og:title" content="上下文工程 · 主题聚合页 — Specul" />
+  <meta property="og:description" content="上下文工程：把“给模型看什么”当成系统设计：选材、排序、压缩与状态共同决定输出。 按主题整理有来源的资料，只做整理与二次发布，不含具体价格与自测排名。" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="theme-color" content="#16121f" />
+  <link rel="icon" type="image/png" href="../assets/brand/dandelion-favicon-site.png" />
+  <link rel="apple-touch-icon" href="../assets/brand/dandelion-apple-touch-site.png" />
+  <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+  <script defer src="../brand.js?v=0f5068992789"></script>
+  <link rel="stylesheet" href="../brand.css?v=0f5068992789" />
+  <link rel="stylesheet" href="../site.css?v=abb7a230c268" />
+  <link rel="alternate" hreflang="zh-CN" href="https://specul.com/hubs/context-engineering.html" /><link rel="alternate" hreflang="en" href="https://specul.com/en/hubs/context-engineering.html" /><link rel="alternate" hreflang="x-default" href="https://specul.com/hubs/context-engineering.html" /><link rel="stylesheet" href="../hub.css?v=5d747705c301" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"上下文工程 · 主题聚合页 — Specul","description":"上下文工程：把“给模型看什么”当成系统设计：选材、排序、压缩与状态共同决定输出。 按主题整理有来源的资料，只做整理与二次发布，不含具体价格与自测排名。","url":"https://specul.com/hubs/context-engineering.html","inLanguage":["zh-CN","en"],"isPartOf":{"@type":"WebSite","url":"https://specul.com/"}}</script>
+</head>
+<!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
+     同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
+     而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
+     完全无效：vg 的引擎名在亮色主题下一直是 1.62:1 的金色，就是因为这条内联。
+     现在只保留头部那一处 —— 单一真相源，且可被主题覆盖。
+     ⚠ 这段注释里**不能出现反引号**：它在模板字符串内部，反引号会提前结束模板
+     （写这段时踩了第 4 次；pitfalls 里早有记录）。 -->
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+  <a class="t-skip" href="#main"><span data-zh>跳到主要内容</span><span data-en>Skip to main content</span></a>
+  <header class="site-header">
+    <div class="container site-bar">
+      <a class="brand" href="https://specul.com/" title="投机取巧">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">投机取巧</span>
+          <span class="brand-sub" id="markSub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="站点导航">
+        <a href="https://specul.com/" aria-current="page"><span data-zh>首页</span><span data-en>Home</span></a>
+        <a href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a>
+        <a href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a>
+        <a href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a>
+        <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
+        <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
+        <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
+        <a href="https://papers.specul.com/"><span data-zh>AI 论文</span><span data-en>AI Papers</span></a>
+        <a href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a>
+        <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
+      </nav>
+      <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+      <span class="nav-tools">
+        <a class="icon-btn" href="https://specul.com/search.html" aria-label="搜索" data-ui-aria-label-zh="搜索" data-ui-aria-label-en="Search" title="搜索全站" data-ui-title-zh="搜索全站" data-ui-title-en="Search all sites"><span aria-hidden="true">⌕</span></a>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="切换明暗主题" title="切换明暗主题">☾</button>
+        <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language" title="Switch language">EN</button>
+      </span>
+      <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+      <button class="nav-burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navDrawer">
+        <i></i><i></i><i></i>
+      </button>
+    </div>
+  </header>
+  <div class="nav-scrim"></div>
+  <aside class="nav-drawer" id="navDrawer" aria-hidden="true" aria-label="站点导航">
+    <div class="nav-drawer-h">
+      <span class="brand-name"><span data-zh>投机取巧</span><span data-en>Speculative Speculation</span></span>
+      <span class="brand-sub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
+      <button class="nav-dclose" type="button" aria-label="关闭">×</button>
+    </div>
+    <nav class="nav-drawer-list">
+      <a href="https://specul.com/" aria-current="page"><span><span data-zh>首页</span><span data-en>Home</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/"><span><span data-zh>学 AI</span><span data-en>Learn</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/"><span><span data-zh>工具</span><span data-en>Tools</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/"><span><span data-zh>模型</span><span data-en>Models</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://papers.specul.com/"><span><span data-zh>AI 论文</span><span data-en>AI Papers</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://chain.specul.com/"><span><span data-zh>链</span><span data-en>Chain</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="nav-drawer-foot">
+      <p><span data-zh>内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+      <nav><a href="https://specul.com/legal.html"><span data-zh>法律条款</span><span data-en>Legal terms</span></a></nav>
+    </div>
+  </aside>
+  <main id="main">
+<div class="hub-page">
+<header class="hub-hero">
+  <p class="hub-eyebrow"><span data-zh>主题聚合页 · models</span><span data-en>Topic hub · Models and inference</span></p>
+  <h1 class="hub-title"><span data-zh>上下文工程</span><span data-en>Context engineering</span></h1>
+  <p class="hub-lede"><span data-zh>把“给模型看什么”当成系统设计：选材、排序、压缩与状态共同决定输出。</span><span data-en>Treat “what the model sees” as system design: selection, ordering, compression and state shape output.</span></p>
+  <p class="hub-meta"><span data-zh>适合谁：构建 Agent 与 RAG 应用的开发者、调试提示词越写越长却效果不稳的团队。最后核验：2026-12-19。</span><span data-en>Best for: Developers building agents and RAG applications, Teams whose longer prompts stop improving reliability. Last checked: 2026-12-19.</span></p>
+  <div class="hub-tags"><span class="hub-tag"><span data-zh>上下文工程</span><span data-en>上下文工程</span></span><span class="hub-tag"><span data-zh>context engineering</span><span data-en>context engineering</span></span><span class="hub-tag"><span data-zh>提示词</span><span data-en>提示词</span></span><span class="hub-tag"><span data-zh>prompt</span><span data-en>prompt</span></span><span class="hub-tag"><span data-zh>状态</span><span data-en>状态</span></span></div>
+</header>
+<nav class="hub-toc" aria-label="On this page"><a href="#answer"><span data-zh>五分钟概览</span><span data-en>Five-minute overview</span></a><a href="#start"><span data-zh>先看 3 条</span><span data-en>Start with three</span></a><a href="#questions"><span data-zh>关键选择问题</span><span data-en>Key questions</span></a><a href="#all"><span data-zh>按站点找资料</span><span data-en>Browse by site</span></a><a href="#sources"><span data-zh>来源与核验</span><span data-en>Sources</span></a></nav>
+<section class="hub-section" id="answer"><h2 class="hub-h2"><span data-zh>五分钟概览</span><span data-en>Five-minute overview</span></h2><p class="lede"><span data-zh>上下文工程关注一次调用里放哪些信息：系统指令、任务状态、检索片段、工具结果、示例与历史。与单次提示词不同，它要在多轮、多工具之间动态装配，并控制 token 预算。</span><span data-en>Context engineering concerns what goes into a single call: system instructions, task state, retrieved passages, tool results, examples and history. Unlike prompt wording, it dynamically assembles context across turns and tools within a token budget.</span></p><p class="lede"><span data-zh>常用手段包括：结构化状态对象、工具结果摘要、对检索片段重排、对失败重试注入错误信息、上下文压缩与裁剪。关键是把“当前事实”与“历史对话”分开，避免旧信息覆盖新结果。</span><span data-en>Common techniques include structured state, summarised tool results, re-ranked retrieved passages, injecting error details on retry, and compression or pruning. Separate current facts from conversational history so stale content does not override fresh results.</span></p></section>
+<section class="hub-answer" id="takeaways"><h2><span data-zh>先记住这几条</span><span data-en>What to remember</span></h2><ul><li><span data-zh>先定状态字段，再写指令。</span><span data-en>Define state fields before writing instructions.</span></li><li><span data-zh>工具结果要摘要并标时间与来源。</span><span data-en>Summarise tool outputs with time and source.</span></li><li><span data-zh>控制 token 预算，优先留证据与约束。</span><span data-en>Budget tokens around evidence and constraints first.</span></li><li><span data-zh>把失败反馈写回上下文，但限制长度。</span><span data-en>Feed failures back into context with length limits.</span></li></ul></section>
+<section class="hub-section" id="start"><h2 class="hub-h2"><span data-zh>先看 3 条</span><span data-en>Start with three</span></h2><div class="hub-cards"><a class="hub-card" href="https://learn.specul.com/course/agent-development/"><b><span data-zh>Agent 开发：规划、工具、记忆、终止</span><span data-en>Agent development: planning, tools, memory, termination</span></b><span><span data-zh>学 AI · 让模型自己动手。这一课讲 Agent 开发四大件：规划（任务分解成步骤）、工具（模型决定调用、程序执行喂回）、…</span><span data-en>Learn · Making the model act by itself. This lesson covers the four major par…</span></span></a><a class="hub-card" href="https://learn.specul.com/course/clear-prompts/"><b><span data-zh>提示词怎么把话说清楚</span><span data-en>How to phrase a prompt clearly</span></b><span><span data-zh>学 AI · 指令、资料和回答共用同一个窗口。提示词不是把话说得客气，而是把任务、资料和边界三件事摆清楚，让有限的 toke…</span><span data-en>Learn · Instructions, sources and the answer share one window. A good prompt …</span></span></a><a class="hub-card" href="https://learn.specul.com/guide/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B%E6%80%8E%E4%B9%88%E5%81%9A/"><b><span data-zh>上下文工程怎么做</span><span data-en>How to Do Context Engineering</span></b><span><span data-zh>学 AI · 上下文工程不是「多塞资料」，而是决定每一轮该让模型看到什么、看不到什么，以及怎么压缩。</span><span data-en>Learn · Context engineering is not &quot;stuff more material in&quot;. It decides what …</span></span></a></div></section>
+<section class="hub-section" id="questions"><h2 class="hub-h2"><span data-zh>关键选择问题</span><span data-en>Key questions to settle first</span></h2><div class="hub-table-wrap"><table class="hub-table"><thead><tr><th scope="col"><span data-zh>判断问题</span><span data-en>Question</span></th><th scope="col"><span data-zh>怎么判断</span><span data-en>How to decide</span></th><th scope="col"><span data-zh>看什么</span><span data-en>What to read</span></th></tr></thead><tbody><tr><td><span data-zh>哪些信息必须常驻？</span><span data-en>What must always be present?</span></td><td><span data-zh>只留角色、硬约束、输出格式与安全规则。</span><span data-en>Keep only role, hard constraints, output format and safety rules.</span></td><td><span data-zh>上下文工程深读</span><span data-en>Context engineering deep read</span></td></tr><tr><td><span data-zh>历史怎么压缩？</span><span data-en>How is history compressed?</span></td><td><span data-zh>按任务阶段摘要，保留决策与待办，丢弃寒暄与重复内容。</span><span data-en>Summarise by phase; keep decisions and open items, drop small talk and repeats.</span></td><td><span data-zh>记忆与摘要指南</span><span data-en>Memory and summarisation guides</span></td></tr><tr><td><span data-zh>工具结果太长怎么办？</span><span data-en>What if tool results are huge?</span></td><td><span data-zh>存到外部存储，只注入摘要、ID 与可回查指针。</span><span data-en>Store externally; inject a summary, ID and lookup pointer only.</span></td><td><span data-zh>工具接入数据边界</span><span data-en>Tool data-boundary guide</span></td></tr></tbody></table></div></section>
+<aside class="hub-boundary"><h2><span data-zh>边界与不适用</span><span data-en>Boundaries and non-goals</span></h2><p><span data-zh>不同模型的指令遵循与上下文位置敏感度不同；上下文工程方法需要在自己的任务集上验证，不保证跨模型直接迁移。</span><span data-en>Instruction following and position sensitivity differ by model; context-engineering methods need validation on your own task set and do not transfer automatically.</span></p></aside>
+<section class="hub-section" id="all"><h2 class="hub-h2"><span data-zh>按站点找资料</span><span data-en>Browse by site</span></h2><div class="hub-cards"><a class="hub-card" href="https://learn.specul.com/course/agent-development/"><b><span data-zh>Agent 开发：规划、工具、记忆、终止</span><span data-en>Agent development: planning, tools, memory, termination</span></b><span><span data-zh>学 AI · 让模型自己动手。这一课讲 Agent 开发四大件：规划（任务分解成步骤）、工具（模型决定调用、程序执行喂回）、…</span><span data-en>Learn · Making the model act by itself. This lesson covers the four major par…</span></span></a><a class="hub-card" href="https://learn.specul.com/course/clear-prompts/"><b><span data-zh>提示词怎么把话说清楚</span><span data-en>How to phrase a prompt clearly</span></b><span><span data-zh>学 AI · 指令、资料和回答共用同一个窗口。提示词不是把话说得客气，而是把任务、资料和边界三件事摆清楚，让有限的 toke…</span><span data-en>Learn · Instructions, sources and the answer share one window. A good prompt …</span></span></a><a class="hub-card" href="https://learn.specul.com/guide/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B%E6%80%8E%E4%B9%88%E5%81%9A/"><b><span data-zh>上下文工程怎么做</span><span data-en>How to Do Context Engineering</span></b><span><span data-zh>学 AI · 上下文工程不是「多塞资料」，而是决定每一轮该让模型看到什么、看不到什么，以及怎么压缩。</span><span data-en>Learn · Context engineering is not &quot;stuff more material in&quot;. It decides what …</span></span></a><a class="hub-card" href="https://tools.specul.com/collection-memory.html"><b><span data-zh>Agent 记忆：写什么、怎么读、什么时候忘</span><span data-en>Agent memory: what to write, how to read, when to forget</span></b><span><span data-zh>工具 · 「有记忆」不是把聊天记录全存下来。最少要分三层：工作记忆（当前任务）、情节记忆（做过什么）、语义记忆（稳定事实…</span><span data-en>Tools · “Having memory” is not storing every chat turn. At minimum, separate …</span></span></a><a class="hub-card" href="https://tools.specul.com/mcp/guides/agent-memory.html"><b><span data-zh>agent 记忆系统</span><span data-en>Agent memory systems</span></b><span><span data-zh>工具 · 会话内的状态、跨会话的持久事实、外部记忆库——三层记忆各自解决什么问题，以及共同的坑。</span><span data-en>Tools · In-session state, cross-session facts, and external stores — what eac…</span></span></a><a class="hub-card" href="https://tools.specul.com/mcp/guides/prompt-guide-anatomy.html"><b><span data-zh>提示词的解剖结构</span><span data-en>Anatomy of a prompt</span></b><span><span data-zh>工具 · 把提示词拆成角色、指令、分隔符、示例、推理五种块，讲清各块的作用、摆法与常见失效。</span><span data-en>Tools · Break a prompt into roles, instructions, delimiters, examples, and re…</span></span></a><a class="hub-card" href="https://specul.com/topic-prompts.html"><b><span data-zh>用 AI 写提示词与工作流，按顺序找资料</span><span data-en>Write prompts and workflows: resources in order</span></b><span><span data-zh>主站 · 主题路线</span><span data-en>Home · Topic route</span></span></a><a class="hub-card" href="https://demos.specul.com/prompts.html"><b><span data-zh>提示词索引</span><span data-en>Prompt index</span></b><span><span data-zh>作品演示 · ← 全部作品 / 提示词索引</span><span data-en>Playground · ← All pieces / prompt index</span></span></a><a class="hub-card" href="https://oss.specul.com/en/repos/hermes-agent.html"><b><span data-zh>Hermes Agent</span><span data-en>Hermes Agent</span></b><span><span data-zh>开源库 · NousResearch / hermes-agent</span><span data-en>OSS · NousResearch / hermes-agent</span></span></a></div></section>
+<section class="hub-section" id="changes"><h2 class="hub-h2"><span data-zh>最近变化（更新档案）</span><span data-en>Recent changes (archive)</span></h2><div class="hub-cards"><a class="hub-card" href="https://chain.specul.com/2026.html#visa-mastercard-agent-payments"><b><span data-zh>Visa TAP + Mastercard Agent Pay：卡组织把 Agent 支付跑进真实商户</span><span data-en>Visa TAP + Mastercard Agent Pay: card networks put agent payments into live merchants</span></b><span><span data-zh>2025-10 · Visa 2025-10-14 发布 TAP，用 Web Bot Auth 的 HTTP 签名让商户区分「浏览」与「支付」，2026-07 在欧洲 30+ 发卡</span><span data-en>2025-10 · Visa released TAP on 14 October 2025: Web Bot Auth HTTP signatures let merchants</span></span></a><a class="hub-card" href="https://papers.specul.com/2026.html#recognition-refusal"><b><span data-zh>识别—拒答错位：知道不可答，却还是答了</span><span data-en>Recognition–refusal misalignment: knowing it is unanswerable, yet answering</span></b><span><span data-zh>2026 · 论文在隐藏状态里找到一条线性方向，能把可答与「结构上不可能」的数学/代码题分开；识别方向与安全拒答方向接近正交，因此把失败解释为路由问题，而不是编码问题。</span><span data-en>2026 · The paper finds a linear direction in hidden states separating answerable from s</span></span></a><a class="hub-card" href="https://demos.specul.com/2026.html#demos-fable-5-2"><b><span data-zh>Claude Fable 5.2：86 件互动与视觉实验</span><span data-en>Claude Fable 5.2: 86 interaction and visual experiments</span></b><span><span data-zh>2026 · 86 件作品里互动体验 57、数据可视化 24、内容与视觉 2、工具与界面 3；这一组偏交互，适合看同一模型如何处理状态、动画与输入。</span><span data-en>2026 · Of 86 pieces, 57 are interaction, 24 data visualisation, two content/visual and </span></span></a><a class="hub-card" href="https://demos.specul.com/2026.html#demos-opus-5-5"><b><span data-zh>Claude Opus 5.5：B6 代码动画的单件样本</span><span data-en>Claude Opus 5.5: one B6 code-animation sample</span></b><span><span data-zh>2026 · 同一份 B6 提示词的 Claude Opus 5.5 版本。和 DeepSeek V4.1-Flash 版并排看实现差异；原仓库明确说明这不是受控模型对比。</span><span data-en>2026 · The Claude Opus 5.5 take on the same B6 prompt. Compare it with the DeepSeek V4.</span></span></a></div></section>
+<section class="hub-sources" id="sources" aria-label="Sources"><h2><span data-zh>来源与核验</span><span data-en>Sources and verification</span></h2><p class="hub-meta"><span data-zh>来源等级：A/B（官方/论文一手优先）；最后核验：2026-12-19。外部页面内容可能更新，关键结论请回原文核对。</span><span data-en>Source grade: A/B (official/primary first); last checked: 2026-12-19. External pages may change; verify key claims at the original source.</span></p><ul><li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" rel="noopener" target="_blank">Anthropic：Effective context engineering for AI agents</a></li><li><a href="https://github.com/humanlayer/12-factor-agents" rel="noopener" target="_blank">12-Factor Agents</a></li></ul></section>
+<section class="hub-related" aria-label="Related"><h2><span data-zh>跨站下一步</span><span data-en>Next across the network</span></h2><div class="hub-cards"><a class="hub-card" href="../hubs/index.html"><b><span data-zh>全部主题聚合页</span><span data-en>All topic hubs</span></b><span><span data-zh>按模型、应用、工程与治理分组</span><span data-en>Grouped by model, application, engineering and governance</span></span></a><a class="hub-card" href="../playbooks/index.html"><b><span data-zh>任务方案页</span><span data-en>Task playbooks</span></b><span><span data-zh>按要完成的事找路线与检查清单</span><span data-en>Find routes and checklists by job to be done</span></span></a></div></section>
+</div>
+  </main>
+  <footer class="site-footer foot-single">
+    <div class="container foot-line">
+      <div class="foot-brand">
+        <span class="foot-brand-main">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="foot-copy"><span data-zh>投机取巧 · specul.com</span><span data-en>Specul · specul.com</span></span>
+        </span>
+        <span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh>内容 CC BY 4.0</span><span data-en>Content CC BY 4.0</span></a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh>代码 MIT</span><span data-en>Code MIT</span></a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener"><span data-zh>源码</span><span data-en>Source</span></a></span>
+      </div>
+      <nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://papers.specul.com/"><span data-zh>论文</span><span data-en>Papers</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
+      </nav>
+      <nav class="foot-legal" aria-label="Legal and corrections">
+        <a href="https://specul.com/legal.html"><span data-zh>法律</span><span data-en>Legal</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/legal.html#s8"><span data-zh>隐私</span><span data-en>Privacy</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/correct.html"><span data-zh>纠错</span><span data-en>Corrections</span></a>
+      </nav>
+    </div>
+  </footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
+    <a href="https://specul.com/" aria-current="page"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
+    <a href="https://learn.specul.com/"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
+    <a href="https://tools.specul.com/"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
+    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
+    <a href="https://demos.specul.com/"><span class="ti" aria-hidden="true">▷</span><span data-zh>演示</span><span data-en>Demos</span></a>
+    <a href="https://oss.specul.com/"><span class="ti" aria-hidden="true">▧</span><span data-zh>开源</span><span data-en>OSS</span></a>
+    <a href="https://hardware.specul.com/"><span class="ti" aria-hidden="true">▣</span><span data-zh>算力</span><span data-en>Chips</span></a>
+    <a href="https://papers.specul.com/"><span class="ti" aria-hidden="true">▥</span><span data-zh>论文</span><span data-en>Papers</span></a>
+    <a href="https://chain.specul.com/"><span class="ti" aria-hidden="true">◇</span><span data-zh>链</span><span data-en>Chain</span></a>
+    <a href="https://nav.specul.com/" data-nav-group="external"><span class="ti" aria-hidden="true">↗</span><span data-zh>导航</span><span data-en>Nav</span></a>
+</nav>
+</body>
+</html>

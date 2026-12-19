@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Assisted literature review workflow · Task playbook — Specul</title>
+  <meta name="description" content="Use AI for wider search and triage; keep the review trustworthy with sources and fact cards." />
+  <link rel="canonical" href="https://specul.com/en/playbooks/literature-review.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Assisted literature review workflow · Task playbook" />
+  <meta property="og:url" content="https://specul.com/en/playbooks/literature-review.html" />
+  <meta property="og:title" content="Assisted literature review workflow · Task playbook — Specul" />
+  <meta property="og:description" content="Use AI for wider search and triage; keep the review trustworthy with sources and fact cards." />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta name="theme-color" content="#16121f" />
+  <link rel="icon" type="image/png" href="../../assets/brand/dandelion-favicon-site.png" />
+  <link rel="apple-touch-icon" href="../../assets/brand/dandelion-apple-touch-site.png" />
+  <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+  <script defer src="../../brand.js?v=0f5068992789"></script>
+  <link rel="stylesheet" href="../../brand.css?v=0f5068992789" />
+  <link rel="stylesheet" href="../../site.css?v=abb7a230c268" />
+  <link rel="alternate" hreflang="zh-CN" href="https://specul.com/playbooks/literature-review.html" /><link rel="alternate" hreflang="en" href="https://specul.com/en/playbooks/literature-review.html" /><link rel="alternate" hreflang="x-default" href="https://specul.com/playbooks/literature-review.html" /><link rel="stylesheet" href="../../hub.css?v=5d747705c301" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Assisted literature review workflow · Task playbook — Specul","description":"Use AI for wider search and triage; keep the review trustworthy with sources and fact cards.","url":"https://specul.com/en/playbooks/literature-review.html","inLanguage":["en","zh-CN"],"isPartOf":{"@type":"WebSite","url":"https://specul.com/"}}</script>
+</head>
+<!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
+     同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
+     而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
+     完全无效：vg 的引擎名在亮色主题下一直是 1.62:1 的金色，就是因为这条内联。
+     现在只保留头部那一处 —— 单一真相源，且可被主题覆盖。
+     ⚠ 这段注释里**不能出现反引号**：它在模板字符串内部，反引号会提前结束模板
+     （写这段时踩了第 4 次；pitfalls 里早有记录）。 -->
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+  <a class="t-skip" href="#main"><span data-zh>跳到主要内容</span><span data-en>Skip to main content</span></a>
+  <header class="site-header">
+    <div class="container site-bar">
+      <a class="brand" href="https://specul.com/" title="投机取巧">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">投机取巧</span>
+          <span class="brand-sub" id="markSub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="站点导航">
+        <a href="https://specul.com/" aria-current="page"><span data-zh>首页</span><span data-en>Home</span></a>
+        <a href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a>
+        <a href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a>
+        <a href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a>
+        <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
+        <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
+        <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
+        <a href="https://papers.specul.com/"><span data-zh>AI 论文</span><span data-en>AI Papers</span></a>
+        <a href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a>
+        <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
+      </nav>
+      <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+      <span class="nav-tools">
+        <a class="icon-btn" href="https://specul.com/search.html" aria-label="搜索" data-ui-aria-label-zh="搜索" data-ui-aria-label-en="Search" title="搜索全站" data-ui-title-zh="搜索全站" data-ui-title-en="Search all sites"><span aria-hidden="true">⌕</span></a>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="切换明暗主题" title="切换明暗主题">☾</button>
+        <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language" title="Switch language">EN</button>
+      </span>
+      <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+      <button class="nav-burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navDrawer">
+        <i></i><i></i><i></i>
+      </button>
+    </div>
+  </header>
+  <div class="nav-scrim"></div>
+  <aside class="nav-drawer" id="navDrawer" aria-hidden="true" aria-label="站点导航">
+    <div class="nav-drawer-h">
+      <span class="brand-name"><span data-zh>投机取巧</span><span data-en>Speculative Speculation</span></span>
+      <span class="brand-sub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
+      <button class="nav-dclose" type="button" aria-label="关闭">×</button>
+    </div>
+    <nav class="nav-drawer-list">
+      <a href="https://specul.com/" aria-current="page"><span><span data-zh>首页</span><span data-en>Home</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/"><span><span data-zh>学 AI</span><span data-en>Learn</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/"><span><span data-zh>工具</span><span data-en>Tools</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/"><span><span data-zh>模型</span><span data-en>Models</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://papers.specul.com/"><span><span data-zh>AI 论文</span><span data-en>AI Papers</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://chain.specul.com/"><span><span data-zh>链</span><span data-en>Chain</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="nav-drawer-foot">
+      <p><span data-zh>内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+      <nav><a href="https://specul.com/legal.html"><span data-zh>法律条款</span><span data-en>Legal terms</span></a></nav>
+    </div>
+  </aside>
+  <main id="main">
+<div class="hub-page">
+<header class="hub-hero">
+  <p class="hub-eyebrow"><span data-zh>任务方案页 · 决策与落地</span><span data-en>Task playbook · decisions and delivery</span></p>
+  <h1 class="hub-title"><span data-zh>研究文献综述辅助流程</span><span data-en>Assisted literature review workflow</span></h1>
+  <p class="hub-lede"><span data-zh>用 AI 扩展检索与初筛，用来源与事实卡守住综述的可信度。</span><span data-en>Use AI for wider search and triage; keep the review trustworthy with sources and fact cards.</span></p>
+  <p class="hub-meta"><span data-zh>适合谁：研究生、科研人员与行业研究员、需要定期追踪领域进展的团队。最后核验：2026-12-19。</span><span data-en>Best for: Graduate students, researchers and industry analysts, Teams tracking a field regularly. Last checked: 2026-12-19.</span></p>
+</header>
+<nav class="hub-toc" aria-label="On this page"><a href="#answer"><span data-zh>五分钟结论</span><span data-en>Five-minute answer</span></a><a href="#confirm"><span data-zh>开始前确认</span><span data-en>Confirm first</span></a><a href="#routes"><span data-zh>路线对照</span><span data-en>Compare routes</span></a><a href="#steps"><span data-zh>落地步骤</span><span data-en>Steps</span></a><a href="#check"><span data-zh>检查清单</span><span data-en>Checklist</span></a><a href="#fail"><span data-zh>常见失败</span><span data-en>Failure modes</span></a><a href="#sources"><span data-zh>来源</span><span data-en>Sources</span></a></nav>
+<section class="hub-answer" id="answer"><h2><span data-zh>五分钟结论</span><span data-en>Five-minute answer</span></h2><ul><li><span data-zh>检索策略先于工具，关键词与数据库要记录。</span><span data-en>Search strategy before tools; record queries and databases.</span></li><li><span data-zh>每篇纳入文献都有纳入/排除理由与证据位置。</span><span data-en>Every included paper has inclusion/exclusion reasons and evidence location.</span></li><li><span data-zh>预印本、期刊与厂商报告分级标注。</span><span data-en>Grade preprints, journals and vendor reports.</span></li></ul></section>
+<section class="hub-section" id="confirm"><h2 class="hub-h2"><span data-zh>开始前先确认三件事</span><span data-en>Confirm three things first</span></h2><section class="hub-checklist"><h2><span data-zh>先确认</span><span data-en>Confirm first</span></h2><ul><li><span data-zh>研究问题、范围、时间窗与语言限制。</span><span data-en>Question, scope, time window and language limits.</span></li><li><span data-zh>使用的数据库、检索式与去重规则。</span><span data-en>Databases, query strings and deduplication rules.</span></li><li><span data-zh>质量评价标准与最终由谁做纳入决定。</span><span data-en>Quality criteria and who makes final inclusion decisions.</span></li></ul></section></section>
+<section class="hub-section" id="routes"><h2 class="hub-h2"><span data-zh>两三条路线，各有适用条件</span><span data-en>Two or three routes, each with conditions</span></h2><div class="hub-table-wrap"><table class="hub-table"><thead><tr><th scope="col"><span data-zh>路线</span><span data-en>Route</span></th><th scope="col"><span data-zh>适用条件</span><span data-en>When it fits</span></th><th scope="col"><span data-zh>代价与边界</span><span data-en>Cost &amp; boundary</span></th></tr></thead><tbody><tr><td><span data-zh>标准综述流程 + AI 筛查</span><span data-en>Standard review with AI triage</span></td><td><span data-zh>学术综述、系统综述的初步筛选。</span><span data-en>Academic or systematic review screening.</span></td><td><span data-zh>节省筛选时间，仍需人工判断纳入。</span><span data-en>Saves screening time; inclusion still needs people.</span></td></tr><tr><td><span data-zh>快速领域地图</span><span data-en>Rapid field map</span></td><td><span data-zh>进入新领域或做技术预研。</span><span data-en>Entering a new field or technical scouting.</span></td><td><span data-zh>快，但不等于完整综述。</span><span data-en>Fast, but not a complete review.</span></td></tr><tr><td><span data-zh>持续追踪哨兵</span><span data-en>Continuous tracking</span></td><td><span data-zh>长期关注某方向的更新。</span><span data-en>Long-term monitoring of a direction.</span></td><td><span data-zh>需要定期维护关键词与去重规则。</span><span data-en>Needs periodic keyword and dedup maintenance.</span></td></tr></tbody></table></div><article class="hub-card" style="margin:10px 0"><b><span data-zh>标准综述流程 + AI 筛查</span><span data-en>Standard review with AI triage</span></b><span><span data-zh>检索结果导出后按标题/摘要初筛，AI 给理由，研究者复核争议项。</span><span data-en>Export results, AI triages title/abstract with reasons, researchers resolve conflicts.</span></span></article><article class="hub-card" style="margin:10px 0"><b><span data-zh>快速领域地图</span><span data-en>Rapid field map</span></b><span><span data-zh>选取高被引综述、里程碑论文与官方文档，整理方法、数据与局限表。</span><span data-en>Pick highly cited surveys, landmark papers and docs; tabulate methods, data and limits.</span></span></article><article class="hub-card" style="margin:10px 0"><b><span data-zh>持续追踪哨兵</span><span data-en>Continuous tracking</span></b><span><span data-zh>按会议/期刊/预印本订阅，按主题分类，只把有来源的新增条目推给团队。</span><span data-en>Subscribe by venue or preprint, classify by theme, push only sourced items.</span></span></article></section>
+<section class="hub-section" id="steps"><h2 class="hub-h2"><span data-zh>落地步骤</span><span data-en>Delivery steps</span></h2><ol class="hub-steps"><li><span data-zh>写清问题与纳入排除标准，注册或保存检索式。</span><span data-en>State the question and eligibility criteria; save or register the query.</span></li><li><span data-zh>汇总检索结果，去重并记录来源数据库与日期。</span><span data-en>Collect results, deduplicate and record databases and dates.</span></li><li><span data-zh>标题/摘要初筛，保留纳入理由与不确定项。</span><span data-en>Triage titles/abstracts with reasons and uncertainties.</span></li><li><span data-zh>对纳入文献抽取方法、数据、证据位置与作者自述限制。</span><span data-en>Extract method, data, evidence location and stated limits.</span></li><li><span data-zh>综合写成主题段落，引用全部回到原文并标版本。</span><span data-en>Synthesise themes; return every citation to full text with version.</span></li></ol></section>
+<section class="hub-checklist" id="check"><h2><span data-zh>上线前检查</span><span data-en>Pre-launch checklist</span></h2><ul><li><span data-zh>检索式与数据库可复现，日期明确。</span><span data-en>Query and databases reproducible with dates.</span></li><li><span data-zh>去重后数量与筛选流程图一致。</span><span data-en>Numbers match the screening flow.</span></li><li><span data-zh>每项结论引用具体图表/页码。</span><span data-en>Each claim cites a figure or page.</span></li><li><span data-zh>预印本与同行评议来源分开标注。</span><span data-en>Preprints and peer-reviewed sources labelled separately.</span></li><li><span data-zh>未找到支持证据的地方明确写“证据不足”。</span><span data-en>Gaps explicitly marked “insufficient evidence”.</span></li></ul></section>
+<section class="hub-section" id="fail"><h2 class="hub-h2"><span data-zh>常见失败与处理</span><span data-en>Common failures and fixes</span></h2><div class="hub-table-wrap"><table class="hub-table"><thead><tr><th scope="col"><span data-zh>症状</span><span data-en>Symptom</span></th><th scope="col"><span data-zh>先查什么</span><span data-en>Check first</span></th><th scope="col"><span data-zh>怎么处理</span><span data-en>Fix</span></th></tr></thead><tbody><tr><td><span data-zh>漏掉经典文献</span><span data-en>Missing landmark papers</span></td><td><span data-zh>反向追踪综述与高被引论文的参考文献。</span><span data-en>Backward/forward track surveys and highly cited papers.</span></td><td><span data-zh>补做滚雪球检索并更新检索式。</span><span data-en>Snowball search and update the query.</span></td></tr><tr><td><span data-zh>AI 把预印本说成共识</span><span data-en>AI presents a preprint as consensus</span></td><td><span data-zh>核对来源类型与同行评议状态。</span><span data-en>Check source type and peer-review status.</span></td><td><span data-zh>统一证据等级标签，改写结论强度。</span><span data-en>Apply evidence-grade labels and soften claims.</span></td></tr><tr><td><span data-zh>摘要筛选误杀相关论文</span><span data-en>Relevant papers rejected at abstract screening</span></td><td><span data-zh>抽查被排除项的摘要与关键词。</span><span data-en>Sample excluded papers and keywords.</span></td><td><span data-zh>降低自动排除阈值，不确定项转人工。</span><span data-en>Lower auto-reject threshold; send uncertain items to humans.</span></td></tr></tbody></table></div></section>
+<aside class="hub-boundary"><h2><span data-zh>边界与不适用</span><span data-en>Boundaries and non-goals</span></h2><p><span data-zh>不替代系统综述方法学规范；AI 筛查的准确率需按领域验证，本页不提供学术不端协助或代写服务。</span><span data-en>Not a substitute for systematic-review methodology; triage accuracy must be validated per field; no ghost-writing or misconduct support.</span></p></aside>
+<section class="hub-section hub-related" id="related"><h2 class="hub-h2"><span data-zh>延伸阅读与相关主题</span><span data-en>Further reading and related topics</span></h2><div class="hub-cards"><a class="hub-card" href="https://papers.specul.com/deep-reads/reading-papers-evidence.html"><b><span data-zh>从论文到可用结论：证据等级、复现条件与引用边界</span><span data-en>From paper to usable conclusion: evidence grades, reproduction and citation limits</span></b><span><span data-zh>AI 论文 · 论文提供的是在明确条件下可复现的方法与证据，而不是放之四海皆准的结论。一项方法在 7B 模型、英文基准上的提升…</span><span data-en>Papers · A paper offers a method and evidence under stated conditions, not uni…</span></span></a><a class="hub-card" href="https://papers.specul.com/en/deep-reads/reading-papers-evidence.html"><b><span data-zh>从论文到可用结论：证据等级、复现条件与引用边界</span><span data-en>From paper to usable conclusion: evidence grades, reproduction and citation limits</span></b><span><span data-zh>AI 论文 · 论文提供的是在明确条件下可复现的方法与证据，而不是放之四海皆准的结论。一项方法在 7B 模型、英文基准上的提升…</span><span data-en>Papers · A paper offers a method and evidence under stated conditions, not uni…</span></span></a><a class="hub-card" href="https://learn.specul.com/course/paper-reading-method/"><b><span data-zh>论文精读法：结构读法与证据检查</span><span data-en>Paper reading method: structural reading and evidence checking</span></b><span><span data-zh>学 AI · 信息爆炸时代，读论文是研究者的基本功。这一课讲论文精读法：五段结构读法（背景/问题/方法/结果/结论）、贡献与…</span><span data-en>Learn · In the information explosion era, reading papers is the fundamental s…</span></span></a><a class="hub-card" href="https://learn.specul.com/guide/%E8%AF%BE%E5%A0%82-%E6%A8%A1%E5%9E%8B%E5%8E%9F%E7%90%86%E4%B8%8E%E8%AE%BA%E6%96%87%E8%AF%81%E6%8D%AE%E8%BE%B9%E7%95%8C/"><b><span data-zh>课堂-模型原理与论文证据边界</span><span data-en>Lesson - Model Mechanics and Paper Evidence Limits</span></b><span><span data-zh>学 AI · 学员用两篇论文摘要练「主张—证据—条件」三栏读法。再把观察连回自回归与注意力，去掉无条件的能力断言。</span><span data-en>Learn · Learners use two paper abstracts to practise a claim-evidence-conditi…</span></span></a><a class="hub-card" href="https://tools.specul.com/mcp/guides/academic-research-tools.html"><b><span data-zh>学术研究工具地图</span><span data-en>A map of academic research tools</span></b><span><span data-zh>工具 · 按「找论文 / 读论文 / 查引用态度 / 做综述」四件事分组，给出 Semantic Scholar、Sci…</span><span data-en>Tools · Grouped by four jobs — find papers, read papers, check citation stanc…</span></span></a><a class="hub-card" href="https://papers.specul.com/deep-reads/"><b><span data-zh>AI 论文 · 全部出版级深读</span><span data-en>All deep reads · Papers</span></b><span><span data-zh>AI 论文 · Specul · AI 论文 · 出版级深读</span><span data-en>Papers · Specul · Papers · Deep reads</span></span></a><a class="hub-card" href="https://learn.specul.com/course/academia-industry-information-gap/"><b><span data-zh>学术与工业界信息差：该追什么不追什么</span><span data-en>The Academia-Industry Information Gap: What to Follow and What Not</span></b><span><span data-zh>学 AI · 学术与工业界信息差：信息差三类型（时间差/评价差/口径差）、该追三件（范式突破/工业验证/与己相关）、不追三件…</span><span data-en>Learn · The academia-industry information gap: three types (time gap, evaluat…</span></span></a><a class="hub-card" href="https://tools.specul.com/deep-reads/coding-agent-architecture.html"><b><span data-zh>编码代理是怎么工作的：检索、编辑、运行与审查循环</span><span data-en>How coding agents work: retrieval, editing, running and review loops</span></b><span><span data-zh>工具 · 一个编码代理通常这样工作：先读取任务描述与仓库结构，搜索相关文件与符号，读代码并形成计划；然后用编辑工具改文件…</span><span data-en>Tools · A coding agent reads the task and repo structure, searches files and …</span></span></a></div></section>
+<section class="hub-sources" id="sources" aria-label="Sources"><h2><span data-zh>来源与核验</span><span data-en>Sources and verification</span></h2><p class="hub-meta"><span data-zh>来源等级：A/B（官方/论文一手优先）；最后核验：2026-12-19。外部页面内容可能更新，关键结论请回原文核对。</span><span data-en>Source grade: A/B (official/primary first); last checked: 2026-12-19. External pages may change; verify key claims at the original source.</span></p><ul><li><a href="https://www.prisma-statement.org/prisma-2020" rel="noopener" target="_blank">PRISMA 2020 声明</a></li><li><a href="https://api.semanticscholar.org/" rel="noopener" target="_blank">Semantic Scholar API 文档</a></li><li><a href="https://docs.openalex.org/" rel="noopener" target="_blank">OpenAlex 文档</a></li></ul></section>
+</div>
+  </main>
+  <footer class="site-footer foot-single">
+    <div class="container foot-line">
+      <div class="foot-brand">
+        <span class="foot-brand-main">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="foot-copy"><span data-zh>投机取巧 · specul.com</span><span data-en>Specul · specul.com</span></span>
+        </span>
+        <span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh>内容 CC BY 4.0</span><span data-en>Content CC BY 4.0</span></a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh>代码 MIT</span><span data-en>Code MIT</span></a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener"><span data-zh>源码</span><span data-en>Source</span></a></span>
+      </div>
+      <nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://papers.specul.com/"><span data-zh>论文</span><span data-en>Papers</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
+      </nav>
+      <nav class="foot-legal" aria-label="Legal and corrections">
+        <a href="https://specul.com/legal.html"><span data-zh>法律</span><span data-en>Legal</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/legal.html#s8"><span data-zh>隐私</span><span data-en>Privacy</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/correct.html"><span data-zh>纠错</span><span data-en>Corrections</span></a>
+      </nav>
+    </div>
+  </footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
+    <a href="https://specul.com/" aria-current="page"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
+    <a href="https://learn.specul.com/"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
+    <a href="https://tools.specul.com/"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
+    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
+    <a href="https://demos.specul.com/"><span class="ti" aria-hidden="true">▷</span><span data-zh>演示</span><span data-en>Demos</span></a>
+    <a href="https://oss.specul.com/"><span class="ti" aria-hidden="true">▧</span><span data-zh>开源</span><span data-en>OSS</span></a>
+    <a href="https://hardware.specul.com/"><span class="ti" aria-hidden="true">▣</span><span data-zh>算力</span><span data-en>Chips</span></a>
+    <a href="https://papers.specul.com/"><span class="ti" aria-hidden="true">▥</span><span data-zh>论文</span><span data-en>Papers</span></a>
+    <a href="https://chain.specul.com/"><span class="ti" aria-hidden="true">◇</span><span data-zh>链</span><span data-en>Chain</span></a>
+    <a href="https://nav.specul.com/" data-nav-group="external"><span class="ti" aria-hidden="true">↗</span><span data-zh>导航</span><span data-en>Nav</span></a>
+</nav>
+</body>
+</html>

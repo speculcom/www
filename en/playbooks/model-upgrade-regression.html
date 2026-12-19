@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Model upgrade and regression validation · Task playbook — Specul</title>
+  <meta name="description" content="Before changing model versions, lock a baseline, fix the evaluation and prepare rollback." />
+  <link rel="canonical" href="https://specul.com/en/playbooks/model-upgrade-regression.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Model upgrade and regression validation · Task playbook" />
+  <meta property="og:url" content="https://specul.com/en/playbooks/model-upgrade-regression.html" />
+  <meta property="og:title" content="Model upgrade and regression validation · Task playbook — Specul" />
+  <meta property="og:description" content="Before changing model versions, lock a baseline, fix the evaluation and prepare rollback." />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta name="theme-color" content="#16121f" />
+  <link rel="icon" type="image/png" href="../../assets/brand/dandelion-favicon-site.png" />
+  <link rel="apple-touch-icon" href="../../assets/brand/dandelion-apple-touch-site.png" />
+  <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+  <script defer src="../../brand.js?v=0f5068992789"></script>
+  <link rel="stylesheet" href="../../brand.css?v=0f5068992789" />
+  <link rel="stylesheet" href="../../site.css?v=abb7a230c268" />
+  <link rel="alternate" hreflang="zh-CN" href="https://specul.com/playbooks/model-upgrade-regression.html" /><link rel="alternate" hreflang="en" href="https://specul.com/en/playbooks/model-upgrade-regression.html" /><link rel="alternate" hreflang="x-default" href="https://specul.com/playbooks/model-upgrade-regression.html" /><link rel="stylesheet" href="../../hub.css?v=5d747705c301" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Model upgrade and regression valid… · Task playbook — Specul","description":"Before changing model versions, lock a baseline, fix the evaluation and prepare rollback.","url":"https://specul.com/en/playbooks/model-upgrade-regression.html","inLanguage":["en","zh-CN"],"isPartOf":{"@type":"WebSite","url":"https://specul.com/"}}</script>
+</head>
+<!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
+     同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
+     而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
+     完全无效：vg 的引擎名在亮色主题下一直是 1.62:1 的金色，就是因为这条内联。
+     现在只保留头部那一处 —— 单一真相源，且可被主题覆盖。
+     ⚠ 这段注释里**不能出现反引号**：它在模板字符串内部，反引号会提前结束模板
+     （写这段时踩了第 4 次；pitfalls 里早有记录）。 -->
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+  <a class="t-skip" href="#main"><span data-zh>跳到主要内容</span><span data-en>Skip to main content</span></a>
+  <header class="site-header">
+    <div class="container site-bar">
+      <a class="brand" href="https://specul.com/" title="投机取巧">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">投机取巧</span>
+          <span class="brand-sub" id="markSub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="站点导航">
+        <a href="https://specul.com/" aria-current="page"><span data-zh>首页</span><span data-en>Home</span></a>
+        <a href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a>
+        <a href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a>
+        <a href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a>
+        <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
+        <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
+        <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
+        <a href="https://papers.specul.com/"><span data-zh>AI 论文</span><span data-en>AI Papers</span></a>
+        <a href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a>
+        <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
+      </nav>
+      <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+      <span class="nav-tools">
+        <a class="icon-btn" href="https://specul.com/search.html" aria-label="搜索" data-ui-aria-label-zh="搜索" data-ui-aria-label-en="Search" title="搜索全站" data-ui-title-zh="搜索全站" data-ui-title-en="Search all sites"><span aria-hidden="true">⌕</span></a>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="切换明暗主题" title="切换明暗主题">☾</button>
+        <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language" title="Switch language">EN</button>
+      </span>
+      <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+      <button class="nav-burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navDrawer">
+        <i></i><i></i><i></i>
+      </button>
+    </div>
+  </header>
+  <div class="nav-scrim"></div>
+  <aside class="nav-drawer" id="navDrawer" aria-hidden="true" aria-label="站点导航">
+    <div class="nav-drawer-h">
+      <span class="brand-name"><span data-zh>投机取巧</span><span data-en>Speculative Speculation</span></span>
+      <span class="brand-sub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
+      <button class="nav-dclose" type="button" aria-label="关闭">×</button>
+    </div>
+    <nav class="nav-drawer-list">
+      <a href="https://specul.com/" aria-current="page"><span><span data-zh>首页</span><span data-en>Home</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/"><span><span data-zh>学 AI</span><span data-en>Learn</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/"><span><span data-zh>工具</span><span data-en>Tools</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/"><span><span data-zh>模型</span><span data-en>Models</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://papers.specul.com/"><span><span data-zh>AI 论文</span><span data-en>AI Papers</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://chain.specul.com/"><span><span data-zh>链</span><span data-en>Chain</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="nav-drawer-foot">
+      <p><span data-zh>内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+      <nav><a href="https://specul.com/legal.html"><span data-zh>法律条款</span><span data-en>Legal terms</span></a></nav>
+    </div>
+  </aside>
+  <main id="main">
+<div class="hub-page">
+<header class="hub-hero">
+  <p class="hub-eyebrow"><span data-zh>任务方案页 · 决策与落地</span><span data-en>Task playbook · decisions and delivery</span></p>
+  <h1 class="hub-title"><span data-zh>模型升级与回归验证方案</span><span data-en>Model upgrade and regression validation</span></h1>
+  <p class="hub-lede"><span data-zh>换模型版本之前先锁定基线、固定评测与回滚路径。</span><span data-en>Before changing model versions, lock a baseline, fix the evaluation and prepare rollback.</span></p>
+  <p class="hub-meta"><span data-zh>适合谁：负责模型接入与提示系统的工程团队、需要批准模型变更的产品与风险负责人。最后核验：2026-12-19。</span><span data-en>Best for: Engineers owning model integrations and prompts, Product and risk owners approving model changes. Last checked: 2026-12-19.</span></p>
+</header>
+<nav class="hub-toc" aria-label="On this page"><a href="#answer"><span data-zh>五分钟结论</span><span data-en>Five-minute answer</span></a><a href="#confirm"><span data-zh>开始前确认</span><span data-en>Confirm first</span></a><a href="#routes"><span data-zh>路线对照</span><span data-en>Compare routes</span></a><a href="#steps"><span data-zh>落地步骤</span><span data-en>Steps</span></a><a href="#check"><span data-zh>检查清单</span><span data-en>Checklist</span></a><a href="#fail"><span data-zh>常见失败</span><span data-en>Failure modes</span></a><a href="#sources"><span data-zh>来源</span><span data-en>Sources</span></a></nav>
+<section class="hub-answer" id="answer"><h2><span data-zh>五分钟结论</span><span data-en>Five-minute answer</span></h2><ul><li><span data-zh>每次升级都跑同一套回归集并对比失败样例。</span><span data-en>Re-run the same regression set on every upgrade and compare failures.</span></li><li><span data-zh>锁定提示、参数与评测脚本版本。</span><span data-en>Version-pin prompts, parameters and evaluation scripts.</span></li><li><span data-zh>自动升级开关必须可关闭，并保留旧版本回滚。</span><span data-en>Auto-upgrade must be switchable and old versions rollback-ready.</span></li></ul></section>
+<section class="hub-section" id="confirm"><h2 class="hub-h2"><span data-zh>开始前先确认三件事</span><span data-en>Confirm three things first</span></h2><section class="hub-checklist"><h2><span data-zh>先确认</span><span data-en>Confirm first</span></h2><ul><li><span data-zh>当前模型与版本、使用场景、提示模板与工具配置是否已记录。</span><span data-en>Current model and version, use cases, prompt templates and tool config recorded.</span></li><li><span data-zh>回归集是否覆盖核心、边界、失败与越权样例。</span><span data-en>Regression covers core, edge, failure and privilege cases.</span></li><li><span data-zh>谁能批准升级、灰度比例与回滚阈值。</span><span data-en>Who approves upgrades, canary share and rollback thresholds.</span></li></ul></section></section>
+<section class="hub-section" id="routes"><h2 class="hub-h2"><span data-zh>两三条路线，各有适用条件</span><span data-en>Two or three routes, each with conditions</span></h2><div class="hub-table-wrap"><table class="hub-table"><thead><tr><th scope="col"><span data-zh>路线</span><span data-en>Route</span></th><th scope="col"><span data-zh>适用条件</span><span data-en>When it fits</span></th><th scope="col"><span data-zh>代价与边界</span><span data-en>Cost &amp; boundary</span></th></tr></thead><tbody><tr><td><span data-zh>托管模型版本升级</span><span data-en>Hosted model upgrade</span></td><td><span data-zh>使用 API 且供应商提供新版本或别名。</span><span data-en>Using APIs with new versions or aliases from the vendor.</span></td><td><span data-zh>切换快，但需防静默变更。</span><span data-en>Fast switch, but guard against silent changes.</span></td></tr><tr><td><span data-zh>自部署模型升级</span><span data-en>Self-hosted model upgrade</span></td><td><span data-zh>本地或专有云部署。</span><span data-en>Local or dedicated cloud deployment.</span></td><td><span data-zh>完全可控，但需管理权重、引擎与容量。</span><span data-en>Controlled, but manage weights, engines and capacity.</span></td></tr><tr><td><span data-zh>多模型路由与降级</span><span data-en>Multi-model routing and fallback</span></td><td><span data-zh>不同任务需要不同模型或供应商。</span><span data-en>Different tasks need different models or vendors.</span></td><td><span data-zh>弹性高，评测与一致性更复杂。</span><span data-en>Resilient, with more complex evaluation and consistency.</span></td></tr></tbody></table></div><article class="hub-card" style="margin:10px 0"><b><span data-zh>托管模型版本升级</span><span data-en>Hosted model upgrade</span></b><span><span data-zh>固定明确版本号，升级前在影子流量跑回归，再按比例放量。</span><span data-en>Pin explicit versions, run shadow regression, then ramp traffic.</span></span></article><article class="hub-card" style="margin:10px 0"><b><span data-zh>自部署模型升级</span><span data-en>Self-hosted model upgrade</span></b><span><span data-zh>并行部署新旧版本，按路由切流，对比延迟、显存与质量。</span><span data-en>Deploy old and new in parallel, route traffic and compare latency, memory and quality.</span></span></article><article class="hub-card" style="margin:10px 0"><b><span data-zh>多模型路由与降级</span><span data-en>Multi-model routing and fallback</span></b><span><span data-zh>按任务路由并固定每路由的回退模型，统一记录版本。</span><span data-en>Route by task, fix a fallback per route and log versions.</span></span></article></section>
+<section class="hub-section" id="steps"><h2 class="hub-h2"><span data-zh>落地步骤</span><span data-en>Delivery steps</span></h2><ol class="hub-steps"><li><span data-zh>冻结基线：保存模型版本、提示、参数与回归结果。</span><span data-en>Freeze baseline: model version, prompts, parameters and results.</span></li><li><span data-zh>在 30–100 条回归集上同时运行新旧版本，比较质量、格式合规与安全。</span><span data-en>Run old and new on 30–100 regression cases comparing quality, format validity and safety.</span></li><li><span data-zh>影子流量或小比例灰度，监控延迟、错误率与人工转接。</span><span data-en>Shadow traffic or small canary; watch latency, errors and escalations.</span></li><li><span data-zh>检查新版本特有风险：长上下文、工具调用、拒答、语言与数据保留。</span><span data-en>Check version-specific risks: long context, tool calls, refusals, languages and retention.</span></li><li><span data-zh>更新文档与来源日期，保留旧版本与一键回滚。</span><span data-en>Update docs and source dates; keep old version and one-click rollback.</span></li></ol></section>
+<section class="hub-checklist" id="check"><h2><span data-zh>上线前检查</span><span data-en>Pre-launch checklist</span></h2><ul><li><span data-zh>模型版本已显式锁定并记录。</span><span data-en>Model version is explicitly pinned and logged.</span></li><li><span data-zh>回归集包含历史失败样例。</span><span data-en>Regression set includes past failure cases.</span></li><li><span data-zh>格式、工具调用与安全拒绝率没有明显退化。</span><span data-en>Format, tool use and refusal safety did not regress.</span></li><li><span data-zh>输出日志能区分模型版本。</span><span data-en>Logs distinguish model versions.</span></li><li><span data-zh>回滚开关与负责人明确。</span><span data-en>Rollback switch and owner are clear.</span></li></ul></section>
+<section class="hub-section" id="fail"><h2 class="hub-h2"><span data-zh>常见失败与处理</span><span data-en>Common failures and fixes</span></h2><div class="hub-table-wrap"><table class="hub-table"><thead><tr><th scope="col"><span data-zh>症状</span><span data-en>Symptom</span></th><th scope="col"><span data-zh>先查什么</span><span data-en>Check first</span></th><th scope="col"><span data-zh>怎么处理</span><span data-en>Fix</span></th></tr></thead><tbody><tr><td><span data-zh>新版本总体更好但某语言退化</span><span data-en>New version better overall but worse in one language</span></td><td><span data-zh>按语言和任务切片对比回归结果。</span><span data-en>Slice results by language and task.</span></td><td><span data-zh>该语言路由回旧版本或加专门模板，继续评估。</span><span data-en>Route that language to the old model or add a template; keep evaluating.</span></td></tr><tr><td><span data-zh>新版本函数调用格式变了</span><span data-en>Function-call format changes</span></td><td><span data-zh>检查工具调用 schema 与解析失败日志。</span><span data-en>Check tool schemas and parse failures.</span></td><td><span data-zh>更新适配层与测试，灰度前修完。</span><span data-en>Update adapter and tests before canary.</span></td></tr><tr><td><span data-zh>供应商静默更新别名</span><span data-en>Vendor silently updates an alias</span></td><td><span data-zh>比较同一别名下输出和版本标识。</span><span data-en>Compare outputs and version tags under the alias.</span></td><td><span data-zh>改用固定版本标识并设变更监测。</span><span data-en>Use pinned versions and monitor changes.</span></td></tr></tbody></table></div></section>
+<aside class="hub-boundary"><h2><span data-zh>边界与不适用</span><span data-en>Boundaries and non-goals</span></h2><p><span data-zh>本站不做模型自测，本方案只给回归流程；任何分数需注明来源、版本与条件。</span><span data-en>No first-party model testing; this is a regression process only. Any score needs source, version and conditions.</span></p></aside>
+<section class="hub-section hub-related" id="related"><h2 class="hub-h2"><span data-zh>延伸阅读与相关主题</span><span data-en>Further reading and related topics</span></h2><div class="hub-cards"><a class="hub-card" href="https://learn.specul.com/course/evaluation-and-regression/"><b><span data-zh>评测与回归：让效果可度量</span><span data-en>Evaluation and regression: making effectiveness measurable</span></b><span><span data-zh>学 AI · 让效果可度量。这一课讲评测与回归：固定题集（版本对比可量化）、回归测试（改动后跑基线、通过率下降拦下）、三种判…</span><span data-en>Learn · Making effectiveness measurable. This lesson covers evaluation and re…</span></span></a><a class="hub-card" href="https://learn.specul.com/course/regression-testing-and-observability/"><b><span data-zh>回归测试与可观测性：改动有没有变好</span><span data-en>Regression testing and observability: did the change make it better</span></b><span><span data-zh>学 AI · 评测集建好了，怎么用起来？这一课讲两件事：回归测试——每次改动跑固定题集，看有没有退化；可观测性——记录调用链…</span><span data-en>Learn · The eval set is built — how do you use it? This lesson covers two thi…</span></span></a><a class="hub-card" href="https://learn.specul.com/guide/%E6%80%8E%E4%B9%88%E5%81%9A%E8%B7%A8%E6%A8%A1%E5%9E%8B%E7%9A%84%E4%B8%80%E8%87%B4%E6%80%A7%E5%9B%9E%E5%BD%92%E6%B5%8B%E8%AF%95/"><b><span data-zh>怎么做跨模型的一致性回归测试</span><span data-en>How to Run Cross-Model Regression Tests</span></b><span><span data-zh>学 AI · 模型升级不是「换个更强的就行」；同一套回归集必须前后跑，才能知道哪些能力变了、哪些只是风格变了。</span><span data-en>Learn · A model upgrade is not just “a stronger model”. The same regression s…</span></span></a><a class="hub-card" href="https://models.specul.com/data/eval.html"><b><span data-zh>评测集</span><span data-en>Evaluation sets</span></b><span><span data-zh>模型 · 用来量分数的题集；注意污染与版本，不要混进训练。 这一页收 5 张卡；点进单卡看许可、规模、任务适配与使用边界。</span><span data-en>Models · Question sets used to measure scores; watch contamination and version…</span></span></a><a class="hub-card" href="https://models.specul.com/evals/guides/eval-contamination.html"><b><span data-zh>评测污染怎么查：先看题集时间，再做检索</span><span data-en>Checking benchmark contamination: dataset dates, then retrieval</span></b><span><span data-zh>模型 · Models · Evals · 指南</span><span data-en>Models · Models · Evals · Guide</span></span></a><a class="hub-card" href="https://models.specul.com/evals/guides/multimodal-eval.html"><b><span data-zh>多模态评测怎么读：图像、视频、文档三套口径</span><span data-en>Reading multimodal evals: images, video and documents are three different things</span></b><span><span data-zh>模型 · Models · Evals · 指南</span><span data-en>Models · Models · Evals · Guide</span></span></a><a class="hub-card" href="https://tools.specul.com/collection-annotation.html"><b><span data-zh>数据标注：先定评测，再定标注格式</span><span data-en>Data annotation: fix the evaluation before the format</span></b><span><span data-zh>工具 · 标注不是「把框画完」。先写清这条数据要喂给哪个评测或训练任务，再决定标什么、谁复核、争议怎么处理。图像、视频、…</span><span data-en>Tools · Annotation is not “finish drawing the boxes”. First write which evalu…</span></span></a><a class="hub-card" href="https://tools.specul.com/mcp/guides/evaluation.html"><b><span data-zh>agent 评测</span><span data-en>Evaluating agents</span></b><span><span data-zh>工具 · 先定义任务和成功条件，再用固定样本检查改动、记录实际失败；评测器的判断也需要核对。</span><span data-en>Tools · No evaluation, no iteration — offline regression testing, live monito…</span></span></a></div></section>
+<section class="hub-sources" id="sources" aria-label="Sources"><h2><span data-zh>来源与核验</span><span data-en>Sources and verification</span></h2><p class="hub-meta"><span data-zh>来源等级：A/B（官方/论文一手优先）；最后核验：2026-12-19。外部页面内容可能更新，关键结论请回原文核对。</span><span data-en>Source grade: A/B (official/primary first); last checked: 2026-12-19. External pages may change; verify key claims at the original source.</span></p><ul><li><a href="https://platform.openai.com/docs/deprecations" rel="noopener" target="_blank">OpenAI 模型变更与弃用文档</a></li><li><a href="https://docs.anthropic.com/en/docs/about-claude/models/overview" rel="noopener" target="_blank">Anthropic 模型版本说明</a></li><li><a href="https://huggingface.co/docs/hub/model-cards" rel="noopener" target="_blank">Hugging Face 模型卡规范</a></li></ul></section>
+</div>
+  </main>
+  <footer class="site-footer foot-single">
+    <div class="container foot-line">
+      <div class="foot-brand">
+        <span class="foot-brand-main">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="foot-copy"><span data-zh>投机取巧 · specul.com</span><span data-en>Specul · specul.com</span></span>
+        </span>
+        <span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh>内容 CC BY 4.0</span><span data-en>Content CC BY 4.0</span></a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh>代码 MIT</span><span data-en>Code MIT</span></a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener"><span data-zh>源码</span><span data-en>Source</span></a></span>
+      </div>
+      <nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://papers.specul.com/"><span data-zh>论文</span><span data-en>Papers</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
+      </nav>
+      <nav class="foot-legal" aria-label="Legal and corrections">
+        <a href="https://specul.com/legal.html"><span data-zh>法律</span><span data-en>Legal</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/legal.html#s8"><span data-zh>隐私</span><span data-en>Privacy</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/correct.html"><span data-zh>纠错</span><span data-en>Corrections</span></a>
+      </nav>
+    </div>
+  </footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
+    <a href="https://specul.com/" aria-current="page"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
+    <a href="https://learn.specul.com/"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
+    <a href="https://tools.specul.com/"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
+    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
+    <a href="https://demos.specul.com/"><span class="ti" aria-hidden="true">▷</span><span data-zh>演示</span><span data-en>Demos</span></a>
+    <a href="https://oss.specul.com/"><span class="ti" aria-hidden="true">▧</span><span data-zh>开源</span><span data-en>OSS</span></a>
+    <a href="https://hardware.specul.com/"><span class="ti" aria-hidden="true">▣</span><span data-zh>算力</span><span data-en>Chips</span></a>
+    <a href="https://papers.specul.com/"><span class="ti" aria-hidden="true">▥</span><span data-zh>论文</span><span data-en>Papers</span></a>
+    <a href="https://chain.specul.com/"><span class="ti" aria-hidden="true">◇</span><span data-zh>链</span><span data-en>Chain</span></a>
+    <a href="https://nav.specul.com/" data-nav-group="external"><span class="ti" aria-hidden="true">↗</span><span data-zh>导航</span><span data-en>Nav</span></a>
+</nav>
+</body>
+</html>
