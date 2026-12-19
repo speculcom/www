@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Multimodal generation: image, video and audio · Topic hub — Specul</title>
+  <meta name="description" content="Multimodal generation: image, video and audio: From prompt to deliverable asset: each modality has its own controls, rights and acceptance checks." />
+  <link rel="canonical" href="https://specul.com/en/hubs/multimodal-generation.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Multimodal generation: image, video and audio · Topic hub" />
+  <meta property="og:url" content="https://specul.com/en/hubs/multimodal-generation.html" />
+  <meta property="og:title" content="Multimodal generation: image, video and audio · Topic hub — Specul" />
+  <meta property="og:description" content="Multimodal generation: image, video and audio: From prompt to deliverable asset: each modality has its own controls, rights and acceptance checks." />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta name="theme-color" content="#16121f" />
+  <link rel="icon" type="image/png" href="../../assets/brand/dandelion-favicon-site.png" />
+  <link rel="apple-touch-icon" href="../../assets/brand/dandelion-apple-touch-site.png" />
+  <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+  <script defer src="../../brand.js?v=0f5068992789"></script>
+  <link rel="stylesheet" href="../../brand.css?v=0f5068992789" />
+  <link rel="stylesheet" href="../../site.css?v=abb7a230c268" />
+  <link rel="alternate" hreflang="zh-CN" href="https://specul.com/hubs/multimodal-generation.html" /><link rel="alternate" hreflang="en" href="https://specul.com/en/hubs/multimodal-generation.html" /><link rel="alternate" hreflang="x-default" href="https://specul.com/hubs/multimodal-generation.html" /><link rel="stylesheet" href="../../hub.css?v=5d747705c301" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Multimodal generation: image, video an… · Topic hub — Specul","description":"Multimodal generation: image, video and audio: From prompt to deliverable asset: each modality has its own controls, rights and acceptance checks.","url":"https://specul.com/en/hubs/multimodal-generation.html","inLanguage":["en","zh-CN"],"isPartOf":{"@type":"WebSite","url":"https://specul.com/"}}</script>
+</head>
+<!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
+     同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
+     而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
+     完全无效：vg 的引擎名在亮色主题下一直是 1.62:1 的金色，就是因为这条内联。
+     现在只保留头部那一处 —— 单一真相源，且可被主题覆盖。
+     ⚠ 这段注释里**不能出现反引号**：它在模板字符串内部，反引号会提前结束模板
+     （写这段时踩了第 4 次；pitfalls 里早有记录）。 -->
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+  <a class="t-skip" href="#main"><span data-zh>跳到主要内容</span><span data-en>Skip to main content</span></a>
+  <header class="site-header">
+    <div class="container site-bar">
+      <a class="brand" href="https://specul.com/" title="投机取巧">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">投机取巧</span>
+          <span class="brand-sub" id="markSub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="站点导航">
+        <a href="https://specul.com/" aria-current="page"><span data-zh>首页</span><span data-en>Home</span></a>
+        <a href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a>
+        <a href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a>
+        <a href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a>
+        <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
+        <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
+        <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
+        <a href="https://papers.specul.com/"><span data-zh>AI 论文</span><span data-en>AI Papers</span></a>
+        <a href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a>
+        <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
+      </nav>
+      <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+      <span class="nav-tools">
+        <a class="icon-btn" href="https://specul.com/search.html" aria-label="搜索" data-ui-aria-label-zh="搜索" data-ui-aria-label-en="Search" title="搜索全站" data-ui-title-zh="搜索全站" data-ui-title-en="Search all sites"><span aria-hidden="true">⌕</span></a>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="切换明暗主题" title="切换明暗主题">☾</button>
+        <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language" title="Switch language">EN</button>
+      </span>
+      <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+      <button class="nav-burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navDrawer">
+        <i></i><i></i><i></i>
+      </button>
+    </div>
+  </header>
+  <div class="nav-scrim"></div>
+  <aside class="nav-drawer" id="navDrawer" aria-hidden="true" aria-label="站点导航">
+    <div class="nav-drawer-h">
+      <span class="brand-name"><span data-zh>投机取巧</span><span data-en>Speculative Speculation</span></span>
+      <span class="brand-sub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
+      <button class="nav-dclose" type="button" aria-label="关闭">×</button>
+    </div>
+    <nav class="nav-drawer-list">
+      <a href="https://specul.com/" aria-current="page"><span><span data-zh>首页</span><span data-en>Home</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/"><span><span data-zh>学 AI</span><span data-en>Learn</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/"><span><span data-zh>工具</span><span data-en>Tools</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/"><span><span data-zh>模型</span><span data-en>Models</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://papers.specul.com/"><span><span data-zh>AI 论文</span><span data-en>AI Papers</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://chain.specul.com/"><span><span data-zh>链</span><span data-en>Chain</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="nav-drawer-foot">
+      <p><span data-zh>内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+      <nav><a href="https://specul.com/legal.html"><span data-zh>法律条款</span><span data-en>Legal terms</span></a></nav>
+    </div>
+  </aside>
+  <main id="main">
+<div class="hub-page">
+<header class="hub-hero">
+  <p class="hub-eyebrow"><span data-zh>主题聚合页 · p0</span><span data-en>Topic hub · High-demand topic</span></p>
+  <h1 class="hub-title"><span data-zh>多模态生成：图像、视频、音频</span><span data-en>Multimodal generation: image, video and audio</span></h1>
+  <p class="hub-lede"><span data-zh>从提示词到可交付素材：模态不同，控制手段、授权与验收标准也不同。</span><span data-en>From prompt to deliverable asset: each modality has its own controls, rights and acceptance checks.</span></p>
+  <p class="hub-meta"><span data-zh>适合谁：需要批量产出图像、视频或音频素材的内容团队、设计生成工作流与资产管理的产品经理、关心版权与素材合规的运营与法务人员。最后核验：2026-12-19。</span><span data-en>Best for: Content teams producing image, video or audio assets, Product managers designing generation workflows, Operations and legal staff concerned with asset rights. Last checked: 2026-12-19.</span></p>
+  <div class="hub-tags"><span class="hub-tag"><span data-zh>图像</span><span data-en>图像</span></span><span class="hub-tag"><span data-zh>视频</span><span data-en>视频</span></span><span class="hub-tag"><span data-zh>音频</span><span data-en>音频</span></span><span class="hub-tag"><span data-zh>音乐</span><span data-en>音乐</span></span><span class="hub-tag"><span data-zh>多模态</span><span data-en>多模态</span></span></div>
+</header>
+<nav class="hub-toc" aria-label="On this page"><a href="#answer"><span data-zh>五分钟概览</span><span data-en>Five-minute overview</span></a><a href="#start"><span data-zh>先看 3 条</span><span data-en>Start with three</span></a><a href="#questions"><span data-zh>关键选择问题</span><span data-en>Key questions</span></a><a href="#all"><span data-zh>按站点找资料</span><span data-en>Browse by site</span></a><a href="#sources"><span data-zh>来源与核验</span><span data-en>Sources</span></a></nav>
+<section class="hub-section" id="answer"><h2 class="hub-h2"><span data-zh>五分钟概览</span><span data-en>Five-minute overview</span></h2><p class="lede"><span data-zh>图像生成成熟度最高，控制手段包括参考图、构图控制、局部重绘与风格一致性；视频生成仍受时长、运动一致性与镜头连续性限制；音频/音乐需要区分语音合成、声音克隆、音效与环境音乐等不同任务。</span><span data-en>Image generation is the most mature, with reference images, structural controls, inpainting and style consistency. Video still struggles with duration, motion coherence and shot continuity. Audio and music span distinct tasks: speech synthesis, voice cloning, sound effects and ambient music.</span></p><p class="lede"><span data-zh>共同的工作流是“脚本/分镜 → 提示与参考素材 → 批量生成 → 筛选 → 后期修复 → 版权与元数据登记”。生成只是中间一步，可追溯的素材编号、提示词版本与授权记录和成片同样重要。</span><span data-en>The shared workflow is script or storyboard → prompts and references → batch generation → selection → post-processing → rights and metadata registration. Generation is one step; traceable asset IDs, prompt versions and licence records matter as much as the final cut.</span></p><p class="lede"><span data-zh>验收应按用途：营销图看品牌一致与文字可读，视频看镜头逻辑与音画同步，音频看噪声、口音与情感。涉及真人声音或肖像必须取得授权，平台条款也要核对是否允许商用与再分发。</span><span data-en>Acceptance depends on use: marketing images need brand consistency and legible text; video needs shot logic and audio-visual sync; audio needs noise, accent and emotion checks. Real voices and likenesses require consent, and platform terms must permit commercial use and redistribution.</span></p></section>
+<section class="hub-answer" id="takeaways"><h2><span data-zh>先记住这几条</span><span data-en>What to remember</span></h2><ul><li><span data-zh>先写清交付规格，再选生成工具。</span><span data-en>Write the delivery spec before choosing a generation tool.</span></li><li><span data-zh>控制手段（参考图、结构、重绘）决定可用率。</span><span data-en>Controls such as references, structure and inpainting decide usable yield.</span></li><li><span data-zh>真人声音与肖像必须有授权，平台条款要看商用与再分发。</span><span data-en>Real voices and likenesses need consent; terms must allow commercial use and redistribution.</span></li><li><span data-zh>保留提示词、模型版本与素材来源记录。</span><span data-en>Keep prompts, model versions and asset provenance.</span></li></ul></section>
+<section class="hub-section" id="start"><h2 class="hub-h2"><span data-zh>先看 3 条</span><span data-en>Start with three</span></h2><div class="hub-cards"><a class="hub-card" href="https://learn.specul.com/course/video-generation-internals/"><b><span data-zh>视频生成原理：扩散与时序建模</span><span data-en>Video Generation Internals: Diffusion and Temporal Modeling</span></b><span><span data-zh>学 AI · 文生视频为什么难——一帧图像乘以时间一致性。扩散模型直觉（加噪可逆破坏、去噪学习生成）、一维玩具演示实跑、文生…</span><span data-en>Learn · Why text-to-video is hard — one image frame times temporal consistenc…</span></span></a><a class="hub-card" href="https://specul.com/en/hubs/multimodal-generation.html"><b><span data-zh>多模态生成：图像、视频、音频</span><span data-en>Multimodal generation: image, video and audio</span></b><span><span data-zh>主站 · 图像生成成熟度最高，控制手段包括参考图、构图控制、局部重绘与风格一致性；视频生成仍受时长、运动一致性与镜头连续…</span><span data-en>Home · Image generation is the most mature, with reference images, structura…</span></span></a><a class="hub-card" href="https://specul.com/hubs/multimodal-generation.html"><b><span data-zh>多模态生成：图像、视频、音频</span><span data-en>Multimodal generation: image, video and audio</span></b><span><span data-zh>主站 · 图像生成成熟度最高，控制手段包括参考图、构图控制、局部重绘与风格一致性；视频生成仍受时长、运动一致性与镜头连续…</span><span data-en>Home · Image generation is the most mature, with reference images, structura…</span></span></a></div></section>
+<section class="hub-section" id="questions"><h2 class="hub-h2"><span data-zh>关键选择问题</span><span data-en>Key questions to settle first</span></h2><div class="hub-table-wrap"><table class="hub-table"><thead><tr><th scope="col"><span data-zh>判断问题</span><span data-en>Question</span></th><th scope="col"><span data-zh>怎么判断</span><span data-en>How to decide</span></th><th scope="col"><span data-zh>看什么</span><span data-en>What to read</span></th></tr></thead><tbody><tr><td><span data-zh>交付的是单图、系列还是成片？</span><span data-en>Is the deliverable a single image, a series or a film?</span></td><td><span data-zh>单图重可控与重绘；系列重风格一致；成片重分镜与音画同步。</span><span data-en>Single images favour controls and inpainting; series favour style consistency; films favour storyboards and sync.</span></td><td><span data-zh>图像、视频与音频工具档案</span><span data-en>Image, video and audio tool dossiers</span></td></tr><tr><td><span data-zh>素材能否商用？</span><span data-en>Can assets be used commercially?</span></td><td><span data-zh>逐条核对平台条款、模型许可与输入素材版权，保留证据链接。</span><span data-en>Check platform terms, model licences and input rights item by item; keep evidence links.</span></td><td><span data-zh>内容许可与版权指南</span><span data-en>Content licence and copyright guides</span></td></tr><tr><td><span data-zh>如何保证系列一致？</span><span data-en>How to keep a series consistent?</span></td><td><span data-zh>固定风格参考与种子，保留角色/产品设定表，再做人工筛选。</span><span data-en>Fix style references and seeds, keep character or product sheets, then select.</span></td><td><span data-zh>多模态工作流深读</span><span data-en>Multimodal workflow deep read</span></td></tr></tbody></table></div></section>
+<aside class="hub-boundary"><h2><span data-zh>边界与不适用</span><span data-en>Boundaries and non-goals</span></h2><p><span data-zh>不推荐单一“最好用”的生成平台，也不收录订阅价格与免费额度；生成结果的版权归属因法域与平台条款而异，本页不构成法律意见。</span><span data-en>No single “best” platform is recommended and no subscription prices or free quotas are listed; copyright ownership varies by jurisdiction and platform terms, and this page is not legal advice.</span></p></aside>
+<section class="hub-section" id="all"><h2 class="hub-h2"><span data-zh>按站点找资料</span><span data-en>Browse by site</span></h2><div class="hub-cards"><a class="hub-card" href="https://learn.specul.com/course/video-generation-internals/"><b><span data-zh>视频生成原理：扩散与时序建模</span><span data-en>Video Generation Internals: Diffusion and Temporal Modeling</span></b><span><span data-zh>学 AI · 文生视频为什么难——一帧图像乘以时间一致性。扩散模型直觉（加噪可逆破坏、去噪学习生成）、一维玩具演示实跑、文生…</span><span data-en>Learn · Why text-to-video is hard — one image frame times temporal consistenc…</span></span></a><a class="hub-card" href="https://specul.com/en/hubs/multimodal-generation.html"><b><span data-zh>多模态生成：图像、视频、音频</span><span data-en>Multimodal generation: image, video and audio</span></b><span><span data-zh>主站 · 图像生成成熟度最高，控制手段包括参考图、构图控制、局部重绘与风格一致性；视频生成仍受时长、运动一致性与镜头连续…</span><span data-en>Home · Image generation is the most mature, with reference images, structura…</span></span></a><a class="hub-card" href="https://specul.com/hubs/multimodal-generation.html"><b><span data-zh>多模态生成：图像、视频、音频</span><span data-en>Multimodal generation: image, video and audio</span></b><span><span data-zh>主站 · 图像生成成熟度最高，控制手段包括参考图、构图控制、局部重绘与风格一致性；视频生成仍受时长、运动一致性与镜头连续…</span><span data-en>Home · Image generation is the most mature, with reference images, structura…</span></span></a><a class="hub-card" href="https://tools.specul.com/mcp/guides/media-selection.html"><b><span data-zh>图像 / 视频 / 音频工具怎么选</span><span data-en>How to choose image, video and audio tools</span></b><span><span data-zh>工具 · 商用许可先过筛，再看输入输出与编辑链、本地还是云端、中文与区域可用；最后按产量估算成本。</span><span data-en>Tools · Screen for commercial licensing first, then input/output and edit cha…</span></span></a><a class="hub-card" href="https://models.specul.com/evals/guides/multimodal-eval.html"><b><span data-zh>多模态评测怎么读：图像、视频、文档三套口径</span><span data-en>Reading multimodal evals: images, video and documents are three different things</span></b><span><span data-zh>模型 · Models · Evals · 指南</span><span data-en>Models · Models · Evals · Guide</span></span></a><a class="hub-card" href="https://learn.specul.com/path/for-creators/"><b><span data-zh>图像 / 视频 / 音频创作者路线</span><span data-en>The Image / Video / Audio Creator&#39;s Route</span></b><span><span data-zh>学 AI · 沿文字、图像、视频与声音的生成环节，检查常见失败、素材来源与发布条件。目标是能列出验收项。</span><span data-en>Learn · Study generation across text, image, video and sound, including failu…</span></span></a><a class="hub-card" href="https://learn.specul.com/term/%E6%89%A9%E6%95%A3%E6%A8%A1%E5%9E%8B%E6%80%8E%E4%B9%88%E7%94%9F%E6%88%90/"><b><span data-zh>扩散模型怎么生成</span><span data-en>How Diffusion Models Generate</span></b><span><span data-zh>学 AI · 生图主流方法在原理层长什么样：加噪、去噪、预测噪声。</span><span data-en>Learn · What the mainstream image-generation method looks like at the princip…</span></span></a><a class="hub-card" href="https://specul.com/domain-music.html"><b><span data-zh>音乐生成：从风格描述到能发布的音频</span><span data-en>Music generation: from a style brief to audio you can release</span></b><span><span data-zh>主站 · 领域深度 · 音乐与音频</span><span data-en>Home · Field guide · Music and audio</span></span></a><a class="hub-card" href="https://oss.specul.com/scenes/multimodal-visual.html"><b><span data-zh>多模态与图像视频</span><span data-en>Multimodal, Image &amp; Video</span></b><span><span data-zh>开源库 · 图像与视频生成的工具分两层：工作流界面（ComfyUI / WebUI）和代码库（Diffusers）。先看你…</span><span data-en>OSS · Generate and edit images or video: check model licence, VRAM, input l…</span></span></a></div></section>
+<section class="hub-section" id="changes"><h2 class="hub-h2"><span data-zh>最近变化（更新档案）</span><span data-en>Recent changes (archive)</span></h2><div class="hub-cards"><a class="hub-card" href="https://models.specul.com/2026.html#deepseek-v4-1-flash"><b><span data-zh>DeepSeek V4.1 Flash：552B MoE，KV 缓存大幅压缩</span><span data-en>DeepSeek V4.1 Flash: 552B MoE, much smaller KV cache</span></b><span><span data-zh>2026-09-10 · 552B MoE，Causal-Encoder-Decoder 架构；输入侧 8B 激活、输出侧 16B 激活；原生多模态；官方称 KV 缓存 HBM 占用降至</span><span data-en>2026-09-10 · 552B MoE with a causal encoder–decoder architecture; 8B active on the input side</span></span></a><a class="hub-card" href="https://models.specul.com/2026.html#mimo-v2-6"><b><span data-zh>小米 MiMo-V2.6：Pro / Flash 双线</span><span data-en>Xiaomi MiMo-V2.6: Pro / Flash line</span></b><span><span data-zh>2026-09-22 · Pro / Flash 两条线同时发布并开源；Pro 在 AA Intelligence Index 46.32，1M 上下文，原生全模态（文本 / 图像 / </span><span data-en>2026-09-22 · Pro and Flash launched together with open weights; Pro scores 46.32 on the AA In</span></span></a><a class="hub-card" href="https://models.specul.com/2026.html#muse-spark-open"><b><span data-zh>Meta Muse Spark Open：816B / 42B 激活</span><span data-en>Meta Muse Spark Open: 816B / 42B active</span></b><span><span data-zh>2026-10-15 · Meta 在 Muse 线上的新旗舰，面向多文件重构与长程调试的编程 Agent；816B 总参、42B 激活、1M 上下文、原生多模态，Muse Model </span><span data-en>2026-10-15 · A new flagship on Meta’s Muse line, aimed at coding agents doing multi-file refa</span></span></a><a class="hub-card" href="https://models.specul.com/2026.html#mistral-large-4"><b><span data-zh>Mistral Large 4：1.05T / 49B 激活</span><span data-en>Mistral Large 4: 1.05T total / 49B active</span></b><span><span data-zh>2026-10-29 · 欧洲开放权重旗舰。1T 级原生多模态 MoE，1M 上下文，128 路由专家（每 token 激活 4 个 + 1 共享），160+ 语言；官方称 3,800 </span><span data-en>2026-10-29 · A European open-weight flagship: 1T-class natively multimodal MoE, 1M context, 1</span></span></a></div></section>
+<section class="hub-sources" id="sources" aria-label="Sources"><h2><span data-zh>来源与核验</span><span data-en>Sources and verification</span></h2><p class="hub-meta"><span data-zh>来源等级：A/B（官方/论文一手优先）；最后核验：2026-12-19。外部页面内容可能更新，关键结论请回原文核对。</span><span data-en>Source grade: A/B (official/primary first); last checked: 2026-12-19. External pages may change; verify key claims at the original source.</span></p><ul><li><a href="https://arxiv.org/abs/2112.10752" rel="noopener" target="_blank">Latent Diffusion Models 原始论文</a></li><li><a href="https://openai.com/index/sora-system-card/" rel="noopener" target="_blank">OpenAI Sora 系统卡</a></li><li><a href="https://deepmind.google/technologies/veo/" rel="noopener" target="_blank">Google DeepMind Veo 官方页面</a></li><li><a href="https://c2pa.org/specifications/specifications/2.1/index.html" rel="noopener" target="_blank">C2PA 内容凭证规范</a></li></ul></section>
+<section class="hub-related" aria-label="Related"><h2><span data-zh>跨站下一步</span><span data-en>Next across the network</span></h2><div class="hub-cards"><a class="hub-card" href="../hubs/index.html"><b><span data-zh>全部主题聚合页</span><span data-en>All topic hubs</span></b><span><span data-zh>按模型、应用、工程与治理分组</span><span data-en>Grouped by model, application, engineering and governance</span></span></a><a class="hub-card" href="../playbooks/index.html"><b><span data-zh>任务方案页</span><span data-en>Task playbooks</span></b><span><span data-zh>按要完成的事找路线与检查清单</span><span data-en>Find routes and checklists by job to be done</span></span></a></div></section>
+</div>
+  </main>
+  <footer class="site-footer foot-single">
+    <div class="container foot-line">
+      <div class="foot-brand">
+        <span class="foot-brand-main">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="foot-copy"><span data-zh>投机取巧 · specul.com</span><span data-en>Specul · specul.com</span></span>
+        </span>
+        <span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh>内容 CC BY 4.0</span><span data-en>Content CC BY 4.0</span></a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh>代码 MIT</span><span data-en>Code MIT</span></a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener"><span data-zh>源码</span><span data-en>Source</span></a></span>
+      </div>
+      <nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://papers.specul.com/"><span data-zh>论文</span><span data-en>Papers</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
+      </nav>
+      <nav class="foot-legal" aria-label="Legal and corrections">
+        <a href="https://specul.com/legal.html"><span data-zh>法律</span><span data-en>Legal</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/legal.html#s8"><span data-zh>隐私</span><span data-en>Privacy</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/correct.html"><span data-zh>纠错</span><span data-en>Corrections</span></a>
+      </nav>
+    </div>
+  </footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
+    <a href="https://specul.com/" aria-current="page"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
+    <a href="https://learn.specul.com/"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
+    <a href="https://tools.specul.com/"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
+    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
+    <a href="https://demos.specul.com/"><span class="ti" aria-hidden="true">▷</span><span data-zh>演示</span><span data-en>Demos</span></a>
+    <a href="https://oss.specul.com/"><span class="ti" aria-hidden="true">▧</span><span data-zh>开源</span><span data-en>OSS</span></a>
+    <a href="https://hardware.specul.com/"><span class="ti" aria-hidden="true">▣</span><span data-zh>算力</span><span data-en>Chips</span></a>
+    <a href="https://papers.specul.com/"><span class="ti" aria-hidden="true">▥</span><span data-zh>论文</span><span data-en>Papers</span></a>
+    <a href="https://chain.specul.com/"><span class="ti" aria-hidden="true">◇</span><span data-zh>链</span><span data-en>Chain</span></a>
+    <a href="https://nav.specul.com/" data-nav-group="external"><span class="ti" aria-hidden="true">↗</span><span data-zh>导航</span><span data-en>Nav</span></a>
+</nav>
+</body>
+</html>
