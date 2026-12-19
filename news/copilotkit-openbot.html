@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+<meta charset="utf-8">
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
 <script defer src="../brand.js?v=0f5068992789"></script>
-<meta charset="utf-8"/>
+
 <meta content="#16121f" name="theme-color"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>CopilotKit 开源 OpenBot：MIT 许可的 Agent 工作空间，每个 Bot 一台沙箱电脑 · Specul</title>
@@ -18,7 +19,7 @@
 <link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
 <link href="../brand.css?v=0f5068992789" rel="stylesheet"/>
-<link href="../home-news.css?v=20261218c" rel="stylesheet"/>
+<link href="../home-news.css?v=8f180e5a71c1" rel="stylesheet"/>
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "CopilotKit 开源 OpenBot：MIT 许可的 Agent 工作空间，每个 Bot 一台沙箱电脑 · Specul", "description": "CopilotKit 12-17 开源 OpenBot（MIT），对标 Grok Bot、OpenAI dots 与 Claude Cowork 的 agent 工作空间：每个 Bot 拥有独立的 gVisor 沙箱电脑（浏览器、shell、文件），通过 MCP 接入应用，支持定时 routine、", "url": "https://specul.com/news/copilotkit-openbot.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
 <meta content="https://specul.com/assets/updates/copilotkit-openbot.webp" property="og:image"/>
@@ -36,7 +37,7 @@
 </span>
 </a>
 <nav aria-label="站点导航" class="nav-links">
-<a href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://specul.com/" aria-current="page"><span data-zh="">首页</span><span data-en="">Home</span></a>
 <a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
 <a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
 <a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
