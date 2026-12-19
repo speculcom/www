@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>客服知识库与人工兜底设计 · 任务方案 — Specul</title>
+  <meta name="description" content="把常见问题交给 AI，把风险与情绪交给人工，用数据持续校准边界。 按主题整理有来源的资料，只做整理与二次发布，不含具体价格与自测排名。" />
+  <link rel="canonical" href="https://specul.com/playbooks/support-kb-handoff.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="客服知识库与人工兜底设计 · 任务方案" />
+  <meta property="og:url" content="https://specul.com/playbooks/support-kb-handoff.html" />
+  <meta property="og:title" content="客服知识库与人工兜底设计 · 任务方案 — Specul" />
+  <meta property="og:description" content="把常见问题交给 AI，把风险与情绪交给人工，用数据持续校准边界。 按主题整理有来源的资料，只做整理与二次发布，不含具体价格与自测排名。" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="theme-color" content="#16121f" />
+  <link rel="icon" type="image/png" href="../assets/brand/dandelion-favicon-site.png" />
+  <link rel="apple-touch-icon" href="../assets/brand/dandelion-apple-touch-site.png" />
+  <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+  <script defer src="../brand.js?v=0f5068992789"></script>
+  <link rel="stylesheet" href="../brand.css?v=0f5068992789" />
+  <link rel="stylesheet" href="../site.css?v=abb7a230c268" />
+  <link rel="alternate" hreflang="zh-CN" href="https://specul.com/playbooks/support-kb-handoff.html" /><link rel="alternate" hreflang="en" href="https://specul.com/en/playbooks/support-kb-handoff.html" /><link rel="alternate" hreflang="x-default" href="https://specul.com/playbooks/support-kb-handoff.html" /><link rel="stylesheet" href="../hub.css?v=5d747705c301" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"客服知识库与人工兜底设计 · 任务方案 — Specul","description":"把常见问题交给 AI，把风险与情绪交给人工，用数据持续校准边界。 按主题整理有来源的资料，只做整理与二次发布，不含具体价格与自测排名。","url":"https://specul.com/playbooks/support-kb-handoff.html","inLanguage":["zh-CN","en"],"isPartOf":{"@type":"WebSite","url":"https://specul.com/"}}</script>
+</head>
+<!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
+     同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
+     而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
+     完全无效：vg 的引擎名在亮色主题下一直是 1.62:1 的金色，就是因为这条内联。
+     现在只保留头部那一处 —— 单一真相源，且可被主题覆盖。
+     ⚠ 这段注释里**不能出现反引号**：它在模板字符串内部，反引号会提前结束模板
+     （写这段时踩了第 4 次；pitfalls 里早有记录）。 -->
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+  <a class="t-skip" href="#main"><span data-zh>跳到主要内容</span><span data-en>Skip to main content</span></a>
+  <header class="site-header">
+    <div class="container site-bar">
+      <a class="brand" href="https://specul.com/" title="投机取巧">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">投机取巧</span>
+          <span class="brand-sub" id="markSub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="站点导航">
+        <a href="https://specul.com/" aria-current="page"><span data-zh>首页</span><span data-en>Home</span></a>
+        <a href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a>
+        <a href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a>
+        <a href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a>
+        <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
+        <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
+        <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
+        <a href="https://papers.specul.com/"><span data-zh>AI 论文</span><span data-en>AI Papers</span></a>
+        <a href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a>
+        <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
+      </nav>
+      <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+      <span class="nav-tools">
+        <a class="icon-btn" href="https://specul.com/search.html" aria-label="搜索" data-ui-aria-label-zh="搜索" data-ui-aria-label-en="Search" title="搜索全站" data-ui-title-zh="搜索全站" data-ui-title-en="Search all sites"><span aria-hidden="true">⌕</span></a>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="切换明暗主题" title="切换明暗主题">☾</button>
+        <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language" title="Switch language">EN</button>
+      </span>
+      <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+      <button class="nav-burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navDrawer">
+        <i></i><i></i><i></i>
+      </button>
+    </div>
+  </header>
+  <div class="nav-scrim"></div>
+  <aside class="nav-drawer" id="navDrawer" aria-hidden="true" aria-label="站点导航">
+    <div class="nav-drawer-h">
+      <span class="brand-name"><span data-zh>投机取巧</span><span data-en>Speculative Speculation</span></span>
+      <span class="brand-sub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
+      <button class="nav-dclose" type="button" aria-label="关闭">×</button>
+    </div>
+    <nav class="nav-drawer-list">
+      <a href="https://specul.com/" aria-current="page"><span><span data-zh>首页</span><span data-en>Home</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/"><span><span data-zh>学 AI</span><span data-en>Learn</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/"><span><span data-zh>工具</span><span data-en>Tools</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/"><span><span data-zh>模型</span><span data-en>Models</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://papers.specul.com/"><span><span data-zh>AI 论文</span><span data-en>AI Papers</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://chain.specul.com/"><span><span data-zh>链</span><span data-en>Chain</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="nav-drawer-foot">
+      <p><span data-zh>内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+      <nav><a href="https://specul.com/legal.html"><span data-zh>法律条款</span><span data-en>Legal terms</span></a></nav>
+    </div>
+  </aside>
+  <main id="main">
+<div class="hub-page">
+<header class="hub-hero">
+  <p class="hub-eyebrow"><span data-zh>任务方案页 · 决策与落地</span><span data-en>Task playbook · decisions and delivery</span></p>
+  <h1 class="hub-title"><span data-zh>客服知识库与人工兜底设计</span><span data-en>Support knowledge base and human handoff design</span></h1>
+  <p class="hub-lede"><span data-zh>把常见问题交给 AI，把风险与情绪交给人工，用数据持续校准边界。</span><span data-en>Give routine questions to AI and risk or emotion to people, tuning the boundary with data.</span></p>
+  <p class="hub-meta"><span data-zh>适合谁：客服产品与运营团队、管理知识库与质检的负责人。最后核验：2026-12-19。</span><span data-en>Best for: Support product and operations teams, Leaders owning knowledge base and QA. Last checked: 2026-12-19.</span></p>
+</header>
+<nav class="hub-toc" aria-label="On this page"><a href="#answer"><span data-zh>五分钟结论</span><span data-en>Five-minute answer</span></a><a href="#confirm"><span data-zh>开始前确认</span><span data-en>Confirm first</span></a><a href="#routes"><span data-zh>路线对照</span><span data-en>Compare routes</span></a><a href="#steps"><span data-zh>落地步骤</span><span data-en>Steps</span></a><a href="#check"><span data-zh>检查清单</span><span data-en>Checklist</span></a><a href="#fail"><span data-zh>常见失败</span><span data-en>Failure modes</span></a><a href="#sources"><span data-zh>来源</span><span data-en>Sources</span></a></nav>
+<section class="hub-answer" id="answer"><h2><span data-zh>五分钟结论</span><span data-en>Five-minute answer</span></h2><ul><li><span data-zh>转人工规则按意图风险明确写死，不靠模型临场决定。</span><span data-en>Handoff rules are explicit by intent risk, not left to the model.</span></li><li><span data-zh>知识库按问题—答案—来源—有效期维护。</span><span data-en>Maintain KB as question, answer, source and expiry.</span></li><li><span data-zh>每周复盘未命中、误答与转人工原因。</span><span data-en>Review misses, wrong answers and handoff reasons weekly.</span></li></ul></section>
+<section class="hub-section" id="confirm"><h2 class="hub-h2"><span data-zh>开始前先确认三件事</span><span data-en>Confirm three things first</span></h2><section class="hub-checklist"><h2><span data-zh>先确认</span><span data-en>Confirm first</span></h2><ul><li><span data-zh>高频问题清单、风险意图（退款、账号、投诉、法律）与人工坐席容量。</span><span data-en>Top questions, risky intents (refunds, accounts, complaints, legal) and agent capacity.</span></li><li><span data-zh>知识库责任人、更新流程与审批规则。</span><span data-en>KB owners, update flow and approval.</span></li><li><span data-zh>工单系统、CRM 与聊天渠道的集成与权限。</span><span data-en>Ticketing, CRM and chat integrations and permissions.</span></li></ul></section></section>
+<section class="hub-section" id="routes"><h2 class="hub-h2"><span data-zh>两三条路线，各有适用条件</span><span data-en>Two or three routes, each with conditions</span></h2><div class="hub-table-wrap"><table class="hub-table"><thead><tr><th scope="col"><span data-zh>路线</span><span data-en>Route</span></th><th scope="col"><span data-zh>适用条件</span><span data-en>When it fits</span></th><th scope="col"><span data-zh>代价与边界</span><span data-en>Cost &amp; boundary</span></th></tr></thead><tbody><tr><td><span data-zh>检索式自助问答</span><span data-en>Retrieval-based self-service</span></td><td><span data-zh>FAQ 稳定、回答可引用知识库。</span><span data-en>Stable FAQs answerable from the knowledge base.</span></td><td><span data-zh>可控但覆盖有限。</span><span data-en>Controllable with limited coverage.</span></td></tr><tr><td><span data-zh>坐席辅助副驾</span><span data-en>Agent-assist copilot</span></td><td><span data-zh>复杂咨询多、人工仍为主。</span><span data-en>Complex queries with humans in the lead.</span></td><td><span data-zh>风险较低，效率提升取决于界面。</span><span data-en>Lower risk; gains depend on UX.</span></td></tr><tr><td><span data-zh>语音/聊天机器人 + 人工兜底</span><span data-en>Voice/chat bot with human fallback</span></td><td><span data-zh>7×24 高并发标准化咨询。</span><span data-en>24/7 high-volume standard queries.</span></td><td><span data-zh>体验与风险控制难度最高。</span><span data-en>Hardest for experience and risk control.</span></td></tr></tbody></table></div><article class="hub-card" style="margin:10px 0"><b><span data-zh>检索式自助问答</span><span data-en>Retrieval-based self-service</span></b><span><span data-zh>只回答高置信命中，附来源；未命中或低置信转搜索或人工。</span><span data-en>Answer only high-confidence hits with sources; route misses to search or an agent.</span></span></article><article class="hub-card" style="margin:10px 0"><b><span data-zh>坐席辅助副驾</span><span data-en>Agent-assist copilot</span></b><span><span data-zh>给坐席推荐回复、摘要工单并检索相似案例，坐席决定发送。</span><span data-en>Suggest replies, summarise tickets and retrieve similar cases; agents decide what to send.</span></span></article><article class="hub-card" style="margin:10px 0"><b><span data-zh>语音/聊天机器人 + 人工兜底</span><span data-en>Voice/chat bot with human fallback</span></b><span><span data-zh>清晰告知机器人身份，随时可说“转人工”，高风险意图直接路由。</span><span data-en>Disclose bot identity, allow “human” at any time and route high-risk intents directly.</span></span></article></section>
+<section class="hub-section" id="steps"><h2 class="hub-h2"><span data-zh>落地步骤</span><span data-en>Delivery steps</span></h2><ol class="hub-steps"><li><span data-zh>盘点近 3 个月工单，标注高频问题、风险意图与知识缺口。</span><span data-en>Analyse three months of tickets for top questions, risky intents and KB gaps.</span></li><li><span data-zh>整理知识库条目并配责任人、来源与有效期。</span><span data-en>Write KB entries with owners, sources and expiry.</span></li><li><span data-zh>定义转人工与禁止回答清单，写进系统规则。</span><span data-en>Define handoff and refusal lists as system rules.</span></li><li><span data-zh>小流量试点，记录命中、解决、转人工与误答。</span><span data-en>Pilot at low traffic, logging hits, resolution, handoffs and errors.</span></li><li><span data-zh>每周复核失败样例，更新知识库并回归。</span><span data-en>Review failures weekly, update KB and regress.</span></li></ol></section>
+<section class="hub-checklist" id="check"><h2><span data-zh>上线前检查</span><span data-en>Pre-launch checklist</span></h2><ul><li><span data-zh>机器人身份与能力边界已告知用户。</span><span data-en>Bot identity and limits disclosed.</span></li><li><span data-zh>高风险意图 100% 转人工或受控流程。</span><span data-en>High-risk intents always hand off or follow controlled flows.</span></li><li><span data-zh>每条回答可追溯知识库版本。</span><span data-en>Every answer traces to a KB version.</span></li><li><span data-zh>会话记录、同意与保留符合隐私规则。</span><span data-en>Transcripts, consent and retention follow privacy rules.</span></li><li><span data-zh>人工高峰与夜间有明确 SLA 与兜底。</span><span data-en>Peak and night shifts have SLAs and fallback.</span></li></ul></section>
+<section class="hub-section" id="fail"><h2 class="hub-h2"><span data-zh>常见失败与处理</span><span data-en>Common failures and fixes</span></h2><div class="hub-table-wrap"><table class="hub-table"><thead><tr><th scope="col"><span data-zh>症状</span><span data-en>Symptom</span></th><th scope="col"><span data-zh>先查什么</span><span data-en>Check first</span></th><th scope="col"><span data-zh>怎么处理</span><span data-en>Fix</span></th></tr></thead><tbody><tr><td><span data-zh>机器人反复答非所问</span><span data-en>Bot gives irrelevant answers repeatedly</span></td><td><span data-zh>看检索命中、置信阈值与知识库覆盖。</span><span data-en>Check retrieval hits, thresholds and coverage.</span></td><td><span data-zh>无高置信命中立即转搜索或人工，补知识库。</span><span data-en>Send low-confidence misses to search or agents; fill KB gaps.</span></td></tr><tr><td><span data-zh>用户情绪升级却无法转人工</span><span data-en>Angry user cannot reach a human</span></td><td><span data-zh>检查转人工入口与路由规则是否生效。</span><span data-en>Check handoff entry and routing rules.</span></td><td><span data-zh>任何阶段可一键转人工并保留上下文。</span><span data-en>Always allow one-click handoff with context.</span></td></tr><tr><td><span data-zh>知识库过期导致错误承诺</span><span data-en>Stale KB causes wrong promises</span></td><td><span data-zh>查条目有效期与最近修改人。</span><span data-en>Check expiry and last editor.</span></td><td><span data-zh>过期条目自动下线，走责任人复核。</span><span data-en>Auto-disable expired entries pending owner review.</span></td></tr></tbody></table></div></section>
+<aside class="hub-boundary"><h2><span data-zh>边界与不适用</span><span data-en>Boundaries and non-goals</span></h2><p><span data-zh>不承诺拦截率、满意度或成本节省；受监管行业（金融、医疗）的客服话术需按行业规范额外审核。</span><span data-en>No deflection, satisfaction or saving guarantees; regulated support scripts need sector review.</span></p></aside>
+<section class="hub-section hub-related" id="related"><h2 class="hub-h2"><span data-zh>延伸阅读与相关主题</span><span data-en>Further reading and related topics</span></h2><div class="hub-cards"><a class="hub-card" href="https://specul.com/en/playbooks/support-kb-handoff.html"><b><span data-zh>客服知识库与人工兜底设计</span><span data-en>Support knowledge base and human handoff design</span></b><span><span data-zh>主站 · 任务方案页 · 决策与落地</span><span data-en>Home · Task playbook · decisions and delivery</span></span></a><a class="hub-card" href="https://specul.com/playbooks/support-kb-handoff.html"><b><span data-zh>客服知识库与人工兜底设计</span><span data-en>Support knowledge base and human handoff design</span></b><span><span data-zh>主站 · 任务方案页 · 决策与落地</span><span data-en>Home · Task playbook · decisions and delivery</span></span></a><a class="hub-card" href="https://tools.specul.com/mcp/guides/exercise-builder.html"><b><span data-zh>练习包 · Builder：用 10 篇站内文档搭一个带引用的问答</span><span data-en>Exercise: cited answers from 10 source pages</span></b><span><span data-zh>工具 · 一个可独立完成的 RAG 练习：选 10 篇站内页面做语料，产出 10 题答案、引用表、评测表与失败记录；附评…</span><span data-en>Tools · A self-contained RAG exercise: use 10 site pages as a corpus and prod…</span></span></a><a class="hub-card" href="https://tools.specul.com/mcp/guides/playbook-service-agent.html"><b><span data-zh>任务：搭一个客服 Agent 并上线</span><span data-en>Playbook: building and shipping a customer-service agent</span></b><span><span data-zh>工具 · 意图、知识库、工具、护栏、评估、上线六段。含生态锁定、许可、人工兜底、验收单与失败模式。</span><span data-en>Tools · Six stages — intents, knowledge base, tools, guardrails, evaluation, …</span></span></a><a class="hub-card" href="https://tools.specul.com/mcp/guides/toolkit-agent-ops.html"><b><span data-zh>工具箱：Agent 评估、护栏、客服验收、故障清单</span><span data-en>Toolkit: agent ops checklists</span></b><span><span data-zh>工具 · 四个可直接复制的文本块：评估 rubric、四层护栏清单、客服验收单、故障复盘清单。</span><span data-en>Tools · Four copyable text blocks: an evaluation rubric, a four-layer guardra…</span></span></a><a class="hub-card" href="https://oss.specul.com/scenes/rag-knowledge.html"><b><span data-zh>RAG 与知识库</span><span data-en>RAG &amp; Knowledge Bases</span></b><span><span data-zh>开源库 · 从文档解析、切分、索引、检索到引用，缺一段都会让答案看起来对、实际不可靠。先定问题，再定语料与评测。</span><span data-en>OSS · Retrieval quality depends on chunking, recall, permissions and evalua…</span></span></a><a class="hub-card" href="https://specul.com/comparisons/rag-platforms.html"><b><span data-zh>企业知识库/RAG 平台：部署与许可对照</span><span data-en>Enterprise RAG platforms: deployment and licence</span></b><span><span data-zh>主站 · 选型对照 · 不含价格</span><span data-en>Home · Selection matrix · no pricing</span></span></a><a class="hub-card" href="https://learn.specul.com/course/l1-judgment-selftest/"><b><span data-zh>结段自测：判断一个方案靠不靠谱</span><span data-en>End-of-section self-test: is this plan actually sound?</span></b><span><span data-zh>学 AI · 这一课没有新知识，只有三个真实场景：能查订单的客服机器人、一夜处理几十万条评价的批量任务、一份要同时给人和机器…</span><span data-en>Learn · No new knowledge here — just three realistic scenarios: a support bot…</span></span></a></div></section>
+<section class="hub-sources" id="sources" aria-label="Sources"><h2><span data-zh>来源与核验</span><span data-en>Sources and verification</span></h2><p class="hub-meta"><span data-zh>来源等级：A/B（官方/论文一手优先）；最后核验：2026-12-19。外部页面内容可能更新，关键结论请回原文核对。</span><span data-en>Source grade: A/B (official/primary first); last checked: 2026-12-19. External pages may change; verify key claims at the original source.</span></p><ul><li><a href="https://support.zendesk.com/hc/en-us/articles/4408832312090" rel="noopener" target="_blank">Zendesk AI 文档</a></li><li><a href="https://www.intercom.com/fin" rel="noopener" target="_blank">Intercom Fin</a></li><li><a href="https://www.nist.gov/itl/ai-risk-management-framework" rel="noopener" target="_blank">NIST AI RMF</a></li></ul></section>
+</div>
+  </main>
+  <footer class="site-footer foot-single">
+    <div class="container foot-line">
+      <div class="foot-brand">
+        <span class="foot-brand-main">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="foot-copy"><span data-zh>投机取巧 · specul.com</span><span data-en>Specul · specul.com</span></span>
+        </span>
+        <span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh>内容 CC BY 4.0</span><span data-en>Content CC BY 4.0</span></a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh>代码 MIT</span><span data-en>Code MIT</span></a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener"><span data-zh>源码</span><span data-en>Source</span></a></span>
+      </div>
+      <nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://papers.specul.com/"><span data-zh>论文</span><span data-en>Papers</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
+      </nav>
+      <nav class="foot-legal" aria-label="Legal and corrections">
+        <a href="https://specul.com/legal.html"><span data-zh>法律</span><span data-en>Legal</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/legal.html#s8"><span data-zh>隐私</span><span data-en>Privacy</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/correct.html"><span data-zh>纠错</span><span data-en>Corrections</span></a>
+      </nav>
+    </div>
+  </footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
+    <a href="https://specul.com/" aria-current="page"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
+    <a href="https://learn.specul.com/"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
+    <a href="https://tools.specul.com/"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
+    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
+    <a href="https://demos.specul.com/"><span class="ti" aria-hidden="true">▷</span><span data-zh>演示</span><span data-en>Demos</span></a>
+    <a href="https://oss.specul.com/"><span class="ti" aria-hidden="true">▧</span><span data-zh>开源</span><span data-en>OSS</span></a>
+    <a href="https://hardware.specul.com/"><span class="ti" aria-hidden="true">▣</span><span data-zh>算力</span><span data-en>Chips</span></a>
+    <a href="https://papers.specul.com/"><span class="ti" aria-hidden="true">▥</span><span data-zh>论文</span><span data-en>Papers</span></a>
+    <a href="https://chain.specul.com/"><span class="ti" aria-hidden="true">◇</span><span data-zh>链</span><span data-en>Chain</span></a>
+    <a href="https://nav.specul.com/" data-nav-group="external"><span class="ti" aria-hidden="true">↗</span><span data-zh>导航</span><span data-en>Nav</span></a>
+</nav>
+</body>
+</html>

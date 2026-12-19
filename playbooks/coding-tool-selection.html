@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>按团队约束选 AI 编程工具 · 任务方案 — Specul</title>
+  <meta name="description" content="用组织约束与真实仓库任务筛选编码助手，而不是照搬榜单。 按主题整理有来源的资料，只做整理与二次发布，不含具体价格与自测排名。" />
+  <link rel="canonical" href="https://specul.com/playbooks/coding-tool-selection.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="按团队约束选 AI 编程工具 · 任务方案" />
+  <meta property="og:url" content="https://specul.com/playbooks/coding-tool-selection.html" />
+  <meta property="og:title" content="按团队约束选 AI 编程工具 · 任务方案 — Specul" />
+  <meta property="og:description" content="用组织约束与真实仓库任务筛选编码助手，而不是照搬榜单。 按主题整理有来源的资料，只做整理与二次发布，不含具体价格与自测排名。" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="theme-color" content="#16121f" />
+  <link rel="icon" type="image/png" href="../assets/brand/dandelion-favicon-site.png" />
+  <link rel="apple-touch-icon" href="../assets/brand/dandelion-apple-touch-site.png" />
+  <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+  <script defer src="../brand.js?v=0f5068992789"></script>
+  <link rel="stylesheet" href="../brand.css?v=0f5068992789" />
+  <link rel="stylesheet" href="../site.css?v=abb7a230c268" />
+  <link rel="alternate" hreflang="zh-CN" href="https://specul.com/playbooks/coding-tool-selection.html" /><link rel="alternate" hreflang="en" href="https://specul.com/en/playbooks/coding-tool-selection.html" /><link rel="alternate" hreflang="x-default" href="https://specul.com/playbooks/coding-tool-selection.html" /><link rel="stylesheet" href="../hub.css?v=5d747705c301" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"按团队约束选 AI 编程工具 · 任务方案 — Specul","description":"用组织约束与真实仓库任务筛选编码助手，而不是照搬榜单。 按主题整理有来源的资料，只做整理与二次发布，不含具体价格与自测排名。","url":"https://specul.com/playbooks/coding-tool-selection.html","inLanguage":["zh-CN","en"],"isPartOf":{"@type":"WebSite","url":"https://specul.com/"}}</script>
+</head>
+<!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
+     同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
+     而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
+     完全无效：vg 的引擎名在亮色主题下一直是 1.62:1 的金色，就是因为这条内联。
+     现在只保留头部那一处 —— 单一真相源，且可被主题覆盖。
+     ⚠ 这段注释里**不能出现反引号**：它在模板字符串内部，反引号会提前结束模板
+     （写这段时踩了第 4 次；pitfalls 里早有记录）。 -->
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+  <a class="t-skip" href="#main"><span data-zh>跳到主要内容</span><span data-en>Skip to main content</span></a>
+  <header class="site-header">
+    <div class="container site-bar">
+      <a class="brand" href="https://specul.com/" title="投机取巧">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">投机取巧</span>
+          <span class="brand-sub" id="markSub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="站点导航">
+        <a href="https://specul.com/" aria-current="page"><span data-zh>首页</span><span data-en>Home</span></a>
+        <a href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a>
+        <a href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a>
+        <a href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a>
+        <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
+        <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
+        <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
+        <a href="https://papers.specul.com/"><span data-zh>AI 论文</span><span data-en>AI Papers</span></a>
+        <a href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a>
+        <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
+      </nav>
+      <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+      <span class="nav-tools">
+        <a class="icon-btn" href="https://specul.com/search.html" aria-label="搜索" data-ui-aria-label-zh="搜索" data-ui-aria-label-en="Search" title="搜索全站" data-ui-title-zh="搜索全站" data-ui-title-en="Search all sites"><span aria-hidden="true">⌕</span></a>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="切换明暗主题" title="切换明暗主题">☾</button>
+        <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language" title="Switch language">EN</button>
+      </span>
+      <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+      <button class="nav-burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navDrawer">
+        <i></i><i></i><i></i>
+      </button>
+    </div>
+  </header>
+  <div class="nav-scrim"></div>
+  <aside class="nav-drawer" id="navDrawer" aria-hidden="true" aria-label="站点导航">
+    <div class="nav-drawer-h">
+      <span class="brand-name"><span data-zh>投机取巧</span><span data-en>Speculative Speculation</span></span>
+      <span class="brand-sub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
+      <button class="nav-dclose" type="button" aria-label="关闭">×</button>
+    </div>
+    <nav class="nav-drawer-list">
+      <a href="https://specul.com/" aria-current="page"><span><span data-zh>首页</span><span data-en>Home</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/"><span><span data-zh>学 AI</span><span data-en>Learn</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/"><span><span data-zh>工具</span><span data-en>Tools</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/"><span><span data-zh>模型</span><span data-en>Models</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://papers.specul.com/"><span><span data-zh>AI 论文</span><span data-en>AI Papers</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://chain.specul.com/"><span><span data-zh>链</span><span data-en>Chain</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="nav-drawer-foot">
+      <p><span data-zh>内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+      <nav><a href="https://specul.com/legal.html"><span data-zh>法律条款</span><span data-en>Legal terms</span></a></nav>
+    </div>
+  </aside>
+  <main id="main">
+<div class="hub-page">
+<header class="hub-hero">
+  <p class="hub-eyebrow"><span data-zh>任务方案页 · 决策与落地</span><span data-en>Task playbook · decisions and delivery</span></p>
+  <h1 class="hub-title"><span data-zh>按团队约束选 AI 编程工具</span><span data-en>Choose AI coding tools under team constraints</span></h1>
+  <p class="hub-lede"><span data-zh>用组织约束与真实仓库任务筛选编码助手，而不是照搬榜单。</span><span data-en>Filter coding assistants by organisational constraints and real repository tasks, not leaderboards.</span></p>
+  <p class="hub-meta"><span data-zh>适合谁：技术负责人、工程效能与安全团队、需要统一采购编码助手的组织。最后核验：2026-12-19。</span><span data-en>Best for: Engineering leads, developer productivity and security teams, Organisations standardising coding assistants. Last checked: 2026-12-19.</span></p>
+</header>
+<nav class="hub-toc" aria-label="On this page"><a href="#answer"><span data-zh>五分钟结论</span><span data-en>Five-minute answer</span></a><a href="#confirm"><span data-zh>开始前确认</span><span data-en>Confirm first</span></a><a href="#routes"><span data-zh>路线对照</span><span data-en>Compare routes</span></a><a href="#steps"><span data-zh>落地步骤</span><span data-en>Steps</span></a><a href="#check"><span data-zh>检查清单</span><span data-en>Checklist</span></a><a href="#fail"><span data-zh>常见失败</span><span data-en>Failure modes</span></a><a href="#sources"><span data-zh>来源</span><span data-en>Sources</span></a></nav>
+<section class="hub-answer" id="answer"><h2><span data-zh>五分钟结论</span><span data-en>Five-minute answer</span></h2><ul><li><span data-zh>先过数据与权限门槛，再比较编码能力。</span><span data-en>Pass data and permission gates before comparing coding capability.</span></li><li><span data-zh>补全、IDE 助手、CLI 智能体分开选。</span><span data-en>Choose completion, IDE assistants and CLI agents separately.</span></li><li><span data-zh>用真实仓库的 10–20 个任务做验收。</span><span data-en>Accept with 10–20 tasks from your real repositories.</span></li></ul></section>
+<section class="hub-section" id="confirm"><h2 class="hub-h2"><span data-zh>开始前先确认三件事</span><span data-en>Confirm three things first</span></h2><section class="hub-checklist"><h2><span data-zh>先确认</span><span data-en>Confirm first</span></h2><ul><li><span data-zh>代码是否允许发送至第三方，哪些仓库必须本地或自托管。</span><span data-en>Whether code may go to third parties and which repos require local or self-hosted models.</span></li><li><span data-zh>需要支持的语言、IDE、代码托管平台与命令行环境。</span><span data-en>Languages, IDEs, hosting platforms and CLI environments to support.</span></li><li><span data-zh>审计日志、单点登录、权限回收与预算管理由谁负责。</span><span data-en>Who owns audit logs, SSO, access revocation and budget administration.</span></li></ul></section></section>
+<section class="hub-section" id="routes"><h2 class="hub-h2"><span data-zh>两三条路线，各有适用条件</span><span data-en>Two or three routes, each with conditions</span></h2><div class="hub-table-wrap"><table class="hub-table"><thead><tr><th scope="col"><span data-zh>路线</span><span data-en>Route</span></th><th scope="col"><span data-zh>适用条件</span><span data-en>When it fits</span></th><th scope="col"><span data-zh>代价与边界</span><span data-en>Cost &amp; boundary</span></th></tr></thead><tbody><tr><td><span data-zh>成熟商业 IDE 助手</span><span data-en>Commercial IDE assistant</span></td><td><span data-zh>希望快速覆盖多数开发者，代码出网政策允许。</span><span data-en>Fast coverage for most developers and outbound code is allowed.</span></td><td><span data-zh>接入快，需核对保留、训练与合规条款。</span><span data-en>Fast rollout; check retention, training and compliance terms.</span></td></tr><tr><td><span data-zh>CLI 编码智能体 + 代码审查</span><span data-en>CLI coding agent plus code review</span></td><td><span data-zh>任务以跨文件修改、测试补齐与批处理为主。</span><span data-en>Tasks are cross-file edits, test completion and batch changes.</span></td><td><span data-zh>效率高但权限面大，需要沙箱与分支保护。</span><span data-en>High leverage and wide permissions; needs sandboxing and branch protection.</span></td></tr><tr><td><span data-zh>本地/自托管模型</span><span data-en>Local or self-hosted models</span></td><td><span data-zh>代码不能出内网或强监管行业。</span><span data-en>Code cannot leave the intranet or in regulated sectors.</span></td><td><span data-zh>自主可控，但补全质量与硬件运维需评估。</span><span data-en>Controlled, but completion quality and operations need evaluation.</span></td></tr></tbody></table></div><article class="hub-card" style="margin:10px 0"><b><span data-zh>成熟商业 IDE 助手</span><span data-en>Commercial IDE assistant</span></b><span><span data-zh>先小范围试点，绑定 SSO 与审计日志，设定敏感仓库排除规则。</span><span data-en>Pilot small, bind SSO and audit logs, exclude sensitive repositories.</span></span></article><article class="hub-card" style="margin:10px 0"><b><span data-zh>CLI 编码智能体 + 代码审查</span><span data-en>CLI coding agent plus code review</span></b><span><span data-zh>只给只读令牌与独立分支，所有改动走 PR 与自动测试，禁止直接推主干。</span><span data-en>Grant read-only tokens and isolated branches; route changes through PRs and tests.</span></span></article><article class="hub-card" style="margin:10px 0"><b><span data-zh>本地/自托管模型</span><span data-en>Local or self-hosted models</span></b><span><span data-zh>选支持本地推理的补全服务与开源模型，先在 20 人团队验证延迟与采纳率。</span><span data-en>Use local completion servers and open models; validate latency and acceptance with a 20-person pilot.</span></span></article></section>
+<section class="hub-section" id="steps"><h2 class="hub-h2"><span data-zh>落地步骤</span><span data-en>Delivery steps</span></h2><ol class="hub-steps"><li><span data-zh>列出硬约束：代码出网、语言、IDE、审计、许可与身份体系。</span><span data-en>List hard constraints: outbound code, languages, IDEs, audit, licence and identity.</span></li><li><span data-zh>按约束筛出 2–3 个候选，各做两周小范围试点。</span><span data-en>Shortlist two or three candidates and run two-week pilots.</span></li><li><span data-zh>准备 15 条真实任务：缺陷修复、重构、测试、文档与安全审查。</span><span data-en>Prepare 15 real tasks: bug fixes, refactors, tests, docs and security review.</span></li><li><span data-zh>统一衡量采纳率、审查返工、测试通过与开发者反馈。</span><span data-en>Measure acceptance, review rework, tests passed and developer feedback.</span></li><li><span data-zh>定稿使用规范：禁止粘贴密钥、敏感仓库白名单、代码审查要求。</span><span data-en>Publish usage rules: no secrets, sensitive-repo policies and review requirements.</span></li></ol></section>
+<section class="hub-checklist" id="check"><h2><span data-zh>上线前检查</span><span data-en>Pre-launch checklist</span></h2><ul><li><span data-zh>敏感仓库与密钥文件已被排除或脱敏。</span><span data-en>Sensitive repos and secret files are excluded or redacted.</span></li><li><span data-zh>所有智能体改动走分支保护与人工审查。</span><span data-en>All agent changes go through branch protection and human review.</span></li><li><span data-zh>已核对供应商是否用输入训练模型。</span><span data-en>Confirmed whether the vendor trains on inputs.</span></li><li><span data-zh>已配置审计日志导出与离职回收流程。</span><span data-en>Audit export and offboarding revocation are configured.</span></li><li><span data-zh>开发规范与培训已覆盖。</span><span data-en>Usage policy and training are delivered.</span></li></ul></section>
+<section class="hub-section" id="fail"><h2 class="hub-h2"><span data-zh>常见失败与处理</span><span data-en>Common failures and fixes</span></h2><div class="hub-table-wrap"><table class="hub-table"><thead><tr><th scope="col"><span data-zh>症状</span><span data-en>Symptom</span></th><th scope="col"><span data-zh>先查什么</span><span data-en>Check first</span></th><th scope="col"><span data-zh>怎么处理</span><span data-en>Fix</span></th></tr></thead><tbody><tr><td><span data-zh>工具很热但开发者两周后不用了</span><span data-en>Popular tool fades after two weeks</span></td><td><span data-zh>看真实仓库的采纳率与延迟，而非演示效果。</span><span data-en>Check acceptance and latency in real repos, not demos.</span></td><td><span data-zh>缩小场景到补全或测试，改善 IDE 集成与响应时间。</span><span data-en>Narrow to completion or tests; improve IDE integration and latency.</span></td></tr><tr><td><span data-zh>出现密钥或被禁止代码外传</span><span data-en>Secrets or banned code leave the network</span></td><td><span data-zh>查审计日志、排除规则与插件权限。</span><span data-en>Inspect audit logs, exclusion rules and plugin permissions.</span></td><td><span data-zh>启用本地/自托管或网关脱敏，撤销异常令牌。</span><span data-en>Enable local/self-hosted or gateway redaction; revoke tokens.</span></td></tr><tr><td><span data-zh>审查积压，生成快但合并慢</span><span data-en>Review backlog grows while generation speeds up</span></td><td><span data-zh>统计 PR 体量、返工率与审查时长。</span><span data-en>Measure PR size, rework and review time.</span></td><td><span data-zh>限制单次改动规模，要求附测试与说明，拆分大任务。</span><span data-en>Limit change size, require tests and notes, split large tasks.</span></td></tr></tbody></table></div></section>
+<aside class="hub-boundary"><h2><span data-zh>边界与不适用</span><span data-en>Boundaries and non-goals</span></h2><p><span data-zh>不比较订阅价格，也不把公开跑分当作团队验收；最终选择取决于你的仓库、合规与流程。</span><span data-en>No subscription-price comparison and no reliance on public scores; fit depends on your repos, compliance and process.</span></p></aside>
+<section class="hub-section hub-related" id="related"><h2 class="hub-h2"><span data-zh>延伸阅读与相关主题</span><span data-en>Further reading and related topics</span></h2><div class="hub-cards"><a class="hub-card" href="https://tools.specul.com/compare/coding-agents.html"><b><span data-zh>AI 编程助手怎么选：Cursor、Claude Code、Copilot、Qoder CN</span><span data-en>AI 编程助手怎么选：Cursor、Claude Code、Copilot、Qoder CN</span></b><span><span data-zh>工具 · 这页不比“谁写代码更强”。编程工具的好坏，一半在模型，一半在它怎么拿你的文件、怎么跑命令、怎么计费。按你的工作…</span><span data-en>Tools · 这页不比“谁写代码更强”。编程工具的好坏，一半在模型，一半在它怎么拿你的文件、怎么跑命令、怎么计费。按你的工作流选，不按演示视频选。</span></span></a><a class="hub-card" href="https://tools.specul.com/en/compare/coding-agents.html"><b><span data-zh>How to choose an AI coding assistant: Cursor, Claude Code, Copilot, Qoder CN</span><span data-en>How to choose an AI coding assistant: Cursor, Claude Code, Copilot, Qoder CN</span></b><span><span data-zh>工具 · This page is not about &quot;who codes better.&quot; The quality …</span><span data-en>Tools · This page is not about &quot;who codes better.&quot; The quality of programming…</span></span></a><a class="hub-card" href="https://tools.specul.com/automation/copilot-studio.html"><b><span data-zh>Microsoft Copilot Studio</span><span data-en>Microsoft Copilot Studio</span></b><span><span data-zh>工具 · Copilot Studio：它能不能用，很大程度取决于你是否在 Power Platform/Dataver…</span><span data-en>Tools · Copilot Studio is Microsoft&#39;s enterprise low-code agent platform — wh…</span></span></a><a class="hub-card" href="https://learn.specul.com/course/selection-how-much-vram/"><b><span data-zh>选型：多大显存跑多大模型</span><span data-en>Selection: how much memory runs how large a model</span></b><span><span data-zh>学 AI · 买前算账。这一课讲选型：显存公式（总显存 = 权重 + KV 缓存 + 框架开销 15%，长上下文 KV 能超…</span><span data-en>Learn · Calculating before buying. This lesson covers selection: the memory f…</span></span></a><a class="hub-card" href="https://learn.specul.com/guide/%E8%AF%BE%E5%A0%82-%E9%80%89%E5%9E%8B%E5%86%B3%E7%AD%96%E4%B8%8E%E5%AE%89%E5%85%A8%E8%AF%84%E5%AE%A1/"><b><span data-zh>课堂-选型决策与安全评审</span><span data-en>Lesson - Selection Decisions and Security Review</span></b><span><span data-zh>学 AI · 学员把前五个单元的证据汇成一页决策记录。再按官方风险框架与提示注入条目做一次评审，写清未验证项与复核日。</span><span data-en>Learn · Learners consolidate evidence from the first five units into a one-pa…</span></span></a><a class="hub-card" href="https://learn.specul.com/path/for-managers/"><b><span data-zh>选型决策者路线</span><span data-en>The Decision-Maker&#39;s Route</span></b><span><span data-zh>学 AI · 把产品、部署、数据、成本与退出条件逐项拆开。目标是形成一份能说明选择原因和未知项的采购记录。</span><span data-en>Learn · Separate product, deployment, data, cost and exit conditions. Aim for…</span></span></a><a class="hub-card" href="https://models.specul.com/benchmark/matrix4d.html"><b><span data-zh>量化选型矩阵 4D</span><span data-en>量化选型矩阵 4D</span></b><span><span data-zh>模型 · 点选你的显存预算与量化档，直接看这一档在指定基准上大约能跑多少分。官方分 × 保真度 = 估算分。</span><span data-en>Models · 点选你的显存预算与量化档，直接看这一档在指定基准上大约能跑多少分。官方分 × 保真度 = 估算分。</span></span></a><a class="hub-card" href="https://models.specul.com/guides/moe-selection.html"><b><span data-zh>MoE 选型：总参数、激活参数与真实成本</span><span data-en>Choosing an MoE model: total parameters, active parameters and real cost</span></b><span><span data-zh>模型 · MoE 把「参数量」拆成总参数与激活参数两个数字。选型时要同时算显存、带宽、通信和批量，而不是只看总参数或榜单。</span><span data-en>Models · An MoE splits “parameter count” into total and active parameters. Sel…</span></span></a></div></section>
+<section class="hub-sources" id="sources" aria-label="Sources"><h2><span data-zh>来源与核验</span><span data-en>Sources and verification</span></h2><p class="hub-meta"><span data-zh>来源等级：A/B（官方/论文一手优先）；最后核验：2026-12-19。外部页面内容可能更新，关键结论请回原文核对。</span><span data-en>Source grade: A/B (official/primary first); last checked: 2026-12-19. External pages may change; verify key claims at the original source.</span></p><ul><li><a href="https://arxiv.org/abs/2310.06770" rel="noopener" target="_blank">SWE-bench 论文</a></li><li><a href="https://docs.github.com/en/copilot" rel="noopener" target="_blank">GitHub Copilot 文档</a></li><li><a href="https://docs.anthropic.com/en/docs/claude-code/overview" rel="noopener" target="_blank">Claude Code 文档</a></li></ul></section>
+</div>
+  </main>
+  <footer class="site-footer foot-single">
+    <div class="container foot-line">
+      <div class="foot-brand">
+        <span class="foot-brand-main">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="foot-copy"><span data-zh>投机取巧 · specul.com</span><span data-en>Specul · specul.com</span></span>
+        </span>
+        <span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh>内容 CC BY 4.0</span><span data-en>Content CC BY 4.0</span></a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh>代码 MIT</span><span data-en>Code MIT</span></a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener"><span data-zh>源码</span><span data-en>Source</span></a></span>
+      </div>
+      <nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://papers.specul.com/"><span data-zh>论文</span><span data-en>Papers</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
+      </nav>
+      <nav class="foot-legal" aria-label="Legal and corrections">
+        <a href="https://specul.com/legal.html"><span data-zh>法律</span><span data-en>Legal</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/legal.html#s8"><span data-zh>隐私</span><span data-en>Privacy</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/correct.html"><span data-zh>纠错</span><span data-en>Corrections</span></a>
+      </nav>
+    </div>
+  </footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
+    <a href="https://specul.com/" aria-current="page"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
+    <a href="https://learn.specul.com/"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
+    <a href="https://tools.specul.com/"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
+    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
+    <a href="https://demos.specul.com/"><span class="ti" aria-hidden="true">▷</span><span data-zh>演示</span><span data-en>Demos</span></a>
+    <a href="https://oss.specul.com/"><span class="ti" aria-hidden="true">▧</span><span data-zh>开源</span><span data-en>OSS</span></a>
+    <a href="https://hardware.specul.com/"><span class="ti" aria-hidden="true">▣</span><span data-zh>算力</span><span data-en>Chips</span></a>
+    <a href="https://papers.specul.com/"><span class="ti" aria-hidden="true">▥</span><span data-zh>论文</span><span data-en>Papers</span></a>
+    <a href="https://chain.specul.com/"><span class="ti" aria-hidden="true">◇</span><span data-zh>链</span><span data-en>Chain</span></a>
+    <a href="https://nav.specul.com/" data-nav-group="external"><span class="ti" aria-hidden="true">↗</span><span data-zh>导航</span><span data-en>Nav</span></a>
+</nav>
+</body>
+</html>
