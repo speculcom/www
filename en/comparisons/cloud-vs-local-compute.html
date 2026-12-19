@@ -1,27 +1,28 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+
+<html data-lang="en" lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Cloud GPUs, owned compute and hosted APIs · Selection matrix — Specul</title>
-  <meta name="description" content="Cloud GPUs, owned compute and hosted APIs: Compare four compute sources by data boundary, elasticity, operations and stage. Compared on stable dimensions only …" />
-  <link rel="canonical" href="https://specul.com/en/comparisons/cloud-vs-local-compute.html" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Cloud GPUs, owned compute and hosted APIs · Selection matrix" />
-  <meta property="og:url" content="https://specul.com/en/comparisons/cloud-vs-local-compute.html" />
-  <meta property="og:title" content="Cloud GPUs, owned compute and hosted APIs · Selection matrix — Specul" />
-  <meta property="og:description" content="Cloud GPUs, owned compute and hosted APIs: Compare four compute sources by data boundary, elasticity, operations and stage. Compared on stable dimensions only …" />
-  <meta property="og:locale" content="en_US" />
-  <meta property="og:locale:alternate" content="zh_CN" />
-  <meta name="theme-color" content="#16121f" />
-  <link rel="icon" type="image/png" href="../../assets/brand/dandelion-favicon-site.png" />
-  <link rel="apple-touch-icon" href="../../assets/brand/dandelion-apple-touch-site.png" />
-  <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-  <script defer src="../../brand.js?v=0f5068992789"></script>
-  <link rel="stylesheet" href="../../brand.css?v=0f5068992789" />
-  <link rel="stylesheet" href="../../site.css?v=abb7a230c268" />
-  <link rel="alternate" hreflang="zh-CN" href="https://specul.com/comparisons/cloud-vs-local-compute.html" /><link rel="alternate" hreflang="en" href="https://specul.com/en/comparisons/cloud-vs-local-compute.html" /><link rel="alternate" hreflang="x-default" href="https://specul.com/comparisons/cloud-vs-local-compute.html" /><link rel="stylesheet" href="../../hub.css?v=5d747705c301" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Cloud GPUs, owned compute and h… · Selection matrix — Specul","description":"Cloud GPUs, owned compute and hosted APIs: Compare four compute sources by data boundary, elasticity, operations and stage. Compared on stable dimensions only …","url":"https://specul.com/en/comparisons/cloud-vs-local-compute.html","inLanguage":["en","zh-CN"],"isPartOf":{"@type":"WebSite","url":"https://specul.com/"}}</script>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Cloud GPUs, owned compute and hosted APIs · Selection matrix — Specul</title>
+<meta content="Cloud GPUs, owned compute and hosted APIs: Compare four compute sources by data boundary, elasticity, operations and stage. Compared on stable dimensions only …" name="description"/>
+<link href="https://specul.com/en/comparisons/cloud-vs-local-compute.html" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Cloud GPUs, owned compute and hosted APIs · Selection matrix" property="og:site_name"/>
+<meta content="https://specul.com/en/comparisons/cloud-vs-local-compute.html" property="og:url"/>
+<meta content="Cloud GPUs, owned compute and hosted APIs · Selection matrix — Specul" property="og:title"/>
+<meta content="Cloud GPUs, owned compute and hosted APIs: Compare four compute sources by data boundary, elasticity, operations and stage. Compared on stable dimensions only …" property="og:description"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="zh_CN" property="og:locale:alternate"/>
+<meta content="#16121f" name="theme-color"/>
+<link href="../../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="../../brand.js?v=0f5068992789"></script>
+<link href="../../brand.css?v=0f5068992789" rel="stylesheet"/>
+<link href="../../site.css?v=abb7a230c268" rel="stylesheet"/>
+<link href="https://specul.com/comparisons/cloud-vs-local-compute.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/comparisons/cloud-vs-local-compute.html" hreflang="en" rel="alternate"/><link href="https://specul.com/comparisons/cloud-vs-local-compute.html" hreflang="x-default" rel="alternate"/><link href="../../hub.css?v=5d747705c301" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Cloud GPUs, owned compute and h… · Selection matrix — Specul","description":"Cloud GPUs, owned compute and hosted APIs: Compare four compute sources by data boundary, elasticity, operations and stage. Compared on stable dimensions only …","url":"https://specul.com/en/comparisons/cloud-vs-local-compute.html","inLanguage":["en","zh-CN"],"isPartOf":{"@type":"WebSite","url":"https://specul.com/"}}</script>
 </head>
 <!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
      同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
@@ -31,126 +32,126 @@
      ⚠ 这段注释里**不能出现反引号**：它在模板字符串内部，反引号会提前结束模板
      （写这段时踩了第 4 次；pitfalls 里早有记录）。 -->
 <body class="brand-ambient has-tabbar has-tabbar-1row">
-  <a class="t-skip" href="#main"><span data-zh>跳到主要内容</span><span data-en>Skip to main content</span></a>
-  <header class="site-header">
-    <div class="container site-bar">
-      <a class="brand" href="https://specul.com/" title="投机取巧">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span class="brand-text">
-          <span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">投机取巧</span>
-          <span class="brand-sub" id="markSub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
-        </span>
-      </a>
-      <nav class="nav-links" aria-label="站点导航">
-        <a href="https://specul.com/" aria-current="page"><span data-zh>首页</span><span data-en>Home</span></a>
-        <a href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a>
-        <a href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a>
-        <a href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a>
-        <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
-        <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
-        <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
-        <a href="https://papers.specul.com/"><span data-zh>AI 论文</span><span data-en>AI Papers</span></a>
-        <a href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a>
-        <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
-      </nav>
-      <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+<a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="Specul">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Specul</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="Site navigation" class="nav-links">
+<a aria-current="page" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
-      <span class="nav-tools">
-        <a class="icon-btn" href="https://specul.com/search.html" aria-label="搜索" data-ui-aria-label-zh="搜索" data-ui-aria-label-en="Search" title="搜索全站" data-ui-title-zh="搜索全站" data-ui-title-en="Search all sites"><span aria-hidden="true">⌕</span></a>
-        <button class="icon-btn" id="themeBtn" type="button" aria-label="切换明暗主题" title="切换明暗主题">☾</button>
-        <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language" title="Switch language">EN</button>
-      </span>
-      <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+<span class="nav-tools">
+<a aria-label="Search" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="Search the site"><span aria-hidden="true">⌕</span></a>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
            无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
            「导航被藏进一个点了没反应的按钮」。 -->
-      <button class="nav-burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navDrawer">
-        <i></i><i></i><i></i>
-      </button>
-    </div>
-  </header>
-  <div class="nav-scrim"></div>
-  <aside class="nav-drawer" id="navDrawer" aria-hidden="true" aria-label="站点导航">
-    <div class="nav-drawer-h">
-      <span class="brand-name"><span data-zh>投机取巧</span><span data-en>Speculative Speculation</span></span>
-      <span class="brand-sub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
-      <button class="nav-dclose" type="button" aria-label="关闭">×</button>
-    </div>
-    <nav class="nav-drawer-list">
-      <a href="https://specul.com/" aria-current="page"><span><span data-zh>首页</span><span data-en>Home</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://learn.specul.com/"><span><span data-zh>学 AI</span><span data-en>Learn</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://tools.specul.com/"><span><span data-zh>工具</span><span data-en>Tools</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://models.specul.com/"><span><span data-zh>模型</span><span data-en>Models</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://papers.specul.com/"><span><span data-zh>AI 论文</span><span data-en>AI Papers</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://chain.specul.com/"><span><span data-zh>链</span><span data-en>Chain</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
-    </nav>
-    <div class="nav-drawer-foot">
-      <p><span data-zh>内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
-      <nav><a href="https://specul.com/legal.html"><span data-zh>法律条款</span><span data-en>Legal terms</span></a></nav>
-    </div>
-  </aside>
-  <main id="main">
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div>
+<aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
 <div class="hub-page">
 <header class="hub-hero">
-  <p class="hub-eyebrow"><span data-zh>选型对照 · 不含价格</span><span data-en>Selection matrix · no pricing</span></p>
-  <h1 class="hub-title"><span data-zh>云 GPU、自建算力与托管 API：部署方式对照</span><span data-en>Cloud GPUs, owned compute and hosted APIs</span></h1>
-  <p class="hub-lede"><span data-zh>按数据边界、弹性、运维负担与适用阶段对照四类算力来源。</span><span data-en>Compare four compute sources by data boundary, elasticity, operations and stage.</span></p>
-  <p class="hub-meta"><span data-zh>适用问题：训练、推理或试点阶段，算力应该租云、自建还是直接调 API？ 最后核验：2026-12-19。</span><span data-en>Question: For training, inference or pilots: cloud, owned hardware or APIs? Last checked: 2026-12-19.</span></p>
+<p class="hub-eyebrow"><span data-zh="">选型对照 · 不含价格</span><span data-en="">Selection matrix · no pricing</span></p>
+<h1 class="hub-title"><span data-zh="">云 GPU、自建算力与托管 API：部署方式对照</span><span data-en="">Cloud GPUs, owned compute and hosted APIs</span></h1>
+<p class="hub-lede"><span data-zh="">按数据边界、弹性、运维负担与适用阶段对照四类算力来源。</span><span data-en="">Compare four compute sources by data boundary, elasticity, operations and stage.</span></p>
+<p class="hub-meta"><span data-zh="">适用问题：训练、推理或试点阶段，算力应该租云、自建还是直接调 API？ 最后核验：2026-12-19。</span><span data-en="">Question: For training, inference or pilots: cloud, owned hardware or APIs? Last checked: 2026-12-19.</span></p>
 </header>
-<nav class="hub-toc" aria-label="On this page"><a href="#answer"><span data-zh>先看结论</span><span data-en>Answer first</span></a><a href="#matrix"><span data-zh>稳定维度对照</span><span data-en>Stable-dimension matrix</span></a><a href="#choose"><span data-zh>怎么按条件选</span><span data-en>Choose by conditions</span></a><a href="#sources"><span data-zh>来源</span><span data-en>Sources</span></a></nav>
-<section class="hub-answer" id="answer"><h2><span data-zh>先看结论</span><span data-en>Answer first</span></h2><ul><li><span data-zh>试点优先托管 API 或云 GPU，验证后再决定是否自建。</span><span data-en>Pilots start with hosted APIs or cloud GPUs; decide on ownership after validation.</span></li><li><span data-zh>稳定高利用率负载适合自建，波动负载适合云。</span><span data-en>Steady high-utilisation loads suit owned hardware; variable loads suit cloud.</span></li><li><span data-zh>敏感数据决定能否上云，而不是价格决定。</span><span data-en>Data sensitivity decides cloud eligibility, not price.</span></li></ul></section>
-<section class="hub-section" id="matrix"><h2 class="hub-h2"><span data-zh>稳定维度对照</span><span data-en>Stable-dimension matrix</span></h2><div class="hub-table-wrap"><table class="hub-table"><thead><tr><th scope="col"><span data-zh>数据边界</span><span data-en>Data boundary</span></th><th scope="col"><span data-zh>弹性</span><span data-en>Elasticity</span></th><th scope="col"><span data-zh>运维负担</span><span data-en>Operations</span></th><th scope="col"><span data-zh>适用阶段</span><span data-en>Stage</span></th></tr></thead><tbody><tr><td><span data-zh>托管模型 API</span><span data-en>Hosted model APIs</span></td><td><span data-zh>数据离开内网，受供应商条款约束</span><span data-en>Data leaves your network under vendor terms</span></td><td><span data-zh>高</span><span data-en>High</span></td><td><span data-zh>最低</span><span data-en>Lowest</span></td><td><span data-zh>试点、通用任务与峰值兜底</span><span data-en>Pilots, general tasks, burst fallback</span></td></tr><tr><td><span data-zh>云端 GPU 租用（EC2 P6、Azure ND、TPU 等）</span><span data-en>Cloud GPU rental (EC2 P6, Azure ND, TPU etc.)</span></td><td><span data-zh>数据在云区域，可使用专有网络与加密</span><span data-en>Data in cloud region with private networking and encryption</span></td><td><span data-zh>高，可多机扩展</span><span data-en>High, scales to many nodes</span></td><td><span data-zh>中，需要云与集群运维</span><span data-en>Medium, cloud and cluster ops</span></td><td><span data-zh>训练、峰值推理与短期实验</span><span data-en>Training, peak inference and short experiments</span></td></tr><tr><td><span data-zh>自建服务器/集群</span><span data-en>Owned servers and clusters</span></td><td><span data-zh>数据完全自控</span><span data-en>Fully controlled</span></td><td><span data-zh>低，按采购周期</span><span data-en>Low, tied to procurement</span></td><td><span data-zh>高，机房、驱动、调度与备份</span><span data-en>High: facilities, drivers, scheduling, backups</span></td><td><span data-zh>稳定高负载、长期私有化</span><span data-en>Steady heavy load, long-term private deployment</span></td></tr><tr><td><span data-zh>混合：本地 + 云/API 路由</span><span data-en>Hybrid: local plus cloud/API routing</span></td><td><span data-zh>按数据分类路由</span><span data-en>Routed by data class</span></td><td><span data-zh>中高</span><span data-en>Medium-high</span></td><td><span data-zh>中高，需要网关与监控</span><span data-en>Medium-high, needs gateway and monitoring</span></td><td><span data-zh>多数企业长期架构</span><span data-en>Long-term enterprise architecture</span></td></tr></tbody></table></div></section>
-<section class="hub-section" id="choose"><h2 class="hub-h2"><span data-zh>怎么按条件选</span><span data-en>How to choose by conditions</span></h2><ol class="hub-steps"><li><span data-zh>先用托管 API 或按需云 GPU 做 4–6 周试点，建立用量与延迟基线。</span><span data-en>Pilot four to six weeks on APIs or on-demand GPUs to establish usage and latency baselines.</span></li><li><span data-zh>月度利用率持续较高且团队有运维能力，再评估自建。</span><span data-en>Evaluate owned hardware only with sustained high utilisation and ops capability.</span></li><li><span data-zh>敏感请求默认走本地，云端仅承接脱敏或公开任务。</span><span data-en>Default sensitive requests to local; cloud takes redacted or public tasks.</span></li><li><span data-zh>为每条路由设超时、熔断与降级，不让单点故障拖垮服务。</span><span data-en>Give each route timeouts, breakers and fallbacks.</span></li></ol></section>
-<aside class="hub-boundary"><h2><span data-zh>边界与不适用</span><span data-en>Boundaries and non-goals</span></h2><p><span data-zh>不比较具体报价与折扣，也不做“自建更省”的断言；利用率与合规条件决定结果。</span><span data-en>No quotes or discounts and no “owned is cheaper” claim; utilisation and compliance decide.</span></p></aside>
-<section class="hub-section hub-related"><h2 class="hub-h2"><span data-zh>延伸阅读</span><span data-en>Further reading</span></h2><div class="hub-cards"><a class="hub-card" href="https://specul.com/comparisons/cloud-vs-local-compute.html"><b><span data-zh>云 GPU、自建算力与托管 API：部署方式对照</span><span data-en>Cloud GPUs, owned compute and hosted APIs</span></b><span><span data-zh>主站 · 选型对照 · 不含价格</span><span data-en>Home · Selection matrix · no pricing</span></span></a><a class="hub-card" href="https://specul.com/en/comparisons/cloud-vs-local-compute.html"><b><span data-zh>云 GPU、自建算力与托管 API：部署方式对照</span><span data-en>Cloud GPUs, owned compute and hosted APIs</span></b><span><span data-zh>主站 · 选型对照 · 不含价格</span><span data-en>Home · Selection matrix · no pricing</span></span></a><a class="hub-card" href="https://models.specul.com/deep-reads/moe-architecture-tradeoffs.html"><b><span data-zh>混合专家（MoE）为什么成了主流：总参数、激活参数与部署取舍</span><span data-en>Why mixture-of-experts became mainstream: total parameters, active parameters and deployment trade-offs</span></b><span><span data-zh>模型 · 传统密集模型每个 token 都会经过全部参数。MoE 模型把 Transformer 里的前馈网络拆成许多个…</span><span data-en>Models · In dense models every token passes through all parameters. Mixture-of…</span></span></a><a class="hub-card" href="https://models.specul.com/en/deep-reads/moe-architecture-tradeoffs.html"><b><span data-zh>混合专家（MoE）为什么成了主流：总参数、激活参数与部署取舍</span><span data-en>Why mixture-of-experts became mainstream: total parameters, active parameters and deployment trade-offs</span></b><span><span data-zh>模型 · 传统密集模型每个 token 都会经过全部参数。MoE 模型把 Transformer 里的前馈网络拆成许多个…</span><span data-en>Models · In dense models every token passes through all parameters. Mixture-of…</span></span></a><a class="hub-card" href="https://hardware.specul.com/cloud/guides/compare-gpu-price.html"><b><span data-zh>云 GPU 怎么比价：先统一口径</span><span data-en>Comparing cloud GPUs: align the units first</span></b><span><span data-zh>硬件算力 · Compute · Cloud · 指南</span><span data-en>Compute · Compute · Cloud · Guide</span></span></a><a class="hub-card" href="https://hardware.specul.com/cloud/"><b><span data-zh>云算力</span><span data-en>Cloud compute</span></b><span><span data-zh>硬件算力 · 租 GPU 不是只看“每卡每小时”。整机起租、存储、出网、冷启动、可用性与合同期，都会改变真实单价。这里收 2…</span><span data-en>Compute · 租 GPU 不是只看“每卡每小时”。整机起租、存储、出网、冷启动、可用性与合同期，都会改变真实单价。这里收 26 家服务商，按通用云、GP…</span></span></a></div></section>
-<section class="hub-sources" id="sources" aria-label="Sources"><h2><span data-zh>来源与核验</span><span data-en>Sources and verification</span></h2><p class="hub-meta"><span data-zh>来源等级：A/B（官方/论文一手优先）；最后核验：2026-12-19。外部页面内容可能更新，关键结论请回原文核对。</span><span data-en>Source grade: A/B (official/primary first); last checked: 2026-12-19. External pages may change; verify key claims at the original source.</span></p><ul><li><a href="https://aws.amazon.com/ec2/instance-types/p6/" rel="noopener" target="_blank">AWS EC2 P6 实例页</a></li><li><a href="https://learn.microsoft.com/en-us/azure/virtual-machines/nd-h100-v5-series" rel="noopener" target="_blank">Azure ND H100 v5 规格</a></li><li><a href="https://www.nvidia.com/en-us/data-center/dgx-platform/" rel="noopener" target="_blank">NVIDIA DGX 平台</a></li></ul></section>
+<nav aria-label="On this page" class="hub-toc"><a href="#answer"><span data-zh="">先看结论</span><span data-en="">Answer first</span></a><a href="#matrix"><span data-zh="">稳定维度对照</span><span data-en="">Stable-dimension matrix</span></a><a href="#choose"><span data-zh="">怎么按条件选</span><span data-en="">Choose by conditions</span></a><a href="#sources"><span data-zh="">来源</span><span data-en="">Sources</span></a></nav>
+<section class="hub-answer" id="answer"><h2><span data-zh="">先看结论</span><span data-en="">Answer first</span></h2><ul><li><span data-zh="">试点优先托管 API 或云 GPU，验证后再决定是否自建。</span><span data-en="">Pilots start with hosted APIs or cloud GPUs; decide on ownership after validation.</span></li><li><span data-zh="">稳定高利用率负载适合自建，波动负载适合云。</span><span data-en="">Steady high-utilisation loads suit owned hardware; variable loads suit cloud.</span></li><li><span data-zh="">敏感数据决定能否上云，而不是价格决定。</span><span data-en="">Data sensitivity decides cloud eligibility, not price.</span></li></ul></section>
+<section class="hub-section" id="matrix"><h2 class="hub-h2"><span data-zh="">稳定维度对照</span><span data-en="">Stable-dimension matrix</span></h2><div class="hub-table-wrap"><table class="hub-table"><thead><tr><th scope="col"><span data-zh="">数据边界</span><span data-en="">Data boundary</span></th><th scope="col"><span data-zh="">弹性</span><span data-en="">Elasticity</span></th><th scope="col"><span data-zh="">运维负担</span><span data-en="">Operations</span></th><th scope="col"><span data-zh="">适用阶段</span><span data-en="">Stage</span></th></tr></thead><tbody><tr><td><span data-zh="">托管模型 API</span><span data-en="">Hosted model APIs</span></td><td><span data-zh="">数据离开内网，受供应商条款约束</span><span data-en="">Data leaves your network under vendor terms</span></td><td><span data-zh="">高</span><span data-en="">High</span></td><td><span data-zh="">最低</span><span data-en="">Lowest</span></td><td><span data-zh="">试点、通用任务与峰值兜底</span><span data-en="">Pilots, general tasks, burst fallback</span></td></tr><tr><td><span data-zh="">云端 GPU 租用（EC2 P6、Azure ND、TPU 等）</span><span data-en="">Cloud GPU rental (EC2 P6, Azure ND, TPU etc.)</span></td><td><span data-zh="">数据在云区域，可使用专有网络与加密</span><span data-en="">Data in cloud region with private networking and encryption</span></td><td><span data-zh="">高，可多机扩展</span><span data-en="">High, scales to many nodes</span></td><td><span data-zh="">中，需要云与集群运维</span><span data-en="">Medium, cloud and cluster ops</span></td><td><span data-zh="">训练、峰值推理与短期实验</span><span data-en="">Training, peak inference and short experiments</span></td></tr><tr><td><span data-zh="">自建服务器/集群</span><span data-en="">Owned servers and clusters</span></td><td><span data-zh="">数据完全自控</span><span data-en="">Fully controlled</span></td><td><span data-zh="">低，按采购周期</span><span data-en="">Low, tied to procurement</span></td><td><span data-zh="">高，机房、驱动、调度与备份</span><span data-en="">High: facilities, drivers, scheduling, backups</span></td><td><span data-zh="">稳定高负载、长期私有化</span><span data-en="">Steady heavy load, long-term private deployment</span></td></tr><tr><td><span data-zh="">混合：本地 + 云/API 路由</span><span data-en="">Hybrid: local plus cloud/API routing</span></td><td><span data-zh="">按数据分类路由</span><span data-en="">Routed by data class</span></td><td><span data-zh="">中高</span><span data-en="">Medium-high</span></td><td><span data-zh="">中高，需要网关与监控</span><span data-en="">Medium-high, needs gateway and monitoring</span></td><td><span data-zh="">多数企业长期架构</span><span data-en="">Long-term enterprise architecture</span></td></tr></tbody></table></div></section>
+<section class="hub-section" id="choose"><h2 class="hub-h2"><span data-zh="">怎么按条件选</span><span data-en="">How to choose by conditions</span></h2><ol class="hub-steps"><li><span data-zh="">先用托管 API 或按需云 GPU 做 4–6 周试点，建立用量与延迟基线。</span><span data-en="">Pilot four to six weeks on APIs or on-demand GPUs to establish usage and latency baselines.</span></li><li><span data-zh="">月度利用率持续较高且团队有运维能力，再评估自建。</span><span data-en="">Evaluate owned hardware only with sustained high utilisation and ops capability.</span></li><li><span data-zh="">敏感请求默认走本地，云端仅承接脱敏或公开任务。</span><span data-en="">Default sensitive requests to local; cloud takes redacted or public tasks.</span></li><li><span data-zh="">为每条路由设超时、熔断与降级，不让单点故障拖垮服务。</span><span data-en="">Give each route timeouts, breakers and fallbacks.</span></li></ol></section>
+<aside class="hub-boundary"><h2><span data-zh="">边界与不适用</span><span data-en="">Boundaries and non-goals</span></h2><p><span data-zh="">不比较具体报价与折扣，也不做“自建更省”的断言；利用率与合规条件决定结果。</span><span data-en="">No quotes or discounts and no “owned is cheaper” claim; utilisation and compliance decide.</span></p></aside>
+<section class="hub-section hub-related"><h2 class="hub-h2"><span data-zh="">延伸阅读</span><span data-en="">Further reading</span></h2><div class="hub-cards"><a class="hub-card" href="https://specul.com/comparisons/cloud-vs-local-compute.html"><b><span data-zh="">云 GPU、自建算力与托管 API：部署方式对照</span><span data-en="">Cloud GPUs, owned compute and hosted APIs</span></b><span><span data-zh="">主站 · 选型对照 · 不含价格</span><span data-en="">Home · Selection matrix · no pricing</span></span></a><a class="hub-card" href="https://specul.com/en/comparisons/cloud-vs-local-compute.html"><b><span data-zh="">云 GPU、自建算力与托管 API：部署方式对照</span><span data-en="">Cloud GPUs, owned compute and hosted APIs</span></b><span><span data-zh="">主站 · 选型对照 · 不含价格</span><span data-en="">Home · Selection matrix · no pricing</span></span></a><a class="hub-card" href="https://models.specul.com/deep-reads/moe-architecture-tradeoffs.html"><b><span data-zh="">混合专家（MoE）为什么成了主流：总参数、激活参数与部署取舍</span><span data-en="">Why mixture-of-experts became mainstream: total parameters, active parameters and deployment trade-offs</span></b><span><span data-zh="">模型 · 传统密集模型每个 token 都会经过全部参数。MoE 模型把 Transformer 里的前馈网络拆成许多个…</span><span data-en="">Models · In dense models every token passes through all parameters. Mixture-of…</span></span></a><a class="hub-card" href="https://models.specul.com/en/deep-reads/moe-architecture-tradeoffs.html"><b><span data-zh="">混合专家（MoE）为什么成了主流：总参数、激活参数与部署取舍</span><span data-en="">Why mixture-of-experts became mainstream: total parameters, active parameters and deployment trade-offs</span></b><span><span data-zh="">模型 · 传统密集模型每个 token 都会经过全部参数。MoE 模型把 Transformer 里的前馈网络拆成许多个…</span><span data-en="">Models · In dense models every token passes through all parameters. Mixture-of…</span></span></a><a class="hub-card" href="https://hardware.specul.com/cloud/guides/compare-gpu-price.html"><b><span data-zh="">云 GPU 怎么比价：先统一口径</span><span data-en="">Comparing cloud GPUs: align the units first</span></b><span><span data-zh="">硬件算力 · Compute · Cloud · 指南</span><span data-en="">Compute · Compute · Cloud · Guide</span></span></a><a class="hub-card" href="https://hardware.specul.com/cloud/"><b><span data-zh="">云算力</span><span data-en="">Cloud compute</span></b><span><span data-zh="">硬件算力 · 租 GPU 不是只看“每卡每小时”。整机起租、存储、出网、冷启动、可用性与合同期，都会改变真实单价。这里收 2…</span><span data-en="">Compute · 租 GPU 不是只看“每卡每小时”。整机起租、存储、出网、冷启动、可用性与合同期，都会改变真实单价。这里收 26 家服务商，按通用云、GP…</span></span></a></div></section>
+<section aria-label="Sources" class="hub-sources" id="sources"><h2><span data-zh="">来源与核验</span><span data-en="">Sources and verification</span></h2><p class="hub-meta"><span data-zh="">来源等级：A/B（官方/论文一手优先）；最后核验：2026-12-19。外部页面内容可能更新，关键结论请回原文核对。</span><span data-en="">Source grade: A/B (official/primary first); last checked: 2026-12-19. External pages may change; verify key claims at the original source.</span></p><ul><li><a href="https://aws.amazon.com/ec2/instance-types/p6/" rel="noopener" target="_blank">AWS EC2 P6 实例页</a></li><li><a href="https://learn.microsoft.com/en-us/azure/virtual-machines/nd-h100-v5-series" rel="noopener" target="_blank">Azure ND H100 v5 规格</a></li><li><a href="https://www.nvidia.com/en-us/data-center/dgx-platform/" rel="noopener" target="_blank">NVIDIA DGX 平台</a></li></ul></section>
 </div>
-  </main>
-  <footer class="site-footer foot-single">
-    <div class="container foot-line">
-      <div class="foot-brand">
-        <span class="foot-brand-main">
-          <span class="brand-dot" aria-hidden="true"></span>
-          <span class="foot-copy"><span data-zh>投机取巧 · specul.com</span><span data-en>Specul · specul.com</span></span>
-        </span>
-        <span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh>内容 CC BY 4.0</span><span data-en>Content CC BY 4.0</span></a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh>代码 MIT</span><span data-en>Code MIT</span></a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener"><span data-zh>源码</span><span data-en>Source</span></a></span>
-      </div>
-      <nav class="foot-sites" aria-label="Footer site links">
-        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://papers.specul.com/"><span data-zh>论文</span><span data-en>Papers</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
-      </nav>
-      <nav class="foot-legal" aria-label="Legal and corrections">
-        <a href="https://specul.com/legal.html"><span data-zh>法律</span><span data-en>Legal</span></a><span class="sep" aria-hidden="true">·</span>
-        <a href="https://specul.com/legal.html#s8"><span data-zh>隐私</span><span data-en>Privacy</span></a><span class="sep" aria-hidden="true">·</span>
-        <a href="https://specul.com/correct.html"><span data-zh>纠错</span><span data-en>Corrections</span></a>
-      </nav>
-    </div>
-  </footer>
-<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
-    <a href="https://specul.com/" aria-current="page"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
-    <a href="https://learn.specul.com/"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
-    <a href="https://tools.specul.com/"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
-    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
-    <a href="https://demos.specul.com/"><span class="ti" aria-hidden="true">▷</span><span data-zh>演示</span><span data-en>Demos</span></a>
-    <a href="https://oss.specul.com/"><span class="ti" aria-hidden="true">▧</span><span data-zh>开源</span><span data-en>OSS</span></a>
-    <a href="https://hardware.specul.com/"><span class="ti" aria-hidden="true">▣</span><span data-zh>算力</span><span data-en>Chips</span></a>
-    <a href="https://papers.specul.com/"><span class="ti" aria-hidden="true">▥</span><span data-zh>论文</span><span data-en>Papers</span></a>
-    <a href="https://chain.specul.com/"><span class="ti" aria-hidden="true">◇</span><span data-zh>链</span><span data-en>Chain</span></a>
-    <a href="https://nav.specul.com/" data-nav-group="external"><span class="ti" aria-hidden="true">↗</span><span data-zh>导航</span><span data-en>Nav</span></a>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="Quick navigation" class="nav-tabbar nav-tabbar-1row">
+<a aria-current="page" href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
 </nav>
 </body>
 </html>
