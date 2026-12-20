@@ -86,13 +86,6 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"In 2026, hardware, models and protocols shifted together |…","description":"One job: put this round’s 2026 additions on a timeline and label live / Draft / unconfirmed-production. It is the hub for each site’s 2026 page, not a…","url":"https://specul.com/en/updates-2026-11.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
 <meta content="In 2026, hardware, models and protocols shifted together |…" name="twitter:title"/><meta content="One job: put this round’s 2026 additions on a timeline and label live / Draft / unconfirmed-production. It is the hub for each site’s 2026 page, not a…" name="twitter:description"/><meta content="index,follow" name="robots"/><link href="https://specul.com/en/updates-2026-11.html" hreflang="en" rel="alternate"/><link href="https://specul.com/updates-2026-11.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/updates-2026-11.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
 </head>
-<!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
-     同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
-     而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
-     完全无效：vg 的引擎名在亮色主题下一直是 1.62:1 的金色，就是因为这条内联。
-     现在只保留头部那一处 —— 单一真相源，且可被主题覆盖。
-     ⚠ 这段注释里**不能出现反引号**：它在模板字符串内部，反引号会提前结束模板
-     （写这段时踩了第 4 次；pitfalls 里早有记录）。 -->
 <body class="brand-ambient has-tabbar has-tabbar-1row">
 <a class="t-skip" href="#main">Skip to main content</a>
 <header class="site-header">
