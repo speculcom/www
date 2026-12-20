@@ -864,12 +864,12 @@ body.brand-ambient {
   .hm-show { width: 100%; flex: none; }
 }
 
-.hm-lead{max-width:1120px;margin:18px auto 0;padding:0 24px;color:var(--ink-mid);font-size:var(--fs-md);line-height:1.7}
+.hm-lead{width:var(--container);margin:18px auto 0;padding:0;color:var(--ink-mid);font-size:var(--fs-md);line-height:1.7}
 
 /* 2026-12-18: visible home headline (replaces sr-only h1) */
-.hm-h1{max-width:1120px;margin:22px auto 0;padding:0 24px;font-size:clamp(26px,3.4vw,44px);line-height:1.1;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+.hm-h1{width:var(--container);margin:22px auto 0;padding:0;font-size:clamp(26px,3.4vw,44px);line-height:1.1;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
 .hm-lead{margin-top:8px}
-@media(max-width:640px){.hm-h1{margin-top:16px;padding:0 16px}.hm-lead{padding:0 16px;margin-top:6px}}
+@media(max-width:640px){.hm-h1{margin-top:16px}.hm-lead{margin-top:6px}}
 
 /* moved from www index inline <style> (2026-12-18) */
 .bench-spot{font-family:inherit;color:inherit}
