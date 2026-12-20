@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Playground complete directory · Specul</title>
+  <meta name="description" content="Complete directory of Playground (380 entries), page 1/1: every item is a direct link that works without scripts." />
+  <link rel="canonical" href="https://specul.com/en/search-directory-demos.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Specul" />
+  <meta property="og:url" content="https://specul.com/en/search-directory-demos.html" />
+  <meta property="og:title" content="Playground complete directory · Specul" />
+  <meta property="og:description" content="Complete directory of Playground (380 entries), page 1/1: every item is a direct link that works without scripts." />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta name="theme-color" content="#16121f" />
+  <link rel="icon" type="image/png" href="/assets/brand/dandelion-favicon-site.png" />
+  <link rel="apple-touch-icon" href="/assets/brand/dandelion-apple-touch-site.png" />
+  <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+  <script defer src="/brand.js?v=0f5068992789"></script>
+  <link rel="stylesheet" href="/brand.css?v=0f5068992789" />
+  <link rel="stylesheet" href="/site.css?v=abb7a230c268" />
+  <meta name="robots" content="noindex,follow"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Playground complete directory · Specul","description":"Complete directory of Playground (380 entries), page 1/1: every item is a direct link that works without scripts.","url":"https://specul.com/en/search-directory-demos.html","inLanguage":["zh-CN","en"],"isPartOf":{"@type":"WebSite","url":"https://specul.com/"}}</script>
+</head>
+<!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
+     同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
+     而内联样式会**赢过任何选择器**，于是主题级覆盖（html[data-theme="light"]{--accent:…}）
+     完全无效：vg 的引擎名在亮色主题下一直是 1.62:1 的金色，就是因为这条内联。
+     现在只保留头部那一处 —— 单一真相源，且可被主题覆盖。
+     ⚠ 这段注释里**不能出现反引号**：它在模板字符串内部，反引号会提前结束模板
+     （写这段时踩了第 4 次；pitfalls 里早有记录）。 -->
+<body class="brand-ambient has-tabbar has-tabbar-1row">
+  <a class="t-skip" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container site-bar">
+      <a class="brand" href="https://specul.com/en/" title="投机取巧">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">Speculative Speculation</span>
+          <span class="brand-sub" id="markSub"></span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Site navigation">
+        <a href="https://specul.com/en/" aria-current="page">Home</a>
+        <a href="https://learn.specul.com/en/">Learn</a>
+        <a href="https://tools.specul.com/en/">Tools</a>
+        <a href="https://models.specul.com/en/">Models</a>
+        <a href="https://demos.specul.com/en/">Playground</a>
+        <a href="https://oss.specul.com/en/">OSS</a>
+        <a href="https://hardware.specul.com/en/">Compute</a>
+        <a href="https://papers.specul.com/en/">AI Papers</a>
+        <a href="https://chain.specul.com/en/">Chain</a>
+        <a href="https://nav.specul.com/en/">AI Directory</a>
+      </nav>
+      <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+      <span class="nav-tools">
+        <a class="icon-btn" href="https://specul.com/en/search.html" aria-label="Search" title="Search all sites"><span aria-hidden="true">⌕</span></a>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">☾</button>
+        <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language" title="Switch language">EN</button>
+      </span>
+      <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+      <button class="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navDrawer">
+        <i></i><i></i><i></i>
+      </button>
+    </div>
+  </header>
+  <div class="nav-scrim"></div>
+  <aside class="nav-drawer" id="navDrawer" aria-hidden="true" aria-label="Site navigation">
+    <div class="nav-drawer-h">
+      <span class="brand-name">Speculative Speculation</span>
+      <span class="brand-sub"></span>
+      <button class="nav-dclose" type="button" aria-label="Close">×</button>
+    </div>
+    <nav class="nav-drawer-list">
+      <a href="https://specul.com/en/" aria-current="page"><span>Home</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/en/"><span>Learn</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/en/"><span>Tools</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/en/"><span>Models</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/en/"><span>Playground</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/en/"><span>OSS</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/en/" class="nav-group-start"><span>Compute</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://papers.specul.com/en/"><span>AI Papers</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://chain.specul.com/en/"><span>Chain</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/en/" class="nav-group-start" data-nav-group="external"><span>AI Directory</span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="nav-drawer-foot">
+      <p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+      <nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
+    </div>
+  </aside>
+  <main id="main">
+<div class="container search-page search-directory-page"><p class="kicker"><a href="search.html">← Back to site search</a></p><h1>Playground · complete directory</h1><p>Playground: 380 entries in total, 380 on this page. Open any entry directly.</p><ul class="dir-list"><li><a href="https://demos.specul.com/en/2026.html">The 2026 pieces: how each model approaches the brief</a></li>
+<li><a href="https://demos.specul.com/en/compare.html">Two pieces, side by side</a></li>
+<li><a href="https://demos.specul.com/en/">Open &amp; play</a></li>
+<li><a href="https://demos.specul.com/en/play.html">Open a piece</a></li>
+<li><a href="https://demos.specul.com/en/prompts.html">Prompt index</a></li>
+<li><a href="https://demos.specul.com/en/works/2026-11-gemini-omni-1-2-flash.html">Gemini Omni 1.2 Flash: 15-second video and multi-turn editing</a></li>
+<li><a href="https://demos.specul.com/en/works/2026-11-hy4-flash-workbuddy.html">Hy4 flash: 150+ tok/s for everyday work</a></li>
+<li><a href="https://demos.specul.com/en/works/2026-11-kimi-k3-1-pro-3d.html">Kimi K3.1 Pro: 3D creation and long-horizon code</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-001-suminagashi-marbling-tray.html">Suminagashi — The Marbling Tray</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-002-airship-terminal-split-flap.html">Aerodrome Lisbeth — Airship Departures</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-003-anatomy-of-a-croissant.html">The Anatomy of a Croissant</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-004-lighthouse-keeper-night-watch.html">Night Watch at Sorrow Rock</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-005-working-slide-rule.html">The Slide Rule</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-006-volcan-chico-hot-sauce.html">Volcán Chico Hot Sauce</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-007-ice-core-800-metres.html">Core 7B — Eight Hundred Metres of Winter</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-008-cabinet-of-impossible-minerals.html">Cabinet of Impossible Minerals</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-009-koi-pond-noon.html">Koi Pond, Noon</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-010-op-art-pulse.html">Six Rooms of Optical Pressure</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-011-the-hours-in-words.html">The Hours in Words</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-012-murmuration-at-dusk.html">Murmuration at Dusk</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-013-iron-filings.html">Iron Filings</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-014-ulam-prime-spiral.html">Where the Primes Fall</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-015-maison-ombre-perfume.html">Maison Ombre — Parfums d&#39;Intérieur</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-016-vector-lunar-descent.html">Descent — A Vector Lander</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-017-spore-print-riso-zine.html">Spore Print — A Two-Colour Zine</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-018-pen-plotter-landscapes.html">Plotter No. 2 — Landscapes in One Pen</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-019-bauhaus-drum-machine.html">Rhythmus — A Drum Machine in Primary Colours</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-020-aurora-over-the-fjord.html">Aurora over Skjervøy Sound</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-021-drawer-of-imaginary-moths.html">Drawer 31 — Moths That Were Never Caught</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-022-hotel-meridian-elevator.html">The Hotel Meridian — Going Up</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-023-walnut-turntable.html">Side A — A Turntable in CSS</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-024-village-of-three-hundred.html">Everyone in Ostrava-under-Hill</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-025-pottery-wheel.html">The Wheel — Throw a Pot</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-026-frost-on-the-window.html">Frost on the Window</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-027-calligrams.html">Five Calligrams</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-028-conservas-mare-alta.html">Conservas Maré Alta — Tinned Fish Since 1923</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-029-skerry-weather-station.html">Holm Skerry Weather Station</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-030-rose-window.html">Rose Window</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-031-tangram-menagerie.html">Tangram Menagerie</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-032-the-night-typist.html">The Night Typist</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-033-lava-lamp-1971.html">Lava Lamp, 1971</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-034-museum-of-obsolete-sounds.html">The Museum of Obsolete Sounds</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-035-totality.html">Totality</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-036-kestrel-frameworks-bicycles.html">Kestrel Frameworks — Bicycles Drawn to Measure</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-037-pendulum-wave.html">Pendulum Wave</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-038-instant-film.html">Instant Film</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-039-mars-greenhouse-console.html">ARES-HORT Console — Greenhouse B</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-040-the-harbour-courier-1926.html">The Harbour Courier — Tuesday, 9 March 1926</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-041-jelly-alphabet.html">Jelly Alphabet</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-042-dance-of-venus.html">The Dance of Venus</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-043-lichen-on-slate.html">Lichen on Slate</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-044-ariadnes-thread.html">Ariadne&#39;s Thread</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-045-foundry-specimen-halden.html">Halden Grotesk — A Type Specimen</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-046-snow-at-the-bridge.html">Evening Snow at the Bridge</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-047-atelier-vesper-watch.html">Atelier Vesper — Calibre V.03</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-048-cross-stitch-studio.html">Cross-Stitch Studio</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-049-conchology-cabinet.html">A Cabinet of Computed Shells</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-050-river-from-source-to-sea.html">The Aldwyn, Source to Sea</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-051-pinscreen.html">Pinscreen</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-052-beton-brut-zine.html">BÉTON BRUT — Six Buildings Nobody Asked For</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-053-sandpile.html">Sandpile</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-054-matryoshka.html">Seven Sisters — A Nest of Dolls</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-055-seismograph-drum.html">Kettlewick Observatory — Seismograph No. 2</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-056-the-combination.html">The Combination</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-057-a-year-of-daylight.html">A Year of Daylight</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-058-the-drawloom.html">The Drawloom — Cloth from a Diagram</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-059-pluvia-and-sons-umbrellas.html">Pluvia &amp; Sons — Umbrella Makers</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-060-ascii-tide.html">TIDE.TXT</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-061-moon-tonight.html">The Moon Tonight</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-062-wheat-before-rain.html">Wheat, Before Rain</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-063-the-astrolabe.html">The Astrolabe</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-064-par-avion.html">Par Avion — The Journey of One Letter</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-065-ripple-tank.html">Ripple Tank</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-066-night-diner.html">The Comet Diner, 3 A.M.</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-067-a-short-history-of-fog.html">A Short History of Fog in Port Verrow</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-068-gelato-tower.html">Torre di Gelato</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-069-strange-attractors.html">Strange Attractors — A Collection of Orbits</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-070-semaphore.html">Semaphore — Say It with Flags</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-071-apiary-no-9.html">Apiary No. 9 — Hill Honey</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-072-lumen-town-grid.html">Lumen — Municipal Power Board, Pop. 2,140</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-073-zoetrope.html">Zoetrope</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-074-collatz-kelp.html">The Kelp Forest of 3n + 1</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-075-wood-type-avalanche.html">Hell Box — Wood Type You Can Drop</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-fable-5-2-079-formicarium.html">Formicarium — Notes on a Colony</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-opus55-aurora-glass.html">Aurora Glass: Stillwater Breathing App</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-opus55-brass-orrery.html">The Clockmaker&#39;s Brass Orrery</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-opus55-deep-sea-descent.html">Descent: Eleven Thousand Metres Down</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-opus55-magnetic-field.html">Lines of Force: Magnetic Field Explorer</a></li>
+<li><a href="https://demos.specul.com/en/works/claude-opus55-twenty-four-seasons.html">Nijūshi Sekki: The Twenty-Four Seasons</a></li>
+<li><a href="https://demos.specul.com/en/works/code-animation-deepseek-v4-1-b6-light-speed.html">Light-speed Tunnel, Explosion, Reassembly (DeepSeek V4.1-Flash)</a></li>
+<li><a href="https://demos.specul.com/en/works/code-animation-deepseek-v4-1-x7-ink-and-thunder.html">Ink &amp; Thunder (a one-line hero comic)</a></li>
+<li><a href="https://demos.specul.com/en/works/code-animation-opus-5-5-b6-light-speed.html">Light-speed Tunnel, Explosion, Reassembly (Claude Opus 5.5)</a></li>
+<li><a href="https://demos.specul.com/en/works/data-teacher-lab-001-lesson-plan.html">Lesson plan builder</a></li>
+<li><a href="https://demos.specul.com/en/works/data-teacher-lab-002-question-rubric.html">Question &amp; rubric builder</a></li>
+<li><a href="https://demos.specul.com/en/works/data-teacher-lab-003-classroom-probe.html">Classroom probing script</a></li>
+<li><a href="https://demos.specul.com/en/works/data-teacher-lab-004-data-cleaning.html">Data cleaning planner</a></li>
+<li><a href="https://demos.specul.com/en/works/data-teacher-lab-005-dataset-card.html">Dataset card builder</a></li>
+<li><a href="https://demos.specul.com/en/works/data-teacher-lab-006-rag-corpus.html">RAG corpus checker</a></li>
+<li><a href="https://demos.specul.com/en/works/deepseek-v41-flash-abyss-atlas.html">Abyss Hydrographic Atlas</a></li>
+<li><a href="https://demos.specul.com/en/works/deepseek-v41-flash-aurora-veil.html">Aurora Veil: atmospheric light studio</a></li>
+<li><a href="https://demos.specul.com/en/works/deepseek-v41-flash-bloom-lab.html">Bloom Lab</a></li>
+<li><a href="https://demos.specul.com/en/works/deepseek-v41-flash-chroma-synth.html">Chroma-4 Colour Synthesizer</a></li>
+<li><a href="https://demos.specul.com/en/works/deepseek-v41-flash-haptic-surface.html">Haptic: a softer porcelain control surface</a></li>
+<li><a href="https://demos.specul.com/en/works/deepseek-v41-flash-neon-rain.html">Neon Rain: Sector 09 night market</a></li>
+<li><a href="https://demos.specul.com/en/works/deepseek-v41-flash-orbital-almanac.html">The Orbital Almanac</a></li>
+<li><a href="https://demos.specul.com/en/works/deepseek-v41-flash-tidal-observatory.html">Tidal 07 North Sea Observatory</a></li>
+<li><a href="https://demos.specul.com/en/works/fable-5-2-claudia-gallery.html">Claudia Gallery</a></li>
+<li><a href="https://demos.specul.com/en/works/fable-5-2-crimson-loong.html">Crimson Loong</a></li>
+<li><a href="https://demos.specul.com/en/works/fable-5-2-crosstown.html">CROSSTOWN — open-world New York (early preview)</a></li>
+<li><a href="https://demos.specul.com/en/works/fable-5-2-keep.html">Keep — password strength meter</a></li>
+<li><a href="https://demos.specul.com/en/works/fable-5-2-oil-paint.html">Oil Paint — hand-painted game</a></li>
+<li><a href="https://demos.specul.com/en/works/fable-5-2-omw.html">omw: a castle valley in oil brush strokes</a></li>
+<li><a href="https://demos.specul.com/en/works/fable-5-2-papertrails.html">Papertrails: an endless pop-up paper world</a></li>
+<li><a href="https://demos.specul.com/en/works/fable-5-2-portals.html">Portals: Endless Worlds</a></li>
+<li><a href="https://demos.specul.com/en/works/fable-5-2-what-the-water-keeps.html">What the Water Keeps</a></li>
+<li><a href="https://demos.specul.com/en/works/fable-5-2-xray-mirror.html">X-Ray Mirror</a></li>
+<li><a href="https://demos.specul.com/en/works/fable51-holo-ticket.html">Nova Syndicate: A Holographic Ticket You Can Tear</a></li>
+<li><a href="https://demos.specul.com/en/works/fable51-isometric-city.html">Little Meridian: An Isometric Block That Lights Up</a></li>
+<li><a href="https://demos.specul.com/en/works/fable51-liquid-metal-blob.html">MERCURY: Liquid Metal That Merges and Splits</a></li>
+<li><a href="https://demos.specul.com/en/works/fable51-meridian-gazette.html">The Meridian Gazette: A 1926 Front Page</a></li>
+<li><a href="https://demos.specul.com/en/works/fable51-mini-synth.html">MS-2 Duet: A Playable Mini Synth</a></li>
+<li><a href="https://demos.specul.com/en/works/game-apex-lap.html">Apex Lap</a></li>
+<li><a href="https://demos.specul.com/en/works/game-blameless.html">BLAMELESS</a></li>
+<li><a href="https://demos.specul.com/en/works/game-blockhaven.html">Blockhaven</a></li>
+<li><a href="https://demos.specul.com/en/works/game-boring-game.html">Boring Game</a></li>
+<li><a href="https://demos.specul.com/en/works/game-chamonix.html">Chamonix // Mont Blanc Freeride</a></li>
+<li><a href="https://demos.specul.com/en/works/game-daedalus.html">Daedalus</a></li>
+<li><a href="https://demos.specul.com/en/works/game-dustfall.html">Dustfall</a></li>
+<li><a href="https://demos.specul.com/en/works/game-earthfm.html">EarthFM · Listening Game</a></li>
+<li><a href="https://demos.specul.com/en/works/game-fault-in-the-bath.html">Fault in the Bath</a></li>
+<li><a href="https://demos.specul.com/en/works/game-gravity-slingshot.html">Gravity Slingshot Puzzle</a></li>
+<li><a href="https://demos.specul.com/en/works/game-hanford-reach.html">Hanford Reach</a></li>
+<li><a href="https://demos.specul.com/en/works/game-ironvale.html">Ironvale</a></li>
+<li><a href="https://demos.specul.com/en/works/game-lantern-drift-astra.html">Lantern Drift (GPT-6.2 Astra)</a></li>
+<li><a href="https://demos.specul.com/en/works/game-lantern-drift-fable.html">Lantern Drift (Claude Fable 5.2)</a></li>
+<li><a href="https://demos.specul.com/en/works/game-loamlands.html">Loamlands</a></li>
+<li><a href="https://demos.specul.com/en/works/game-locked-vault.html">The Locked Vault</a></li>
+<li><a href="https://demos.specul.com/en/works/game-mall-action-astra.html">Mall Action (GPT-6.2 Astra)</a></li>
+<li><a href="https://demos.specul.com/en/works/game-mall-action-fable.html">Mall Action (Claude Fable 5.2)</a></li>
+<li><a href="https://demos.specul.com/en/works/game-mall-action-opus.html">Mall Action (Claude Opus 5.5)</a></li>
+<li><a href="https://demos.specul.com/en/works/game-nightshift-carbon.html">NIGHTSHIFT: Survive the Midnight (Gemini 4 Carbon)</a></li>
+<li><a href="https://demos.specul.com/en/works/game-nightshift-fable.html">NIGHTSHIFT: Survive the Midnight (Claude Fable 5.2)</a></li>
+<li><a href="https://demos.specul.com/en/works/game-nonogram-atelier.html">Nonogram Woodcut Atelier</a></li>
+<li><a href="https://demos.specul.com/en/works/game-pocket-roads.html">Pocket Roads: Midnight Pass</a></li>
+<li><a href="https://demos.specul.com/en/works/game-saltwake.html">Saltwake: The Drowned Abbey</a></li>
+<li><a href="https://demos.specul.com/en/works/game-sublevel-07.html">SUBLEVEL 07</a></li>
+<li><a href="https://demos.specul.com/en/works/game-t-minus.html">T-Minus</a></li>
+<li><a href="https://demos.specul.com/en/works/game-tallow-deep.html">The Tallow Deep</a></li>
+<li><a href="https://demos.specul.com/en/works/gemini-4-showcase-001-chromium.html">Applying Gemini 4 for large-scale codebase maintenance in Chromium</a></li>
+<li><a href="https://demos.specul.com/en/works/gemini-4-showcase-002-cornhole.html">Teaching a humanoid robot to play cornhole with Gemini 4 Argon</a></li>
+<li><a href="https://demos.specul.com/en/works/gemini-4-showcase-003-ten-demos.html">Gemini 4 Argon: 10 official demos, 1M-token output</a></li>
+<li><a href="https://demos.specul.com/en/works/gemini-4-showcase-004-antigravity-build.html">Building with Gemini in Google Antigravity</a></li>
+<li><a href="https://demos.specul.com/en/works/gemini-4-showcase-005-eight-ways.html">8 ways Gemini 4 Argon handles complex tasks</a></li>
+<li><a href="https://demos.specul.com/en/works/gemini-4-showcase-006-swarm.html">Gemini 4 Carbon and Antigravity /swarm</a></li>
+<li><a href="https://demos.specul.com/en/works/gemini4-neon-abyssal-vent.html">Abyssal Hydrothermal Vent</a></li>
+<li><a href="https://demos.specul.com/en/works/gemini4-neon-double-slit.html">Quantum Double-Slit Interferometer</a></li>
+<li><a href="https://demos.specul.com/en/works/gemini4-neon-kintsugi.html">Kintsugi Porcelain Mender</a></li>
+<li><a href="https://demos.specul.com/en/works/gemini4-neon-pendulum-cathedral.html">Pendulum Wave Cathedral</a></li>
+<li><a href="https://demos.specul.com/en/works/gemini4-neon-sundial-almanac.html">Solstice Sundial Almanac</a></li>
+<li><a href="https://demos.specul.com/en/works/gemini4argon-bioluminescent-abyss.html">Hadal Zone Bioluminescent Abyss</a></li>
+<li><a href="https://demos.specul.com/en/works/gemini4argon-cymatics-chladni-plate.html">Chladni Cymatics Lab</a></li>
+<li><a href="https://demos.specul.com/en/works/gemini4argon-glassmorphism-aurora.html">Borealis: a glass sanctuary above the fjord</a></li>
+<li><a href="https://demos.specul.com/en/works/gemini4argon-liquid-ferrofluid-sculpture.html">Magneto-Fluidic Sculpture</a></li>
+<li><a href="https://demos.specul.com/en/works/gemini4argon-neumorphic-tactile-synth.html">SK-44: a tactile pocket synthesiser</a></li>
+<li><a href="https://demos.specul.com/en/works/gemini4argon-quantum-entanglement-visualizer.html">Bell-State Quantum Chamber</a></li>
+<li><a href="https://demos.specul.com/en/works/gemini4argon-retro-cassette-futurism.html">Apollo-Soyuz 1975: amber CRT docking console</a></li>
+<li><a href="https://demos.specul.com/en/works/gemini4argon-stained-glass-cathedral-rose.html">Chartres Rayonnant Rose Window</a></li>
+<li><a href="https://demos.specul.com/en/works/glm53-aurora-glass-signin.html">Aurora: an after-dark sign-in</a></li>
+<li><a href="https://demos.specul.com/en/works/glm53-enigma-cipher-machine.html">Enigma Rotors &amp; Lamps</a></li>
+<li><a href="https://demos.specul.com/en/works/glm53-firework-shell-studio.html">Fuse Firework Shell Designer</a></li>
+<li><a href="https://demos.specul.com/en/works/glm53-flow-field-atlas.html">Drift: a flow-field atlas</a></li>
+<li><a href="https://demos.specul.com/en/works/glm53-helios-mission-control.html">Helios-9 Mission Control</a></li>
+<li><a href="https://demos.specul.com/en/works/glm53-isometric-city.html">Isopop Isometric City</a></li>
+<li><a href="https://demos.specul.com/en/works/glm53-karesansui-garden.html">Karesansui Dry Garden</a></li>
+<li><a href="https://demos.specul.com/en/works/glm53-neumorph-music-player.html">Softwave: a neumorphic player</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-001-the-folded-pacific.html">The Folded Pacific</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-002-dead-air-receiver.html">Dead Air Receiver</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-003-peach-pit-press.html">Peach Pit Press</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-004-night-pollinators.html">Night Pollinators</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-005-staircase-for-rain.html">Staircase for Rain</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-006-pocket-eclipse.html">Pocket Eclipse</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-007-department-of-lost-buttons.html">Department of Lost Buttons</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-008-minute-tile.html">Minute Tile</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-009-glassblowers-breath.html">Glassblower&#39;s Breath</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-010-the-quiet-shelf.html">The Quiet Shelf</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-011-ice-roads-dispatch.html">Ice Roads Dispatch</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-012-bell-foundry.html">Bell Foundry</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-013-warranty-for-a-cloud.html">Warranty for a Cloud</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-014-signal-flags-for-one.html">Signal Flags for One</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-015-velvet-orbits.html">Velvet Orbits</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-016-tamarind-counter.html">Tamarind Counter</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-017-a-room-for-the-wind.html">A Room for the Wind</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-018-postmark-from-tomorrow.html">Postmark from Tomorrow</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-019-coal-seam.html">Coal Seam</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-020-spindle-index.html">Spindle Index</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-021-apricot-fault.html">Apricot Fault</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-022-last-train-to-sable.html">Last Train to Sable</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-023-seedbank-ledger.html">Seedbank Ledger</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-024-blue-hour-recipe.html">Blue Hour Recipe</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-025-margin-birds.html">Margin Birds</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-026-braid-lab.html">Braid Lab</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-027-gondola-of-ghosts.html">Gondola of Ghosts</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-028-punctuation-orchard.html">Punctuation Orchard</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-029-hourglass-without-sand.html">Hourglass Without Sand</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-030-plaster-atlas.html">Plaster Atlas</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-031-whitecap-budget.html">Whitecap Budget</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-032-lichen-choir.html">Lichen Choir</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-033-fold-here-to-leave.html">Fold Here to Leave</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-034-saffron-mile.html">Saffron Mile</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-035-phase-garden.html">Phase Garden</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-036-anvil-type.html">Anvil Type</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-037-snow-fence.html">Snow Fence</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-038-books-under-water.html">Books Under Water</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-039-custard-clock.html">Custard Clock</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-040-ladder-of-sighs.html">Ladder of Sighs</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-041-lemon-elevation.html">Lemon Elevation</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-042-copper-kettle-observatory.html">Copper Kettle Observatory</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-043-pebble-census.html">Pebble Census</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-044-talking-brick.html">Talking Brick</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-045-lampfish-ladder.html">Lampfish Ladder</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-046-the-last-orchard-cooperative.html">The Last Orchard Cooperative</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-047-ash-and-porcelain.html">Ash and Porcelain</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-048-type-at-low-tide.html">Type at Low Tide</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-049-folded-lunch.html">Folded Lunch</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-050-hour-of-the-amber-room.html">Hour of the Amber Room</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-051-puddle-cartographer.html">Puddle Cartographer</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-052-cabinets-of-sleep.html">Cabinets of Sleep</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-053-the-red-thread-audit.html">The Red Thread Audit</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-054-dry-stone.html">Dry Stone</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-055-ion-veil.html">Ion Veil</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-056-milk-crate-radio.html">Milk Crate Radio</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-057-palace-of-gaps.html">Palace of Gaps</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-058-the-fourth-siren.html">The Fourth Siren</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-059-honeycomb-address.html">Honeycomb Address</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-060-counting-the-comets.html">Counting the Comets</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-061-note-for-a-giant.html">Note for a Giant</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-062-the-paper-diver.html">The Paper Diver</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-063-knuckle-almanac.html">Knuckle Almanac</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-064-foxtail-hotel.html">Foxtail Hotel</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-065-soil-opera.html">Soil Opera</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-066-footnotes-for-a-breeze.html">Footnotes for a Breeze</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-067-flotsam-report.html">Flotsam Report</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-068-the-furnace-window.html">The Furnace Window</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-069-insect-footprint-bureau.html">Insect Footprint Bureau</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-070-unfinished-constellation.html">Unfinished Constellation</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-071-orchard-transit.html">Orchard Transit</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-072-cinema-for-ash.html">Cinema for Ash</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-073-chisel-practice.html">Chisel Practice</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-074-mushroom-exchange.html">Mushroom Exchange</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-075-ember-bath.html">Ember Bath</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-076-the-yellow-umbrella-route.html">The Yellow Umbrella Route</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-077-salt-house-samples.html">Salt House Samples</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-078-bats-by-the-meter.html">Bats by the Meter</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-079-weathering-wall.html">Weathering Wall</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-080-archive-of-almost-words.html">Archive of Almost Words</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-081-rockpool-count.html">Rockpool Count</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-082-clockwork-bakehouse.html">Clockwork Bakehouse</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-083-hare-in-the-wallpaper.html">Hare in the Wallpaper</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-084-bicycle-spoke-radio.html">Bicycle Spoke Radio</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-085-trawling-for-phantoms.html">Trawling for Phantoms</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-086-the-teacup-seismograph.html">The Teacup Seismograph</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-087-stationery-for-moonlight.html">Stationery for Moonlight</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-088-tunnel-oxygen.html">Tunnel Oxygen</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-089-the-orioles-wrong-turn.html">The Oriole&#39;s Wrong Turn</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-090-overprint-choir.html">Overprint Choir</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-091-time-on-loan.html">Time on Loan</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-092-corridor-of-tuning-forks.html">Corridor of Tuning Forks</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-093-stained-glass-forecast.html">Stained Glass Forecast</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-094-the-alphabet-on-the-floor.html">The Alphabet on the Floor</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-095-larval-lanterns.html">Larval Lanterns</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-096-museum-of-table-edges.html">Museum of Table Edges</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-097-a-river-in-receipts.html">A River in Receipts</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-098-tension-map.html">Tension Map</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-099-the-last-open-window.html">The Last Open Window</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt-6-2-sol-100-dawn-in-the-print-room.html">Dawn in the Print Room</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt6-astra-form-editorial.html">FORM: A Print Magazine Cover, Rebuilt in CSS</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt6-astra-fourth-dimension.html">Beyond the Cube: A Tesseract You Can Rotate</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt6-astra-lantern-festival.html">One Thousand Wishes: Write a Wish, Release a Lantern</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt6-astra-letter-foundry.html">Letter Foundry: A Sentence as a Living Specimen</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt6-astra-unusual-practice.html">Unusual Practice: A Brutalist Portfolio Cover</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt61-terra-analog-weather.html">Imaginary Weather: forecasts for elsewhere</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt61-terra-night-garden.html">Night Garden: a botanical study after dark</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt61-terra-orbit-clock.html">Orbit Clock: time in motion</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt62-astra-answering-meadow.html">Answering Meadow</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt62-astra-aurora-blind.html">Sleeper to North Haven</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt62-astra-pearl-abacus.html">The Pearl Reckoner</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt62-astra-postmark-coast.html">Mail Along the Sound</a></li>
+<li><a href="https://demos.specul.com/en/works/gpt62-astra-shutter-speed.html">One Turn of the Dancer</a></li>
+<li><a href="https://demos.specul.com/en/works/grok47-atelier-chronograph.html">Model Sable: A Watch That Keeps Real Time</a></li>
+<li><a href="https://demos.specul.com/en/works/grok47-forage-field-guide.html">Species That Are Not Real: A Forage Guide</a></li>
+<li><a href="https://demos.specul.com/en/works/grok47-lunar-year-ring.html">Thirteen Lights: A Lunar Year Ring</a></li>
+<li><a href="https://demos.specul.com/en/works/grok47-night-market.html">Paper Lantern Mile: Four Tickets After Dark</a></li>
+<li><a href="https://demos.specul.com/en/works/grok47-soft-clay-studio.html">Soft Clay Studio: A Schedule You Can Dent</a></li>
+<li><a href="https://demos.specul.com/en/works/haiku55-crt-arcade.html">Starcatcher, 1983: A CRT Cabinet That Powers On</a></li>
+<li><a href="https://demos.specul.com/en/works/haiku55-cyber-rain-hud.html">Rain over Sector 9: A Console Inside Glyph Rain</a></li>
+<li><a href="https://demos.specul.com/en/works/haiku55-double-pendulum.html">Chaos Bench: A Double Pendulum Lab</a></li>
+<li><a href="https://demos.specul.com/en/works/haiku55-lunar-phase-calendar.html">Selenographic Almanac: A Month in Silver and Indigo</a></li>
+<li><a href="https://demos.specul.com/en/works/haiku55-spectrum-sines.html">Five Movements in Sine: A Scroll-Printed Spectrum</a></li>
+<li><a href="https://demos.specul.com/en/works/hy4f-cardboard-cosmos.html">Cardboard Cosmos: An Orrery Folded by Scroll</a></li>
+<li><a href="https://demos.specul.com/en/works/hy4f-night-bus-timetable.html">Night Service 090: A Timetable Drawn in Thread</a></li>
+<li><a href="https://demos.specul.com/en/works/hy4f-null-moon.html">Null Moon: A Twenty-Nine-Detent Phase Wheel</a></li>
+<li><a href="https://demos.specul.com/en/works/hy4f-submarine-library.html">The Submarine Library: Sentences That Rise as Bubbles</a></li>
+<li><a href="https://demos.specul.com/en/works/mimo26-cassette-deck.html">Aurora TD-770: A Deck That Actually Transports</a></li>
+<li><a href="https://demos.specul.com/en/works/mimo26-isometric-island.html">Isometric Island: Fourteen Extruded CSS Blocks</a></li>
+<li><a href="https://demos.specul.com/en/works/mimo26-pinball-table.html">Pinball Table: Segment Collisions and Real Kick</a></li>
+<li><a href="https://demos.specul.com/en/works/mimo26-ripple-tank.html">Ripple Tank: Drag a Source, Rearrange the Fringes</a></li>
+<li><a href="https://demos.specul.com/en/works/mimo26-vending-machine.html">Vending Machine: Coin, Select, Hear It Drop</a></li>
+<li><a href="https://demos.specul.com/en/works/minimax-m31-civitas-isometric.html">Civitas Isometric City</a></li>
+<li><a href="https://demos.specul.com/en/works/minimax-m31-cyberpunk-broker.html">Nexus//Grid Cyberpunk Broker</a></li>
+<li><a href="https://demos.specul.com/en/works/minimax-m31-liquid-plasma-lab.html">Plasma Liquid Gradient Lab</a></li>
+<li><a href="https://demos.specul.com/en/works/minimax-m31-orbit-gravity-sandbox.html">ORBIT: a gravity sandbox</a></li>
+<li><a href="https://demos.specul.com/en/works/minimax-m31-orrery-solar-system.html">Orrery Clockwork Solar System</a></li>
+<li><a href="https://demos.specul.com/en/works/minimax-m31-papier-diorama.html">PAPIER: a seven-layer papercut world</a></li>
+<li><a href="https://demos.specul.com/en/works/minimax-m31-stellarium-constellation.html">Stellarium Deep Sky Survey</a></li>
+<li><a href="https://demos.specul.com/en/works/minimax-m31-tide-scroll-story.html">TIDE: a four-chapter scroll story</a></li>
+<li><a href="https://demos.specul.com/en/works/muse-spark13-brutalist-poster.html">Brutalist Poster: The Poster Is the Ticket</a></li>
+<li><a href="https://demos.specul.com/en/works/muse-spark13-climate-ledger.html">Climate Ledger: Warming as a Receipt</a></li>
+<li><a href="https://demos.specul.com/en/works/muse-spark13-color-lab.html">Color Theory Lab: A Bauhaus Color Press</a></li>
+<li><a href="https://demos.specul.com/en/works/muse-spark13-morphing-mesh.html">Morphing Mesh: A Topography You Can Sculpt</a></li>
+<li><a href="https://demos.specul.com/en/works/muse-spark13-paper-cutout.html">Paper Cutout: A Valley in Four Layers</a></li>
+<li><a href="https://demos.specul.com/en/works/office-prompt-lab-001-meeting-minutes.html">Meeting minutes builder</a></li>
+<li><a href="https://demos.specul.com/en/works/office-prompt-lab-002-deck-outline.html">Deck outline builder</a></li>
+<li><a href="https://demos.specul.com/en/works/office-prompt-lab-003-sheet-audit.html">Spreadsheet definition checker</a></li>
+<li><a href="https://demos.specul.com/en/works/office-prompt-lab-004-email-schedule.html">Email &amp; schedule builder</a></li>
+<li><a href="https://demos.specul.com/en/works/office-prompt-lab-005-translation-glossary.html">Translation &amp; glossary checker</a></li>
+<li><a href="https://demos.specul.com/en/works/office-prompt-lab-006-contract-checklist.html">Contract risk checklist</a></li>
+<li><a href="https://demos.specul.com/en/works/official-fable-52-os.html">Claude Fable 5.2: an OS built from an empty folder</a></li>
+<li><a href="https://demos.specul.com/en/works/official-gemini4-argon-jet.html">Gemini 4 Argon: an interactive turbofan engine</a></li>
+<li><a href="https://demos.specul.com/en/works/official-gemini4-argon-library.html">Gemini 4 Argon: a 3D library from 5,000 lines of math</a></li>
+<li><a href="https://demos.specul.com/en/works/official-gemini4-carbon-textile.html">Gemini 4 Carbon: an interactive multiscale textile visualiser</a></li>
+<li><a href="https://demos.specul.com/en/works/official-gemini4-hydrogen-orchestrator.html">Gemini 4 Hydrogen: Orchestrator switches models mid-session</a></li>
+<li><a href="https://demos.specul.com/en/works/official-gpt6-astra-pediatrician.html">GPT-6 Astra: finding a pediatrician, end to end</a></li>
+<li><a href="https://demos.specul.com/en/works/official-gpt6-astra-tidal.html">GPT-6 Astra: bringing TIDAL to life</a></li>
+<li><a href="https://demos.specul.com/en/works/official-images-26-gif.html">Images 2.6: turning stills into looping GIFs</a></li>
+<li><a href="https://demos.specul.com/en/works/official-kimi-k31-pro-3d.html">Kimi K3.1 Pro: 3D creation and a 1M context</a></li>
+<li><a href="https://demos.specul.com/en/works/official-qwen4-max-blender.html">Qwen4-Max: 3D modelling and scenes in Blender</a></li>
+<li><a href="https://demos.specul.com/en/works/ornith-15-122b-aurora-glass.html">Aurora Ops: a glass data dashboard</a></li>
+<li><a href="https://demos.specul.com/en/works/ornith-15-122b-flow-field.html">Flow Field: ink on cream</a></li>
+<li><a href="https://demos.specul.com/en/works/ornith-15-122b-isometric-city.html">Isometric City: day to night</a></li>
+<li><a href="https://demos.specul.com/en/works/ornith-15-122b-liquid-metal.html">Mercuro Liquid Chrome</a></li>
+<li><a href="https://demos.specul.com/en/works/ornith-15-122b-origami-crane.html">Orizuru The Folded Crane</a></li>
+<li><a href="https://demos.specul.com/en/works/ornith-15-122b-particle-cosmos.html">Nexus Interactive Galaxy Field</a></li>
+<li><a href="https://demos.specul.com/en/works/ornith-15-122b-solar-system.html">Systema Solis Orrery</a></li>
+<li><a href="https://demos.specul.com/en/works/ornith-15-122b-sumi-e.html">Ink Bamboo on Rice Paper</a></li>
+<li><a href="https://demos.specul.com/en/works/ox-alpha-glacier-timeline.html">Glacier Retreat: One Valley, 1900–2026</a></li>
+<li><a href="https://demos.specul.com/en/works/ox-alpha-kintsugi.html">Kintsugi: Seven Shards, Seven Gold Seams</a></li>
+<li><a href="https://demos.specul.com/en/works/ox-alpha-memphis-toybox.html">Memphis Toybox: Three Toys You Can Play</a></li>
+<li><a href="https://demos.specul.com/en/works/ox-alpha-orrery.html">Orrery Mechanica: A Brass Solar Machine</a></li>
+<li><a href="https://demos.specul.com/en/works/ox-alpha-velvet-marquee.html">Velvet Marquee: Spell It in Light Bulbs</a></li>
+<li><a href="https://demos.specul.com/en/works/qwen38-27b-bauhaus-forms.html">Bauhaus / Form 07: Six Flat Shapes in Balance</a></li>
+<li><a href="https://demos.specul.com/en/works/qwen38-27b-iso-room.html">ISO Room: A Cozy Isometric Interior</a></li>
+<li><a href="https://demos.specul.com/en/works/qwen38-27b-pixel-farm.html">Pixel Farm: A 10×6 Farming Loop</a></li>
+<li><a href="https://demos.specul.com/en/works/qwen38-27b-pixel-garden.html">Pixel Garden: A 16×10 Farm Through Four Seasons</a></li>
+<li><a href="https://demos.specul.com/en/works/qwen38-27b-rose-window.html">Rose Window: A Stained-Glass Rose You Can Spin</a></li>
+<li><a href="https://demos.specul.com/en/works/qwen38max-cellular-automata.html">Life</a></li>
+<li><a href="https://demos.specul.com/en/works/qwen38max-floating-planets.html">Drifting Planets: a deep-field orrery</a></li>
+<li><a href="https://demos.specul.com/en/works/qwen38max-futuristic-hud.html">Orbital HUD</a></li>
+<li><a href="https://demos.specul.com/en/works/qwen38max-interactive-art-canvas.html">Flow Field</a></li>
+<li><a href="https://demos.specul.com/en/works/qwen38max-music-visualizer.html">Resonance</a></li>
+<li><a href="https://demos.specul.com/en/works/qwen38max-organic-blob-flow.html">Liquid Bloom: six bodies of light</a></li>
+<li><a href="https://demos.specul.com/en/works/qwen38max-particle-constellation.html">Constellation: a hundred-node field</a></li>
+<li><a href="https://demos.specul.com/en/works/qwen38max-raymarcher-shader.html">Solstice</a></li>
+<li><a href="https://demos.specul.com/en/works/sonnet55-concrete-monolith.html">MONOLITH: Concrete, Light and a Moving Sun</a></li>
+<li><a href="https://demos.specul.com/en/works/sonnet55-css-lighthouse.html">Cape Verity Light: A Lighthouse in Pure CSS</a></li>
+<li><a href="https://demos.specul.com/en/works/sonnet55-memphis-playground.html">Memphis Playground: Drag Your Own Poster</a></li>
+<li><a href="https://demos.specul.com/en/works/sonnet55-pixel-campfire.html">Last Light at Camp: A Doom-Fire Pixel Scene</a></li>
+<li><a href="https://demos.specul.com/en/works/sonnet55-swiss-poster.html">Structure / Rhythm: A Swiss Poster</a></li>
+<li><a href="https://demos.specul.com/en/works/step5-preview-aurora-glass-skyline.html">NORDLYS: a northern-lights observatory</a></li>
+<li><a href="https://demos.specul.com/en/works/step5-preview-falling-sand-physics.html">Falling Sand Physics</a></li>
+<li><a href="https://demos.specul.com/en/works/step5-preview-isometric-crystal-cave.html">The Geode Crystal Cave</a></li>
+<li><a href="https://demos.specul.com/en/works/step5-preview-liquid-ink-bloom.html">INKBLOOM: a studio for wet ink</a></li>
+<li><a href="https://demos.specul.com/en/works/step5-preview-orbit-garden.html">Orbit Garden</a></li>
+<li><a href="https://demos.specul.com/en/works/step5-preview-orrery-solar-system.html">ORRERY: a working model of the inner sky</a></li>
+<li><a href="https://demos.specul.com/en/works/step5-preview-spectrum-visualizer.html">Spectra Generative Audio Instrument</a></li>
+<li><a href="https://demos.specul.com/en/works/step5-preview-topographic-contour-map.html">Contour Survey of Imaginary Ground</a></li>
+<li><a href="https://demos.specul.com/en/works/terra-atlas-of-clouds.html">Atlas of Clouds: A Drifting Field Guide</a></li>
+<li><a href="https://demos.specul.com/en/works/terra-celestial-compass.html">Celestial Compass: An Instrument for Choosing</a></li>
+<li><a href="https://demos.specul.com/en/works/terra-citrus-radio.html">Citrus Radio: A Record Sleeve That Spins</a></li>
+<li><a href="https://demos.specul.com/en/works/terra-golden-ratio.html">Golden Ratio Study: One Ochre Rectangle</a></li>
+<li><a href="https://demos.specul.com/en/works/terra-moss-and-stone.html">Moss &amp; Stone: Three Stones, One Breath</a></li></ul></div>
+  </main>
+    <footer class="site-footer foot-single">
+    <div class="container foot-line">
+      <div class="foot-brand">
+        <span class="foot-brand-main">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="foot-copy">Specul · specul.com</span>
+        </span>
+        <span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt">Content CC BY 4.0</a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt">Code MIT</a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener">Source</a></span>
+      </div>
+      <nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/en/">Home</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/en/">Learn</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/en/">Tools</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/en/">Models</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/en/">Demos</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/en/">OSS</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/en/">Compute</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://papers.specul.com/en/">Papers</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://chain.specul.com/en/">Chain</a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/en/">Directory</a>
+      </nav>
+      <nav class="foot-legal" aria-label="Legal and corrections">
+        <a href="https://specul.com/en/legal.html">Legal</a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/en/legal.html#s8">Privacy</a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/en/correct.html">Corrections</a>
+      </nav>
+    </div>
+  </footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="Quick navigation">
+    <a href="https://specul.com/en/" aria-current="page"><span class="ti" aria-hidden="true">◎</span>Home</a>
+    <a href="https://learn.specul.com/en/"><span class="ti" aria-hidden="true">▤</span>Learn</a>
+    <a href="https://tools.specul.com/en/"><span class="ti" aria-hidden="true">◈</span>Tools</a>
+    <a href="https://models.specul.com/en/"><span class="ti" aria-hidden="true">▦</span>Models</a>
+    <a href="https://demos.specul.com/en/"><span class="ti" aria-hidden="true">▷</span>Demos</a>
+    <a href="https://oss.specul.com/en/"><span class="ti" aria-hidden="true">▧</span>OSS</a>
+    <a href="https://hardware.specul.com/en/"><span class="ti" aria-hidden="true">▣</span>Chips</a>
+    <a href="https://papers.specul.com/en/"><span class="ti" aria-hidden="true">▥</span>Papers</a>
+    <a href="https://chain.specul.com/en/"><span class="ti" aria-hidden="true">◇</span>Chain</a>
+    <a href="https://nav.specul.com/en/" data-nav-group="external"><span class="ti" aria-hidden="true">↗</span>Nav</a>
+</nav>
+</body>
+</html>
