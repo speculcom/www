@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer src="brand.js?v=0f5068992789"></script>
+<script defer src="brand.js?v=b5b4ab3c7f9b"></script>
 
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>页面不存在 · 404</title>
@@ -19,10 +19,11 @@
 <meta content="#16121f" name="theme-color"/>
 <link href="assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="brand.css?v=0f5068992789" rel="stylesheet"/>
+<link href="brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
   <link rel="stylesheet" href="u26.css?v=d94e4666938e" />
 <link href="site.css?v=abb7a230c268" rel="stylesheet"/><meta name="robots" content="noindex"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"页面不存在 · 404","description":"这个地址没有对应页面。回首页，或用站内搜索继续。","url":"","inLanguage":["zh-CN","en"],"isPartOf":{"@type":"WebSite","url":"https://specul.com/"}}</script>
+<link rel="stylesheet" href="brand-compat.css?v=67b460933ebc"/>
 </head>
 <!-- B6（2026-10-09）：--accent 原先在这里被**内联到 body 上**（style="--accent:X"），
      同时头部又写了 :root{--accent:X} —— 两处同一份值，冗余。
