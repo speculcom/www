@@ -122,3 +122,21 @@
   .upd-copy small { font-size: 11px; }
   .upd-group-head h2 { font-size: 21px; }
 }
+
+.upd-more-wrap { margin: 30px 0 0; text-align: center; }
+.upd-more {
+  border: 1px solid var(--line); background: var(--bg-panel); color: var(--ink-mid);
+  border-radius: 999px; padding: 9px 18px; font: inherit; font-size: 12px; cursor: pointer;
+  transition: color .18s, border-color .18s, background .18s;
+}
+.upd-more:hover { border-color: var(--line-mid); color: var(--ink); background: var(--brand-soft); }
+.upd-more-n { color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+.upd-noscript-note { margin: 22px 0 8px; color: var(--ink-faint); font-size: 12px; }
+.upd-noscript {
+  margin: 0 0 12px; padding-left: 18px; columns: 2; column-gap: 32px;
+  color: var(--ink-mid); font-size: 12.5px; line-height: 1.85;
+}
+.upd-noscript li { break-inside: avoid; }
+.upd-noscript a { color: var(--ink); text-decoration: none; }
+.upd-noscript a:hover { color: var(--brand); }
+@media (max-width: 900px) { .upd-noscript { columns: 1; } }
