@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=b5b4ab3c7f9b"></script>
+
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>OpenAI 发布 BSD 秩猜想手稿：896 页与 209 万行 Lean · Specul</title>
+<meta content="OpenAI 12-20 凌晨把编号 386 的四篇数学手稿并入公开仓库 openai/math，称其来自一个未公开的内部模型：主论文《On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q》896 页，宣称对所有" name="description"/>
+<link href="https://specul.com/news/openai-bsd-rank-proof.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/openai-bsd-rank-proof.html" property="og:url"/>
+<meta content="OpenAI 发布 BSD 秩猜想四篇手稿：主文 896 页，209 万行 Lean 形式化通过 40 项内核检查" property="og:title"/>
+<meta content="OpenAI 12-20 凌晨把编号 386 的四篇数学手稿并入公开仓库 openai/math，称其来自一个未公开的内部模型：主论文《On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q》896 页，宣称对所有椭圆曲线 E/Q 证明 rank E(Q) = ord_{s=1} L(E,s)；配套三篇分别处理 Tate–Shafarevich 群有限性、椭圆曲线及其对称幂的黎曼假设、正特征除子的 Tate 猜想，四篇合计约 2,570 页。Lean 4 形式化中 BSD 主证明模块含 14,694 个文件、约 209 万行；MIT 数学教授 Andrew Sutherland 在断网机器上导出并对 5 个 comparator 挑战完成 40 项内核检查，12-20 全部通过。仓库自述为“原始研究数据而非打磨过的学术论文”，主结果未确定主项系数，Clay 官网仍标注未解决。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
+<link href="../home-news.css?v=8f180e5a71c1" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "OpenAI 发布 BSD 秩猜想四篇手稿：主文 896 页，209 万行 Lean 形式化通过 40 项内核检查 · Specul", "description": "OpenAI 12-20 凌晨把编号 386 的四篇数学手稿并入公开仓库 openai/math，称其来自一个未公开的内部模型：主论文《On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q》896 页，宣称对所有", "url": "https://specul.com/news/openai-bsd-rank-proof.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
+<meta content="https://specul.com/assets/updates/openai-bsd-rank-proof.webp" property="og:image"/>
+<meta content="https://specul.com/assets/updates/openai-bsd-rank-proof.webp" name="twitter:image"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/" aria-current="page"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-20</span><span>·</span><span data-zh="论文">论文</span><span data-en="Papers">Papers</span></p>
+<h1><span data-zh="">OpenAI 发布 BSD 秩猜想四篇手稿：主文 896 页，209 万行 Lean 形式化通过 40 项内核检查</span><span data-en="">OpenAI posts four BSD rank-conjecture manuscripts: an 896-page paper and a 2.09M-line Lean formalisation passing 40 kernel checks</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="openai-bsd-rank-proof">
+<figure class="u26-card-fig u26-card-fig--diagram"><img alt="椭圆曲线 y² = x³ − x 的实轨迹（示意）；OpenAI 的 BSD 手稿宣称对所有 E/Q 证明秩等于 L 函数在 s=1 的零点阶数。" decoding="async" height="450" loading="lazy" src="../assets/updates/openai-bsd-rank-proof.webp" width="800"/><figcaption><span class="u26-fig-cap"><span data-zh="">椭圆曲线 y² = x³ − x 的实轨迹（示意）；OpenAI 的 BSD 手稿宣称对所有 E/Q 证明秩等于 L 函数在 s=1 的零点阶数。</span><span data-en="">Real locus of the elliptic curve y² = x³ − x (illustrative); OpenAI’s BSD manuscript claims rank equals the vanishing order of L(E,s) at s=1 for all E/Q.</span></span><span class="u26-credit"><a href="https://commons.wikimedia.org/wiki/File:Elliptic_curve_y^2_%3D_x^3_-_x.svg" rel="noopener" target="_blank">YassineMrabet</a> · CC BY-SA 3.0 · Wikimedia Commons</span></figcaption></figure>
+<div class="u26-meta"><span class="u26-badge">2026-12-20</span><span class="u26-tag"><span data-zh="">论文</span><span data-en="">Papers</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">OpenAI 12-20 凌晨把编号 386 的四篇数学手稿并入公开仓库 openai/math，称其来自一个未公开的内部模型：主论文《On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q》896 页，宣称对所有椭圆曲线 E/Q 证明 rank E(Q) = ord_{s=1} L(E,s)；配套三篇分别处理 Tate–Shafarevich 群有限性、椭圆曲线及其对称幂的黎曼假设、正特征除子的 Tate 猜想，四篇合计约 2,570 页。Lean 4 形式化中 BSD 主证明模块含 14,694 个文件、约 209 万行；MIT 数学教授 Andrew Sutherland 在断网机器上导出并对 5 个 comparator 挑战完成 40 项内核检查，12-20 全部通过。仓库自述为“原始研究数据而非打磨过的学术论文”，主结果未确定主项系数，Clay 官网仍标注未解决。</span><span data-en="">Early on 20 December OpenAI merged four mathematics manuscripts, family 386, into its public openai/math repository, saying they came from an unnamed internal model. The 896-page lead paper, “On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q”, claims to prove rank E(Q) = ord_{s=1} L(E,s) for every elliptic curve over Q. Three companions cover finiteness of Tate–Shafarevich groups, the Riemann hypothesis for elliptic curves and their symmetric powers, and the Tate conjecture for divisors in positive characteristic—about 2,570 pages in all. In the Lean 4 formalisation the BSD proof module alone has 14,694 files and about 2.09 million lines; MIT mathematics professor Andrew Sutherland exported the proofs on air-gapped machines and says all 40 kernel checks across five comparator challenges passed on 20 December. The repository calls itself “raw research data, rather than polished academic papers”; the leading coefficient remains undetermined and the Clay problem page still says unsolved.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">发布 / release</span><span data-en="">Release</span></dt><dd><span data-zh="">12-20 凌晨（UTC）并入 openai/math，编号 family 386，共 4 篇手稿；仓库称来自未署名的内部模型</span><span data-en="">Merged into openai/math in the early hours of 20 Dec UTC as family 386, four manuscripts; the repo says they come from an unnamed internal model</span></dd><dt><span data-zh="">主论文 / lead paper</span><span data-en="">Lead paper</span></dt><dd><span data-zh="">《On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q》896 页，宣称对所有 E/Q 证明 rank E(Q) = ord_{s=1} L(E,s)；一般主项系数仍未确定</span><span data-en="">An 896-page paper claiming rank E(Q) = ord_{s=1} L(E,s) for all E/Q; the leading coefficient in general is left undetermined</span></dd><dt><span data-zh="">配套三篇 / companions</span><span data-en="">Companions</span></dt><dd><span data-zh="">Tate–Shafarevich 群有限性（602 页）、椭圆曲线及其对称幂的黎曼假设（985 页）、正特征除子 Tate 猜想（约 79 页）；四篇合计约 2,570 页</span><span data-en="">Sha finiteness (602 pp), RH for elliptic curves and symmetric powers (985 pp) and the Tate conjecture for divisors (about 79 pp); about 2,570 pages in total</span></dd><dt><span data-zh="">Lean 规模 / Lean scale</span><span data-en="">Lean scale</span></dt><dd><span data-zh="">BSD 主证明模块 14,694 个文件、2,088,968 行（约 162 万非空非注释行）；五次挑战合计 19,775 个模块、2,937,788 行；提交改动 23,659 个文件</span><span data-en="">The BSD module has 14,694 files and 2,088,968 lines; all five challenges total 19,775 modules and 2,937,788 lines; the merge changed 23,659 files</span></dd><dt><span data-zh="">外部内核检查 / external kernel checks</span><span data-en="">External kernel checks</span></dt><dd><span data-zh="">MIT 的 Andrew Sutherland 在断网机器上导出 5 个挑战的证明，12-20 对每个挑战跑 comparator 与多个内核，40/40 全部通过，仅用三条标准公理</span><span data-en="">MIT’s Andrew Sutherland exported proofs for five challenges on isolated machines and ran comparator plus multiple kernels on 20 Dec: 40 of 40 checks passed using only the three standard axioms</span></dd><dt><span data-zh="">状态与边界 / status</span><span data-en="">Status</span></dt><dd><span data-zh="">仓库自述“原始研究数据”，PR 作者未在本地跑过 Lean；强 BSD 公式在 Q 上仍开放；Clay 问题页仍标 Unsolved，尚未经同行评议</span><span data-en="">The repo describes itself as raw research data and the PR author had not run Lean locally; strong BSD over Q stays open; the Clay page still says unsolved and peer review has not happened</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">如果成立，这是 BSD 秩等式对所有 E/Q 的完整证明；更实在的进展是 209 万行 Lean 把“可机检”的部分做到外部 40 项内核检查全过。但内核通过 ≠ 数学界接受：仓库自称原始数据、未同行评议，主项系数也仍开放——“把证明交出去”和“把问题解决”之间还有一段公开审查的路。</span><span data-en="">If it holds, this is a full proof of BSD rank equality for all E/Q; the more tangible advance is that 2.09 million lines of Lean bring the machine-checkable part to 40 passing external kernel checks. But kernel checks are not mathematical acceptance: the repo calls itself raw data, peer review has not happened, and the leading coefficient stays open—“handing over a proof” and “settling the problem” remain separated by public scrutiny.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">未经同行评议，也未满足 Clay 研究所对正式发表与两年审视的要求，Clay 官网仍标 Unsolved；Lean 形式化覆盖 weak BSD、Sha 有限性、椭圆曲线 RH、函数域 full BSD 与 ≤2 维曲面 Tate，一般主项系数、高对称幂、高维/非有限域 Tate 不在 Lean 范围内；PR 作者自述合并前未在本地运行 Lean 与 Comparator，内核检查由 MIT 外部研究者完成但不等于数学论证被同行读懂；仓库自述“部分未形式化结果可能有问题”；不含价格数字。</span><span data-en="">Not peer-reviewed and not yet meeting the Clay Institute’s published-and-two-years-of-scrutiny standard; the Clay site still says unsolved. Lean covers weak BSD, Sha finiteness, elliptic-curve RH, function-field full BSD and Tate for surfaces up to dimension two; the general leading coefficient, higher symmetric powers, and higher-dimensional or non-finite-field Tate are outside Lean. The PR author said Lean and Comparator were not run locally before merging; the kernel checks were done by an external MIT researcher and do not mean the mathematics has been read by peers. The repo warns some unformalised results could have issues. No price numbers are included.</span></p></div></section>
+
+<p class="u26-src"><a href="https://github.com/openai/math" rel="noopener" target="_blank"><span data-zh="">OpenAI math 官方仓库与 MIT 独立内核检查页（12-20）</span><span data-en="">OpenAI math repository and MIT independent kernel-check page (12-20)</span></a><span aria-hidden="true"> · </span><a href="https://papers.specul.com/2026.html#openai-bsd-rank-proof" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>

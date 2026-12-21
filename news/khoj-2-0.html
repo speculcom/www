@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=b5b4ab3c7f9b"></script>
+
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Khoj 2.0 发布：研究模式、MCP 与长期记忆，转维护模式 · Specul</title>
+<meta content="自托管 AI 个人知识库 Khoj 于 12-20 发布 2.0.0（代号 Branching Banyan），这是它经过 28 个 beta、自 1.42 起 400 余次提交后的首个 2.0 正式版：新 Research Mode 让内置 agent 跨笔记、网页与代码并行调工具、展示推理过程并" name="description"/>
+<link href="https://specul.com/news/khoj-2-0.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/khoj-2-0.html" property="og:url"/>
+<meta content="Khoj 2.0“Branching Banyan”发布：研究模式、MCP 与长期记忆，项目同时转入维护模式" property="og:title"/>
+<meta content="自托管 AI 个人知识库 Khoj 于 12-20 发布 2.0.0（代号 Branching Banyan），这是它经过 28 个 beta、自 1.42 起 400 余次提交后的首个 2.0 正式版：新 Research Mode 让内置 agent 跨笔记、网页与代码并行调工具、展示推理过程并支持中途追问；新增 MCP server 支持、默认开启的长期记忆、多用户登录（SMTP 魔法链接与 OIDC SSO）以及可按档位调节推理强度的模型槽位。升级需 Python 3.11.5–3.12，并移除了内置离线聊天、本地 Whisper 与服务端本地文件夹索引；项目声明进入维护模式，后续活跃开发转向 Pipali。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
+<link href="../home-news.css?v=8f180e5a71c1" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Khoj 2.0“Branching Banyan”发布：研究模式、MCP 与长期记忆，项目同时转入维护模式 · Specul", "description": "自托管 AI 个人知识库 Khoj 于 12-20 发布 2.0.0（代号 Branching Banyan），这是它经过 28 个 beta、自 1.42 起 400 余次提交后的首个 2.0 正式版：新 Research Mode 让内置 agent 跨笔记、网页与代码并行调工具、展示推理过程并", "url": "https://specul.com/news/khoj-2-0.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
+<meta content="https://specul.com/assets/updates/khoj-2-0.webp" property="og:image"/>
+<meta content="https://specul.com/assets/updates/khoj-2-0.webp" name="twitter:image"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/" aria-current="page"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-20</span><span>·</span><span data-zh="开源">开源</span><span data-en="OSS">OSS</span></p>
+<h1><span data-zh="">Khoj 2.0“Branching Banyan”发布：研究模式、MCP 与长期记忆，项目同时转入维护模式</span><span data-en="">Khoj 2.0 “Branching Banyan” ships research mode, MCP and long-term memory—and moves to maintenance mode</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="khoj-2-0">
+<figure class="u26-card-fig"><img alt="手写笔记与咖啡（Cathryn Lavery，CC0）；Khoj 2.0 是自托管的 AI 个人知识库与 agent。" decoding="async" height="450" loading="lazy" src="../assets/updates/khoj-2-0.webp" width="800"/><figcaption><span class="u26-fig-cap"><span data-zh="">手写笔记与咖啡（Cathryn Lavery，CC0）；Khoj 2.0 是自托管的 AI 个人知识库与 agent。</span><span data-en="">Writing in a journal with coffee (Cathryn Lavery, CC0); Khoj 2.0 is a self-hosted AI knowledge base and agent.</span></span><span class="u26-credit"><a href="https://commons.wikimedia.org/wiki/File:Writing_in_a_journal_(Unsplash).jpg" rel="noopener" target="_blank">Cathryn Lavery</a> · CC0 · Wikimedia Commons</span></figcaption></figure>
+<div class="u26-meta"><span class="u26-badge">2026-12-20</span><span class="u26-tag"><span data-zh="">开源</span><span data-en="">OSS</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">自托管 AI 个人知识库 Khoj 于 12-20 发布 2.0.0（代号 Branching Banyan），这是它经过 28 个 beta、自 1.42 起 400 余次提交后的首个 2.0 正式版：新 Research Mode 让内置 agent 跨笔记、网页与代码并行调工具、展示推理过程并支持中途追问；新增 MCP server 支持、默认开启的长期记忆、多用户登录（SMTP 魔法链接与 OIDC SSO）以及可按档位调节推理强度的模型槽位。升级需 Python 3.11.5–3.12，并移除了内置离线聊天、本地 Whisper 与服务端本地文件夹索引；项目声明进入维护模式，后续活跃开发转向 Pipali。</span><span data-en="">Self-hosted personal AI knowledge base Khoj released 2.0.0, codename Branching Banyan, on 20 December: its first 2.0 stable after 28 betas and more than 400 commits since 1.42. A new Research Mode lets its built-in agent run tools in parallel across notes, the web and code, show its reasoning and accept mid-run follow-ups. The release adds MCP server support, long-term memory on by default, multi-user sign-in with SMTP magic links and OIDC SSO, and model slots with configurable reasoning effort. Upgrading requires Python 3.11.5–3.12 and removes built-in offline chat, local Whisper and server-side local-folder indexing. Khoj also says it is moving to maintenance mode, with active development shifting to Pipali.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">发布 / release</span><span data-en="">Release</span></dt><dd><span data-zh="">2.0.0“Branching Banyan”于 12-20 发布；历经 28 个 beta、自 1.42 起 400 余次提交；AGPL-3.0-or-later</span><span data-en="">2.0.0 “Branching Banyan” released on 20 Dec after 28 betas and 400+ commits since 1.42; AGPL-3.0-or-later</span></dd><dt><span data-zh="">研究模式 / research mode</span><span data-en="">Research mode</span></dt><dd><span data-zh="">内置 agent 跨笔记、网页与代码并行调用工具，展示思考过程，支持运行中追加指令，输出附引用</span><span data-en="">The built-in agent runs tools in parallel across notes, web and code, shows its train of thought, takes mid-run follow-ups and cites sources</span></dd><dt><span data-zh="">协议与记忆 / protocol &amp; memory</span><span data-en="">Protocol &amp; memory</span></dt><dd><span data-zh="">新增 MCP server 支持；默认开启长期记忆，可查看与关闭；接入 Exa 网页搜索与 Firecrawl v2</span><span data-en="">Adds MCP server support; long-term memory is on by default and can be reviewed or disabled; Exa web search and Firecrawl v2 integration</span></dd><dt><span data-zh="">账号与模型 / accounts &amp; models</span><span data-en="">Accounts &amp; models</span></dt><dd><span data-zh="">自托管多用户登录（SMTP 魔法链接、OIDC SSO、升级版 Google 登录）；模型分 Fast/Deep 槽位、可按档位调推理强度并设回退模型</span><span data-en="">Self-hosted multi-user sign-in (SMTP magic links, OIDC SSO, upgraded Google sign-in); separate Fast/Deep model slots with configurable reasoning effort and fallback models</span></dd><dt><span data-zh="">升级破坏性变化 / breaking changes</span><span data-en="">Breaking changes</span></dt><dd><span data-zh="">仅支持 Python 3.11.5–3.12；移除内置离线聊天、本地 Whisper 与服务端本地文件夹索引；2.0 暂无桌面应用，反向代理需支持 WebSockets</span><span data-en="">Python 3.11.5–3.12 only; built-in offline chat, local Whisper and server-side local-folder indexing removed; no 2.0 desktop app yet and reverse proxies need WebSockets</span></dd><dt><span data-zh="">项目状态 / project status</span><span data-en="">Project status</span></dt><dd><span data-zh="">进入维护模式，活跃开发转向 Pipali；升级前需注意旧会话密钥不再被接受、联网搜索与代码执行需重新配置</span><span data-en="">Now in maintenance mode with active development moved to Pipali; legacy session keys are rejected and web search or code execution must be reconfigured after upgrade</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">把并行研究、MCP、长期记忆与自托管多用户登录一次补齐，Khoj 2.0 算是给“本地第二大脑”交了稳定版答卷；但“维护模式”的声明同时改变了选型逻辑——现在部署它适合当作可自持的现成能力，而不是押注长期新功能，后者要去看 Pipali。</span><span data-en="">With parallel research, MCP, long-term memory and self-hosted multi-user sign-in all arriving at once, Khoj 2.0 is a stable release for the local-second-brain idea. The maintenance-mode note also changes the calculus: deploy it for a self-hostable capability you can keep running now, not for a stream of new features—those are moving to Pipali.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">功能与变化来自 GitHub 2.0.0 发布说明，没有独立性能或安全审计；维护模式意味着后续修复有限（官方称会继续做问题修复与文档，但不再是新功能主场）；升级有多项破坏性移除，务必先读发布说明并备份；仓库以 AGPL-3.0 发布，再分发与网络服务需遵守其条款；界面与模型支持细节以官方文档为准；不含价格数字。</span><span data-en="">Features and changes come from the GitHub 2.0.0 release notes with no independent performance or security audit. Maintenance mode means limited future fixes (Khoj says it will keep bug fixes and docs going, but new features are not the focus). The upgrade removes several features, so read the release notes and back up first. The code is AGPL-3.0, with obligations for redistribution and network use. UI and model-support details follow the official docs. No price numbers are included.</span></p></div></section>
+
+<p class="u26-src"><a href="https://github.com/khoj-ai/khoj/releases/tag/2.0.0" rel="noopener" target="_blank"><span data-zh="">Khoj 2.0.0 GitHub 发布说明（12-20）</span><span data-en="">Khoj 2.0.0 GitHub release notes (12-20)</span></a><span aria-hidden="true"> · </span><a href="https://oss.specul.com/2026.html#khoj-2-0" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>

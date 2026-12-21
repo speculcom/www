@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=b5b4ab3c7f9b"></script>
+
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>日本 Third Intelligence 开源 edama-petit 0.1：31.2B-A3B MoE · Specul</title>
+<meta content="日本 Third Intelligence 12-21 在 Hugging Face 发布并开源 edama-petit-0.1（Apache 2.0）：31.2B 总参数、3.2B 激活的 MoE 模型，支持日语与英语，从零预训练约 10T token，再经 SFT 与 RL。模型卡称其架构基于 " name="description"/>
+<link href="https://specul.com/news/third-intelligence-edama-petit.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/third-intelligence-edama-petit.html" property="og:url"/>
+<meta content="日本 Third Intelligence 开源 edama-petit-0.1：31.2B-A3B MoE、Apache 2.0，自称日本全自研模型最高水准" property="og:title"/>
+<meta content="日本 Third Intelligence 12-21 在 Hugging Face 发布并开源 edama-petit-0.1（Apache 2.0）：31.2B 总参数、3.2B 激活的 MoE 模型，支持日语与英语，从零预训练约 10T token，再经 SFT 与 RL。模型卡称其架构基于 NVIDIA Nemotron 3 Nano 的混合 Mamba-2 + 注意力 MoE（52 层：23 Mamba-2、23 MoE、6 注意力；128 路由专家 + 1 共享，6 路由激活），BF16 权重约 62GB，可放进单张 80GB GPU。团队称 3 人约 2.8 个月完成，在 44 项国际基准中综合分居日本全自研模型之首（2026 年 12 月时点），并称预训练成本约为 DeepSeek-R1 的 1/17。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
+<link href="../home-news.css?v=8f180e5a71c1" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "日本 Third Intelligence 开源 edama-petit-0.1：31.2B-A3B MoE、Apache 2.0，自称日本全自研模型最高水准 · Specul", "description": "日本 Third Intelligence 12-21 在 Hugging Face 发布并开源 edama-petit-0.1（Apache 2.0）：31.2B 总参数、3.2B 激活的 MoE 模型，支持日语与英语，从零预训练约 10T token，再经 SFT 与 RL。模型卡称其架构基于 ", "url": "https://specul.com/news/third-intelligence-edama-petit.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/" aria-current="page"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-21</span><span>·</span><span data-zh="模型">模型</span><span data-en="Models">Models</span></p>
+<h1><span data-zh="">日本 Third Intelligence 开源 edama-petit-0.1：31.2B-A3B MoE、Apache 2.0，自称日本全自研模型最高水准</span><span data-en="">Japan’s Third Intelligence open-sources edama-petit-0.1: a 31.2B-A3B MoE under Apache 2.0, claiming top domestic standing</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="third-intelligence-edama-petit">
+<div class="u26-meta"><span class="u26-badge">2026-12-21</span><span class="u26-tag"><span data-zh="">模型</span><span data-en="">Models</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">日本 Third Intelligence 12-21 在 Hugging Face 发布并开源 edama-petit-0.1（Apache 2.0）：31.2B 总参数、3.2B 激活的 MoE 模型，支持日语与英语，从零预训练约 10T token，再经 SFT 与 RL。模型卡称其架构基于 NVIDIA Nemotron 3 Nano 的混合 Mamba-2 + 注意力 MoE（52 层：23 Mamba-2、23 MoE、6 注意力；128 路由专家 + 1 共享，6 路由激活），BF16 权重约 62GB，可放进单张 80GB GPU。团队称 3 人约 2.8 个月完成，在 44 项国际基准中综合分居日本全自研模型之首（2026 年 12 月时点），并称预训练成本约为 DeepSeek-R1 的 1/17。</span><span data-en="">Japan’s Third Intelligence released and open-sourced edama-petit-0.1 on Hugging Face on 21 December under Apache 2.0: a 31.2B-total, 3.2B-active mixture-of-experts model for Japanese and English, pretrained from scratch on about 10T tokens and then SFT- and RL-tuned. The model card says the architecture is based on NVIDIA Nemotron 3 Nano’s hybrid Mamba-2 plus attention MoE (52 layers: 23 Mamba-2, 23 MoE, 6 attention; 128 routed experts plus one shared, six active), with about 62GB of BF16 weights that fit on a single 80GB GPU. The team says three people built it in about 2.8 months, that it ranks highest overall among Japan’s full-scratch models on 44 international benchmarks as of December 2026, and that pretraining cost roughly 1/17 of DeepSeek-R1.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">规格 / specs</span><span data-en="">Specs</span></dt><dd><span data-zh="">31.2B 总参数、3.2B 激活 MoE；52 层（23 Mamba-2 + 23 MoE + 6 注意力）；128 路由专家 + 1 共享、6 路由激活；隐藏维 2688</span><span data-en="">31.2B total / 3.2B active MoE; 52 layers (23 Mamba-2, 23 MoE, 6 attention); 128 routed + 1 shared experts, 6 active; hidden size 2688</span></dd><dt><span data-zh="">数据与训练 / data &amp; training</span><span data-en="">Data &amp; training</span></dt><dd><span data-zh="">日语与英语，约 10T token 从零预训练，再经 SFT 与 RL；RL 阶段生成超 1,000 万条回答</span><span data-en="">Japanese and English; ~10T tokens pretrained from scratch, then SFT and RL; more than 10 million answer generations during RL</span></dd><dt><span data-zh="">部署 / deployment</span><span data-en="">Deployment</span></dt><dd><span data-zh="">Apache 2.0；BF16 权重约 62GB，单张 80GB GPU 可跑；建议 vLLM max-model-len 65536，思考预算 32,768 + 回答 4,096</span><span data-en="">Apache 2.0; BF16 weights ~62GB fit one 80GB GPU; recommended vLLM max-model-len 65,536 with 32,768 thinking budget + 4,096 answer</span></dd><dt><span data-zh="">评测口径 / evaluation</span><span data-en="">Evaluation</span></dt><dd><span data-zh="">参考 24 个领域、67 个基准；对比 Sarashina3.2 mini thinking、PLaMo 3.1 Prime、LLM-jp-4.1 33B thinking；44 项国际基准中 32 项取得最高分（含并列）</span><span data-en="">Draws on 24 fields and 67 benchmarks; compared with Sarashina3.2 mini thinking, PLaMo 3.1 Prime and LLM-jp-4.1 33B thinking; top score on 32 of 44 international benchmarks (ties included)</span></dd><dt><span data-zh="">团队与成本 / team &amp; cost</span><span data-en="">Team &amp; cost</span></dt><dd><span data-zh="">3 人团队、约 2.8 个月；官方称预训练成本约为 NVIDIA 2026 年 8 月同级模型的 1/3、DeepSeek-R1 的 1/17、Llama 3.1 405B 的 1/200（厂商口径）</span><span data-en="">Three-person team over ~2.8 months; the company says pretraining cost is about 1/3 of NVIDIA’s August 2026 same-scale model, 1/17 of DeepSeek-R1 and 1/200 of Llama 3.1 405B (vendor claim)</span></dd><dt><span data-zh="">状态 / status</span><span data-en="">Status</span></dt><dd><span data-zh="">以研究预览发布，团队提示未经生产环境验证；技术博客同日公开</span><span data-en="">Released as a research preview, not validated for production; technical blog published the same day</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">一个 3 人团队用 Nemotron 系开源架构做出 31.2B-A3B 的日英双语模型，并直接对标日本大厂与国立研究所的旗舰，说明“从零预训练”的门槛在开源基础设施与 SFT/RL 配方成熟后继续下探；对需要日英双语、可自托管 MoE 的团队，它提供了一个 Apache 2.0 的新选项，但厂商自评排名需要等独立复测。</span><span data-en="">A three-person team built a 31.2B-A3B bilingual Japanese-English model on an open Nemotron-style architecture and aimed it straight at flagship models from Japan’s large labs and national institutes. That shows how far the floor for pretraining from scratch keeps dropping as open infrastructure and SFT/RL recipes mature. For teams needing a self-hostable Japanese-English MoE, it is a new Apache 2.0 option—but the vendor rankings need independent replication.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">规格、评测与成本数字来自 Third Intelligence 新闻稿、模型卡与技术博客（厂商自评）；对比模型由该公司自己重跑，分数常低于各开发者公布值，BFCL v4 只跑了部分项，未见独立复现；其“日本全自研模型最高水准”限定在 44 项国际基准、2026 年 12 月的对比范围；预训练成本为估算比例而非公开账单；研究预览，不应直接用于生产；不含价格数字。</span><span data-en="">Specs, evaluations and cost figures come from Third Intelligence’s press release, model card and technical blog—vendor self-reported. The company reran the comparison models itself, and its scores are often lower than developers’ published results; BFCL v4 was only partially run and there is no independent reproduction. The “highest among Japan’s full-scratch models” claim is scoped to 44 international benchmarks as of December 2026, and the cost ratios are estimates rather than disclosed bills. It is a research preview and not validated for production. No price numbers are included.</span></p></div></section>
+
+<p class="u26-src"><a href="https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b" rel="noopener" target="_blank"><span data-zh="">Third Intelligence 模型卡与新闻稿（12-21）</span><span data-en="">Third Intelligence model card and press release (12-21)</span></a><span aria-hidden="true"> · </span><a href="https://models.specul.com/2026.html#third-intelligence-edama-petit" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>
