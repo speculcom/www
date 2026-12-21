@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=b5b4ab3c7f9b"></script>
+
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>OpenAI 发布 GPT-Live-1.2：语音模型原生支持全双工视频，ChatGPT 可边听边说边看 · Specul</title>
+<meta content="OpenAI 12-18 发布 GPT-Live-1.2，在 GPT-Live-1 的全双工音频架构上加入原生全双工视频：ChatGPT 在语音对话中可持续处理摄像头或共享屏幕画面，同时决定何时说话、何时把复杂推理交给前沿模型；iOS/Android 支持视频与屏幕共享。GPT-Live-1.2 成" name="description"/>
+<link href="https://specul.com/news/openai-gpt-live-1-2.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/openai-gpt-live-1-2.html" property="og:url"/>
+<meta content="OpenAI 发布 GPT-Live-1.2：语音模型原生支持全双工视频，ChatGPT 可边听边说边看" property="og:title"/>
+<meta content="OpenAI 12-18 发布 GPT-Live-1.2，在 GPT-Live-1 的全双工音频架构上加入原生全双工视频：ChatGPT 在语音对话中可持续处理摄像头或共享屏幕画面，同时决定何时说话、何时把复杂推理交给前沿模型；iOS/Android 支持视频与屏幕共享。GPT-Live-1.2 成为 Plus、Pro、Business、Enterprise 在 ChatGPT、Codex 与 Dots 的默认语音模型；Free 与 Go 使用 GPT-Live-1.2 Quip（官方称音频感知与指令跟随优于 1.1）。ChatGPT 新增 15 种声音，共 41 种、11 种语言；API 支持 GPT-Live-1.2 与全双工视频，新增 10 种声音至 40 种，并提供 speech_eagerness 参数控制回应节奏。官方称 5 项视频基准中 4 项高于或持平所有对手，5 项语音基准中 4 项高于所有对手（自评口径）。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
+<link href="../home-news.css?v=8f180e5a71c1" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "OpenAI 发布 GPT-Live-1.2：语音模型原生支持全双工视频，ChatGPT 可边听边说边看 · Specul", "description": "OpenAI 12-18 发布 GPT-Live-1.2，在 GPT-Live-1 的全双工音频架构上加入原生全双工视频：ChatGPT 在语音对话中可持续处理摄像头或共享屏幕画面，同时决定何时说话、何时把复杂推理交给前沿模型；iOS/Android 支持视频与屏幕共享。GPT-Live-1.2 成", "url": "https://specul.com/news/openai-gpt-live-1-2.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
+<meta content="https://specul.com/assets/updates/openai-gpt-live-1-2.webp" property="og:image"/>
+<meta content="https://specul.com/assets/updates/openai-gpt-live-1-2.webp" name="twitter:image"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/" aria-current="page"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-18</span><span>·</span><span data-zh="模型">模型</span><span data-en="Models">Models</span></p>
+<h1><span data-zh="">OpenAI 发布 GPT-Live-1.2：语音模型原生支持全双工视频，ChatGPT 可边听边说边看</span><span data-en="">OpenAI launches GPT-Live-1.2: native full-duplex video lets ChatGPT listen, speak and see at once</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="openai-gpt-live-1-2">
+<figure class="u26-card-fig u26-card-fig--logo"><img alt="OpenAI 标识；GPT-Live-1.2 在 ChatGPT 与 API 中加入原生全双工视频与屏幕共享。" decoding="async" height="450" loading="lazy" src="../assets/updates/openai-gpt-live-1-2.webp" width="800"/><figcaption><span class="u26-fig-cap"><span data-zh="">OpenAI 标识；GPT-Live-1.2 在 ChatGPT 与 API 中加入原生全双工视频与屏幕共享。</span><span data-en="">OpenAI logo; GPT-Live-1.2 adds native full-duplex video and screen sharing to ChatGPT and the API.</span></span><span class="u26-credit"><a href="https://commons.wikimedia.org/wiki/File:OpenAI_logo_2025_(symbol).svg" rel="noopener" target="_blank">OpenAI</a> · Public domain · Wikimedia Commons</span></figcaption></figure>
+<div class="u26-meta"><span class="u26-badge">2026-12-18</span><span class="u26-tag"><span data-zh="">模型</span><span data-en="">Models</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">OpenAI 12-18 发布 GPT-Live-1.2，在 GPT-Live-1 的全双工音频架构上加入原生全双工视频：ChatGPT 在语音对话中可持续处理摄像头或共享屏幕画面，同时决定何时说话、何时把复杂推理交给前沿模型；iOS/Android 支持视频与屏幕共享。GPT-Live-1.2 成为 Plus、Pro、Business、Enterprise 在 ChatGPT、Codex 与 Dots 的默认语音模型；Free 与 Go 使用 GPT-Live-1.2 Quip（官方称音频感知与指令跟随优于 1.1）。ChatGPT 新增 15 种声音，共 41 种、11 种语言；API 支持 GPT-Live-1.2 与全双工视频，新增 10 种声音至 40 种，并提供 speech_eagerness 参数控制回应节奏。官方称 5 项视频基准中 4 项高于或持平所有对手，5 项语音基准中 4 项高于所有对手（自评口径）。</span><span data-en="">OpenAI released GPT-Live-1.2 on 18 December, extending GPT-Live-1 full-duplex audio to native full-duplex video: ChatGPT can continuously process camera or shared-screen frames during a voice conversation while deciding when to speak or delegate complex reasoning to frontier models. iOS and Android support live video and screen sharing. GPT-Live-1.2 becomes the default voice model for Plus, Pro, Business and Enterprise in ChatGPT, Codex and Dots; Free and Go use GPT-Live-1.2 Quip, which OpenAI says improves audio perception and instruction following over 1.1. ChatGPT adds 15 voices for 41 total across 11 languages; the API gets GPT-Live-1.2 with full-duplex video, 10 new voices for 40 total, and a speech_eagerness parameter for response pacing. OpenAI says it scores higher than or ties every other model on 4 of 5 video benchmarks and beats every other model on 4 of 5 voice benchmarks—its own evaluation.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">新能力 / new</span><span data-en="">New</span></dt><dd><span data-zh="">原生全双工视频：同时听、说、看；iOS/Android 支持摄像头视频与手机屏幕共享</span><span data-en="">Native full-duplex video: listen, speak and see at once; camera video and phone screen sharing on iOS/Android</span></dd><dt><span data-zh="">可用面 / availability</span><span data-en="">Availability</span></dt><dd><span data-zh="">Plus/Pro/Business/Enterprise 在 ChatGPT、Codex、Dots 的默认语音模型；Free/Go 使用 GPT-Live-1.2 Quip；API 同步支持全双工视频</span><span data-en="">Default voice model for Plus/Pro/Business/Enterprise in ChatGPT, Codex and Dots; Free/Go use GPT-Live-1.2 Quip; API supports full-duplex video</span></dd><dt><span data-zh="">声音 / voices</span><span data-en="">Voices</span></dt><dd><span data-zh="">ChatGPT +15 种声音，共 41 种、11 种语言；API +10 种至 40 种；API 新增 speech_eagerness 参数</span><span data-en="">ChatGPT adds 15 voices for 41 total across 11 languages; API adds 10 for 40 total; API adds speech_eagerness control</span></dd><dt><span data-zh="">评估 / evals</span><span data-en="">Evals</span></dt><dd><span data-zh="">OpenAI 自评：5 项视频基准中 4 项高于或持平所有对手；5 项语音基准中 4 项高于所有对手</span><span data-en="">OpenAI evaluation: higher than or tied every other model on 4 of 5 video benchmarks; higher than every other model on 4 of 5 voice benchmarks</span></dd><dt><span data-zh="">安全 / safety</span><span data-en="">Safety</span></dt><dd><span data-zh="">扩展音频安全评估（含敏感话题与青少年）；新增视频输入安全训练与真实/合成视频评估；发布系统卡</span><span data-en="">Expanded audio safety evals including sensitive topics and teens; added video-input safety training and filmed/synthetic video evals; system card published</span></dd><dt><span data-zh="">限制 / limits</span><span data-en="">Limits</span></dt><dd><span data-zh="">官方承认可能漏掉快速动作、读错小字，或声称已完成实际跳过的步骤；摄像头仅在用户开启实时视频时工作；视频与屏幕共享限 iOS/Android 付费档</span><span data-en="">OpenAI warns it may miss quick movements, misread small text or claim a skipped step was completed; camera activates only when live video is enabled; video and screen sharing limited to paid tiers on iOS/Android</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">实时语音的竞争从“轮次延迟和打断”升级到“边看边说的连续多模态”：摄像头与屏幕共享把语音助手从问答入口变成可陪看流程的交互层，API 的全双工视频和 speech_eagerness 则给语音 agent 提供了新的编排维度；同时，视觉误判与隐私边界也会成为选型时必须问清的部分。</span><span data-en="">Realtime voice competition moves from turn latency and barge-in to continuous multimodal perception: camera and screen sharing turn a voice assistant into an interaction layer that can watch a process unfold, while full-duplex video and speech_eagerness on the API add new orchestration controls for voice agents. At the same time, visual misreads and privacy boundaries become selection questions.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">基准、合作方引述与安全结论均来自 OpenAI 官方发布与系统卡（自评/厂商口径），没有独立复现；官方列出的限制包括漏看快速动作、读错小字、把跳过的步骤当成已完成；实时视频与屏幕共享只在 iOS/Android 的付费档提供；摄像头只在主动开启实时视频时启用；语音模型不是通用视觉推理模型，复杂推理仍交给前沿模型；这里不抄具体价格数字，套餐与地区可用性以官方为准。</span><span data-en="">Benchmarks, partner quotes and safety conclusions come from OpenAI’s announcement and system card (vendor self-assessment) and have not been independently reproduced. OpenAI lists misses on quick movements, small-text misreads and false claims that a skipped step was completed. Live video and screen sharing are limited to paid tiers on iOS/Android; the camera is active only when live video is enabled; this is not a general visual-reasoning model and complex reasoning is delegated to frontier models. No price numbers are copied here; plan and regional availability follow OpenAI.</span></p></div></section>
+
+<p class="u26-src"><a href="https://openai.com/index/introducing-gpt-live-1-2" rel="noopener" target="_blank"><span data-zh="">OpenAI 官方发布（12-18）</span><span data-en="">OpenAI official announcement (12-18)</span></a><span aria-hidden="true"> · </span><a href="https://models.specul.com/2026.html#openai-gpt-live-1-2" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>

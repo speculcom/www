@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=b5b4ab3c7f9b"></script>
+
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Meta 开源 Muse Glimmer 1.5：30B 多模态模型，1M 上下文 · Specul</title>
+<meta content="Meta 12-18 发布 Muse Glimmer 1.5：30B 稠密多模态语言模型，Apache 2.0 开放权重，原生支持图像与视频输入，推理强度 low–xhigh；提供完整精度、INT4 与 NVFP4 量化权重及 DFlash-2 草稿模型，并开源 muse-inference（PyT" name="description"/>
+<link href="https://specul.com/news/meta-muse-glimmer-1-5.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/meta-muse-glimmer-1-5.html" property="og:url"/>
+<meta content="Meta 开源 Muse Glimmer 1.5：30B 稠密多模态模型，Apache 2.0，单张消费级 GPU 本地跑 1M 上下文" property="og:title"/>
+<meta content="Meta 12-18 发布 Muse Glimmer 1.5：30B 稠密多模态语言模型，Apache 2.0 开放权重，原生支持图像与视频输入，推理强度 low–xhigh；提供完整精度、INT4 与 NVFP4 量化权重及 DFlash-2 草稿模型，并开源 muse-inference（PyTorch、ExecuTorch、Helion），兼容 llama.cpp、ExecuTorch、vLLM、SGLang，可用 TorchTitan 微调。官方称配合 4-bit KV cache 量化，32GB 内存可容纳 100 万 token 上下文；权重加 1M KV 约占 22.1 GiB（INT4）或 21.8 GiB（NVFP4），不含约 2.5–3.5 GiB 运行时缓冲；24GB GPU 可跑 512K，或把视觉编码器放 CPU 后跑 1M。官方评测在 AA-Briefcase v1.1、DeepSWE v1.1、AutomationBench 等基准领先对比模型，Artificial Analysis Intelligence Index v5.0.2（xhigh）为 34、输出 88.65M token（Meta 引述口径）。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
+<link href="../home-news.css?v=8f180e5a71c1" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Meta 开源 Muse Glimmer 1.5：30B 稠密多模态模型，Apache 2.0，单张消费级 GPU 本地跑 1M 上下文 · Specul", "description": "Meta 12-18 发布 Muse Glimmer 1.5：30B 稠密多模态语言模型，Apache 2.0 开放权重，原生支持图像与视频输入，推理强度 low–xhigh；提供完整精度、INT4 与 NVFP4 量化权重及 DFlash-2 草稿模型，并开源 muse-inference（PyT", "url": "https://specul.com/news/meta-muse-glimmer-1-5.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
+<meta content="https://specul.com/assets/updates/meta-muse-glimmer-1-5.webp" property="og:image"/>
+<meta content="https://specul.com/assets/updates/meta-muse-glimmer-1-5.webp" name="twitter:image"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/" aria-current="page"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-18</span><span>·</span><span data-zh="模型">模型</span><span data-en="Models">Models</span></p>
+<h1><span data-zh="">Meta 开源 Muse Glimmer 1.5：30B 稠密多模态模型，Apache 2.0，单张消费级 GPU 本地跑 1M 上下文</span><span data-en="">Meta releases Muse Glimmer 1.5: a 30B dense multimodal model under Apache 2.0, 1M context on a single consumer GPU</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="meta-muse-glimmer-1-5">
+<figure class="u26-card-fig u26-card-fig--logo"><img alt="Meta AI 标识；Muse Glimmer 1.5 是 30B 稠密多模态开放权重模型（Apache 2.0）。" decoding="async" height="450" loading="lazy" src="../assets/updates/meta-muse-glimmer-1-5.webp" width="800"/><figcaption><span class="u26-fig-cap"><span data-zh="">Meta AI 标识；Muse Glimmer 1.5 是 30B 稠密多模态开放权重模型（Apache 2.0）。</span><span data-en="">Meta AI logo; Muse Glimmer 1.5 is a 30B dense multimodal open-weights model under Apache 2.0.</span></span><span class="u26-credit"><a href="https://commons.wikimedia.org/wiki/File:Meta_AI_Logo_(2026).svg" rel="noopener" target="_blank">Meta Platforms, Inc.</a> · Public domain · Wikimedia Commons</span></figcaption></figure>
+<div class="u26-meta"><span class="u26-badge">2026-12-18</span><span class="u26-tag"><span data-zh="">模型</span><span data-en="">Models</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">Meta 12-18 发布 Muse Glimmer 1.5：30B 稠密多模态语言模型，Apache 2.0 开放权重，原生支持图像与视频输入，推理强度 low–xhigh；提供完整精度、INT4 与 NVFP4 量化权重及 DFlash-2 草稿模型，并开源 muse-inference（PyTorch、ExecuTorch、Helion），兼容 llama.cpp、ExecuTorch、vLLM、SGLang，可用 TorchTitan 微调。官方称配合 4-bit KV cache 量化，32GB 内存可容纳 100 万 token 上下文；权重加 1M KV 约占 22.1 GiB（INT4）或 21.8 GiB（NVFP4），不含约 2.5–3.5 GiB 运行时缓冲；24GB GPU 可跑 512K，或把视觉编码器放 CPU 后跑 1M。官方评测在 AA-Briefcase v1.1、DeepSWE v1.1、AutomationBench 等基准领先对比模型，Artificial Analysis Intelligence Index v5.0.2（xhigh）为 34、输出 88.65M token（Meta 引述口径）。</span><span data-en="">Meta released Muse Glimmer 1.5 on 18 December: a 30-billion-parameter dense multimodal language model under Apache 2.0, with native image and video input, reasoning effort from low to xhigh, full-precision plus INT4 and NVFP4 checkpoints, DFlash-2 drafters, and an open-source muse-inference package built on PyTorch, ExecuTorch and Helion. It works with llama.cpp, ExecuTorch, vLLM and SGLang and can be fine-tuned with TorchTitan. Meta says 32GB of RAM is enough for a million tokens of context with 4-bit KV-cache quantisation; weights plus a 1M KV cache take about 22.1 GiB in INT4 or 21.8 GiB in NVFP4, excluding roughly 2.5–3.5 GiB of runtime buffers, while a 24GB GPU fits 512K context or 1M with the vision encoder offloaded to CPU. Meta reports leading results on AA-Briefcase v1.1, DeepSWE v1.1 and AutomationBench, and cites an Artificial Analysis Intelligence Index v5.0.2 score of 34 at xhigh with 88.65M output tokens.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">架构与许可 / architecture &amp; licence</span><span data-en="">Architecture &amp; licence</span></dt><dd><span data-zh="">30B 稠密多模态语言模型；图像/视频输入；推理强度 low–xhigh；Apache 2.0 开放权重</span><span data-en="">30B dense multimodal language model; image/video input; reasoning effort low–xhigh; Apache 2.0 open weights</span></dd><dt><span data-zh="">上下文与内存 / context &amp; memory</span><span data-en="">Context &amp; memory</span></dt><dd><span data-zh="">1M token；4-bit KV cache 下 32GB 内存可容纳；权重 + 1M KV 约 22.1 GiB（INT4）/ 21.8 GiB（NVFP4），不含约 2.5–3.5 GiB 运行时缓冲</span><span data-en="">1M tokens; 32GB RAM with 4-bit KV-cache quantisation; weights + 1M KV about 22.1 GiB (INT4) / 21.8 GiB (NVFP4), excluding ~2.5–3.5 GiB runtime buffers</span></dd><dt><span data-zh="">量化 / quantisation</span><span data-en="">Quantisation</span></dt><dd><span data-zh="">完整精度 + INT4 + NVFP4 权重，附 DFlash-2 草稿模型；官方称 16 项基准平均退化 2.0% / 1.3%</span><span data-en="">Full precision plus INT4 and NVFP4 checkpoints with DFlash-2 drafters; Meta reports 2.0% / 1.3% average degradation across 16 benchmarks</span></dd><dt><span data-zh="">本地运行 / local runtime</span><span data-en="">Local runtime</span></dt><dd><span data-zh="">muse-inference 基于 PyTorch、ExecuTorch、Helion，覆盖 Apple Silicon、NVIDIA、AMD；支持 llama.cpp、ExecuTorch、vLLM、SGLang；TorchTitan 微调</span><span data-en="">muse-inference uses PyTorch, ExecuTorch and Helion on Apple Silicon, NVIDIA and AMD; supports llama.cpp, ExecuTorch, vLLM and SGLang; TorchTitan fine-tuning</span></dd><dt><span data-zh="">官方评测 / vendor benchmarks</span><span data-en="">Vendor benchmarks</span></dt><dd><span data-zh="">AA-Briefcase v1.1 Elo 1,547（1.0 为 480；Qwen4-35B-A3B 为 1,485）；DeepSWE v1.1 74.1（1.0 为 4.4）；AutomationBench-AA 65.0（1.0 为 6.8）</span><span data-en="">AA-Briefcase v1.1 Elo 1,547 (1.0: 480; Qwen4-35B-A3B: 1,485); DeepSWE v1.1 74.1 (1.0: 4.4); AutomationBench-AA 65.0 (1.0: 6.8)</span></dd><dt><span data-zh="">效率口径 / efficiency</span><span data-en="">Efficiency</span></dt><dd><span data-zh="">Artificial Analysis Intelligence Index v5.0.2 xhigh 34、输出 88.65M token（Meta 引述）；官方称推理更短、工具调用更少</span><span data-en="">Artificial Analysis Intelligence Index v5.0.2 xhigh 34 with 88.65M output tokens (cited by Meta); Meta claims shorter reasoning traces and fewer tool calls</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">30B 稠密模型把“开放权重、图像/视频输入、agentic coding 与百万上下文”压进单张高端消费级 GPU 或 Apple Silicon 的内存预算，给隐私敏感、离线或本地代码库场景一个可自托管的候选；相比 MoE，稠密结构也更容易在 llama.cpp 等本地运行时上部署。</span><span data-en="">A 30B dense model fits open weights, image/video input, agentic coding and million-token context into the memory budget of one high-end consumer GPU or Apple Silicon machine, giving privacy-sensitive, offline or local-codebase workflows a self-hostable candidate; a dense architecture is also simpler to deploy across local runtimes such as llama.cpp.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">所有基准与效率数字来自 Meta 官方博客与评测方法报告，未见独立复现；“单张消费级 GPU 可跑”与 32GB 内存容纳 1M 上下文均以 4-bit 量化为前提，且不含约 2.5–3.5 GiB 运行时与激活缓冲；24GB GPU 只能跑 512K，或把视觉编码器放 CPU 后才跑 1M；不同运行时与量化格式的实际吞吐、质量退化会随设备和任务变化；这里的“领先”是对比 Meta 选定的基线，不是所有模型总排名；不含价格数字。</span><span data-en="">All benchmark and efficiency figures come from Meta’s official blog and evaluation-methodology report and have not been independently reproduced. “Runs on one consumer GPU” and 32GB for 1M context both assume 4-bit quantisation and exclude roughly 2.5–3.5 GiB of runtime and activation buffers; a 24GB GPU fits 512K, or 1M only with the vision encoder offloaded to CPU. Real throughput and quality degradation vary by runtime, quantisation format, device and task; “leading” is against Meta’s selected baselines, not an overall ranking. No price numbers are included.</span></p></div></section>
+
+<p class="u26-src"><a href="https://research.meta.ai/blog/muse-glimmer-1-5" rel="noopener" target="_blank"><span data-zh="">Meta 官方博客（12-18）</span><span data-en="">Meta official blog (12-18)</span></a><span aria-hidden="true"> · </span><a href="https://models.specul.com/2026.html#meta-muse-glimmer-1-5" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>

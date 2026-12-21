@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=b5b4ab3c7f9b"></script>
+
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Anthropic 开源 Rattle：可端到端验证到 x86 字节的依赖类型语言，Apache-2.0 研究预览 · Specul</title>
+<meta content="Anthropic 12-17 在 GitHub 发布 Rattle 研究预览（Apache-2.0）：包含 Rust 风格的依赖类型语言与编译器、AnTT 证明助手，以及 x86 处理器与 Linux 进程的形式模型。仓库给出已验证 zlib（初步基准解压约 1.5× libdeflate）、已验" name="description"/>
+<link href="https://specul.com/news/anthropic-rattle.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/anthropic-rattle.html" property="og:url"/>
+<meta content="Anthropic 开源 Rattle：可端到端验证到 x86 字节的依赖类型语言，Apache-2.0 研究预览" property="og:title"/>
+<meta content="Anthropic 12-17 在 GitHub 发布 Rattle 研究预览（Apache-2.0）：包含 Rust 风格的依赖类型语言与编译器、AnTT 证明助手，以及 x86 处理器与 Linux 进程的形式模型。仓库给出已验证 zlib（初步基准解压约 1.5× libdeflate）、已验证光线追踪器与表达式编译器；AnTT 翻译并检查了 Lean Mathlib 的 23 万余条定理；x86 模型可从复位启动四核 Linux 到 shell，运行 GCC、Python、Java JIT、nginx 与 Doom。官方明确这是研究预览、不维护、不接受外部贡献、未做安全审计，存在已知漏洞，不可用于生产或验证不可信代码；前端到 MIR 的编译目前受信任，证明止于 x86/Linux 模型而非真实芯片。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
+<link href="../home-news.css?v=8f180e5a71c1" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Anthropic 开源 Rattle：可端到端验证到 x86 字节的依赖类型语言，Apache-2.0 研究预览 · Specul", "description": "Anthropic 12-17 在 GitHub 发布 Rattle 研究预览（Apache-2.0）：包含 Rust 风格的依赖类型语言与编译器、AnTT 证明助手，以及 x86 处理器与 Linux 进程的形式模型。仓库给出已验证 zlib（初步基准解压约 1.5× libdeflate）、已验", "url": "https://specul.com/news/anthropic-rattle.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
+<meta content="https://specul.com/assets/updates/anthropic-rattle.webp" property="og:image"/>
+<meta content="https://specul.com/assets/updates/anthropic-rattle.webp" name="twitter:image"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/" aria-current="page"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-17</span><span>·</span><span data-zh="开源">开源</span><span data-en="OSS">OSS</span></p>
+<h1><span data-zh="">Anthropic 开源 Rattle：可端到端验证到 x86 字节的依赖类型语言，Apache-2.0 研究预览</span><span data-en="">Anthropic open-sources Rattle: a dependently typed language that verifies programs down to x86 bytes</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="anthropic-rattle">
+<figure class="u26-card-fig u26-card-fig--logo"><img alt="Anthropic 标识；Rattle 是其实验性依赖类型语言与验证工具链（Apache-2.0 研究预览）。" decoding="async" height="450" loading="lazy" src="../assets/updates/anthropic-rattle.webp" width="800"/><figcaption><span class="u26-fig-cap"><span data-zh="">Anthropic 标识；Rattle 是其实验性依赖类型语言与验证工具链（Apache-2.0 研究预览）。</span><span data-en="">Anthropic logo; Rattle is its experimental dependently typed language and verification toolchain (Apache-2.0 research preview).</span></span><span class="u26-credit"><a href="https://commons.wikimedia.org/wiki/File:Anthropic_logo.svg" rel="noopener" target="_blank">Anthropic</a> · Public domain · Wikimedia Commons</span></figcaption></figure>
+<div class="u26-meta"><span class="u26-badge">2026-12-17</span><span class="u26-tag"><span data-zh="">开源</span><span data-en="">OSS</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">Anthropic 12-17 在 GitHub 发布 Rattle 研究预览（Apache-2.0）：包含 Rust 风格的依赖类型语言与编译器、AnTT 证明助手，以及 x86 处理器与 Linux 进程的形式模型。仓库给出已验证 zlib（初步基准解压约 1.5× libdeflate）、已验证光线追踪器与表达式编译器；AnTT 翻译并检查了 Lean Mathlib 的 23 万余条定理；x86 模型可从复位启动四核 Linux 到 shell，运行 GCC、Python、Java JIT、nginx 与 Doom。官方明确这是研究预览、不维护、不接受外部贡献、未做安全审计，存在已知漏洞，不可用于生产或验证不可信代码；前端到 MIR 的编译目前受信任，证明止于 x86/Linux 模型而非真实芯片。</span><span data-en="">Anthropic published Rattle as a research preview on GitHub on 17 December under Apache-2.0: a Rust-like dependently typed language and compiler, the AnTT proof assistant, and a formal model of x86 processors and Linux processes. The repository includes a verified zlib (about 1.5x libdeflate in a preliminary decompression benchmark), a verified ray tracer and an expression compiler; AnTT has translated and checked more than 230,000 Lean Mathlib theorems; and the x86 model boots four-core Linux from reset to a shell and runs GCC, Python, Java with JIT, nginx and Doom. Anthropic states it is a research preview, not maintained, not accepting contributions, not security audited and containing known holes: do not use it in production or to verify untrusted code. The frontend-to-MIR translation is trusted, and proofs stop at the x86/Linux model rather than real silicon.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">许可与状态 / licence &amp; status</span><span data-en="">Licence &amp; status</span></dt><dd><span data-zh="">Apache-2.0；研究预览，不维护、不接受外部贡献；未做安全审计，不得用于生产或验证不可信代码</span><span data-en="">Apache-2.0; research preview, not maintained, not accepting contributions; not security audited and not for production or untrusted code</span></dd><dt><span data-zh="">三个组成 / components</span><span data-en="">Components</span></dt><dd><span data-zh="">rattle/（语言、编译器、标准库与示例）、antt/（依赖类型论与证明助手）、x86-model/（x86 与 Linux 进程的 Lean/AnTT 形式模型）</span><span data-en="">rattle/ (language, compiler, stdlib, examples), antt/ (dependent type theory and proof assistant), x86-model/ (formal x86 and Linux process model in Lean/AnTT)</span></dd><dt><span data-zh="">验证边界 / verification boundary</span><span data-en="">Verification boundary</span></dt><dd><span data-zh="">MIR 有完整形式语义，后端证明保持语义并下降到 x86 Linux 可执行文件；前端到 MIR 的编译目前受信任；证明止于形式模型</span><span data-en="">MIR has formal semantics and backends prove semantics preservation down to x86 Linux executables; frontend-to-MIR compilation is trusted; proofs stop at the formal model</span></dd><dt><span data-zh="">样例 / examples</span><span data-en="">Examples</span></dt><dd><span data-zh="">已验证 zlib（初步基准约 1.5× libdeflate）、光线追踪器、表达式编译器；AnTT 检查了 230,000+ 条 Mathlib 定理</span><span data-en="">Verified zlib (~1.5x libdeflate in a preliminary benchmark), ray tracer and expression compiler; AnTT checked 230,000+ Mathlib theorems</span></dd><dt><span data-zh="">形式模型 / formal model</span><span data-en="">Formal model</span></dt><dd><span data-zh="">x86 模型可从复位启动四核 Linux 到 shell，运行 GCC、Python、Java JIT、nginx、Doom；也能在模型上运行 Lean 检查关于模型的证明</span><span data-en="">x86 model boots four-core Linux from reset to a shell and runs GCC, Python, Java JIT, nginx and Doom; Lean can run on the model to check a proof about the model</span></dd><dt><span data-zh="">限制 / limits</span><span data-en="">Limits</span></dt><dd><span data-zh="">仅支持 x86-64 Linux、无 glibc；工具链引导依赖 AnTT 与 Rust；AnTT 与 Rattle 都有已知漏洞；10× debug 编译与 &lt;100ms 增量编译是目标而非当前实测</span><span data-en="">x86-64 Linux only, no glibc; bootstrap depends on AnTT and Rust; both AnTT and Rattle have known holes; 10x debug builds and &lt;100ms incremental builds are goals, not current measurements</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">如果 LLM 将编写大部分代码，把证明从源码一路做到机器字节、并让模型能直接读仓库里的两个 Agent Skills 协助补证明，是一条不同于“生成后测试”的路线；它值得读源码与威胁模型，也值得作为形式验证工具链的观察样本。</span><span data-en="">If LLMs end up writing most code, proving programs from source all the way to machine bytes—and giving models two Agent Skills to help mechanise proofs—is a different path from generate-then-test. It is worth reading the source and threat model, and worth tracking as a formal-verification toolchain.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">这是 12-17 公开的仓库与 README 自述，不是经同行评审的论文结论；官方明确不维护、不接收贡献、未做安全审计且存在已知漏洞；证明只在 x86/Linux 形式模型上成立，模型与真实硬件/内核的匹配只经过测试、未证明，并假设 CPU 与内核无 bug、无调试器、无 /proc 写入；前端 MIR 语义与 AnTT 本身仍受信任；zlib 与光线追踪器性能为初步基准，未经独立复现。</span><span data-en="">This is the repository and README published on 17 December, not a peer-reviewed paper result. Anthropic explicitly says it is unmaintained, not accepting contributions, not security audited and has known holes. Proofs hold only for the formal x86/Linux model, whose match with real hardware and kernels is tested rather than proved, assuming bug-free CPU/kernel, no debugger and no /proc writes. The frontend MIR semantics and AnTT itself remain trusted; zlib and ray-tracer performance are preliminary, not independently reproduced.</span></p></div></section>
+
+<p class="u26-src"><a href="https://github.com/anthropics/rattle" rel="noopener" target="_blank"><span data-zh="">Anthropic Rattle 官方仓库（12-17）</span><span data-en="">Anthropic Rattle official repository (12-17)</span></a><span aria-hidden="true"> · </span><a href="https://oss.specul.com/2026.html#anthropic-rattle" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>

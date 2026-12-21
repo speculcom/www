@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=b5b4ab3c7f9b"></script>
+
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Anomaly 开源 Darkline：带全量 CLI 的本地 PDF 编辑器 · Specul</title>
+<meta content="Anomaly 12-19 公开 Darkline：基于 Rune、用 Rust 编写的本地 PDF 阅读与编辑工具，支持快速渲染、标签页、文字选择与搜索、扫描件与图片 OCR、页面编辑、批注、表单与签名；桌面应用的每项能力同时是 darkline CLI 命令（例如 darkline info f" name="description"/>
+<link href="https://specul.com/news/anomaly-darkline.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/anomaly-darkline.html" property="og:url"/>
+<meta content="Anomaly 开源 Darkline：Rust/Rune 原生 PDF 阅读与编辑工具，全部能力开放命令行供 Agent 调用" property="og:title"/>
+<meta content="Anomaly 12-19 公开 Darkline：基于 Rune、用 Rust 编写的本地 PDF 阅读与编辑工具，支持快速渲染、标签页、文字选择与搜索、扫描件与图片 OCR、页面编辑、批注、表单与签名；桌面应用的每项能力同时是 darkline CLI 命令（例如 darkline info file.pdf --json），便于脚本与 agent 调用。官方介绍称处理默认在本地完成、无需账号、不上传文件，README 明确强调“没有 AI 功能”。项目采用 Apache-2.0 或 MIT 双许可，开源桌面应用、CLI 与 Rust crates；桌面端目前为 beta，覆盖 macOS、Windows 与 Linux，并支持 Nix 构建。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
+<link href="../home-news.css?v=8f180e5a71c1" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Anomaly 开源 Darkline：Rust/Rune 原生 PDF 阅读与编辑工具，全部能力开放命令行供 Agent 调用 · Specul", "description": "Anomaly 12-19 公开 Darkline：基于 Rune、用 Rust 编写的本地 PDF 阅读与编辑工具，支持快速渲染、标签页、文字选择与搜索、扫描件与图片 OCR、页面编辑、批注、表单与签名；桌面应用的每项能力同时是 darkline CLI 命令（例如 darkline info f", "url": "https://specul.com/news/anomaly-darkline.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
+<meta content="https://specul.com/assets/updates/anomaly-darkline.webp" property="og:image"/>
+<meta content="https://specul.com/assets/updates/anomaly-darkline.webp" name="twitter:image"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/" aria-current="page"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-19</span><span>·</span><span data-zh="开源">开源</span><span data-en="OSS">OSS</span></p>
+<h1><span data-zh="">Anomaly 开源 Darkline：Rust/Rune 原生 PDF 阅读与编辑工具，全部能力开放命令行供 Agent 调用</span><span data-en="">Anomaly open-sources Darkline: a native Rust/Rune PDF reader and editor with every action available as a CLI</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="anomaly-darkline">
+<figure class="u26-card-fig u26-card-fig--logo"><img alt="PDF 文档图标（Joe Roe，CC0）；Darkline 是 Rust/Rune 本地 PDF 阅读与编辑工具，全部能力开放 CLI。" decoding="async" height="450" loading="lazy" src="../assets/updates/anomaly-darkline.webp" width="800"/><figcaption><span class="u26-fig-cap"><span data-zh="">PDF 文档图标（Joe Roe，CC0）；Darkline 是 Rust/Rune 本地 PDF 阅读与编辑工具，全部能力开放 CLI。</span><span data-en="">PDF document icon (Joe Roe, CC0); Darkline is a native Rust/Rune PDF reader and editor with every action exposed as a CLI.</span></span><span class="u26-credit"><a href="https://commons.wikimedia.org/wiki/File:PDF_icon.svg" rel="noopener" target="_blank">Joe Roe</a> · CC0 · Wikimedia Commons</span></figcaption></figure>
+<div class="u26-meta"><span class="u26-badge">2026-12-19</span><span class="u26-tag"><span data-zh="">开源</span><span data-en="">OSS</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">Anomaly 12-19 公开 Darkline：基于 Rune、用 Rust 编写的本地 PDF 阅读与编辑工具，支持快速渲染、标签页、文字选择与搜索、扫描件与图片 OCR、页面编辑、批注、表单与签名；桌面应用的每项能力同时是 darkline CLI 命令（例如 darkline info file.pdf --json），便于脚本与 agent 调用。官方介绍称处理默认在本地完成、无需账号、不上传文件，README 明确强调“没有 AI 功能”。项目采用 Apache-2.0 或 MIT 双许可，开源桌面应用、CLI 与 Rust crates；桌面端目前为 beta，覆盖 macOS、Windows 与 Linux，并支持 Nix 构建。</span><span data-en="">Anomaly released Darkline on 19 December: a local PDF reader and editor built in Rust on Rune, with fast rendering, tabs, text selection and search, OCR for scans and images, page editing, markup, forms and signatures. Every desktop capability is also a darkline CLI command (for example, darkline info file.pdf --json) for scripts and agents. Anomaly’s introduction says processing happens locally with no account and no uploads, and the README explicitly says “No AI features.” The project is dual-licensed under Apache-2.0 or MIT, open-sources the desktop app, CLI and Rust crates, and ships in beta for macOS, Windows and Linux with Nix builds.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">定位 / what</span><span data-en="">What</span></dt><dd><span data-zh="">基于 Rune 用 Rust 写的原生 PDF 阅读与编辑器；本地优先；README 明确“No AI features”</span><span data-en="">Native desktop PDF reader and editor built in Rust on Rune; local-first; README explicitly says “No AI features”</span></dd><dt><span data-zh="">功能 / features</span><span data-en="">Features</span></dt><dd><span data-zh="">快速渲染、标签页、文字选择/搜索、扫描件与图片 OCR、页面编辑、批注、表单与签名</span><span data-en="">Fast rendering, tabs, selection/search, OCR for scans and images, page editing, markup, forms and signatures</span></dd><dt><span data-zh="">自动化 / CLI</span><span data-en="">CLI</span></dt><dd><span data-zh="">桌面端每项能力同时是 darkline 命令；示例 darkline info file.pdf --json；供脚本与 agent 调用</span><span data-en="">Every desktop capability is also a darkline command; example darkline info file.pdf --json; built for scripts and agents</span></dd><dt><span data-zh="">许可 / licence</span><span data-en="">Licence</span></dt><dd><span data-zh="">Apache-2.0 或 MIT 双许可；桌面应用、CLI 与 Rust crates 同仓开源</span><span data-en="">Dual-licensed Apache-2.0 OR MIT; desktop app, CLI and Rust crates open-sourced in one repository</span></dd><dt><span data-zh="">平台与构建 / platforms &amp; build</span><span data-en="">Platforms &amp; build</span></dt><dd><span data-zh="">桌面端 beta：macOS、Windows、Linux；支持 Nix flake 构建应用与 CLI</span><span data-en="">Desktop app in beta on macOS, Windows and Linux; Nix flake builds the app and CLI</span></dd><dt><span data-zh="">隐私 / privacy</span><span data-en="">Privacy</span></dt><dd><span data-zh="">官方介绍称默认本地处理、无需账号、不上传文件；不是云端 PDF 服务</span><span data-en="">Official introduction says local processing by default, no account and no uploads; not a cloud PDF service</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">在 PDF 工具普遍把编辑、OCR 与“AI 助手”绑进订阅和云端的当下，Darkline 反过来做本地原生应用，并把桌面端全部能力映射成 CLI——对需要可脚本化、可审计、可离线处理文档的 agent 工作流，是一个少见的开放基础件。</span><span data-en="">While PDF tools increasingly bundle editing, OCR and AI assistants into subscriptions and cloud services, Darkline goes the other way: a native local app whose every desktop action is exposed as a CLI. That makes it an unusual open building block for scriptable, auditable, offline document workflows and agents.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">Darkline 仍是 beta，未见独立性能与安全审计；各平台功能完整度与 OCR 模型体积/语言覆盖需以仓库与发布说明为准；仓库 12-02 创建，12-19 为公开发布与媒体覆盖日期；“本地处理、无需账号”为官方介绍口径，实际行为仍应自行审计或离线验证；双许可允许二选一，但再分发时需遵守对应许可与署名要求；不含价格数字。</span><span data-en="">Darkline is still beta and has no independent performance or security audit. Feature parity across platforms and OCR model size or language coverage should be checked in the repository and release notes. The repository was created on 2 December; 19 December is the public launch and coverage date. Local processing with no account is Anomaly’s description and should be verified by auditing or offline testing. The dual licence lets you choose Apache-2.0 or MIT, with the chosen licence’s attribution terms applying on redistribution. No price numbers are included.</span></p></div></section>
+
+<p class="u26-src"><a href="https://github.com/anomalyco/darkline" rel="noopener" target="_blank"><span data-zh="">Darkline 官方仓库（12-19）</span><span data-en="">Darkline official repository (12-19)</span></a><span aria-hidden="true"> · </span><a href="https://oss.specul.com/2026.html#anomaly-darkline" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>

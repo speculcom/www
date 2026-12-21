@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=b5b4ab3c7f9b"></script>
+
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>OpenAI 与 Etched：模型 28 小时优化内核到 97% roofline · Specul</title>
+<meta content="OpenAI 12-18 公布与 Etched 的早期合作结果：在仅提供 Etched 编程模型与架构文档的前提下（官方称该架构不在模型训练数据中），OpenAI 模型为 Kimi K3 从零写出数值正确的 Gated MLA 内核，并在 28 小时内优化到 roofline 的 97%；在工程师与" name="description"/>
+<link href="https://specul.com/news/openai-etched-kernels.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/openai-etched-kernels.html" property="og:url"/>
+<meta content="OpenAI 与 Etched：模型为陌生芯片写内核，28 小时把 Kimi K3 Gated MLA 优化到 97% roofline" property="og:title"/>
+<meta content="OpenAI 12-18 公布与 Etched 的早期合作结果：在仅提供 Etched 编程模型与架构文档的前提下（官方称该架构不在模型训练数据中），OpenAI 模型为 Kimi K3 从零写出数值正确的 Gated MLA 内核，并在 28 小时内优化到 roofline 的 97%；在工程师与 AI agent 已优化的 Kimi K3 2.8T 实现上，30 小时内把每芯片 prefill 吞吐再提高 14.2%（余弦相似度 &gt;0.999）；DeepSeek-V3.1 671B 的 decode 在并发 1、16、256 下分别提升 27%、49%、116%（KL ≤0.015）；Kimi KDA Decode 在并发 8 下较工程师基线提升 21.25%。官方将其定位为早期结果，未披露具体模型版本、优化算力预算、量产或部署时间。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
+<link href="../home-news.css?v=8f180e5a71c1" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "OpenAI 与 Etched：模型为陌生芯片写内核，28 小时把 Kimi K3 Gated MLA 优化到 97% roofline · Specul", "description": "OpenAI 12-18 公布与 Etched 的早期合作结果：在仅提供 Etched 编程模型与架构文档的前提下（官方称该架构不在模型训练数据中），OpenAI 模型为 Kimi K3 从零写出数值正确的 Gated MLA 内核，并在 28 小时内优化到 roofline 的 97%；在工程师与", "url": "https://specul.com/news/openai-etched-kernels.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
+<meta content="https://specul.com/assets/updates/openai-etched-kernels.webp" property="og:image"/>
+<meta content="https://specul.com/assets/updates/openai-etched-kernels.webp" name="twitter:image"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/" aria-current="page"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-18</span><span>·</span><span data-zh="硬件算力">硬件算力</span><span data-en="Compute">Compute</span></p>
+<h1><span data-zh="">OpenAI 与 Etched：模型为陌生芯片写内核，28 小时把 Kimi K3 Gated MLA 优化到 97% roofline</span><span data-en="">OpenAI and Etched: models write kernels for unfamiliar silicon, reaching 97% of roofline in 28 hours</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="openai-etched-kernels">
+<figure class="u26-card-fig"><img alt="美国能源部实验室科研人员手持硅晶圆实拍（示意，非 Etched 硬件）；OpenAI 模型为 Etched 芯片优化推理内核。" decoding="async" height="450" loading="lazy" src="../assets/updates/openai-etched-kernels.webp" width="800"/><figcaption><span class="u26-fig-cap"><span data-zh="">美国能源部实验室科研人员手持硅晶圆实拍（示意，非 Etched 硬件）；OpenAI 模型为 Etched 芯片优化推理内核。</span><span data-en="">A U.S. Department of Energy researcher holding a silicon wafer (illustrative, not Etched hardware); OpenAI models tuned inference kernels for Etched silicon.</span></span><span class="u26-credit"><a href="https://commons.wikimedia.org/wiki/File:Silicon_wafer_researcher.jpg" rel="noopener" target="_blank">U.S. Department of Energy</a> · Public domain · Wikimedia Commons</span></figcaption></figure>
+<div class="u26-meta"><span class="u26-badge">2026-12-18</span><span class="u26-tag"><span data-zh="">硬件算力</span><span data-en="">Compute</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">OpenAI 12-18 公布与 Etched 的早期合作结果：在仅提供 Etched 编程模型与架构文档的前提下（官方称该架构不在模型训练数据中），OpenAI 模型为 Kimi K3 从零写出数值正确的 Gated MLA 内核，并在 28 小时内优化到 roofline 的 97%；在工程师与 AI agent 已优化的 Kimi K3 2.8T 实现上，30 小时内把每芯片 prefill 吞吐再提高 14.2%（余弦相似度 &gt;0.999）；DeepSeek-V3.1 671B 的 decode 在并发 1、16、256 下分别提升 27%、49%、116%（KL ≤0.015）；Kimi KDA Decode 在并发 8 下较工程师基线提升 21.25%。官方将其定位为早期结果，未披露具体模型版本、优化算力预算、量产或部署时间。</span><span data-en="">OpenAI published early results from a collaboration with Etched on 18 December: given only documentation for Etched’s programming model and architecture—which OpenAI says was absent from its models’ training data—OpenAI models wrote a numerically accurate Kimi K3 Gated MLA kernel from scratch and tuned it to 97% of roofline in 28 hours. Starting from a Kimi K3 2.8T implementation already optimised by engineers and AI agents, the models raised per-chip prefill throughput by another 14.2% in 30 hours with cosine similarity above 0.999. DeepSeek-V3.1 671B decode improved by 27%, 49% and 116% at concurrency 1, 16 and 256 with KL divergence at or below 0.015, and the Kimi KDA Decode kernel gained 21.25% at concurrency 8 over an engineer-optimised baseline. OpenAI frames these as early results and disclosed neither the specific model checkpoint nor the optimisation compute budget, production deployment or dates.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">方法 / method</span><span data-en="">Method</span></dt><dd><span data-zh="">只给 Etched 编程模型与架构文档（官方称不在训练数据中）；模型依据实测反馈迭代生成并优化内核</span><span data-en="">Only documentation for Etched’s programming model and architecture (claimed absent from training data); models iterate with measured feedback</span></dd><dt><span data-zh="">从零结果 / from scratch</span><span data-en="">From scratch</span></dt><dd><span data-zh="">为 Kimi K3 生成数值正确的 Gated MLA 内核，28 小时内优化到 roofline 的 97%</span><span data-en="">Numerically accurate Kimi K3 Gated MLA kernel, tuned to 97% of roofline in 28 hours</span></dd><dt><span data-zh="">再优化 / retune</span><span data-en="">Retune</span></dt><dd><span data-zh="">在工程师 + AI agent 已优化的 Kimi K3 2.8T 上，30 小时把每芯片 prefill 吞吐再提 14.21%；余弦相似度 &gt;0.999</span><span data-en="">On an engineer- and AI-agent-optimised Kimi K3 2.8T, per-chip prefill throughput +14.21% in 30 hours; cosine similarity &gt;0.999</span></dd><dt><span data-zh="">Decode 提升</span><span data-en="">Decode gains</span></dt><dd><span data-zh="">DeepSeek-V3.1 671B 在并发 1 / 16 / 256 下分别 +27% / +49% / +116%，KL 散度 ≤0.015</span><span data-en="">DeepSeek-V3.1 671B decode +27% / +49% / +116% at concurrency 1 / 16 / 256, KL divergence ≤0.015</span></dd><dt><span data-zh="">其他内核 / other kernel</span><span data-en="">Other kernel</span></dt><dd><span data-zh="">Kimi KDA Decode 在并发 8 下较工程师优化基线提升 21.25%</span><span data-en="">Kimi KDA Decode +21.25% at concurrency 8 over the engineer-optimised baseline</span></dd><dt><span data-zh="">状态 / status</span><span data-en="">Status</span></dt><dd><span data-zh="">早期合作结果；未披露具体模型版本、优化算力、商业条款、量产或部署时间；无独立复现</span><span data-en="">Early collaboration results; specific model checkpoint, optimisation compute, commercial terms, production and dates undisclosed; no independent reproduction</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">专用推理芯片的瓶颈不只在于流片，还在于把模型内核迁到新指令集与内存层次上；如果模型能依据架构文档在数十小时内从零写出接近 roofline 的内核，并继续压榨专家手写基线，芯片采用软件生态的门槛就会下降，硬件与模型的协同设计方式也会变化。</span><span data-en="">Specialised inference silicon is bottlenecked not only by fabrication but by porting model kernels to a new instruction set and memory hierarchy. If models can write near-roofline kernels from architecture docs in tens of hours and then beat expert-tuned baselines, the software-moat barrier to adopting new chips drops and hardware–model co-design changes.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">所有数字来自 OpenAI 官方发布及 Etched 合作方口径，属于早期公司自报结果，没有独立复现或生产部署证据；roofline 是基于硬件算力与带宽的估算上限，不是稳定业务吞吐；“97% roofline”不等于端到端模型推理达到 97% 上限；官方未披露使用哪个内部模型版本、优化消耗多少算力、数值误差分布细节与商业条款；不能据此推断模型可替代内核工程师，也不能推断 Etched 芯片已量产；不含价格数字。</span><span data-en="">All figures are company-reported early results from OpenAI and its Etched collaboration, with no independent reproduction or production deployment evidence. Roofline is an estimated ceiling from hardware compute and memory bandwidth, not sustained workload throughput; “97% of roofline” is not end-to-end inference at 97% of peak. The specific internal model checkpoint, optimisation compute, full numerical-error distribution and commercial terms are undisclosed. This does not show that models replace kernel engineers or that Etched silicon is in volume production. No price numbers are included.</span></p></div></section>
+
+<p class="u26-src"><a href="https://openai.com/index/faster-inference-with-etched" rel="noopener" target="_blank"><span data-zh="">OpenAI 官方发布（12-18）</span><span data-en="">OpenAI official announcement (12-18)</span></a><span aria-hidden="true"> · </span><a href="https://hardware.specul.com/2026.html#openai-etched-kernels" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>
