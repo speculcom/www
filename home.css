@@ -892,3 +892,21 @@ body.brand-ambient {
 @media(max-width:900px){.bench-spot .bs-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}}
 @media(max-width:620px){.bench-spot .bs-grid{grid-template-columns:1fr;gap:10px;max-width:none}}
 @media(max-width:760px){.bench-spot .bs-inner{padding:22px 0 6px}.bench-spot .bs-head{grid-template-columns:1fr;gap:8px}}
+
+/* quant-spot: single main chart + copy (2026-12-22) */
+.bench-spot .qs-inner{display:grid;grid-template-columns:minmax(0,720px) minmax(0,1fr);gap:clamp(22px,3vw,40px);align-items:center;padding:2px 0 4px}
+.bench-spot .qs-figure{position:relative;display:block;min-width:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);text-decoration:none}
+.bench-spot .qs-figure img{display:block;width:100%;height:auto;aspect-ratio:1320/720;object-fit:cover;transition:transform .35s ease}
+.bench-spot .qs-figure:hover img{transform:scale(1.012)}
+.bench-spot .qs-zoom{position:absolute;right:12px;bottom:12px;padding:6px 11px;border-radius:999px;background:rgba(15,13,22,.82);color:#fff;font-size:.78rem;font-weight:600;border:1px solid rgba(255,255,255,.16);line-height:1.3;transition:background .2s}
+.bench-spot .qs-figure:hover .qs-zoom{background:var(--brand)}
+.bench-spot .qs-copy{min-width:0}
+.bench-spot .qs-copy h2{margin:0 0 .55em;font-size:clamp(21px,2.2vw,29px);line-height:1.2;letter-spacing:-.01em}
+.bench-spot .qs-lead{margin:0 0 13px;color:var(--ink-dim);font-size:.94rem;line-height:1.65}
+.bench-spot .qs-points{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px}
+.bench-spot .qs-points li{position:relative;padding-left:15px;font-size:.86rem;line-height:1.58;color:var(--ink-dim)}
+.bench-spot .qs-points li::before{content:"";position:absolute;left:0;top:.66em;width:6px;height:6px;border-radius:50%;background:var(--brand)}
+.bench-spot .qs-points b{color:var(--ink);font-weight:600}
+.bench-spot .qs-btn{display:inline-flex;align-items:center;gap:4px;padding:7px 13px;border-radius:999px;background:var(--brand);color:#0b0a10!important;font-weight:700;text-decoration:none;margin-right:14px}
+.bench-spot .qs-btn:hover{text-decoration:none!important;filter:brightness(1.08)}
+@media(max-width:860px){.bench-spot .qs-inner{grid-template-columns:1fr;gap:16px}.bench-spot .qs-copy h2{font-size:clamp(20px,5vw,26px)}}
