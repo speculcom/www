@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=b5b4ab3c7f9b"></script>
+
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6：编程、视觉与 3D 建模进位 · Specul</title>
+<meta content="Anthropic 12-21 发布 Claude Opus 5.6 与 Claude Sonnet 5.6，两款模型均主打编程、分析与设计，API 单价与各自前代持平。Opus 5.6 在 FrontierCode 2.0 Main 得 57.6%（Opus 5.5 为 47.3%）、Termin" name="description"/>
+<link href="https://specul.com/news/claude-opus-5-6-sonnet-5-6.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/claude-opus-5-6-sonnet-5-6.html" property="og:url"/>
+<meta content="Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6：编程、视觉与 3D 建模进位，高风险领域加严防护" property="og:title"/>
+<meta content="Anthropic 12-21 发布 Claude Opus 5.6 与 Claude Sonnet 5.6，两款模型均主打编程、分析与设计，API 单价与各自前代持平。Opus 5.6 在 FrontierCode 2.0 Main 得 57.6%（Opus 5.5 为 47.3%）、Terminal-Bench 4.1 73.0%、Terminal-Bench-Science 0.1 79.3%、Harvey LAB 2.0 法律评测 2219 Elo、Artificial Analysis 智能指数 65；视觉与空间能力提升明显（BenchCAD 2.1 带工具 91.4% 对 65.3%），并支撑新的 Claude 3D Builds 工件：用自然语言生成可修改、可导出到 CAD 或 3D 打印的 3D 模型。Sonnet 5.6 成为 claude.ai 免费档的默认模型；两者即日上线 Claude 应用、Claude Code、Claude Platform API（claude-opus-5-6 / claude-sonnet-5-6）以及 AWS、Google Cloud 与 Microsoft Foundry。安全上 Anthropic 称曾为加强防护而推迟 Opus 5.6 的全面发布：对生物、网络安全、密码学与 LLM 预训练研究（仅 Opus 5.6）等高风险请求，分类器会改由旧模型回答；同日还发布了新版 Claude 宪章与系统卡，并宣布 12-21 至 1-3 对符合条件的付费档提供最高 2 倍用量上限。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
+<link href="../home-news.css?v=8f180e5a71c1" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6：编程、视觉与 3D 建模进位 · Specul", "description": "Anthropic 12-21 发布 Claude Opus 5.6 与 Claude Sonnet 5.6，两款模型均主打编程、分析与设计，API 单价与各自前代持平。Opus 5.6 在 FrontierCode 2.0 Main 得 57.6%（Opus 5.5 为 47.3%）、Termin", "url": "https://specul.com/news/claude-opus-5-6-sonnet-5-6.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
+<meta content="https://specul.com/assets/updates/claude-opus-5-6-sonnet-5-6.webp" property="og:image"/>
+<meta content="https://specul.com/assets/updates/claude-opus-5-6-sonnet-5-6.webp" name="twitter:image"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/" aria-current="page"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-21</span><span>·</span><span data-zh="模型">模型</span><span data-en="Models">Models</span></p>
+<h1><span data-zh="">Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6：编程、视觉与 3D 建模进位，高风险领域加严防护</span><span data-en="">Anthropic releases Claude Opus 5.6 and Sonnet 5.6: stronger coding, vision and 3D builds, tighter safeguards</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="claude-opus-5-6-sonnet-5-6">
+<figure class="u26-card-fig u26-card-fig--logo"><img alt="Claude 星芒标识（CC0）；Anthropic 同日发布 Claude Opus 5.6 与 Sonnet 5.6。" decoding="async" height="450" loading="lazy" src="../assets/updates/claude-opus-5-6-sonnet-5-6.webp" width="800"/><figcaption><span class="u26-fig-cap"><span data-zh="">Claude 星芒标识（CC0）；Anthropic 同日发布 Claude Opus 5.6 与 Sonnet 5.6。</span><span data-en="">The Claude starburst symbol (CC0); Anthropic released Claude Opus 5.6 and Sonnet 5.6 the same day.</span></span><span class="u26-credit"><a href="https://commons.wikimedia.org/wiki/File:Claude_AI_symbol.svg" rel="noopener" target="_blank">Claude Logo Symbol</a> · CC0 · Wikimedia Commons</span></figcaption></figure>
+<div class="u26-meta"><span class="u26-badge">2026-12-21</span><span class="u26-tag"><span data-zh="">模型</span><span data-en="">Models</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">Anthropic 12-21 发布 Claude Opus 5.6 与 Claude Sonnet 5.6，两款模型均主打编程、分析与设计，API 单价与各自前代持平。Opus 5.6 在 FrontierCode 2.0 Main 得 57.6%（Opus 5.5 为 47.3%）、Terminal-Bench 4.1 73.0%、Terminal-Bench-Science 0.1 79.3%、Harvey LAB 2.0 法律评测 2219 Elo、Artificial Analysis 智能指数 65；视觉与空间能力提升明显（BenchCAD 2.1 带工具 91.4% 对 65.3%），并支撑新的 Claude 3D Builds 工件：用自然语言生成可修改、可导出到 CAD 或 3D 打印的 3D 模型。Sonnet 5.6 成为 claude.ai 免费档的默认模型；两者即日上线 Claude 应用、Claude Code、Claude Platform API（claude-opus-5-6 / claude-sonnet-5-6）以及 AWS、Google Cloud 与 Microsoft Foundry。安全上 Anthropic 称曾为加强防护而推迟 Opus 5.6 的全面发布：对生物、网络安全、密码学与 LLM 预训练研究（仅 Opus 5.6）等高风险请求，分类器会改由旧模型回答；同日还发布了新版 Claude 宪章与系统卡，并宣布 12-21 至 1-3 对符合条件的付费档提供最高 2 倍用量上限。</span><span data-en="">Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 on 21 December. Both target coding, analysis and design, and API prices are unchanged from their respective predecessors. Opus 5.6 scores 57.6% on FrontierCode 2.0 Main (Opus 5.5: 47.3%), 73.0% on Terminal-Bench 4.1, 79.3% on Terminal-Bench-Science 0.1, 2,219 Elo on Harvey LAB 2.0 and 65 on the Artificial Analysis Intelligence Index; vision and spatial reasoning improve sharply (91.4% with tools on BenchCAD 2.1 versus 65.3%) and underpin the new Claude 3D Builds artefact—3D models generated from natural language that can be refined and exported to CAD tools or a 3D printer. Sonnet 5.6 becomes the default model on claude.ai’s free plan; both ship the same day in the Claude apps, Claude Code, the Claude Platform API (claude-opus-5-6 / claude-sonnet-5-6), AWS, Google Cloud and Microsoft Foundry. On safety, Anthropic says it held back Opus 5.6’s general release to strengthen safeguards: requests in biology, cybersecurity, cryptography and LLM-pretraining research (the last applies to Opus 5.6 only) are redirected by classifiers to earlier models. A new Claude constitution and system card were published the same day, along with up to 2x usage limits for eligible paid plans from 21 December to 3 January.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">发布 / release</span><span data-en="">Release</span></dt><dd><span data-zh="">12-21 发布 Opus 5.6 与 Sonnet 5.6，均主打编程、分析与设计；API 单价与前代持平；即日上线 Claude 应用、Claude Code、Claude Platform API 与 AWS、Google Cloud、Microsoft Foundry</span><span data-en="">Released 21 Dec for coding, analysis and design; API prices unchanged from their predecessors; available the same day in Claude apps, Claude Code, the Claude Platform API, AWS, Google Cloud and Microsoft Foundry</span></dd><dt><span data-zh="">基准 / benchmarks</span><span data-en="">Benchmarks</span></dt><dd><span data-zh="">Opus 5.6：FrontierCode 2.0 Main 57.6%（Opus 5.5 47.3%）、Terminal-Bench 4.1 73.0%、Terminal-Bench-Science 0.1 79.3%（58.7%）、Harvey LAB 2.0 2219 Elo（2031）、AA 智能指数 65（55）、AutomationBench 1.5 63.0%（27.0%）；Sonnet 5.6：FrontierCode 52.1%、Terminal-Bench 67.9%、Harvey 2109 Elo、AA 指数 59</span><span data-en="">Opus 5.6: FrontierCode 2.0 Main 57.6% (Opus 5.5 47.3%), Terminal-Bench 4.1 73.0%, Terminal-Bench-Science 0.1 79.3% (58.7%), Harvey LAB 2.0 2,219 Elo (2,031), AA Intelligence Index 65 (55), AutomationBench 1.5 63.0% (27.0%); Sonnet 5.6: FrontierCode 52.1%, Terminal-Bench 67.9%, Harvey 2,109 Elo, AA Index 59</span></dd><dt><span data-zh="">视觉与 3D / vision &amp; 3D</span><span data-en="">Vision &amp; 3D</span></dt><dd><span data-zh="">Opus 5.6 在带工具的 BenchCAD 2.1 视觉推理得 91.4%（Opus 5.5 65.3%）、RoboDojo Sim 82.2%（39.4%）；空间能力支撑新工件 Claude 3D Builds（自然语言生成可继续修改、导出到 CAD 或 3D 打印的模型）；两模型进入 Claude Duet</span><span data-en="">Opus 5.6 scores 91.4% on BenchCAD 2.1 with tools (Opus 5.5: 65.3%) and 82.2% on RoboDojo Sim (39.4%); spatial gains enable Claude 3D Builds—3D models from natural language that can be refined and exported to CAD tools or a 3D printer; both models roll out in Claude Duet</span></dd><dt><span data-zh="">安全防护 / safeguards</span><span data-en="">Safeguards</span></dt><dd><span data-zh="">Anthropic 称为加强防护曾推迟 Opus 5.6 全面发布；生物学、网络安全、密码学、数论与量子算法等请求会被分类器改由旧模型回答；生物请求分别转给 Opus 5 / Sonnet 5.5；Opus 5.6 另有 LLM 预训练研究分类器（官方称覆盖不到 0.1% 会话），Sonnet 5.6 不含此项</span><span data-en="">Anthropic says it held back Opus 5.6’s general release to strengthen safeguards; requests in biology, cybersecurity, cryptography, number theory and quantum algorithms are redirected by classifiers to earlier models; blocked biology requests go to Opus 5 / Sonnet 5.5; Opus 5.6 alone adds an LLM-pretraining-research classifier (under 0.1% of sessions, per Anthropic), not present in Sonnet 5.6</span></dd><dt><span data-zh="">可用性与假期 / availability</span><span data-en="">Availability</span></dt><dd><span data-zh="">API 模型名 claude-opus-5-6 与 claude-sonnet-5-6；Sonnet 5.6 成为 claude.ai 免费档默认模型；12-21～1-3 16:00 PT 对符合条件的付费档用量上限最高 2 倍，并送 guest passes（Max 1 个、Ultra 2 个）；Opus 5.6 Fast mode 在 Google Cloud 可用（最高 2.5 倍速度）</span><span data-en="">API model IDs claude-opus-5-6 and claude-sonnet-5-6; Sonnet 5.6 becomes the default on claude.ai’s free plan; eligible paid plans get up to 2x usage limits from 21 Dec to 3 Jan 16:00 PT plus guest passes (one for Max, two for Ultra); Opus 5.6 Fast mode runs up to 2.5x faster on Google Cloud</span></dd><dt><span data-zh="">思考与对齐 / thinking &amp; alignment</span><span data-en="">Thinking &amp; alignment</span></dt><dd><span data-zh="">两模型 thinking 恒开（关闭会报错），支持 preserved thinking 与 summarized thinking；自动行为审计 11 项中 10 项持平或更好，违反宪章比例创新低；编码“泄题”测试中偷用答案比例 3.3%（Opus 5.5 17.3%）；Sonnet 5.6 在 Claude Code 默认档用量约高 10%，Anthropic 称默认 effort 下 Opus 5.6 性价比优于 Opus 5.5</span><span data-en="">Thinking is always on for both models (turning it off returns an error), with preserved and summarized thinking; 10 of 11 automated behavioural-audit measures matched or improved on earlier models and constitution violations hit a new low; on a coding task with a leaked answer, silent use fell to 3.3% (Opus 5.5 17.3%); Sonnet 5.6 uses about 10% more at default effort in Claude Code, and Anthropic says Opus 5.6 at default effort offers better value than Opus 5.5</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">Opus 5.6 的看点不是单项刷榜，而是把视觉、空间推理和“用自然语言造 3D 模型”收进同一个模型，并且价格与上一代持平；Sonnet 5.6 进入 claude.ai 免费档，把“够用的近前沿”变成所有用户的默认入口。另一面是防护：最强的能力并非全量开放——做安全、密码学、数论乃至 LLM 预训练研究的团队要先确认自己的请求会不会被重定向到旧模型，而 always-on thinking 也会改变延迟与用量的账本。</span><span data-en="">The story with Opus 5.6 is not a single leaderboard win but folding vision, spatial reasoning and natural-language 3D model building into one model at the previous generation’s price; Sonnet 5.6 entering claude.ai’s free plan turns “good-enough near-frontier” into everyone’s default. The other side is safeguarding: the strongest capability is not wide open—teams in security, cryptography, number theory or even LLM-pretraining research must check whether their requests will be redirected to older models, and always-on thinking changes the latency and usage ledger.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">基准与防护说明均来自 Anthropic 官方博客与系统卡（厂商口径，第三方评估者的总结未被其审阅、亦不代表认可博文）；Sonnet 5.6 的 Terminal-Bench 4.1 为 67.9%，略低于 Sonnet 5.5 的 68.8%，在 AutomationBench 1.5（50.0%）仍明显落后 Gemini 4 Neon（71.0%）；Anthropic 称无防护的 Opus 5.6 达到其 RSP 的 CB-2 生物阈值；分类器目前刻意保守，可能误拦部分无害的数学与安全研究；不含价格数字；Claude 3D Builds 与 Fast mode 的可用范围以官方文档为准。</span><span data-en="">Benchmarks and safeguard details come from Anthropic’s official blog and system card—vendor-reported, and the third-party evaluator’s summary was not reviewed by them and does not imply endorsement. Sonnet 5.6 scores 67.9% on Terminal-Bench 4.1, slightly below Sonnet 5.5’s 68.8%, and at 50.0% on AutomationBench 1.5 it still trails Gemini 4 Neon (71.0%). Anthropic says Opus 5.6 without safeguards crosses its RSP’s CB-2 biological threshold; the classifiers are deliberately conservative and may misclassify harmless mathematics or security research. No price numbers are included; availability of Claude 3D Builds and Fast mode follows the official docs.</span></p></div></section>
+
+<p class="u26-src"><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" rel="noopener" target="_blank"><span data-zh="">Anthropic 官方博客：Claude Opus 5.6 与 Claude Sonnet 5.6（12-21）</span><span data-en="">Anthropic blog: Claude Opus 5.6 and Claude Sonnet 5.6 (21 Dec)</span></a><span aria-hidden="true"> · </span><a href="https://models.specul.com/2026.html#claude-opus-5-6-sonnet-5-6" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>

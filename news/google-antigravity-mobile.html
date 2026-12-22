@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=b5b4ab3c7f9b"></script>
+
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Google Antigravity 上线 Android 与 iOS 原生应用：手机远控 agent · Specul</title>
+<meta content="Google 的 Antigravity 团队 12-21 发布 Android 与 iOS 原生应用（公测），把 Antigravity 定位成管理 agent 的“任务控制台”：首页统一切换器把已配对电脑与远程环境放在一处；远程 agent 跑在 Google 托管的隔离环境中，不需要笔记本——" name="description"/>
+<link href="https://specul.com/news/google-antigravity-mobile.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/google-antigravity-mobile.html" property="og:url"/>
+<meta content="Google Antigravity 上线 Android 与 iOS 原生应用：手机看护远程 agent，合上电脑也能跑" property="og:title"/>
+<meta content="Google 的 Antigravity 团队 12-21 发布 Android 与 iOS 原生应用（公测），把 Antigravity 定位成管理 agent 的“任务控制台”：首页统一切换器把已配对电脑与远程环境放在一处；远程 agent 跑在 Google 托管的隔离环境中，不需要笔记本——可在应用内看实时 app 与浏览器预览并继续构建，配合 Google Cloud 的 Antigravity Apps 插件（符合条件的个人套餐）直接部署、管理与扩容，插件市场还能让 agent 调用 Gmail、Google Docs、Sheets、Slides 等；远程控制则把重型构建留在工作站，用手机经加密连接操控 macOS、Windows 或 Linux 的桌面端或 CLI。手机端打开即统一仪表盘（置顶线程、Needs you / 运行中 / 后台完成），原生推送只在 agent 被阻塞或完成时触发，可单手回答澄清、追加指令、批准动作；能看语法高亮 diff、文件改动与测试结果，并批准或拒绝终端命令；连接 GitHub 仓库即可给远程 agent 派编码任务。折叠屏与 iPad 上展开为并排工作区。个人 Gmail 或符合条件的 Workspace 账号可用，Gemini Enterprise 不适用。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
+<link href="../home-news.css?v=8f180e5a71c1" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Google Antigravity 上线 Android 与 iOS 原生应用：手机远控 agent · Specul", "description": "Google 的 Antigravity 团队 12-21 发布 Android 与 iOS 原生应用（公测），把 Antigravity 定位成管理 agent 的“任务控制台”：首页统一切换器把已配对电脑与远程环境放在一处；远程 agent 跑在 Google 托管的隔离环境中，不需要笔记本——", "url": "https://specul.com/news/google-antigravity-mobile.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/" aria-current="page"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-21</span><span>·</span><span data-zh="工具">工具</span><span data-en="Tools">Tools</span></p>
+<h1><span data-zh="">Google Antigravity 上线 Android 与 iOS 原生应用：手机看护远程 agent，合上电脑也能跑</span><span data-en="">Google Antigravity comes to Android and iOS: steer remote agents from your phone, even with your laptop shut</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="google-antigravity-mobile">
+<div class="u26-meta"><span class="u26-badge">2026-12-21</span><span class="u26-tag"><span data-zh="">工具</span><span data-en="">Tools</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">Google 的 Antigravity 团队 12-21 发布 Android 与 iOS 原生应用（公测），把 Antigravity 定位成管理 agent 的“任务控制台”：首页统一切换器把已配对电脑与远程环境放在一处；远程 agent 跑在 Google 托管的隔离环境中，不需要笔记本——可在应用内看实时 app 与浏览器预览并继续构建，配合 Google Cloud 的 Antigravity Apps 插件（符合条件的个人套餐）直接部署、管理与扩容，插件市场还能让 agent 调用 Gmail、Google Docs、Sheets、Slides 等；远程控制则把重型构建留在工作站，用手机经加密连接操控 macOS、Windows 或 Linux 的桌面端或 CLI。手机端打开即统一仪表盘（置顶线程、Needs you / 运行中 / 后台完成），原生推送只在 agent 被阻塞或完成时触发，可单手回答澄清、追加指令、批准动作；能看语法高亮 diff、文件改动与测试结果，并批准或拒绝终端命令；连接 GitHub 仓库即可给远程 agent 派编码任务。折叠屏与 iPad 上展开为并排工作区。个人 Gmail 或符合条件的 Workspace 账号可用，Gemini Enterprise 不适用。</span><span data-en="">Google’s Antigravity team released native Android and iOS apps in public preview on 21 December, positioning Antigravity as mission control for agents. A single switcher on the home screen puts paired computers and remote environments in one place; remote agents run in Google-managed isolated environments without a laptop, with live app and browser previews in the app and a Google Cloud “Antigravity Apps” plugin (eligible personal plans) to deploy, manage and scale—while a plugin marketplace connects agents to Gmail, Google Docs, Sheets and Slides. Remote Control keeps heavy builds on the workstation and lets the phone steer the macOS, Windows or Linux desktop app or CLI over an encrypted connection. On the phone, a unified dashboard pins active threads and groups them as Needs you, active or finished in the background; native push notifications fire only when an agent is blocked or done, and you can answer clarifications, send follow-ups and approve key actions one-handed. Diffs are syntax-highlighted, file changes and test results are visible, and terminal commands can be approved or denied. Connect a GitHub repository to start coding tasks on a remote agent; foldables and iPad open a side-by-side workspace. A personal Gmail account or eligible Workspace account works; Gemini Enterprise does not.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">发布 / release</span><span data-en="">Release</span></dt><dd><span data-zh="">12-21 Antigravity 团队宣布原生移动应用在 Android 与 iOS 公测上线（不含 EEA、英国、瑞士）；定位为管理 agent 的任务控制台</span><span data-en="">21 Dec: the Antigravity team launched native Android and iOS apps in public preview (outside the EEA, UK and Switzerland) as mission control for agents</span></dd><dt><span data-zh="">远程 agent / remote agents</span><span data-en="">Remote agents</span></dt><dd><span data-zh="">任务跑在 Google 托管的隔离环境，无需笔记本即可启动；应用内看实时 app 与浏览器预览；Google Cloud「Antigravity Apps」插件（符合条件的个人套餐）可从 Antigravity 直接部署、管理、扩容；插件市场接通 Gmail、Google Docs、Sheets、Slides 等</span><span data-en="">Tasks run in Google-managed isolated environments without a laptop; live app and browser previews inside the app; the Google Cloud “Antigravity Apps” plugin (eligible personal plans) deploys, manages and scales from Antigravity; the plugin marketplace connects Gmail, Google Docs, Sheets, Slides and more</span></dd><dt><span data-zh="">远程控制 / remote control</span><span data-en="">Remote control</span></dt><dd><span data-zh="">与 macOS、Windows、Linux 上的 Antigravity 桌面应用或 CLI 经加密连接配对；重型构建留在工作站，手机切换 All devices / Remote Agents / Remote Control 视图</span><span data-en="">Pairs over an encrypted connection with the Antigravity desktop app or CLI on macOS, Windows and Linux; heavy builds stay on the workstation while the phone switches between All devices, Remote Agents and Remote Control views</span></dd><dt><span data-zh="">审批与通知 / approvals &amp; alerts</span><span data-en="">Approvals &amp; alerts</span></dt><dd><span data-zh="">原生推送只在 agent 被阻塞或完成时触发（锁屏亦可）；可看逐步更新、回答澄清问题、追加指令、单手批准关键动作；可审阅语法高亮 diff、文件改动、测试结果，并批准或拒绝终端命令</span><span data-en="">Native push notifications fire only when an agent is blocked or finished (even while locked); follow step-by-step updates, answer clarifying questions, send follow-ups and approve key actions one-handed; review syntax-highlighted diffs, file edits and test results and approve or deny terminal commands</span></dd><dt><span data-zh="">开发流程 / dev workflow</span><span data-en="">Dev workflow</span></dt><dd><span data-zh="">连接 GitHub 仓库给远程 agent 派编码任务，以清单而非原始日志跟踪进度，可全屏查看方案/文档并高亮段落留行内评论；折叠屏与 iPad 展开为并排工作区（对话旁放方案、文件或 diff）</span><span data-en="">Connect GitHub repositories to start coding tasks on remote agents, track progress via scannable checklists instead of raw logs, open plans and documents full screen to highlight passages and leave inline comments; foldables and iPad expand into a side-by-side workspace</span></dd><dt><span data-zh="">账号与限制 / eligibility</span><span data-en="">Eligibility</span></dt><dd><span data-zh="">个人 Google 账号（@gmail.com）或符合条件的 Google Workspace 账号（Gemini Team 计划、Workspace 按量付费）；Gemini Enterprise 账号不适用；仅在 EEA、英国与瑞士以外支持 Antigravity 的地区可用</span><span data-en="">A personal Google Account (@gmail.com) or an eligible Google Workspace account (Gemini Team plans, Workspace pay-as-you-go); Gemini Enterprise accounts are not eligible; available only where Antigravity is supported outside the EEA, UK and Switzerland</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">Antigravity 把 agent 从桌面里放了出来：远程 agent 让任务不再依赖本机开机，远控让通勤路上也能审批和纠偏；但“手机上能单手点同意”也把权限与审计边界推到了通知栏——团队需要先想清楚哪些动作可以不去桌面就放行，哪些必须留给人工复核。</span><span data-en="">Antigravity lets agents out of the desktop: remote agents decouple tasks from your laptop being on, and Remote Control enables approvals and corrections on the commute. But one-handed approval from a notification shade pushes permission and audit boundaries into the lock screen—teams need to decide which actions can be released without a desk and which stay with human review.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">信息来自 Google Antigravity 官方博客与移动端帮助文档；未公布版本号、性能数据或与竞品对比；远程 agent 与 Google Cloud 插件仅限符合条件的个人套餐；Gemini Enterprise 不适用；EEA、英国与瑞士不开放；功能与配额以官方文档为准；不含价格数字。</span><span data-en="">Details come from Google Antigravity’s official blog and mobile help docs. No version numbers, performance figures or competitor comparisons were published; remote agents and the Google Cloud plugin are limited to eligible personal plans; Gemini Enterprise is not eligible; the EEA, UK and Switzerland are excluded; features and quotas follow the official docs. No price numbers are included.</span></p></div></section>
+
+<p class="u26-src"><a href="https://antigravity.google/blog/antigravity-mobile/" rel="noopener" target="_blank"><span data-zh="">Google Antigravity 官方博客：Introducing Google Antigravity on Android and iOS（12-21）</span><span data-en="">Google Antigravity blog: Introducing Google Antigravity on Android and iOS (21 Dec)</span></a><span aria-hidden="true"> · </span><a href="https://tools.specul.com/2026.html#google-antigravity-mobile" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>

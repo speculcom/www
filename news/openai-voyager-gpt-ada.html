@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=b5b4ab3c7f9b"></script>
+
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>OpenAI 推出 Voyager 计划与 GPT-Ada：64 位 RISC-V 核心与两天 37 万行 JS 引擎 · Specul</title>
+<meta content="OpenAI 12-21 宣布邀请制合作计划 OpenAI Voyager：面向企业与研究机构，提供在研前沿能力并共同开发新能力；首款开放模型为 GPT-Ada（以 Ada Lovelace 命名），先与少数伙伴合作，未面向公众开放。OpenAI 称它在七类任务上跨台阶：最高推理强度下，90% 的生" name="description"/>
+<link href="https://specul.com/news/openai-voyager-gpt-ada.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/openai-voyager-gpt-ada.html" property="og:url"/>
+<meta content="OpenAI 推出 Voyager 计划与首款模型 GPT-Ada：从零设计 64 位 RISC-V 核心，两天写出 37 万行 JS 引擎" property="og:title"/>
+<meta content="OpenAI 12-21 宣布邀请制合作计划 OpenAI Voyager：面向企业与研究机构，提供在研前沿能力并共同开发新能力；首款开放模型为 GPT-Ada（以 Ada Lovelace 命名），先与少数伙伴合作，未面向公众开放。OpenAI 称它在七类任务上跨台阶：最高推理强度下，90% 的生成设计能从零设计出满足三项标准、执行 RV64GC 的 64 位乱序 RISC-V CPU 核心，仿真中可启动 Linux，合格设计平均估算吞吐为参考核心的 5.0 倍（GPT-6.3 Astra 为 2.1 倍）；芯片设计基准 GDPx 得 37.1 分，是 Claude Fable 5.2（15.6）的两倍多；内核优化让 GPT-6.3 Astra 在 Codex 的吞吐提升 30% 以上，被重写的 Kimi K3.1-Pro 内核经 SemiAnalysis 验证，同等流量下 1 亿美元硬件账单可降到最低 2,800 万美元；约 70 个并行 agent 两天内累计 3,000+ agent 小时，建成超 375,000 行代码与测试的 Rust JavaScript 引擎 jillclimb（98%+ 一致性）；ForecastBench 824 题回测误差比预测市场共识低 14.5%；机器人 20 分钟内把 59 个钢琴音从错 12 个练到全对。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
+<link href="../home-news.css?v=8f180e5a71c1" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "OpenAI 推出 Voyager 计划与 GPT-Ada：64 位 RISC-V 核心与两天 37 万行 JS 引擎 · Specul", "description": "OpenAI 12-21 宣布邀请制合作计划 OpenAI Voyager：面向企业与研究机构，提供在研前沿能力并共同开发新能力；首款开放模型为 GPT-Ada（以 Ada Lovelace 命名），先与少数伙伴合作，未面向公众开放。OpenAI 称它在七类任务上跨台阶：最高推理强度下，90% 的生", "url": "https://specul.com/news/openai-voyager-gpt-ada.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/" aria-current="page"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-21</span><span>·</span><span data-zh="模型">模型</span><span data-en="Models">Models</span></p>
+<h1><span data-zh="">OpenAI 推出 Voyager 计划与首款模型 GPT-Ada：从零设计 64 位 RISC-V 核心，两天写出 37 万行 JS 引擎</span><span data-en="">OpenAI launches Voyager and its first model GPT-Ada: a 64-bit RISC-V core from scratch and a 375K-line JS engine in two days</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="openai-voyager-gpt-ada">
+<div class="u26-meta"><span class="u26-badge">2026-12-21</span><span class="u26-tag"><span data-zh="">模型</span><span data-en="">Models</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">OpenAI 12-21 宣布邀请制合作计划 OpenAI Voyager：面向企业与研究机构，提供在研前沿能力并共同开发新能力；首款开放模型为 GPT-Ada（以 Ada Lovelace 命名），先与少数伙伴合作，未面向公众开放。OpenAI 称它在七类任务上跨台阶：最高推理强度下，90% 的生成设计能从零设计出满足三项标准、执行 RV64GC 的 64 位乱序 RISC-V CPU 核心，仿真中可启动 Linux，合格设计平均估算吞吐为参考核心的 5.0 倍（GPT-6.3 Astra 为 2.1 倍）；芯片设计基准 GDPx 得 37.1 分，是 Claude Fable 5.2（15.6）的两倍多；内核优化让 GPT-6.3 Astra 在 Codex 的吞吐提升 30% 以上，被重写的 Kimi K3.1-Pro 内核经 SemiAnalysis 验证，同等流量下 1 亿美元硬件账单可降到最低 2,800 万美元；约 70 个并行 agent 两天内累计 3,000+ agent 小时，建成超 375,000 行代码与测试的 Rust JavaScript 引擎 jillclimb（98%+ 一致性）；ForecastBench 824 题回测误差比预测市场共识低 14.5%；机器人 20 分钟内把 59 个钢琴音从错 12 个练到全对。</span><span data-en="">OpenAI announced OpenAI Voyager on 21 December: an invitation-only program for companies and research organisations that offers works-in-progress frontier capabilities and lets partners co-develop new ones. Its first model is GPT-Ada, named after Ada Lovelace, starting with a small group of partners and not publicly available. OpenAI says it clears a higher bar across seven kinds of work: at maximum reasoning effort, 90% of generated designs implement a 64-bit out-of-order RV64GC RISC-V CPU core from a written spec meeting three criteria, boot Linux in simulation, and passing designs average 5.0x the reference core’s estimated throughput (GPT-6.3 Astra: 2.1x); it scores 37.1 on the chip-design benchmark GDPx, more than twice Claude Fable 5.2 (15.6); kernel optimisation lifts GPT-6.3 Astra’s throughput in Codex by over 30%, and after rewriting Kimi K3.1-Pro kernels, SemiAnalysis-validated runs show a $100M hardware bill for the same traffic falling to as little as $28M; about 70 parallel agents spent 3,000+ agent-hours over two days building jillclimb, a Rust JavaScript engine with 375,000+ lines of code and tests (98%+ conformance); on an 824-question ForecastBench backtest its error was 14.5% below the prediction-market consensus; and a robot went from missing 12 of 59 piano notes to all 59 in under 20 minutes.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">发布 / release</span><span data-en="">Release</span></dt><dd><span data-zh="">12-21 公布 OpenAI Voyager（邀请制合作计划，面向企业与研究机构）与首款模型 GPT-Ada（以 Ada Lovelace 命名）；先与少数伙伴合作，未向公众开放</span><span data-en="">21 Dec: OpenAI Voyager, an invitation-only program for companies and research organisations, with GPT-Ada (named after Ada Lovelace) as its first model; a small group of partners first, not publicly available</span></dd><dt><span data-zh="">芯片设计 / chip design</span><span data-en="">Chip design</span></dt><dd><span data-zh="">按规格从零设计 64 位乱序 RISC-V CPU 核心（RV64GC）：最高推理强度下 90% 设计同时满足面积约束、执行 RV64GC 且仿真能启动 Linux；合格设计平均估算吞吐 5.0× 参考核心（GPT-6.3 Astra 2.1×、GPT-6.2 Astra 1.6×）；GDPx 芯片设计 37.1 分（Claude Fable 5.2 为 15.6）</span><span data-en="">A 64-bit out-of-order RISC-V CPU core (RV64GC) from a written spec: at max effort 90% of designs met the area constraint, implemented RV64GC and booted Linux in simulation; passing designs average 5.0x the reference core’s estimated throughput (GPT-6.3 Astra 2.1x, GPT-6.2 Astra 1.6x); GDPx chip-design score 37.1 (Claude Fable 5.2: 15.6)</span></dd><dt><span data-zh="">内核与软件 / kernels &amp; software</span><span data-en="">Kernels &amp; software</span></dt><dd><span data-zh="">用 GPT-Ada 的 agent 团队把 GPT-6.3 Astra 在 Codex 的吞吐提升 30%+；重写 Kimi K3.1-Pro 内核（NVIDIA GB300 NVL72 / AMD MI355X），SemiAnalysis 验证称同等流量下 1 亿美元硬件账单最低可降至 2,800 万美元；两天内约 70 个并行 agent 累计 3,000+ agent 小时建成 Rust JS 引擎 jillclimb（超 375,000 行代码与测试，98%+ 一致性）</span><span data-en="">GPT-Ada agent teams lifted GPT-6.3 Astra’s throughput in Codex by over 30%; after rewriting Kimi K3.1-Pro kernels (NVIDIA GB300 NVL72 / AMD MI355X), SemiAnalysis-validated results show a $100M hardware bill for the same traffic falling to as little as $28M; in two days ~70 parallel agents spent 3,000+ agent-hours building the Rust JS engine jillclimb (375,000+ lines of code and tests, 98%+ conformance)</span></dd><dt><span data-zh="">机器人与物理 / robotics &amp; physical</span><span data-en="">Robotics &amp; physical</span></dt><dd><span data-zh="">内部 50 项机器人任务在真机与仿真中超过先前模型；会自己抬手借腕部相机侧视再扶正花瓶；钢琴练习 20 分钟内从 59 音错 12 个到全对；与 Mazda 合作把 CX-5 模拟风阻降低 9.3%；在 Diode 的 PCB Gym 拿下最高分</span><span data-en="">Outperforms earlier models on 50 internal robot tasks in real and simulated settings; raised a free hand to get a wrist-camera side view before straightening a vase; went from missing 12 of 59 piano notes to all 59 in under 20 minutes; cut Mazda CX-5 simulated drag by 9.3%; top score on Diode’s PCB Gym</span></dd><dt><span data-zh="">预测与创作 / forecasting &amp; creative</span><span data-en="">Forecasting &amp; creative</span></dt><dd><span data-zh="">ForecastBench 824 题回测中预测误差比预测市场与社区共识低 14.5%；在 Blender 搭建拉力赛车湿地场景（每秒 480 次轮胎路面检测的物理仿真，12 条音轨全部由代码生成）；与 CRITTERZ 团队把动画小岛做成 Unreal 可玩关卡</span><span data-en="">On an 824-question ForecastBench backtest, forecast error was 14.5% below the prediction-market and community consensus; built a rally-car forest scene in Blender (physics checks the road under each tire 480 times a second; all 12 audio tracks generated in code); turned CRITTERZ Island into a playable Unreal level with the CRITTERZ team</span></dd><dt><span data-zh="">合作与安全 / partners &amp; safety</span><span data-en="">Partners &amp; safety</span></dt><dd><span data-zh="">经 Voyager 通过 Codex、API 与合作平台向少数企业/研究机构提供；合作方与试用者包括 AMD、Shopify、Epic Games、Higgsfield、Diode 等；GPT-Ada 经过 OpenAI 全套安全、安保与对齐测试及第三方评估；OpenAI 称会把合作所得回馈通用模型</span><span data-en="">Offered through Voyager to a small set of companies and research organisations via Codex, API and partner platforms; partners and testers include AMD, Shopify, Epic Games, Higgsfield and Diode; GPT-Ada went through OpenAI’s full safety, security and alignment testing plus third-party evaluation; OpenAI says lessons feed back into general models</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">Voyager 把“最强能力先给少数伙伴共创”制度化：GPT-Ada 展示的不是聊天或写函数，而是 agent 群体在真实工程闭环里把人从“写代码”变成“写约束与验收”。多数团队眼下用不到它（邀请制、未公开开放），但芯片设计、内核优化与长程多 agent 工程的外溢，会更快出现在 Codex 与下一代通用模型里，值得提前读它的能力边界。</span><span data-en="">Voyager institutionalises “strongest capability first with a few co-development partners”. What GPT-Ada demonstrates is not chatting or writing functions but agent teams inside real engineering loops, shifting people from writing code to writing constraints and acceptance checks. Most teams cannot use it yet—invitation-only and not public—but spillover from chip design, kernel optimisation and long-horizon multi-agent engineering should reach Codex and the next general models sooner, so its limits are worth reading now.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">所有数字来自 OpenAI 官方博客与合作方引言（厂商与伙伴自评），SemiAnalysis 只验证了部分内核基准；吞吐、GDPx 等对比为各自配置下的结果；机器人与物理工程多为内部演示，未见独立复现；Voyager 是邀请制，名单、费用与全面开放时间未公布；“1 亿美元降至 2,800 万”是特定场景估算；不含价格数字。</span><span data-en="">All figures come from OpenAI’s official blog and partner quotes—vendor and partner self-reports. SemiAnalysis verified only some of the kernel benchmarks; throughput and GDPx comparisons were run under their own configurations; robotics and physical-engineering results are internal demonstrations without independent reproduction. Voyager is invitation-only: the partner list, costs and general-availability timing are undisclosed, and the “$100M to $28M” figure is a scenario-specific estimate. No price numbers are included.</span></p></div></section>
+
+<p class="u26-src"><a href="https://openai.com/index/voyager/" rel="noopener" target="_blank"><span data-zh="">OpenAI 官方博客：Introducing OpenAI Voyager（12-21）</span><span data-en="">OpenAI blog: Introducing OpenAI Voyager (21 Dec)</span></a><span aria-hidden="true"> · </span><a href="https://models.specul.com/2026.html#openai-voyager-gpt-ada" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>
