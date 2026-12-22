@@ -50,7 +50,7 @@ Cloud compute: 26 providers across general cloud, GPU specialists, serverless an
 66 AI-chain intersection entries, official protocols and specifications only; no token prices, exchanges or wallets.
 
 ### Playground — https://demos.specul.com/
-431 runnable HTML works from 83 models, with source and original prompts linked; no ranking and no copying of unlicensed files.
+452 runnable HTML works from 87 models, with source and original prompts linked; no ranking and no copying of unlicensed files.
 
 ### OSS — https://oss.specul.com/
 182 AI open-source repositories in 10 scenes: agent frameworks, RAG and knowledge, local inference, multimodal visual, speech and audio, evaluation and observability, training and fine-tuning.
