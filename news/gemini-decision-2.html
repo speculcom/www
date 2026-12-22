@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=b5b4ab3c7f9b"></script>
+
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Google 发布 Gemini Decision 2：AA 决策指数 79，一次给 1,000 个问题打分 · Specul</title>
+<meta content="Google 12-15 发布 Gemini Decision 2，主打“判断”而非逐词生成：给定文本、图像、音频、视频或 PDF 作为共享输入，可一次性返回最多 1,000 个是/否、多选或有 rubric 的评分，并给出校准概率而非输出 token。官方称其在 Artificial Analys" name="description"/>
+<link href="https://specul.com/news/gemini-decision-2.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/gemini-decision-2.html" property="og:url"/>
+<meta content="Google 发布 Gemini Decision 2：一次前向返回概率，AA Decision Index 79 并列第一" property="og:title"/>
+<meta content="Google 12-15 发布 Gemini Decision 2，主打“判断”而非逐词生成：给定文本、图像、音频、视频或 PDF 作为共享输入，可一次性返回最多 1,000 个是/否、多选或有 rubric 的评分，并给出校准概率而非输出 token。官方称其在 Artificial Analysis Decision Index 取得 79 分、较上一代提升 13 分并列第一，端到端延迟约 120–170 毫秒；已通过 Google AI Studio 的 Gemini Decisions API 提供，并在 Gemini for business 公共预览。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
+<link href="../home-news.css?v=8f180e5a71c1" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Google 发布 Gemini Decision 2：AA 决策指数 79，一次给 1,000 个问题打分 · Specul", "description": "Google 12-15 发布 Gemini Decision 2，主打“判断”而非逐词生成：给定文本、图像、音频、视频或 PDF 作为共享输入，可一次性返回最多 1,000 个是/否、多选或有 rubric 的评分，并给出校准概率而非输出 token。官方称其在 Artificial Analys", "url": "https://specul.com/news/gemini-decision-2.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/" aria-current="page"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-15</span><span>·</span><span data-zh="模型">模型</span><span data-en="Models">Models</span></p>
+<h1><span data-zh="">Google 发布 Gemini Decision 2：一次前向返回概率，AA Decision Index 79 并列第一</span><span data-en="">Google launches Gemini Decision 2: probabilities in one pass, 79 on the AA Decision Index</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="gemini-decision-2">
+<div class="u26-meta"><span class="u26-badge">2026-12-15</span><span class="u26-tag"><span data-zh="">模型</span><span data-en="">Models</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">Google 12-15 发布 Gemini Decision 2，主打“判断”而非逐词生成：给定文本、图像、音频、视频或 PDF 作为共享输入，可一次性返回最多 1,000 个是/否、多选或有 rubric 的评分，并给出校准概率而非输出 token。官方称其在 Artificial Analysis Decision Index 取得 79 分、较上一代提升 13 分并列第一，端到端延迟约 120–170 毫秒；已通过 Google AI Studio 的 Gemini Decisions API 提供，并在 Gemini for business 公共预览。</span><span data-en="">Google released Gemini Decision 2 on 15 December for judgment rather than token-by-token generation: given shared text, image, audio, video or PDF input, it returns up to 1,000 yes/no, multiple-choice or rubric-scored answers as calibrated probabilities with no output tokens. Google says it scores 79 on the Artificial Analysis Decision Index, up 13 points and tied for first, with end-to-end latency around 120–170 ms; it is available through the Gemini Decisions API in Google AI Studio and in public preview in Gemini for business.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">定位 / what it is</span><span data-en="">What it is</span></dt><dd><span data-zh="">12-15 发布的新一代决策模型：不逐词生成答案，而是对固定问题集合一次返回每个选项的校准概率</span><span data-en="">Released 15 December as a decision model that does not generate text token by token but returns calibrated probabilities for each option in one pass</span></dd><dt><span data-zh="">输入与问题规模 / inputs &amp; scale</span><span data-en="">Inputs &amp; scale</span></dt><dd><span data-zh="">原生支持文本、图像、音频、视频与 PDF 共享输入；一次请求最多可评估 1,000 个是/否、多选或 rubric 评分问题</span><span data-en="">Native text, image, audio, video and PDF share one input; up to 1,000 yes/no, multiple-choice or rubric questions can be scored in a single request</span></dd><dt><span data-zh="">评测与延迟 / benchmarks &amp; latency</span><span data-en="">Benchmarks &amp; latency</span></dt><dd><span data-zh="">Artificial Analysis Decision Index 79 分，较上一代提升 13 分并列第一；端到端 API 延迟约 120–170 毫秒（官方及 Google Codelabs 口径）</span><span data-en="">79 on the Artificial Analysis Decision Index, up 13 points and tied for first; end-to-end API latency around 120–170 ms (Google and Google Codelabs figures)</span></dd><dt><span data-zh="">接入方式 / access</span><span data-en="">Access</span></dt><dd><span data-zh="">通过 Google AI Studio 的 Gemini Decisions API 提供，并在 Gemini for business 公共预览；官方称适用于打标、路由、审核与质量检查等封闭集判断任务</span><span data-en="">Available through the Gemini Decisions API in Google AI Studio and in public preview in Gemini for business; Google positions it for tagging, routing, moderation and quality checks</span></dd><dt><span data-zh="">边界 / limits</span><span data-en="">Limits</span></dt><dd><span data-zh="">只适合封闭问题集合的概率判断，不能替代开放式生成与长文写作；延迟是短问题批处理的端到端数字，会随输入长度、问题数与档位变化；标题与商业预览可用范围以官方页为准，本站不抄具体价格数字</span><span data-en="">Suited only to closed-set probability judgments, not open-ended generation or long-form writing; latency is an end-to-end figure for short batched questions and varies with input size, question count and tier; availability follows the official page and no price figures are copied here</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">Decision 2 把一类常被大模型硬做的事拆成了专用模型：客服路由、内容审核、文档打标、批量质检都可以用一次共享输入加几百个固定问题换校准概率，既省输出 token 也更容易做阈值控制。它的价值不在写得好不好，而在延迟、校准与能否接进现有规则系统；需要开放生成时仍应交给生成模型。</span><span data-en="">Decision 2 turns work often forced onto generative models into a dedicated model: support routing, content moderation, document tagging and batch QA can share one input across hundreds of fixed questions and get calibrated probabilities, saving output tokens and making threshold control easier. Its value is latency, calibration and fitting into existing rule systems rather than prose quality; open-ended generation still belongs to generative models.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">AA Decision Index 79、提升 13 分与 120–170ms 延迟均来自 Google 官方博客、Google Codelabs 与官方引用的第三方指数（厂商口径，12-15）；“最多 1,000 个问题”与上下文上限以官方 API 文档为准；决策模型输出概率，不等于事实正确率，落地前需用自有数据校准阈值。</span><span data-en="">The 79 score on the AA Decision Index, 13-point gain and 120–170 ms latency come from Google’s official blog, Google Codelabs and the third-party index cited by Google (vendor figures, 15 December); the 1,000-question limit and context limits follow official API docs; a decision model outputs probabilities, not factual accuracy, so thresholds need calibration on your own data.</span></p></div></section>
+
+<p class="u26-src"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" rel="noopener" target="_blank"><span data-zh="">Google 官方博客：Gemini Decision 2（12-15）与 Google Codelabs</span><span data-en="">Google official blog: Gemini Decision 2 (15 Dec) and Google Codelabs</span></a><span aria-hidden="true"> · </span><a href="https://models.specul.com/2026.html#gemini-decision-2" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>

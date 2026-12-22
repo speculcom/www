@@ -882,7 +882,7 @@ body.brand-ambient {
 .bench-spot .bs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .bench-spot .bs-grid a{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
 .bench-spot .bs-grid a:hover{border-color:var(--brand);transform:translateY(-2px)}
-.bench-spot .bs-grid img{display:block;width:100%;height:auto;aspect-ratio:613/456;object-fit:cover}
+.bench-spot .bs-grid img{display:block;width:100%;height:auto;aspect-ratio:880/470;object-fit:cover}
 .bench-spot .bs-cap{display:block;padding:13px 18px 15px}
 .bench-spot .bs-cap small{font-size:.8rem;color:var(--ink-dim);letter-spacing:.02em;line-height:1.35}
 .bench-spot .bs-foot{margin:11px 0 0;font-size:.84rem;color:var(--ink-dim);line-height:1.6}
