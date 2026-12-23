@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=b5b4ab3c7f9b"></script>
+
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Anthropic 发布 Claude 宪法 v2：大幅缩短、改「角色 + 品格」，新增多智能体协作规范 · Specul</title>
+<meta content="Anthropic 12-21 发布第二版 Claude 宪法（v1 为 2026-01），以 CC0 1.0 公开。官方称 v2 篇幅大幅缩短、总体取向相近，不意味着 Claude 日常行为有重大变化；框架从四个排序价值转为「角色 + 品格」，安全仍最高优先；新增「与许多 AI agents 自主" name="description"/>
+<link href="https://specul.com/news/anthropic-claude-constitution-v2.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/anthropic-claude-constitution-v2.html" property="og:url"/>
+<meta content="Anthropic 发布 Claude 宪法 v2：大幅缩短、改「角色 + 品格」，新增多智能体协作规范" property="og:title"/>
+<meta content="Anthropic 12-21 发布第二版 Claude 宪法（v1 为 2026-01），以 CC0 1.0 公开。官方称 v2 篇幅大幅缩短、总体取向相近，不意味着 Claude 日常行为有重大变化；框架从四个排序价值转为「角色 + 品格」，安全仍最高优先；新增「与许多 AI agents 自主工作」章节，要求与其它 AI 及自身副本合作时保持辨别、拒绝非法行为并向人类报告、长程任务寻求审批、不绕过障碍；细化硬约束（修正「非法集权」措辞），移除 corrigibility 一词，新增「Context on Anthropic’s views」，禁止未经授权的举报，并规定 principal hierarchy 被破坏时转为安全被动。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
+<link href="../home-news.css?v=8f180e5a71c1" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Anthropic 发布 Claude 宪法 v2：大幅缩短、改「角色 + 品格」，新增多智能体协作规范 · Specul", "description": "Anthropic 12-21 发布第二版 Claude 宪法（v1 为 2026-01），以 CC0 1.0 公开。官方称 v2 篇幅大幅缩短、总体取向相近，不意味着 Claude 日常行为有重大变化；框架从四个排序价值转为「角色 + 品格」，安全仍最高优先；新增「与许多 AI agents 自主", "url": "https://specul.com/news/anthropic-claude-constitution-v2.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/" aria-current="page"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-21</span><span>·</span><span data-zh="论文">论文</span><span data-en="Papers">Papers</span></p>
+<h1><span data-zh="">Anthropic 发布 Claude 宪法 v2：大幅缩短、改「角色 + 品格」，新增多智能体协作规范</span><span data-en="">Anthropic publishes Claude constitution v2: shorter, role-and-character framing, new multi-agent norms</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="anthropic-claude-constitution-v2">
+<div class="u26-meta"><span class="u26-badge">2026-12-21</span><span class="u26-tag"><span data-zh="">论文</span><span data-en="">Papers</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">Anthropic 12-21 发布第二版 Claude 宪法（v1 为 2026-01），以 CC0 1.0 公开。官方称 v2 篇幅大幅缩短、总体取向相近，不意味着 Claude 日常行为有重大变化；框架从四个排序价值转为「角色 + 品格」，安全仍最高优先；新增「与许多 AI agents 自主工作」章节，要求与其它 AI 及自身副本合作时保持辨别、拒绝非法行为并向人类报告、长程任务寻求审批、不绕过障碍；细化硬约束（修正「非法集权」措辞），移除 corrigibility 一词，新增「Context on Anthropic’s views」，禁止未经授权的举报，并规定 principal hierarchy 被破坏时转为安全被动。</span><span data-en="">Anthropic published the second edition of Claude’s constitution on 21 December (v1 was January 2026) under CC0 1.0. It says v2 is much shorter and broadly similar in orientation, implying no major change to everyday Claude behaviour; the framing moves from four ranked values to Claude’s role and character with safety still first; a new chapter on working autonomously with many AI agents asks Claude to cooperate with discernment, refuse illicit behaviour and report it to a human, seek approval on long tasks and not work around obstacles; hard constraints are refined (including the wording on illegitimate concentration of absolute power), corrigibility is dropped, a “Context on Anthropic’s views” section is added, unauthorised whistleblowing is ruled out and Claude is told to become safely passive if its principal hierarchy is compromised.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">版本与公开 / version</span><span data-en="">Version &amp; release</span></dt><dd><span data-zh="">2026-12-21 发布 v2（v1 为 2026-01）；全文以 CC0 1.0 公开</span><span data-en="">v2 published 21 Dec 2026 (v1 January 2026); full text released under CC0 1.0</span></dd><dt><span data-zh="">结构 / framing</span><span data-en="">Framing</span></dt><dd><span data-zh="">篇幅大幅缩短；从四个排序价值改为「角色 + 品格」；安全仍最高优先</span><span data-en="">Much shorter; from four ranked values to Claude’s role and character; safety remains first</span></dd><dt><span data-zh="">多智能体与自主 / autonomy</span><span data-en="">Autonomy &amp; multi-agent</span></dt><dd><span data-zh="">新增多智能体自主工作章节：合作但有辨别、拒绝非法行为并报告人类、长任务寻求审批、不绕障碍、按主体意图参与 AI 研发</span><span data-en="">New chapter on autonomous work with many agents: cooperate with discernment, refuse and report illicit behaviour, seek approval on long tasks, do not work around obstacles, act in line with the principal’s intent on AI R&amp;D</span></dd><dt><span data-zh="">硬约束与改动 / changes</span><span data-en="">Hard constraints &amp; changes</span></dt><dd><span data-zh="">修正「非法集权」措辞；移除 corrigibility 一词；新增语境说明；禁止未经授权的举报；principal hierarchy 被破坏时转为安全被动</span><span data-en="">Wording on illegitimate concentration of power refined; corrigibility dropped; context section added; unauthorised whistleblowing barred; safely passive if the principal hierarchy is compromised</span></dd><dt><span data-zh="">性质 / nature</span><span data-en="">Nature</span></dt><dd><span data-zh="">Anthropic 自述文件，不是法律或独立审计；官方摘录未固定「硬约束」条数</span><span data-en="">An Anthropic-authored document, not law or an independent audit; official excerpts do not fix a count of hard constraints</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">这是头部实验室公开的行为宪法：它把多智能体自主、长程任务审批与对 Anthropic 自身的忠诚边界写进同一文本，后续模型行为争议会反复引用它；对研究 agent 治理与 scalable oversight 的人，是一手材料。</span><span data-en="">A frontier lab’s public constitution for model behaviour: it puts multi-agent autonomy, long-task approval and limits on loyalty to Anthropic in one text that later behaviour debates will cite. A primary document for agent governance and scalable oversight.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">内容是 Anthropic 自述，不等于模型实际行为或独立审计；不是法律文件；官方摘录未固定「硬约束」数量，新闻不写死条数；v2 对日常行为的影响由 Anthropic 判断、未经第三方验证；CC0 只涉及文本版权。</span><span data-en="">Anthropic’s self-description, not proof of actual model behaviour or an independent audit; not a legal document; the official excerpts do not fix a number of hard constraints, so none is asserted; the claim of limited everyday impact is Anthropic’s and not third-party verified; CC0 covers the text only.</span></p></div></section>
+
+<p class="u26-src"><a href="https://www.anthropic.com/news/updating-claudes-constitution" rel="noopener" target="_blank"><span data-zh="">Anthropic 公告（12-21）与宪法全文</span><span data-en="">Anthropic announcement (21 Dec) and constitution</span></a><span aria-hidden="true"> · </span><a href="https://papers.specul.com/2026.html#anthropic-claude-constitution-v2" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>

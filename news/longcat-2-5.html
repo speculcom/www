@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=b5b4ab3c7f9b"></script>
+
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>美团开源 LongCat-2.5：1.6T-A48B、1M 上下文，原生多模态长程 Agent 旗舰 · Specul</title>
+<meta content="美团 11-02 发布、11-10 以 MIT 许可开源 LongCat-2.5：1.6T 总参、每 token 约 48B 激活的 MoE，1M token 上下文，视觉特征离散化为 token 与文本共享语义空间，面向长程 Agent、复杂代码库、整项目构建、Visual Coding 与 3D" name="description"/>
+<link href="https://specul.com/news/longcat-2-5.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/longcat-2-5.html" property="og:url"/>
+<meta content="美团开源 LongCat-2.5：1.6T-A48B、1M 上下文，原生多模态长程 Agent 旗舰" property="og:title"/>
+<meta content="美团 11-02 发布、11-10 以 MIT 许可开源 LongCat-2.5：1.6T 总参、每 token 约 48B 激活的 MoE，1M token 上下文，视觉特征离散化为 token 与文本共享语义空间，面向长程 Agent、复杂代码库、整项目构建、Visual Coding 与 3D。官方称针对显存与带宽受限的国产算力做架构、芯片适配与部署协同优化（W4A4 INT4）。厂商自报 Terminal-Bench v2.1 88.4、v4.0 38.5、BrowseComp 91.9、AutomationBench 51.8、3DCodeBench 55.4、Vision2Web 78.6；并非全面第一（如 Opus 5 TB2.1 89.1、DeepSeek V4.1-Flash 90.6），且部分对比分数引自他人公开报告。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
+<link href="../home-news.css?v=8f180e5a71c1" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "美团开源 LongCat-2.5：1.6T-A48B、1M 上下文，原生多模态长程 Agent 旗舰 · Specul", "description": "美团 11-02 发布、11-10 以 MIT 许可开源 LongCat-2.5：1.6T 总参、每 token 约 48B 激活的 MoE，1M token 上下文，视觉特征离散化为 token 与文本共享语义空间，面向长程 Agent、复杂代码库、整项目构建、Visual Coding 与 3D", "url": "https://specul.com/news/longcat-2-5.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/" aria-current="page"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">11-10</span><span>·</span><span data-zh="模型">模型</span><span data-en="Models">Models</span></p>
+<h1><span data-zh="">美团开源 LongCat-2.5：1.6T-A48B、1M 上下文，原生多模态长程 Agent 旗舰</span><span data-en="">Meituan open-sources LongCat-2.5: 1.6T-A48B, 1M context, natively multimodal long-horizon agent flagship</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="longcat-2-5">
+<div class="u26-meta"><span class="u26-badge">2026-11-10</span><span class="u26-tag"><span data-zh="">模型</span><span data-en="">Models</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">美团 11-02 发布、11-10 以 MIT 许可开源 LongCat-2.5：1.6T 总参、每 token 约 48B 激活的 MoE，1M token 上下文，视觉特征离散化为 token 与文本共享语义空间，面向长程 Agent、复杂代码库、整项目构建、Visual Coding 与 3D。官方称针对显存与带宽受限的国产算力做架构、芯片适配与部署协同优化（W4A4 INT4）。厂商自报 Terminal-Bench v2.1 88.4、v4.0 38.5、BrowseComp 91.9、AutomationBench 51.8、3DCodeBench 55.4、Vision2Web 78.6；并非全面第一（如 Opus 5 TB2.1 89.1、DeepSeek V4.1-Flash 90.6），且部分对比分数引自他人公开报告。</span><span data-en="">Meituan announced LongCat-2.5 on 2 November and open-sourced it under MIT on 10 November: a 1.6T-total, roughly 48B-active MoE with a 1M-token context and visual features discretised into tokens sharing a semantic space, aimed at long-horizon agents, complex codebases, full-project builds, visual coding and 3D. Meituan says architecture, chip adaptation and deployment were co-optimised for memory/bandwidth-constrained domestic accelerators (W4A4 INT4). Vendor-reported scores include Terminal-Bench v2.1 88.4, v4.0 38.5, BrowseComp 91.9, AutomationBench 51.8, 3DCodeBench 55.4 and Vision2Web 78.6; it is not first across the board (Opus 5 scores 89.1 on TB2.1, DeepSeek V4.1-Flash 90.6) and some comparison scores cite public reports.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">规格 / specs</span><span data-en="">Specs</span></dt><dd><span data-zh="">1.6T 总参 / 约 48B 激活；1M token 上下文（美团官方与 HF 模型卡）</span><span data-en="">1.6T total / ~48B active; 1M-token context (Meituan and HF model card)</span></dd><dt><span data-zh="">模态与任务 / modality</span><span data-en="">Modality &amp; tasks</span></dt><dd><span data-zh="">视觉离散 token 与文本共享语义空间；长程 Agent、复杂代码库、整项目构建、Visual Coding、3D</span><span data-en="">Visual features as discrete tokens in a shared semantic space; long-horizon agents, complex codebases, whole-project builds, visual coding, 3D</span></dd><dt><span data-zh="">许可 / licence</span><span data-en="">Licence</span></dt><dd><span data-zh="">MIT：支持商用推理部署与二次训练，无需额外授权；不得使用美团商标/专利</span><span data-en="">MIT: commercial inference and fine-tuning without extra permission; no Meituan trademark or patent rights</span></dd><dt><span data-zh="">厂商评测 / vendor eval</span><span data-en="">Vendor eval</span></dt><dd><span data-zh="">Terminal-Bench v2.1 88.4、v4.0 38.5、BrowseComp 91.9、AutomationBench 51.8、3DCodeBench 55.4、Vision2Web 78.6；未标星为内部评测，部分带星分数引自公开报告</span><span data-en="">Terminal-Bench v2.1 88.4, v4.0 38.5, BrowseComp 91.9, AutomationBench 51.8, 3DCodeBench 55.4, Vision2Web 78.6; unmarked scores are in-house, starred ones cite public reports</span></dd><dt><span data-zh="">部署 / deployment</span><span data-en="">Deployment</span></dt><dd><span data-zh="">面向国产加速器 W4A4（专家权重与激活 INT4）；HF 权重页显示约 1.8T 参数 / BF16，本地门槛高</span><span data-en="">W4A4 (INT4 expert weights and activations) for domestic accelerators; HF page shows about 1.8T params / BF16, so local deployment is heavy</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">1.6T 级开放权重、原生多模态与 1M 上下文压进同一旗舰，并明确围绕国产算力做低比特部署；它是 LongCat 系列在模型站的首个家族档案（此前漏录），对需要开放权重做整项目构建与视觉-代码联合任务的团队有直接参考价值。</span><span data-en="">A 1.6T-class open-weight flagship combining native multimodality and 1M context, with explicit low-bit optimisation for domestic accelerators. It is the first LongCat family entry on the models site (previously missing) and a direct reference for teams needing open weights for whole-project builds and joint vision-code tasks.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">基准与部署数字来自美团官方博客与 HF 模型卡，均为厂商自评、本站未复现；未标星分数为内部测量，带星分数引自公开报告，且并非所有项目第一；W4A4 吞吐数字依赖特定负载；MIT 仅授版权许可，不含商标与专利；模型体积大，实际部署需核对官方量化与推理文档；不含价格数字。</span><span data-en="">Benchmarks and deployment figures come from Meituan’s official blog and HF model card, are vendor-reported and not reproduced here; unmarked scores are in-house measurement and starred ones cite public reports, and it does not lead every benchmark; W4A4 throughput figures depend on specific workloads; MIT covers copyright only, not trademarks or patents; the checkpoint is large, so check official quantisation and inference docs; no price numbers.</span></p></div></section>
+
+<p class="u26-src"><a href="https://tech.meituan.com/2026/11/10/Meituan-LongCat-2.5-Open-Source.html" rel="noopener" target="_blank"><span data-zh="">美团技术团队（11-10）与 Hugging Face 模型卡</span><span data-en="">Meituan Tech (10 Nov) and Hugging Face model card</span></a><span aria-hidden="true"> · </span><a href="https://models.specul.com/2026.html#longcat-2-5" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>

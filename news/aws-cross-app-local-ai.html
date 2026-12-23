@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=b5b4ab3c7f9b"></script>
+
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>AWS Labs 开源 cross-app-local-ai：macOS 本地改写 / 听写 / 朗读，默认离线 · Specul</title>
+<meta content="AWS Machine Learning Blog 12-21 介绍 awslabs 开源项目 cross-app-local-ai（MIT、Swift）：macOS 15+ Apple Silicon（M1 起）原生应用，8GB 内存起（16GB 推荐）、约 4GB 磁盘。三个全局热键：Optio" name="description"/>
+<link href="https://specul.com/news/aws-cross-app-local-ai.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/aws-cross-app-local-ai.html" property="og:url"/>
+<meta content="AWS Labs 开源 cross-app-local-ai：macOS 本地改写 / 听写 / 朗读，默认离线" property="og:title"/>
+<meta content="AWS Machine Learning Blog 12-21 介绍 awslabs 开源项目 cross-app-local-ai（MIT、Swift）：macOS 15+ Apple Silicon（M1 起）原生应用，8GB 内存起（16GB 推荐）、约 4GB 磁盘。三个全局热键：Option+Space 改写选中文本、Cmd+Shift+Z 听写（WhisperKit Neural Engine）、Cmd+Shift+X 朗读（Kokoro-82M，词级高亮）。本地 LLM 为 Gemma 4 E2B Q4_K_M（3.1GB，8GB 机）或 E4B（5.0GB，16GB+），经 llama.cpp Metal 运行；STT 为 whisper-small（466MB）。支持按应用记忆写作偏好，可查看/编辑/按应用关闭/清除，4 小时周期，明确可逆；默认全本地离线，首次下载模型需联网，Bedrock 云端为显式可选。GitHub 12-23 API 显示 7 star、0 fork、创建于 08-22、最近推送 11-09。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
+<link href="../home-news.css?v=8f180e5a71c1" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "AWS Labs 开源 cross-app-local-ai：macOS 本地改写 / 听写 / 朗读，默认离线 · Specul", "description": "AWS Machine Learning Blog 12-21 介绍 awslabs 开源项目 cross-app-local-ai（MIT、Swift）：macOS 15+ Apple Silicon（M1 起）原生应用，8GB 内存起（16GB 推荐）、约 4GB 磁盘。三个全局热键：Optio", "url": "https://specul.com/news/aws-cross-app-local-ai.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/" aria-current="page"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-21</span><span>·</span><span data-zh="开源">开源</span><span data-en="OSS">OSS</span></p>
+<h1><span data-zh="">AWS Labs 开源 cross-app-local-ai：macOS 本地改写 / 听写 / 朗读，默认离线</span><span data-en="">AWS Labs open-sources cross-app-local-ai: local macOS rewrite, dictation and read-aloud, offline by default</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="aws-cross-app-local-ai">
+<div class="u26-meta"><span class="u26-badge">2026-12-21</span><span class="u26-tag"><span data-zh="">开源</span><span data-en="">OSS</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">AWS Machine Learning Blog 12-21 介绍 awslabs 开源项目 cross-app-local-ai（MIT、Swift）：macOS 15+ Apple Silicon（M1 起）原生应用，8GB 内存起（16GB 推荐）、约 4GB 磁盘。三个全局热键：Option+Space 改写选中文本、Cmd+Shift+Z 听写（WhisperKit Neural Engine）、Cmd+Shift+X 朗读（Kokoro-82M，词级高亮）。本地 LLM 为 Gemma 4 E2B Q4_K_M（3.1GB，8GB 机）或 E4B（5.0GB，16GB+），经 llama.cpp Metal 运行；STT 为 whisper-small（466MB）。支持按应用记忆写作偏好，可查看/编辑/按应用关闭/清除，4 小时周期，明确可逆；默认全本地离线，首次下载模型需联网，Bedrock 云端为显式可选。GitHub 12-23 API 显示 7 star、0 fork、创建于 08-22、最近推送 11-09。</span><span data-en="">AWS’s Machine Learning Blog on 21 December introduced awslabs’ open-source cross-app-local-ai (MIT, Swift): a native macOS 15+ Apple Silicon (M1+) app needing 8GB RAM minimum (16GB recommended) and about 4GB disk. Three global hotkeys: Option+Space rewrites selected text, Cmd+Shift+Z dictates via WhisperKit on the Neural Engine, and Cmd+Shift+X reads aloud with Kokoro-82M and word-level highlighting. Local LLMs are Gemma 4 E2B Q4_K_M (3.1GB on 8GB machines) or E4B (5.0GB on 16GB+), run through llama.cpp Metal; STT is whisper-small (466MB). Learned writing preferences are stored per app and can be viewed, edited, disabled per app or cleared, on a four-hour cycle, and are reversible; everything is local and offline by default after the first model download, with Bedrock cloud strictly opt-in. The GitHub API on 23 December showed 7 stars, 0 forks, created 22 August, last push 9 November.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">平台 / platform</span><span data-en="">Platform</span></dt><dd><span data-zh="">macOS 15+、Apple Silicon M1+；8GB 内存起（16GB 推荐）、约 4GB 磁盘；从源码构建需 Xcode 16+ 与 XcodeGen</span><span data-en="">macOS 15+, Apple Silicon M1+; 8GB RAM minimum (16GB recommended), about 4GB disk; building from source needs Xcode 16+ and XcodeGen</span></dd><dt><span data-zh="">三个热键 / hotkeys</span><span data-en="">Hotkeys</span></dt><dd><span data-zh="">Option+Space 改写选中文本；Cmd+Shift+Z 听写（WhisperKit Neural Engine）；Cmd+Shift+X 朗读（Kokoro-82M，词级高亮）</span><span data-en="">Option+Space rewrites selected text; Cmd+Shift+Z dictates (WhisperKit Neural Engine); Cmd+Shift+X reads aloud (Kokoro-82M, word-level highlight)</span></dd><dt><span data-zh="">本地模型 / local models</span><span data-en="">Local models</span></dt><dd><span data-zh="">Gemma 4 E2B Q4_K_M 3.1GB（8GB 机）/ E4B 5.0GB（16GB+），llama.cpp Metal；STT whisper-small 466MB</span><span data-en="">Gemma 4 E2B Q4_K_M 3.1GB (8GB machines) / E4B 5.0GB (16GB+), llama.cpp Metal; STT whisper-small 466MB</span></dd><dt><span data-zh="">记忆与隐私 / memory &amp; privacy</span><span data-en="">Memory &amp; privacy</span></dt><dd><span data-zh="">按应用记写作偏好，可查看/编辑/按应用关闭/清除，4 小时周期，明确可逆；默认全本地离线，Bedrock 云端可选</span><span data-en="">Per-app writing preferences can be viewed, edited, disabled per app or cleared, four-hour cycle, explicitly reversible; local and offline by default, Bedrock optional</span></dd><dt><span data-zh="">状态 / status</span><span data-en="">Status</span></dt><dd><span data-zh="">awslabs 示例仓：12-23 API 7 star、0 fork，创建于 08-22，最近推送 11-09；无性能基准；需辅助功能与麦克风权限</span><span data-en="">awslabs sample repo: 7 stars, 0 forks on the 23 Dec API, created 22 Aug, last push 9 Nov; no performance benchmark; needs Accessibility and Microphone permissions</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">把改写、听写、朗读三个高频动作做成系统级热键，全部默认本地跑，还让按应用记忆可查可删；对在意输入内容不外传、又不想放弃即时辅助的人，这是一个结构清楚的 macOS 本地优先实现。</span><span data-en="">Three high-frequency actions—rewrite, dictate, read aloud—as system-wide hotkeys, all local by default, with per-app memory that can be inspected and cleared. For people who care about text not leaving the machine but still want inline assistance, it is a clear local-first macOS implementation.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">仓库非常新（7 star），定位为 AWS Labs 示例，不附带生产 SLA 或成熟合规认证；官方博客未给性能基准；仅支持 macOS 15+ Apple Silicon，不支持 Windows/Linux/Intel Mac；Gemma 4、Whisper、Kokoro 模型各有独立许可，商用前需逐项核对；需授予辅助功能与麦克风权限。</span><span data-en="">The repo is very new (7 stars) and positioned as an AWS Labs sample with no production SLA or mature compliance certification; the official blog gives no performance benchmark; macOS 15+ Apple Silicon only, no Windows/Linux/Intel Mac; Gemma 4, Whisper and Kokoro carry their own licences to check before commercial use; Accessibility and Microphone permissions are required.</span></p></div></section>
+
+<p class="u26-src"><a href="https://aws.amazon.com/blogs/machine-learning/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos/" rel="noopener" target="_blank"><span data-zh="">AWS Machine Learning Blog（12-21）与 GitHub awslabs/cross-app-local-ai</span><span data-en="">AWS Machine Learning Blog (21 Dec) and GitHub awslabs/cross-app-local-ai</span></a><span aria-hidden="true"> · </span><a href="https://oss.specul.com/2026.html#aws-cross-app-local-ai" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>
