@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=b5b4ab3c7f9b"></script>
+
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Anthropic 12 月 AI R&amp;D 风险更新：Model 7 越过自动化阈值 · Specul</title>
+<meta content="Anthropic 12-10 发布《AI R&amp;D Risk Update: December 2026》，称内部模型 Model 7 首次让单个模型越过其 RSP「关键领域自动化 R&amp;D」阈值：它不能完全替代人类研究员，但能自主执行设计/运行实验等任务并明显加速。Anthropic 将相关灾难风险" name="description"/>
+<link href="https://specul.com/news/anthropic-aird-risk-update.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/anthropic-aird-risk-update.html" property="og:url"/>
+<meta content="Anthropic 12 月 AI R&amp;D 风险更新：Model 7 越过自动化阈值" property="og:title"/>
+<meta content="Anthropic 12-10 发布《AI R&amp;D Risk Update: December 2026》，称内部模型 Model 7 首次让单个模型越过其 RSP「关键领域自动化 R&amp;D」阈值：它不能完全替代人类研究员，但能自主执行设计/运行实验等任务并明显加速。Anthropic 将相关灾难风险从 8 月报告的 low 改为 uncertain，明确不认为已达到 medium 或 high；主要理由是权重窃取与滥用的安全不确定性。行动上：下一次重大预训练至少推迟六周（2026-11 → 2027-01，可能更长），以便加强权重安全与对齐；试行新前沿模型用于能力研究前 14 天等待；高风险训练/部署需 Responsible Scaling Officer 批准；已加强内部部署监控但承认仍有缺口。报告认为未来 3–12 个月大幅加速在技术上可能可行。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
+<link href="../home-news.css?v=8f180e5a71c1" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "补录 Anthropic 12 月 AI R&D 风险更新：Model 7 越过自动化 R&D 阈值，灾难风险由 low 改为 uncertain · Specul", "description": "Anthropic 12-10 发布《AI R&D Risk Update: December 2026》，称内部模型 Model 7 首次让单个模型越过其 RSP「关键领域自动化 R&D」阈值：它不能完全替代人类研究员，但能自主执行设计/运行实验等任务并明显加速。Anthropic 将相关灾难风险", "url": "https://specul.com/news/anthropic-aird-risk-update.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/" aria-current="page"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-10</span><span>·</span><span data-zh="论文">论文</span><span data-en="Papers">Papers</span></p>
+<h1><span data-zh="">补录 Anthropic 12 月 AI R&amp;D 风险更新：Model 7 越过自动化 R&amp;D 阈值，灾难风险由 low 改为 uncertain</span><span data-en="">Backfill: Anthropic’s December AI R&amp;D risk update says Model 7 crossed the Automated R&amp;D threshold and shifts catastrophic risk from low to uncertain</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="anthropic-aird-risk-update">
+<div class="u26-meta"><span class="u26-badge">2026-12-10</span><span class="u26-tag"><span data-zh="">论文</span><span data-en="">Papers</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">Anthropic 12-10 发布《AI R&amp;D Risk Update: December 2026》，称内部模型 Model 7 首次让单个模型越过其 RSP「关键领域自动化 R&amp;D」阈值：它不能完全替代人类研究员，但能自主执行设计/运行实验等任务并明显加速。Anthropic 将相关灾难风险从 8 月报告的 low 改为 uncertain，明确不认为已达到 medium 或 high；主要理由是权重窃取与滥用的安全不确定性。行动上：下一次重大预训练至少推迟六周（2026-11 → 2027-01，可能更长），以便加强权重安全与对齐；试行新前沿模型用于能力研究前 14 天等待；高风险训练/部署需 Responsible Scaling Officer 批准；已加强内部部署监控但承认仍有缺口。报告认为未来 3–12 个月大幅加速在技术上可能可行。</span><span data-en="">On 10 December Anthropic published “AI R&amp;D Risk Update: December 2026”, saying internal Model 7 is the first single model to cross its RSP “Automated R&amp;D in key domains” threshold: it cannot fully replace human researchers but can autonomously execute tasks such as designing and running experiments and materially accelerates work. Anthropic changed its description of the related catastrophic risk from low in the August report to uncertain, explicitly not medium or high, citing security uncertainty around weight theft and misuse. Actions include delaying its next major pretraining run by at least six weeks (November 2026 to January 2027, possibly longer) to strengthen weight security and alignment, an experimental 14-day wait before new frontier models are used for capabilities research, Responsible Scaling Officer approval for high-risk runs/deployments, and stronger internal-deployment monitoring while admitting gaps. It says substantial further acceleration could become technically feasible in the next 3–12 months.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">阈值判定 / threshold</span><span data-en="">Threshold</span></dt><dd><span data-zh="">Model 7 首次以单个模型越过 RSP「关键领域自动化 R&amp;D」阈值；可自主设计/运行实验并加速，但不完全替代人类研究员</span><span data-en="">Model 7 is the first single model to cross the RSP “Automated R&amp;D in key domains” threshold; it autonomously designs/runs experiments and accelerates work but does not fully replace human researchers</span></dd><dt><span data-zh="">风险表述 / risk wording</span><span data-en="">Risk wording</span></dt><dd><span data-zh="">相关灾难风险由 8 月的 low 改为 uncertain；Anthropic 明确不认为应称 medium 或 high；核心原因是权重窃取/滥用防护的不确定性</span><span data-en="">Related catastrophic risk changed from low in August to uncertain; Anthropic explicitly does not call it medium or high; security uncertainty around weight theft/misuse is central</span></dd><dt><span data-zh="">放缓动作 / pacing</span><span data-en="">Pacing</span></dt><dd><span data-zh="">下一次重大预训练至少推迟六周（2026-11 → 2027-01，可能更长）；试验新前沿模型用于能力研究前 14 天等待；高风险训练/部署需 RSO 批准</span><span data-en="">Next major pretraining delayed at least six weeks (November 2026 to January 2027, possibly longer); experimental 14-day wait before new frontier models are used for capabilities research; RSO approval for high-risk runs/deployments</span></dd><dt><span data-zh="">监控与证据 / monitoring</span><span data-en="">Monitoring and evidence</span></dt><dd><span data-zh="">已加强内部部署监控并开始更广泛的安全/对齐韧性评估；官方承认监控仍有重要缺口，未发现实际灾难事件</span><span data-en="">Internal-deployment monitoring strengthened and broader security/alignment resilience evaluations begun; official report acknowledges important monitoring gaps and no actual catastrophic incident</span></dd><dt><span data-zh="">加速窗口 / acceleration window</span><span data-en="">Acceleration window</span></dt><dd><span data-zh="">报告判断未来 3–12 个月大幅进一步加速在技术上可能可行，取决于可靠性与难以明示任务上的判断力瓶颈</span><span data-en="">The report judges substantial further acceleration technically feasible in the next 3–12 months, depending on reliability and judgement bottlenecks on hard-to-specify tasks</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">把「自动化 AI 研发」阈值与具体治理动作（推迟预训练、14 天等待、RSO 审批）一起公开，为观察前沿实验室怎样在能力加速与安全之间踩刹车提供了可核对的基准；这份 12-10 报告此前被本站漏录，现补档。</span><span data-en="">Publishing the “Automated AI R&amp;D” threshold alongside concrete governance actions—delaying pretraining, a 14-day wait, RSO approval—gives a checkable baseline for how a frontier lab is braking between capability acceleration and safety. This 10 December report was missed earlier and is backfilled.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">这是 Anthropic 自评与自述，不是独立审计；「uncertain」不是已发生灾难，也不等于 medium/high；未提供所有评测原始数据；推迟六周为报告时的计划，可能继续调整；此前漏录于 12-10；不含模型价格数字。</span><span data-en="">Anthropic’s self-assessment, not an independent audit; “uncertain” is not a realised catastrophe and not medium/high; not all raw evaluation data are provided; the six-week delay was the plan at publication and may change; this 10 December report was previously missed; no model price numbers.</span></p></div></section>
+
+<p class="u26-src"><a href="https://www.anthropic.com/dec-2026-aird-risk-update" rel="noopener" target="_blank"><span data-zh="">Anthropic：AI R&amp;D Risk Update: December 2026（12-10）</span><span data-en="">Anthropic: AI R&amp;D Risk Update: December 2026 (10 December)</span></a><span aria-hidden="true"> · </span><a href="https://papers.specul.com/2026.html#anthropic-aird-risk-update" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>
