@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=b5b4ab3c7f9b"></script>
+
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Anthropic 14 天「减速带」试点：Model 8 仅 0.3% 用量流向能力研究 | Specul</title>
+<meta content="Anthropic 12-21 发布《Piloting a speed limit on AI self-improvement》：首个 14 天等待期内，12-03 完成训练的 Model 8 只能用于安全与产品工作，不得用于加速下一代模型的能力研究，规则以工作量与计算量门槛界定。按 Anthro" name="description"/>
+<link href="https://specul.com/news/anthropic-speed-limit-pilot.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/anthropic-speed-limit-pilot.html" property="og:url"/>
+<meta content="Anthropic 完成首个 14 天「减速带」试点：Model 8 仅 0.3% 用量流向能力研究，Model 7 约 12%" property="og:title"/>
+<meta content="Anthropic 12-21 发布《Piloting a speed limit on AI self-improvement》：首个 14 天等待期内，12-03 完成训练的 Model 8 只能用于安全与产品工作，不得用于加速下一代模型的能力研究，规则以工作量与计算量门槛界定。按 Anthropic 初步估计，Model 8 仅 0.3%（95% 区间 0.1%–1.1%）的用量流向被暂停的能力研究，前代 Model 7 在其首个 14 天约 12%（11%–14%）；试点发现 3 起轻微违规，且「不把数学与科学结果纳入训练」一条规则无法可靠执行，等待期结束后取消。Anthropic 同时发布脱敏内部政策与配套研究说明。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
+<link href="../home-news.css?v=8f180e5a71c1" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Anthropic 完成首个 14 天「减速带」试点：Model 8 仅 0.3% 用量流向能力研究，Model 7 约 12% · Specul", "description": "Anthropic 12-21 发布《Piloting a speed limit on AI self-improvement》：首个 14 天等待期内，12-03 完成训练的 Model 8 只能用于安全与产品工作，不得用于加速下一代模型的能力研究，规则以工作量与计算量门槛界定。按 Anthro", "url": "https://specul.com/news/anthropic-speed-limit-pilot.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/" aria-current="page"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-21</span><span>·</span><span data-zh="论文">论文</span><span data-en="Papers">Papers</span></p>
+<h1><span data-zh="">Anthropic 完成首个 14 天「减速带」试点：Model 8 仅 0.3% 用量流向能力研究，Model 7 约 12%</span><span data-en="">Anthropic completes first 14-day speed-limit pilot: 0.3% of Model 8 usage went to capabilities research versus about 12% for Model 7</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="anthropic-speed-limit-pilot">
+<div class="u26-meta"><span class="u26-badge">2026-12-21</span><span class="u26-tag"><span data-zh="">论文</span><span data-en="">Papers</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">Anthropic 12-21 发布《Piloting a speed limit on AI self-improvement》：首个 14 天等待期内，12-03 完成训练的 Model 8 只能用于安全与产品工作，不得用于加速下一代模型的能力研究，规则以工作量与计算量门槛界定。按 Anthropic 初步估计，Model 8 仅 0.3%（95% 区间 0.1%–1.1%）的用量流向被暂停的能力研究，前代 Model 7 在其首个 14 天约 12%（11%–14%）；试点发现 3 起轻微违规，且「不把数学与科学结果纳入训练」一条规则无法可靠执行，等待期结束后取消。Anthropic 同时发布脱敏内部政策与配套研究说明。</span><span data-en="">Anthropic published “Piloting a speed limit on AI self-improvement” on 21 December. During its first 14-day waiting period, Model 8—finished training on 3 December—could be used for safety and product work but not for capabilities research aimed at accelerating the next model, defined through effort and compute thresholds. Anthropic preliminarily estimates that 0.3% of Model 8 usage (95% interval 0.1%–1.1%) went to paused capabilities research, versus about 12% (11%–14%) for predecessor Model 7 in its first 14 days. The pilot found three minor violations, and one rule—keeping maths and science results out of training—could not be enforced reliably and was lifted after the wait. Anthropic also published a redacted internal policy and companion research note.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">试点窗口 / pilot window</span><span data-en="">Pilot window</span></dt><dd><span data-zh="">11-30 宣布试点；Model 8 于 12-03 完成训练，随后进入首个 14 天等待期；期间可用于安全/产品工作，不得用于能力研究</span><span data-en="">Pilot announced 30 November; Model 8 finished training on 3 December and began its first 14-day waiting period, usable for safety/product work but not capabilities research</span></dd><dt><span data-zh="">使用占比 / usage share</span><span data-en="">Usage share</span></dt><dd><span data-zh="">Model 8 仅 0.3%（95% CI 0.1%–1.1%）直接用于被暂停的能力研究；Model 7 首个 14 天约 12%（11%–14%）</span><span data-en="">Only 0.3% of Model 8 usage (95% CI 0.1%–1.1%) went directly to paused capabilities research; Model 7 was about 12% (11%–14%) in its first 14 days</span></dd><dt><span data-zh="">执行与违规 / enforcement</span><span data-en="">Enforcement</span></dt><dd><span data-zh="">通过员工证明、agent 检查、小问题团队与 agent 审计执行；发现 3 起轻微违规；「数学/科学结果不进训练」规则无法可靠执行，等待期后取消</span><span data-en="">Enforced with staff attestations, agent checks, a small question team and agent audits; three minor violations found; the rule keeping maths/science results out of training was unreliable and lifted after the wait</span></dd><dt><span data-zh="">口径限制 / caveats</span><span data-en="">Caveats</span></dt><dd><span data-zh="">Anthropic 自评、单模型单次试点；安全研究与能力研究难以完全区分，安全研究也可能间接提升能力；脱敏政策与配套研究页公开</span><span data-en="">Anthropic self-assessment, one model and one wait; safety and capabilities research are hard to separate and safety work may indirectly improve capabilities; redacted policy and companion note are public</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">这是前沿实验室第一次公开「模型训练后强制等待 14 天再用于能力研究」的实际执行数据，既给出 0.3% 对 12% 的量化对比，也暴露规则难划界、难执行的问题；对讨论 AI 自我改进治理与内部审批的人是一手材料。</span><span data-en="">This is the first public execution data for a frontier lab’s 14-day waiting period before a new model is used for capabilities research. It provides a 0.3% versus 12% comparison and exposes how hard the boundary and enforcement are—primary material for debates on AI self-improvement governance.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">数据来自 Anthropic 单次试点与自定规则，未经独立审计；占比为初步估计且区间较宽；安全研究与能力研究的边界由公司划定，不能直接复制为外部标准；3 起违规为轻微或无意，不代表制度无漏洞；不含模型价格数字。</span><span data-en="">Figures come from Anthropic’s single pilot and its own rules without independent audit; shares are preliminary with wide intervals; the safety/capabilities boundary is company-defined and not a ready external standard; three violations were minor or unintentional and do not prove the system is leak-free; no model price numbers.</span></p></div></section>
+
+<p class="u26-src"><a href="https://www.anthropic.com/news/piloting-a-speed-limit" rel="noopener" target="_blank"><span data-zh="">Anthropic：Piloting a speed limit on AI self-improvement（12-21）</span><span data-en="">Anthropic: Piloting a speed limit on AI self-improvement (21 December)</span></a><span aria-hidden="true"> · </span><a href="https://papers.specul.com/2026.html#anthropic-speed-limit-pilot" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>

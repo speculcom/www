@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=b5b4ab3c7f9b"></script>
+
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>面壁智能发布 MiniCPM-o 5.5：35B-A3B 全双工全模态智能体，边听边看边说边调用工具，后续开源 · Specul</title>
+<meta content="面壁智能 12-23 在 OpenBMB TechDay 发布 MiniCPM-o 5.5：MoE 总参 35B、激活约 3B，采用 OmniAgent-Flow 架构，把连续视听输入、语音输出、思考与工具调用放进同一条时间线，支持边听边看边说、边思考边行动，并可在中途插话或改口时响应；配套 LES" name="description"/>
+<link href="https://specul.com/news/minicpm-o-5-5.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/minicpm-o-5-5.html" property="og:url"/>
+<meta content="面壁智能发布 MiniCPM-o 5.5：35B-A3B 全双工全模态智能体，边听边看边说边调用工具，后续开源" property="og:title"/>
+<meta content="面壁智能 12-23 在 OpenBMB TechDay 发布 MiniCPM-o 5.5：MoE 总参 35B、激活约 3B，采用 OmniAgent-Flow 架构，把连续视听输入、语音输出、思考与工具调用放进同一条时间线，支持边听边看边说、边思考边行动，并可在中途插话或改口时响应；配套 LES 2.0 移动端加速与 DuFlex 可定制交互。官方称其为 100B 以下最强全双工全模态模型并刷新开源 SOTA，但发布会时未放出权重，计划后续开源；官方基准为厂商口径，且现场移动端原型尚未包含完整工具调用。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
+<link href="../home-news.css?v=8f180e5a71c1" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "面壁智能发布 MiniCPM-o 5.5：35B-A3B 全双工全模态智能体，边听边看边说边调用工具，后续开源 · Specul", "description": "面壁智能 12-23 在 OpenBMB TechDay 发布 MiniCPM-o 5.5：MoE 总参 35B、激活约 3B，采用 OmniAgent-Flow 架构，把连续视听输入、语音输出、思考与工具调用放进同一条时间线，支持边听边看边说、边思考边行动，并可在中途插话或改口时响应；配套 LES", "url": "https://specul.com/news/minicpm-o-5-5.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/" aria-current="page"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-23</span><span>·</span><span data-zh="模型">模型</span><span data-en="Models">Models</span></p>
+<h1><span data-zh="">面壁智能发布 MiniCPM-o 5.5：35B-A3B 全双工全模态智能体，边听边看边说边调用工具，后续开源</span><span data-en="">ModelBest unveils MiniCPM-o 5.5: a 35B-A3B full-duplex omni agent that listens, sees, speaks and calls tools, to be open-sourced later</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="minicpm-o-5-5">
+<div class="u26-meta"><span class="u26-badge">2026-12-23</span><span class="u26-tag"><span data-zh="">模型</span><span data-en="">Models</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">面壁智能 12-23 在 OpenBMB TechDay 发布 MiniCPM-o 5.5：MoE 总参 35B、激活约 3B，采用 OmniAgent-Flow 架构，把连续视听输入、语音输出、思考与工具调用放进同一条时间线，支持边听边看边说、边思考边行动，并可在中途插话或改口时响应；配套 LES 2.0 移动端加速与 DuFlex 可定制交互。官方称其为 100B 以下最强全双工全模态模型并刷新开源 SOTA，但发布会时未放出权重，计划后续开源；官方基准为厂商口径，且现场移动端原型尚未包含完整工具调用。</span><span data-en="">ModelBest unveiled MiniCPM-o 5.5 at OpenBMB TechDay on 23 December: an MoE model with 35B total and about 3B active parameters, using an OmniAgent-Flow architecture that puts continuous audio-visual input, speech output, thinking and tool calls on one timeline—listening, seeing and speaking while thinking and acting, and responding to interruptions or corrections. It is paired with LES 2.0 mobile acceleration and DuFlex customisable interaction. ModelBest calls it the strongest full-duplex omni model under 100B and a new open-source SOTA, but weights were not released at launch and are promised later; benchmarks are vendor-reported, and the on-stage mobile prototype did not yet include full tool calling.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">参数与架构 / params and architecture</span><span data-en="">Params and architecture</span></dt><dd><span data-zh="">MoE 35B 总参 / 约 3B 激活；OmniAgent-Flow 把连续视听输入、语音输出、思考与工具调用统一到同一时间线</span><span data-en="">MoE with 35B total / about 3B active parameters; OmniAgent-Flow puts continuous audio-visual input, speech output, thinking and tool calls on one timeline</span></dd><dt><span data-zh="">交互能力 / interaction</span><span data-en="">Interaction</span></dt><dd><span data-zh="">支持边听边看边说、边思考边行动，可响应中途插话与改口；LES 2.0 移动端加速、DuFlex 可定制交互</span><span data-en="">Listens, sees and speaks while thinking and acting, and handles interruptions or corrections; LES 2.0 mobile acceleration and DuFlex customisable interaction</span></dd><dt><span data-zh="">发布状态 / availability</span><span data-en="">Availability</span></dt><dd><span data-zh="">12-23 发布会公布；官方称后续开源，当前未放出权重或 Hugging Face 模型卡；现场移动端原型不含完整工具调用（据 36 氪）</span><span data-en="">Announced on 23 December; ModelBest says weights will be open-sourced later, with no checkpoint or Hugging Face card yet; the on-stage mobile prototype did not include full tool calling (36Kr)</span></dd><dt><span data-zh="">厂商基准 / vendor evals</span><span data-en="">Vendor evals</span></dt><dd><span data-zh="">官方口径：Omni-StreamingEval 75.1（豆包 Seed-Realtime-1.0 61.5、Gemini 4 Live 48.5）；FDB v1.5 88.3；OmniLiveAct 37（Gemini 4 Live 6.3）；τ-Voice 87.7（GPT-Live-1 81.7），均未独立复现</span><span data-en="">Vendor figures: Omni-StreamingEval 75.1 (Doubao Seed-Realtime-1.0 61.5, Gemini 4 Live 48.5); FDB v1.5 88.3; OmniLiveAct 37 (Gemini 4 Live 6.3); τ-Voice 87.7 (GPT-Live-1 81.7), none independently reproduced</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">把全双工语音、视觉与工具调用合并成一个时间线，是端侧实时 Agent 的重要方向；MiniCPM-o 5.5 若按计划开源，会把这一档能力带入可本地部署的 35B-A3B 级模型。但当前只有发布会与厂商基准，仍需等权重和独立复现。</span><span data-en="">Merging full-duplex speech, vision and tool calls onto one timeline is an important direction for on-device real-time agents; if MiniCPM-o 5.5 is open-sourced as planned, it brings that capability into a locally deployable 35B-A3B class. For now there are only launch claims and vendor benchmarks, so weights and independent reproduction remain pending.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">权重尚未发布，开源时间未定；基准为厂商自选或自建口径，OmniLiveAct 与 GPT-Live-1 对比缺少独立复现；移动端演示未含完整工具调用；不能把「100B 以下最强」当作独立结论；不含模型价格数字。</span><span data-en="">Weights are not yet released and an open-source date is unset; benchmarks are vendor-selected or in-house, and the OmniLiveAct comparison with GPT-Live-1 lacks independent reproduction; the mobile demo did not include full tool calling; “strongest under 100B” is not an independent finding; no model price numbers.</span></p></div></section>
+
+<p class="u26-src"><a href="https://m.ithome.com/html/1046442.htm" rel="noopener" target="_blank"><span data-zh="">IT之家（12-23）</span><span data-en="">IT Home (23 December)</span></a><span aria-hidden="true"> · </span><a href="https://models.specul.com/2026.html#minicpm-o-5-5" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>

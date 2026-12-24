@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=b5b4ab3c7f9b"></script>
+
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>MiniSkydive：免训练全双工桌面 Agent，步数少 18.4% | Specul</title>
+<meta content="arXiv 12-21 的 MiniSkydive 提出免训练的全双工桌面操作架构：把连续音频-视觉感知与执行解耦，以共享语境连接对话模型与 VLM 执行器，并加入滚动摘要加原始历史召回的记忆机制，针对全双工 VLM 在长桌面任务中推理慢、分心与上下文遗忘的问题。论文称在 OSWorld-Verif" name="description"/>
+<link href="https://specul.com/news/miniskydive-full-duplex-computer-use.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/miniskydive-full-duplex-computer-use.html" property="og:url"/>
+<meta content="MiniSkydive：免训练全双工桌面 Agent，OSWorld-Verified 步数少 18.4%，代码 Apache-2.0" property="og:title"/>
+<meta content="arXiv 12-21 的 MiniSkydive 提出免训练的全双工桌面操作架构：把连续音频-视觉感知与执行解耦，以共享语境连接对话模型与 VLM 执行器，并加入滚动摘要加原始历史召回的记忆机制，针对全双工 VLM 在长桌面任务中推理慢、分心与上下文遗忘的问题。论文称在 OSWorld-Verified 上成功率与单轮 R2D2 基线相当，但步数少 18.4%，相对 Freefall 提升 28.1%；仓库提供 macOS 代理应用（Windows/Linux/Android 为预览），代码 Apache-2.0。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
+<link href="../home-news.css?v=8f180e5a71c1" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "MiniSkydive：免训练全双工桌面 Agent，OSWorld-Verified 步数少 18.4%，代码 Apache-2.0 · Specul", "description": "arXiv 12-21 的 MiniSkydive 提出免训练的全双工桌面操作架构：把连续音频-视觉感知与执行解耦，以共享语境连接对话模型与 VLM 执行器，并加入滚动摘要加原始历史召回的记忆机制，针对全双工 VLM 在长桌面任务中推理慢、分心与上下文遗忘的问题。论文称在 OSWorld-Verif", "url": "https://specul.com/news/miniskydive-full-duplex-computer-use.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/" aria-current="page"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-21</span><span>·</span><span data-zh="论文">论文</span><span data-en="Papers">Papers</span></p>
+<h1><span data-zh="">MiniSkydive：免训练全双工桌面 Agent，OSWorld-Verified 步数少 18.4%，代码 Apache-2.0</span><span data-en="">MiniSkydive: a training-free full-duplex desktop agent with 18.4% fewer steps on OSWorld-Verified, Apache-2.0 code</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="miniskydive-full-duplex-computer-use">
+<div class="u26-meta"><span class="u26-badge">2026-12-21</span><span class="u26-tag"><span data-zh="">论文</span><span data-en="">Papers</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">arXiv 12-21 的 MiniSkydive 提出免训练的全双工桌面操作架构：把连续音频-视觉感知与执行解耦，以共享语境连接对话模型与 VLM 执行器，并加入滚动摘要加原始历史召回的记忆机制，针对全双工 VLM 在长桌面任务中推理慢、分心与上下文遗忘的问题。论文称在 OSWorld-Verified 上成功率与单轮 R2D2 基线相当，但步数少 18.4%，相对 Freefall 提升 28.1%；仓库提供 macOS 代理应用（Windows/Linux/Android 为预览），代码 Apache-2.0。</span><span data-en="">MiniSkydive, on arXiv on 21 December, proposes a training-free full-duplex desktop-agent architecture: it decouples continuous audio-visual perception from execution, links the dialogue model and a VLM actor through shared context, and adds a rolling summary plus raw-history recall memory to address slow inference, distraction and context loss in long desktop tasks. The paper reports comparable success to the single-turn R2D2 baseline on OSWorld-Verified with 18.4% fewer steps and a 28.1% improvement over Freefall; the repository ships a macOS agent app (Windows/Linux/Android preview) under Apache-2.0.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">架构 / architecture</span><span data-en="">Architecture</span></dt><dd><span data-zh="">免训练；连续音视频感知与执行解耦；共享语境连接对话模型与 VLM 执行器</span><span data-en="">Training-free; decouples continuous audio-visual perception from execution; shared context connects the dialogue model and VLM actor</span></dd><dt><span data-zh="">记忆 / memory</span><span data-en="">Memory</span></dt><dd><span data-zh="">滚动摘要加原始历史召回，避免长任务中的上下文遗忘</span><span data-en="">Rolling summary plus raw-history recall to prevent context loss in long tasks</span></dd><dt><span data-zh="">结果 / results</span><span data-en="">Results</span></dt><dd><span data-zh="">OSWorld-Verified：成功率与单轮 R2D2 相当，步数少 18.4%；相对 Freefall 提升 28.1%（论文口径，未独立复现）</span><span data-en="">OSWorld-Verified: comparable success to single-turn R2D2 with 18.4% fewer steps; 28.1% improvement over Freefall (paper-reported, not independently reproduced)</span></dd><dt><span data-zh="">平台与许可 / platform</span><span data-en="">Platform and licence</span></dt><dd><span data-zh="">macOS 完整代理应用；Windows/Linux/Android 为预览；Apache-2.0；支持 HTTP VLM、OpenAI Realtime、Gemini Live 等接口</span><span data-en="">Full macOS agent app; Windows/Linux/Android previews; Apache-2.0; supports HTTP VLM, OpenAI Realtime and Gemini Live endpoints</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">全双工语音助手要真正「边听边做」，必须解决长任务中的延迟、分心和记忆问题；MiniSkydive 给了一个免训练、开源、可在消费级桌面系统运行的架构样本，并直接报告 OSWorld-Verified 的步数变化。</span><span data-en="">For a full-duplex voice assistant to actually listen and act, it must address latency, distraction and memory in long tasks. MiniSkydive offers a training-free, open-source architecture that runs on consumer desktop systems and reports concrete step-count changes on OSWorld-Verified.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">结果来自作者论文与仓库，未独立复现；OSWorld-Verified 是特定桌面任务集，不代表所有电脑操作；macOS 之外为预览；推理依赖外部 VLM 或实时 API，需要自备密钥与网络；免训练不等于零延迟；不含模型价格数字。</span><span data-en="">Results come from the authors’ paper and repository without independent reproduction; OSWorld-Verified is a specific desktop-task set, not all computer use; non-macOS platforms are previews; inference depends on external VLM or real-time APIs and requires keys and network; training-free does not mean zero latency; no model price numbers.</span></p></div></section>
+
+<p class="u26-src"><a href="https://arxiv.org/abs/2612.35593" rel="noopener" target="_blank"><span data-zh="">arXiv：MiniSkydive（12-21）</span><span data-en="">arXiv: MiniSkydive (21 December)</span></a><span aria-hidden="true"> · </span><a href="https://papers.specul.com/2026.html#miniskydive-full-duplex-computer-use" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>

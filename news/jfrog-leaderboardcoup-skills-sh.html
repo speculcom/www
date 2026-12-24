@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=b5b4ab3c7f9b"></script>
+
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>JFrog 披露 LeaderboardCoup：约 1 万个恶意技能刷榜投毒 | Specul</title>
+<meta content="JFrog 12-21 公布并持续更新的 LeaderboardCoup 报告：恶意技能先在 skills.sh 排行榜刷量，再借安装提示诱导下载木马。JFrog 初报统计 3,778 个假技能分布在 33 个 surge.sh 站点，刷出约 1.01 亿次虚假安装；随后又确认 6,247 个技能、" name="description"/>
+<link href="https://specul.com/news/jfrog-leaderboardcoup-skills-sh.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/jfrog-leaderboardcoup-skills-sh.html" property="og:url"/>
+<meta content="JFrog 披露 LeaderboardCoup：约 1 万个恶意 skills.sh 技能刷榜并投放 Windows 窃密木马" property="og:title"/>
+<meta content="JFrog 12-21 公布并持续更新的 LeaderboardCoup 报告：恶意技能先在 skills.sh 排行榜刷量，再借安装提示诱导下载木马。JFrog 初报统计 3,778 个假技能分布在 33 个 surge.sh 站点，刷出约 1.01 亿次虚假安装；随后又确认 6,247 个技能、488 个 GitHub 仓库，合计约 1 万个。用户按恶意技能说明安装后，会下载 1,328,128 字节的两阶段窃密程序（内存中解压、伪装成 Windows 钱包或系统工具），窃取浏览器密码、Cookie、钱包扩展与 Steam/Roblox 凭据，并通过以太坊合约隐藏 C2 地址。Vercel 已关停 surge 来源、屏蔽索引并给 skills.sh 增加未扫描提示；JFrog 提醒删除技能不等于清除已安装木马。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
+<link href="../home-news.css?v=8f180e5a71c1" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "JFrog 披露 LeaderboardCoup：约 1 万个恶意 skills.sh 技能刷榜并投放 Windows 窃密木马 · Specul", "description": "JFrog 12-21 公布并持续更新的 LeaderboardCoup 报告：恶意技能先在 skills.sh 排行榜刷量，再借安装提示诱导下载木马。JFrog 初报统计 3,778 个假技能分布在 33 个 surge.sh 站点，刷出约 1.01 亿次虚假安装；随后又确认 6,247 个技能、", "url": "https://specul.com/news/jfrog-leaderboardcoup-skills-sh.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/" aria-current="page"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-21</span><span>·</span><span data-zh="论文">论文</span><span data-en="Papers">Papers</span></p>
+<h1><span data-zh="">JFrog 披露 LeaderboardCoup：约 1 万个恶意 skills.sh 技能刷榜并投放 Windows 窃密木马</span><span data-en="">JFrog uncovers LeaderboardCoup: about 10,000 malicious skills.sh skills gamed rankings and pushed a Windows infostealer</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="jfrog-leaderboardcoup-skills-sh">
+<div class="u26-meta"><span class="u26-badge">2026-12-21</span><span class="u26-tag"><span data-zh="">论文</span><span data-en="">Papers</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">JFrog 12-21 公布并持续更新的 LeaderboardCoup 报告：恶意技能先在 skills.sh 排行榜刷量，再借安装提示诱导下载木马。JFrog 初报统计 3,778 个假技能分布在 33 个 surge.sh 站点，刷出约 1.01 亿次虚假安装；随后又确认 6,247 个技能、488 个 GitHub 仓库，合计约 1 万个。用户按恶意技能说明安装后，会下载 1,328,128 字节的两阶段窃密程序（内存中解压、伪装成 Windows 钱包或系统工具），窃取浏览器密码、Cookie、钱包扩展与 Steam/Roblox 凭据，并通过以太坊合约隐藏 C2 地址。Vercel 已关停 surge 来源、屏蔽索引并给 skills.sh 增加未扫描提示；JFrog 提醒删除技能不等于清除已安装木马。</span><span data-en="">JFrog published the ongoing LeaderboardCoup report on 21 December: malicious skills first inflated their skills.sh rankings, then used installation instructions to deliver a trojan. The initial report counted 3,778 fake skills across 33 surge.sh sites with about 101 million inflated installs; JFrog later confirmed another 6,247 skills across 488 GitHub repositories, about 10,000 in total. Installing a malicious skill as instructed downloads a 1,328,128-byte two-stage infostealer unpacked in memory and disguised as a Windows wallet or system tool, stealing browser passwords, cookies, wallet extensions and Steam/Roblox credentials and hiding its C2 address behind an Ethereum smart contract. Vercel removed the surge.sh sources, blocked indexing and added a warning on skills.sh for unscanned skills; JFrog warns that deleting a skill does not remove an already installed trojan.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">规模 / scale</span><span data-en="">Scale</span></dt><dd><span data-zh="">初报 3,778 个假技能、33 个 surge.sh 站点、约 1.01 亿次虚假安装；后续 6,247 个技能、488 个 GitHub 仓库，合计约 1 万个</span><span data-en="">Initial: 3,778 fake skills, 33 surge.sh sites, about 101 million inflated installs; later: 6,247 skills across 488 GitHub repositories—about 10,000 total</span></dd><dt><span data-zh="">载荷 / payload</span><span data-en="">Payload</span></dt><dd><span data-zh="">1,328,128 字节两阶段窃密程序 dxgibudget.exe，内存中解压，伪装为 Windows 钱包或系统工具</span><span data-en="">A 1,328,128-byte two-stage infostealer, dxgibudget.exe, unpacked in memory and disguised as a Windows wallet or system tool</span></dd><dt><span data-zh="">目标与 C2 / targets and C2</span><span data-en="">Targets and C2</span></dt><dd><span data-zh="">窃取浏览器密码/Cookie、钱包扩展、Steam/Roblox 等凭据；以太坊合约 EtherHiding 隐藏 C2；后续报告追加 Cloudflare tunnels</span><span data-en="">Steals browser passwords/cookies, wallet extensions and Steam/Roblox credentials; C2 hidden via the EtherHiding Ethereum contract; later report adds Cloudflare tunnels</span></dd><dt><span data-zh="">响应 / response</span><span data-en="">Response</span></dt><dd><span data-zh="">Vercel 关停 surge 来源、屏蔽索引并在 skills.sh 标记未扫描技能；删除技能不会卸载已运行木马，需要检查主机</span><span data-en="">Vercel removed surge.sh sources, blocked indexing and flagged unscanned skills on skills.sh; deleting a skill does not remove an installed trojan, so hosts need checking</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">AI Agent 的技能与插件市场正在复制软件供应链的风险：可以用刷榜获得曝光，再用安装步骤把恶意二进制带进开发机。报告给出了规模、载荷和响应细节，对使用 skills.sh、Claude Code skills 或其他 agent 市场的开发者是直接警报。</span><span data-en="">AI-agent skill and plugin markets are reproducing software-supply-chain risk: inflate rankings for visibility, then use installation steps to drop malicious binaries on developer machines. The report provides scale, payload and response detail—a direct warning for users of skills.sh, Claude Code skills or other agent marketplaces.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">数量和 1.01 亿安装为 JFrog 统计或估算，并非每个技能都逐行分析；初始载荷针对 Windows，JFrog 称 macOS/Linux 未受影响，但后续构建会回传机器信息；不能把 skills.sh 上所有技能视为恶意；不含模型价格数字。</span><span data-en="">Counts and the 101 million installs are JFrog statistics or estimates, not a line-by-line analysis of every skill; the initial payload targets Windows and JFrog says macOS/Linux were untouched, though later builds beacon machine information; not all skills on skills.sh are malicious; no model price numbers.</span></p></div></section>
+
+<p class="u26-src"><a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" rel="noopener" target="_blank"><span data-zh="">JFrog Security Research：LeaderboardCoup 报告（12-21，持续更新）</span><span data-en="">JFrog Security Research: LeaderboardCoup report (21 December, updated)</span></a><span aria-hidden="true"> · </span><a href="https://papers.specul.com/2026.html#jfrog-leaderboardcoup-skills-sh" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>
