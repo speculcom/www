@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=b5b4ab3c7f9b"></script>
+
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>蚂蚁 inclusionAI 开源 Agent-Venus 安全智能体 · Specul</title>
+<meta content="蚂蚁集团 inclusionAI 12-23 开源 Agent-Venus 系列多模态 MoE 智能体：125B-A6B（Qwen3.8-Flash-Next 基座，Qwen 社区许可 1.0）与 35B-A3B（Qwen4-35B-A3B 基座，Apache-2.0），均支持 256K 上下文、工" name="description"/>
+<link href="https://specul.com/news/agent-venus.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/agent-venus.html" property="og:url"/>
+<meta content="蚂蚁 inclusionAI 开源 Agent-Venus：35B-A3B 与 125B-A6B 安全智能体" property="og:title"/>
+<meta content="蚂蚁集团 inclusionAI 12-23 开源 Agent-Venus 系列多模态 MoE 智能体：125B-A6B（Qwen3.8-Flash-Next 基座，Qwen 社区许可 1.0）与 35B-A3B（Qwen4-35B-A3B 基座，Apache-2.0），均支持 256K 上下文、工具/文件/浏览器与桌面操作。团队称 125B 在 20 项能力基准中 17 项第一；但模型卡同时显示 AuthBench 越狱成功率 7.7/1.2 高于基座 2.5/1.0，OR-Bench 误拒 39.7/24.4 也低于基座，安全并非全面胜出。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
+<link href="../home-news.css?v=8f180e5a71c1" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "蚂蚁 inclusionAI 开源 Agent-Venus 安全智能体 · Specul", "description": "蚂蚁集团 inclusionAI 12-23 开源 Agent-Venus 系列多模态 MoE 智能体：125B-A6B（Qwen3.8-Flash-Next 基座，Qwen 社区许可 1.0）与 35B-A3B（Qwen4-35B-A3B 基座，Apache-2.0），均支持 256K 上下文、工", "url": "https://specul.com/news/agent-venus.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/" aria-current="page"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-23</span><span>·</span><span data-zh="模型">模型</span><span data-en="Models">Models</span></p>
+<h1><span data-zh="">蚂蚁 inclusionAI 开源 Agent-Venus：35B-A3B 与 125B-A6B 安全智能体</span><span data-en="">Ant inclusionAI open-sources Agent-Venus: 35B-A3B and 125B-A6B safety agents</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="agent-venus">
+<div class="u26-meta"><span class="u26-badge">2026-12-23</span><span class="u26-tag"><span data-zh="">模型</span><span data-en="">Models</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">蚂蚁集团 inclusionAI 12-23 开源 Agent-Venus 系列多模态 MoE 智能体：125B-A6B（Qwen3.8-Flash-Next 基座，Qwen 社区许可 1.0）与 35B-A3B（Qwen4-35B-A3B 基座，Apache-2.0），均支持 256K 上下文、工具/文件/浏览器与桌面操作。团队称 125B 在 20 项能力基准中 17 项第一；但模型卡同时显示 AuthBench 越狱成功率 7.7/1.2 高于基座 2.5/1.0，OR-Bench 误拒 39.7/24.4 也低于基座，安全并非全面胜出。</span><span data-en="">Ant Group inclusionAI open-sourced the Agent-Venus family of multimodal MoE agents on 23 December: 125B-A6B (Qwen3.8-Flash-Next base, Qwen Community Licence 1.0) and 35B-A3B (Qwen4-35B-A3B base, Apache-2.0), both with a 256K context and tool, file, browser and desktop operation. Ant reports the 125B ranks first on 17 of 20 capability benchmarks, but the card also shows AuthBench jailbreak success of 7.7/1.2 versus base models at 2.5/1.0 and OR-Bench over-refusal of 39.7/24.4 below the base—safety is not uniformly better.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">型号与许可 / models and licences</span><span data-en="">Models and licences</span></dt><dd><span data-zh="">125B-A6B 基于 Qwen3.8-Flash-Next，Qwen 社区许可 1.0；35B-A3B 基于 Qwen4-35B-A3B，Apache-2.0；均 256K 上下文</span><span data-en="">125B-A6B builds on Qwen3.8-Flash-Next under the Qwen Community Licence 1.0; 35B-A3B builds on Qwen4-35B-A3B under Apache-2.0; both have a 256K context</span></dd><dt><span data-zh="">能力 / capability</span><span data-en="">Capability</span></dt><dd><span data-zh="">20 项能力基准 125B 17 项第一、35B 19 项超基座；平均 68.2 / 64.3（DeepSeek-V4.1-Flash-1017 64.7）；VisBrowse 分别 +5.4/+8.3pp 且生成 token 降 61.7%/81.4%</span><span data-en="">125B first on 17 of 20 capability benchmarks and 35B above its base on 19; means 68.2 / 64.3 (DeepSeek-V4.1-Flash-1017 64.7); VisBrowse +5.4/+8.3pp with 61.7%/81.4% fewer generated tokens</span></dd><dt><span data-zh="">安全 / safety</span><span data-en="">Safety</span></dt><dd><span data-zh="">10 项安全基准综合 85.6/81.6，AA Safety Index 84.8/81.9；但 AuthBench ASR 7.7/1.2 差于基座 2.5/1.0，OR-Bench 误拒 39.7/24.4 低于基座 45.6/37.1</span><span data-en="">85.6/81.6 on a 10-benchmark safety suite and 84.8/81.9 on AA Safety Index, but AuthBench ASR 7.7/1.2 is worse than base 2.5/1.0 and OR-Bench over-refusal 39.7/24.4 is below base 45.6/37.1</span></dd><dt><span data-zh="">部署 / deployment</span><span data-en="">Deployment</span></dt><dd><span data-zh="">35B 单 GPU BF16；125B 四 GPU BF16（vLLM 示例，max-model-len 262144）；作者称基于国产 AI 加速器完成训练与推理</span><span data-en="">35B on one GPU in BF16; 125B on four GPUs in BF16 (vLLM example, max-model-len 262144); authors say training and inference ran on domestic AI accelerators</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">把“能做更多事”和“安全边界”放到同一档开放权重里，并公开了安全分数上升、越狱/误拒却退步的反例；对做 agent 安全选型、红队评测和国产算力适配的团队，比只看综合分更有参考价值。</span><span data-en="">It puts broader task capability and a safety boundary into the same open-weight tier while publishing counter-evidence: safety scores rise but jailbreak and over-refusal metrics regress. For agent-safety selection, red-teaming and domestic-accelerator adaptation, that is more useful than a single headline score.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">能力与安全分数均为作者自报、未独立复现；综合安全分更高但越狱成功率与误拒并非全面优于基座；模型为 Qwen 二次开发，35B Apache-2.0、125B Qwen 社区许可 1.0（代码仓库 Apache-2.0），需逐档核对；未公开训练数据配方；不含模型价格数字。</span><span data-en="">Capability and safety scores are author-reported and not independently reproduced; the higher composite safety score does not mean jailbreak and over-refusal are uniformly better than the base; models are derived from Qwen with tiered licences—35B Apache-2.0, 125B Qwen Community Licence 1.0, code repository Apache-2.0—so check each; training data recipe is undisclosed; no model price numbers.</span></p></div></section>
+
+<p class="u26-src"><a href="https://arxiv.org/abs/2612.39625" rel="noopener" target="_blank"><span data-zh="">arXiv 2612.39625（12-23）</span><span data-en="">arXiv 2612.39625 (23 December)</span></a><span aria-hidden="true"> · </span><a href="https://models.specul.com/2026.html#agent-venus" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>
