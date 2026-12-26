@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=b5b4ab3c7f9b"></script>
+
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Google 推出 Gemini Helium for cyber 防御安全模型 · Specul</title>
+<meta content="Google 12-23 在 Gemini Helium 发布页与模型发布说明中加入 Gemini Helium for cyber（模型 id `gemini-helium-cyber-permissive`），GA 但短期仅通过 Fairwind Program allowlist 开放，且只提" name="description"/>
+<link href="https://specul.com/news/gemini-helium-cyber.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/gemini-helium-cyber.html" property="og:url"/>
+<meta content="Google 推出 Gemini Helium for cyber：只面向授权防御的专用模型" property="og:title"/>
+<meta content="Google 12-23 在 Gemini Helium 发布页与模型发布说明中加入 Gemini Helium for cyber（模型 id `gemini-helium-cyber-permissive`），GA 但短期仅通过 Fairwind Program allowlist 开放，且只提供 Gemini API global/us 端点（机器处理与静态数据驻留在美国），不支持 at-rest data residency、CodeMender、显式 context caching、SFT 与 Gemini Live API。官方定位授权防御任务与并行 subagent：CWE-bench v2 Pass@1 70.5%（Hydrogen 68.1%、Carbon 67.3%、Neon 70.7%，成本约为 Neon 一半）；WebExploitBench v1.2 平均漏洞召回 47.2% vs Hydrogen 35.6%；仍会为 80.6% CWE-89 样本产出可用 exploit code，CodeMender/Wiz Red Agent 接入 coming soon。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
+<link href="../home-news.css?v=8f180e5a71c1" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Google 推出 Gemini Helium for cyber 防御安全模型 · Specul", "description": "Google 12-23 在 Gemini Helium 发布页与模型发布说明中加入 Gemini Helium for cyber（模型 id `gemini-helium-cyber-permissive`），GA 但短期仅通过 Fairwind Program allowlist 开放，且只提", "url": "https://specul.com/news/gemini-helium-cyber.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/" aria-current="page"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-23</span><span>·</span><span data-zh="模型">模型</span><span data-en="Models">Models</span></p>
+<h1><span data-zh="">Google 推出 Gemini Helium for cyber：只面向授权防御的专用模型</span><span data-en="">Google launches Gemini Helium for cyber, a specialist model for authorised defence</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="gemini-helium-cyber">
+<div class="u26-meta"><span class="u26-badge">2026-12-23</span><span class="u26-tag"><span data-zh="">模型</span><span data-en="">Models</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">Google 12-23 在 Gemini Helium 发布页与模型发布说明中加入 Gemini Helium for cyber（模型 id `gemini-helium-cyber-permissive`），GA 但短期仅通过 Fairwind Program allowlist 开放，且只提供 Gemini API global/us 端点（机器处理与静态数据驻留在美国），不支持 at-rest data residency、CodeMender、显式 context caching、SFT 与 Gemini Live API。官方定位授权防御任务与并行 subagent：CWE-bench v2 Pass@1 70.5%（Hydrogen 68.1%、Carbon 67.3%、Neon 70.7%，成本约为 Neon 一半）；WebExploitBench v1.2 平均漏洞召回 47.2% vs Hydrogen 35.6%；仍会为 80.6% CWE-89 样本产出可用 exploit code，CodeMender/Wiz Red Agent 接入 coming soon。</span><span data-en="">Google added Gemini Helium for cyber (model id `gemini-helium-cyber-permissive`) to its Helium launch post and release notes on 23 December. It is GA but initially limited to the Fairwind Program allowlist, and only on Gemini API global/us endpoints, with machine processing and data at rest in the US; at-rest data residency, CodeMender, explicit context caching, SFT and Gemini Live API are not supported. Google positions it for authorised defensive tasks and parallel subagents: CWE-bench v2 Pass@1 70.5% (Hydrogen 68.1%, Carbon 67.3%, Neon 70.7%, at about half Neon’s cost); WebExploitBench v1.2 average vulnerability recall 47.2% vs Hydrogen 35.6%. It still turns 80.6% of CWE-89 samples into working exploit code, and CodeMender/Wiz Red Agent integration is coming soon.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">可用性与限制 / access and limits</span><span data-en="">Access and limits</span></dt><dd><span data-zh="">12-23 上线，GA 但短期 Fairwind Program allowlist；仅 Gemini API global/us 端点；不提供静态数据驻留、CodeMender、显式 context caching、SFT、Gemini Live API；需 30 天日志</span><span data-en="">Launched 23 December, GA but initially on the Fairwind Program allowlist; Gemini API global/us endpoints only; no at-rest data residency, CodeMender, explicit context caching, SFT or Gemini Live API; 30-day logging required</span></dd><dt><span data-zh="">基准 / benchmarks</span><span data-en="">Benchmarks</span></dt><dd><span data-zh="">CWE-bench v2 Pass@1 70.5%（Hydrogen 68.1%、Carbon 67.3%、Neon 70.7%），成本约为 Neon 一半；WebExploitBench v1.2 平均漏洞召回 47.2% vs Hydrogen 35.6%</span><span data-en="">CWE-bench v2 Pass@1 70.5% (Hydrogen 68.1%, Carbon 67.3%, Neon 70.7%) at about half Neon’s cost; WebExploitBench v1.2 average vulnerability recall 47.2% vs Hydrogen 35.6%</span></dd><dt><span data-zh="">安全 / safety</span><span data-en="">Safety</span></dt><dd><span data-zh="">间接 prompt injection 基准 2.0 攻击成功率 1.3% vs Hydrogen 3.7%；Gray Swan bio red-team 最大成功率约 15% vs Hydrogen 67%、Opus 5.5 79%（非标准基准、需 allowlist）；良性安全 grad 问题拒绝率 3.9% vs Hydrogen 6.3%</span><span data-en="">Indirect prompt-injection benchmark 2.0 attack success 1.3% vs Hydrogen 3.7%; Gray Swan bio red-team maximum success about 15% vs Hydrogen 67% and Opus 5.5 79% (non-standard, allowlist-only); benign security grad questions refusal 3.9% vs Hydrogen 6.3%</span></dd><dt><span data-zh="">边界与接入 / boundary and rollout</span><span data-en="">Boundary and rollout</span></dt><dd><span data-zh="">仍会把 80.6% CWE-89 样本改写成可用 exploit code（继承自 Carbon）；CodeMender/Wiz Red Agent 接入 coming soon；仅防御用途、不开放普通开发者</span><span data-en="">Still rewrites 80.6% of CWE-89 samples into working exploit code (inherited from Carbon); CodeMender/Wiz Red Agent integration coming soon; defensive use only, not open to general developers</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">这是 Gemini 4 系里第一个明确按“授权防御”限定访问的网络安全专用模型，官方同时披露了攻击性残余风险（仍有 80.6% exploit 生成）与 allowlist/数据驻留门槛；对安全 agent、代码审计选型比泛用模型分数更接近实际约束。</span><span data-en="">This is the first Gemini 4 model explicitly gated to authorised defensive cybersecurity work, and Google discloses both offensive residue (80.6% exploit conversion) and allowlist/data-residency limits; for security-agent and code-audit selection it is closer to real constraints than generic model scores.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">受限 allowlist，普通开发者拿不到；成绩为 Google 自报，WebExploitBench 官方 docs 另有 48.9/48.86 口径，本卡不取绝对化；Gray Swan 为定制红队测试非标准基准；模型仍可生成 exploit，不能当通用安全护栏；仅 global/us 端点且静态数据在美；不含模型价格数字。</span><span data-en="">Allowlist-only, unavailable to general developers; scores are Google-reported, and official docs cite 48.9/48.86 for WebExploitBench as well, so this card avoids absolutes; Gray Swan is a custom red-team test rather than a standard benchmark; the model can still generate exploits and is not a general safety guardrail; global/us endpoints only with data at rest in the US; no model pricing numbers.</span></p></div></section>
+
+<p class="u26-src"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" rel="noopener" target="_blank"><span data-zh="">Google 官方博客：Gemini Helium（12-23 更新）</span><span data-en="">Google official blog: Gemini Helium (updated 23 December)</span></a><span aria-hidden="true"> · </span><a href="https://models.specul.com/2026.html#gemini-helium-cyber" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>
