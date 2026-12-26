@@ -30,7 +30,8 @@
 <link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
 <link href="/brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
 <link href="/home.css?v=ba90097c7119" rel="stylesheet"/>
-<link href="/home-news.css?v=8f180e5a71c1" rel="stylesheet"/>
+<link href="/home-news.css?v=5f9dc2a13fb5" rel="stylesheet"/>
+<script defer src="/home-news.js?v=42f365d9a6ea"></script>
 <!-- B5（2026-10-09）：结构性数据。枢纽站声明自己是什么、以及由哪几个站组成 ——
        这是「站群」这件事唯一能被机器读到的地方；hasPart 让搜索引擎知道十站是一个整体。 -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Learn · Use · Pick · Run | Specul","url":"https://specul.com/en/","description":"Got a job on your desk? Say the result you want, and go straight to the page that helps.","inLanguage":"en","hasPart":[{"@type":"WebSite","name":"Learn AI","url":"https://learn.specul.com/en/"},{"@type":"WebSite","name":"Tools","url":"https://tools.specul.com/en/"},{"@type":"WebSite","name":"Models","url":"https://models.specul.com/en/"},{"@type":"WebSite","name":"Playground","url":"https://demos.specul.com/en/"},{"@type":"WebSite","name":"OSS","url":"https://oss.specul.com/en/"},{"@type":"WebSite","name":"Compute","url":"https://hardware.specul.com/en/"},{"@type":"WebSite","name":"AI Papers","url":"https://papers.specul.com/en/"},{"@type":"WebSite","name":"Chain","url":"https://chain.specul.com/en/"},{"@type":"WebSite","name":"AI Directory","url":"https://nav.specul.com/en/"}]}</script>
@@ -105,180 +106,197 @@
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <h1 class="hm-h1">Specul · Learn, use, pick and run AI</h1>
-<section aria-label="Latest updates" class="hm-news-sec" id="latest"><div class="hm-c container">
-<a class="hm-news-featured" href="/news/claude-opus-5-6-sonnet-5-6.html">
-<span class="hm-news-featured-img"><img alt="Anthropic releases Claude Opus 5.6 and Sonnet 5.6: stronger coding, vision and 3D builds, tighter safeguards" decoding="async" height="450" loading="eager" src="/assets/updates/claude-opus-5-6-sonnet-5-6.webp" width="800"/></span>
+<section aria-labelledby="latest-title" class="hm-news-sec" id="latest"><div class="hm-c container">
+<header class="hm-news-head">
+  <div class="hm-news-head-l">
+    <p class="hm-news-kicker">Newsroom</p>
+    <h2 id="latest-title">Latest updates</h2>
+    <p class="hm-news-sub">22–26 Dec · 21 picks / 276 updates</p>
+  </div>
+  <a class="hm-news-all" href="/updates.html">All 276 updates <span aria-hidden="true">→</span></a>
+</header>
+<div class="hm-spot" data-hm-spot role="region" aria-label="Featured stories">
+<div class="hm-spot-track">
+<a class="hm-news-featured hm-spot-slide is-active" href="/news/startlux-prism-v1-1.html">
+<span class="hm-spot-visual hm-spot-cover hm-cover-startlux" aria-hidden="true"><span class="hm-cover-tag">StartLux-Prism v1.1</span><strong class="hm-cover-big">19<small>ms</small></strong><span class="hm-cover-sub">H200 · INT8 · 237.8 req/s</span><span class="hm-cover-mark"></span></span>
 <span class="hm-news-featured-body">
-<span class="hm-news-featured-meta"><span class="hm-news-featured-date">12-21</span><span class="hm-news-site hm-news-site-models">Models</span></span>
-<b>Anthropic releases Claude Opus 5.6 and Sonnet 5.6: stronger coding, vision and 3D builds, tighter safeguards</b>
-<small>Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 on 21 December. Both target coding, analysis and design, and API prices are unchanged from their re…</small>
-<span class="hm-news-featured-go">Read full story →</span>
-</span>
-</a>
-<div class="hm-news-grid">
-<a class="hm-news-card" href="/news/startlux-prism-v1-1.html">
-<span class="hm-news-card-body">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-26</span><span class="hm-news-site hm-news-site-site">OSS</span></span>
+<span class="hm-spot-meta"><span class="hm-spot-meta-l"><span class="hm-spot-flag">Spotlight</span><span class="hm-news-featured-meta"><span class="hm-news-featured-date">12-26</span><span class="hm-news-site hm-news-site-oss">OSS</span></span></span><span class="hm-spot-index" aria-hidden="true">01 / 03</span></span>
 <b>StartLux open-sources StartLux-Prism v1.1: a decision-model inference engine at 19ms</b>
-<small>StartLuxLabs released StartLux-Prism v1.1 on 25–26 December, a decision-model inference engine supporting StartLux-Dec…</small>
+<small>StartLuxLabs released StartLux-Prism v1.1 on 25–26 December, a decision-model inference engine supporting StartLux-Decision v1/v1.1 AutoThink 4B/9B/27B on Linux with NV…</small>
+<span class="hm-news-featured-go">Read full story <span aria-hidden="true">→</span></span>
 </span>
-<span aria-hidden="true" class="hm-news-arrow">→</span>
 </a>
-<a class="hm-news-card" href="/news/grok-3-6t-training-details.html">
+<a class="hm-news-featured hm-spot-slide" hidden href="/news/ling-3-3-flash.html">
+<span class="hm-spot-visual hm-spot-cover hm-cover-ling" aria-hidden="true"><span class="hm-cover-tag">Ling-3.3-flash</span><strong class="hm-cover-big">560B</strong><span class="hm-cover-sub">25B active · 1M context · MIT</span><span class="hm-cover-mark"></span></span>
+<span class="hm-news-featured-body">
+<span class="hm-spot-meta"><span class="hm-spot-meta-l"><span class="hm-spot-flag">Spotlight</span><span class="hm-news-featured-meta"><span class="hm-news-featured-date">12-25</span><span class="hm-news-site hm-news-site-models">Models</span></span></span><span class="hm-spot-index" aria-hidden="true">02 / 03</span></span>
+<b>Ant inclusionAI open-sources Ling-3.3-flash: 560B total / 25B active with a 1M context</b>
+<small>Ant Group inclusionAI open-sourced Ling-3.3-flash on 25 December: 560B total / 25B active (the model table sums to 564B), a hybrid-linear MoE with 72 layers, 63 KDA + 9…</small>
+<span class="hm-news-featured-go">Read full story <span aria-hidden="true">→</span></span>
+</span>
+</a>
+<a class="hm-news-featured hm-spot-slide" hidden href="/news/claude-opus-5-6-sonnet-5-6.html">
+<span class="hm-news-featured-img"><img alt="Anthropic releases Claude Opus 5.6 and Sonnet 5.6: stronger coding, vision and 3D builds, tighter safeguards" decoding="async" height="450" loading="lazy" src="/assets/updates/claude-opus-5-6-sonnet-5-6.webp" width="800"/></span>
+<span class="hm-news-featured-body">
+<span class="hm-spot-meta"><span class="hm-spot-meta-l"><span class="hm-spot-flag">Spotlight</span><span class="hm-news-featured-meta"><span class="hm-news-featured-date">12-21</span><span class="hm-news-site hm-news-site-models">Models</span></span></span><span class="hm-spot-index" aria-hidden="true">03 / 03</span></span>
+<b>Anthropic releases Claude Opus 5.6 and Sonnet 5.6: stronger coding, vision and 3D builds, tighter safeguards</b>
+<small>Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 on 21 December. Both target coding, analysis and design, and API prices are unchanged from their respective pre…</small>
+<span class="hm-news-featured-go">Read full story <span aria-hidden="true">→</span></span>
+</span>
+</a>
+</div>
+<div class="hm-spot-bar">
+<div class="hm-spot-dots" role="group" aria-label="Choose a featured story">
+<button type="button" class="hm-spot-dot is-active" data-hm-spot-to="0" aria-label="Featured story 1" aria-current="true"></button>
+<button type="button" class="hm-spot-dot" data-hm-spot-to="1" aria-label="Featured story 2"></button>
+<button type="button" class="hm-spot-dot" data-hm-spot-to="2" aria-label="Featured story 3"></button>
+</div>
+<div class="hm-spot-ctrl">
+<button type="button" class="hm-spot-btn" data-hm-spot-prev aria-label="Previous story">←</button>
+<span class="hm-spot-count" data-hm-spot-count aria-hidden="true">1 / 3</span>
+<button type="button" class="hm-spot-btn" data-hm-spot-next aria-label="Next story">→</button>
+<button type="button" class="hm-spot-btn hm-spot-toggle" data-hm-spot-toggle aria-label="Pause carousel">❚❚</button>
+</div>
+</div>
+</div>
+<div class="hm-news-toolbar"><div class="hm-news-tabs" role="group" aria-label="Filter news by category">
+<button type="button" class="hm-news-tab" data-news-filter="all" aria-pressed="true">All <span class="hm-news-tab-n">15</span></button>
+<button type="button" class="hm-news-tab" data-news-filter="models" aria-pressed="false">Models <span class="hm-news-tab-n">5</span></button>
+<button type="button" class="hm-news-tab" data-news-filter="oss" aria-pressed="false">OSS <span class="hm-news-tab-n">3</span></button>
+<button type="button" class="hm-news-tab" data-news-filter="hardware" aria-pressed="false">Compute <span class="hm-news-tab-n">4</span></button>
+<button type="button" class="hm-news-tab" data-news-filter="tools" aria-pressed="false">Tools <span class="hm-news-tab-n">2</span></button>
+<button type="button" class="hm-news-tab" data-news-filter="papers" aria-pressed="false">Papers <span class="hm-news-tab-n">1</span></button>
+</div></div>
+<div class="hm-news-grid" data-news-grid>
+<a class="hm-news-card" data-site="hardware" href="/news/grok-3-6t-training-details.html">
 <span class="hm-news-card-body">
 <span class="hm-news-card-head"><span class="hm-news-card-date">12-26</span><span class="hm-news-site hm-news-site-hardware">Compute</span></span>
 <b>Musk details Grok 3.6T training: 220,000 GB300s, about 20 days, custom C/C++ stack</b>
-<small>Elon Musk added Grok 3.6T training details on X on 25–26 December: a looped model with k=2, about a 130T-token horizon…</small>
+<small>Elon Musk added Grok 3.6T training details on X on 25–26 December: a looped model with k=2, about a 130T-token h…</small>
 </span>
 <span aria-hidden="true" class="hm-news-arrow">→</span>
 </a>
-<a class="hm-news-card" href="/news/ling-3-3-flash.html">
-<span class="hm-news-card-body">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-25</span><span class="hm-news-site hm-news-site-models">Models</span></span>
-<b>Ant inclusionAI open-sources Ling-3.3-flash: 560B total / 25B active with a 1M context</b>
-<small>Ant Group inclusionAI open-sourced Ling-3.3-flash on 25 December: 560B total / 25B active (the model table sums to 564…</small>
-</span>
-<span aria-hidden="true" class="hm-news-arrow">→</span>
-</a>
-<a class="hm-news-card" href="/news/llm-jp-4-2-live.html">
-<span class="hm-news-card-body">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-25</span><span class="hm-news-site hm-news-site-models">Models</span></span>
-<b>Japan’s NII releases LLM-jp-4.2 8B and full-duplex speech model LLM-jp-Live</b>
-<small>Japan’s National Institute of Informatics released text model LLM-jp-4.2 8B and full-duplex speech model LLM-jp-Live o…</small>
-</span>
-<span aria-hidden="true" class="hm-news-arrow">→</span>
-</a>
-<a class="hm-news-card" href="/news/happy-shrimp-2-0.html">
-<span class="hm-news-card-body">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-25</span><span class="hm-news-site hm-news-site-models">Models</span></span>
-<b>Alibaba’s HappyShrimp 2.0 adds voice imitation and up to three reference clips</b>
-<small>Alibaba launched AI music model HappyShrimp 2.0 on 25 December, led by precise voice imitation (timbre, singing style,…</small>
-</span>
-<span aria-hidden="true" class="hm-news-arrow">→</span>
-</a>
-<a class="hm-news-card" href="/news/nvidia-nanolize-v2.html">
-<span class="hm-news-card-body">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-25</span><span class="hm-news-site hm-news-site-site">OSS</span></span>
-<b>NVIDIA NVlabs updates nanolize: 23 rewritten repos cut tokens by 45–59%</b>
-<small>NVIDIA NVlabs updated its nanolize code-simplification project on 25 December: four new hand-written agent skills and …</small>
-</span>
-<span aria-hidden="true" class="hm-news-arrow">→</span>
-</a>
-<a class="hm-news-card" href="/news/gemini-helium-cyber.html">
-<span class="hm-news-card-body">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-23</span><span class="hm-news-site hm-news-site-models">Models</span></span>
-<b>Google launches Gemini Helium for cyber, a specialist model for authorised defence</b>
-<small>Google added Gemini Helium for cyber (model id `gemini-helium-cyber-permissive`) to its Helium launch post and release…</small>
-</span>
-<span aria-hidden="true" class="hm-news-arrow">→</span>
-</a>
-<a class="hm-news-card" href="/news/spacex-starmind-fcc.html">
-<span class="hm-news-card-body">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-24</span><span class="hm-news-site hm-news-site-hardware">Compute</span></span>
-<b>SpaceX Starmind wins FCC approval for up to 1 million orbital data-centre satellites</b>
-<small>The Verge reported on 24 December that the FCC approved (on 25 November) SpaceX Starmind for up to 1 million orbital d…</small>
-</span>
-<span aria-hidden="true" class="hm-news-arrow">→</span>
-</a>
-<a class="hm-news-card" href="/news/claude-5-6-api-changes.html">
-<span class="hm-news-card-body">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-22</span><span class="hm-news-site hm-news-site-tools">Tools</span></span>
-<b>Claude Opus 5.6 API changes: structured outputs are no longer guaranteed and 30-day retention is required</b>
-<small>Anthropic updated its Claude platform docs around 21–22 December: for models after Claude 5.5, including Opus/Sonnet 5…</small>
-</span>
-<span aria-hidden="true" class="hm-news-arrow">→</span>
-</a>
-<a class="hm-news-card" href="/news/flashcua.html">
-<span class="hm-news-card-body">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-22</span><span class="hm-news-site hm-news-site-site">OSS</span></span>
-<b>CMU L3 open-sources FlashCUA + RIL: a real-time computer-use stack at ~100ms per step</b>
-<small>CMU L3 open-sourced the FlashCUA and RIL real-time computer-use inference stack on 22 December (both Apache-2.0): Qwen…</small>
-</span>
-<span aria-hidden="true" class="hm-news-arrow">→</span>
-</a>
-<a class="hm-news-card" href="/news/microsoft-agensh-1-5.html">
-<span class="hm-news-card-body">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-15</span><span class="hm-news-site hm-news-site-site">OSS</span></span>
-<b>Microsoft Agensh 1.5: self-organised multi-agent harness scales to 1,024 agents</b>
-<small>Microsoft Research released Agensh 1.5 on 15 December (reported 24 December), a decentralised self-organised multi-age…</small>
-</span>
-<span aria-hidden="true" class="hm-news-arrow">→</span>
-</a>
-<a class="hm-news-card" href="/news/grok-4-8-looped.html">
+<a class="hm-news-card" data-site="models" href="/news/grok-4-8-looped.html">
 <span class="hm-news-card-body">
 <span class="hm-news-card-head"><span class="hm-news-card-date">12-25</span><span class="hm-news-site hm-news-site-models">Models</span></span>
 <b>Musk: Grok 4.8 switches to a 1.8T looped model as a 3.6T looped model starts training</b>
-<small>Elon Musk said on X on 25 December that Grok 4.8 has dropped the planned 1.7T unlooped model in favour of the 1.8T loo…</small>
+<small>Elon Musk said on X on 25 December that Grok 4.8 has dropped the planned 1.7T unlooped model in favour of the 1.…</small>
 </span>
 <span aria-hidden="true" class="hm-news-arrow">→</span>
 </a>
-<a class="hm-news-card" href="/news/hunyuan-hy4-1-flash-open.html">
+<a class="hm-news-card" data-site="models" href="/news/llm-jp-4-2-live.html">
 <span class="hm-news-card-body">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-24</span><span class="hm-news-site hm-news-site-models">Models</span></span>
-<b>Tencent Hunyuan open-sources Hy4.1 flash: 220B total / 11.3B active, 1M context</b>
-<small>Tencent Hunyuan formally released and open-sourced Hy4.1 flash on 24 December, with weights and inference code on Hugg…</small>
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-25</span><span class="hm-news-site hm-news-site-models">Models</span></span>
+<b>Japan’s NII releases LLM-jp-4.2 8B and full-duplex speech model LLM-jp-Live</b>
+<small>Japan’s National Institute of Informatics released text model LLM-jp-4.2 8B and full-duplex speech model LLM-jp-…</small>
 </span>
 <span aria-hidden="true" class="hm-news-arrow">→</span>
 </a>
-<a class="hm-news-card" href="/news/memory-lta-seven-years.html">
+<a class="hm-news-card" data-site="models" href="/news/happy-shrimp-2-0.html">
 <span class="hm-news-card-body">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-24</span><span class="hm-news-site hm-news-site-hardware">Compute</span></span>
-<b>Memory supply deals stretch from five to seven years as Samsung and SK hynix reach 2033</b>
-<small>Seoul Economic Daily reported on 23–24 December that Samsung Electronics and SK hynix are extending AI memory supply c…</small>
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-25</span><span class="hm-news-site hm-news-site-models">Models</span></span>
+<b>Alibaba’s HappyShrimp 2.0 adds voice imitation and up to three reference clips</b>
+<small>Alibaba launched AI music model HappyShrimp 2.0 on 25 December, led by precise voice imitation (timbre, singing …</small>
 </span>
 <span aria-hidden="true" class="hm-news-arrow">→</span>
 </a>
-<a class="hm-news-card" href="/news/agent-venus.html">
+<a class="hm-news-card" data-site="oss" href="/news/nvidia-nanolize-v2.html">
 <span class="hm-news-card-body">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-23</span><span class="hm-news-site hm-news-site-models">Models</span></span>
-<b>Ant inclusionAI open-sources Agent-Venus: 35B-A3B and 125B-A6B safety agents</b>
-<small>Ant Group inclusionAI open-sourced the Agent-Venus family of multimodal MoE agents on 23 December: 125B-A6B (Qwen3.8-F…</small>
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-25</span><span class="hm-news-site hm-news-site-oss">OSS</span></span>
+<b>NVIDIA NVlabs updates nanolize: 23 rewritten repos cut tokens by 45–59%</b>
+<small>NVIDIA NVlabs updated its nanolize code-simplification project on 25 December: four new hand-written agent skill…</small>
 </span>
 <span aria-hidden="true" class="hm-news-arrow">→</span>
 </a>
-<a class="hm-news-card" href="/news/openai-sound-generation.html">
-<span class="hm-news-card-body">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-23</span><span class="hm-news-site hm-news-site-tools">Tools</span></span>
-<b>OpenAI launches high-fidelity stereo sound generation in ChatGPT and Codex</b>
-<small>OpenAI launched text-to-sound in ChatGPT and Codex on 23 December, using a dedicated text-to-audio model to generate h…</small>
-</span>
-<span aria-hidden="true" class="hm-news-arrow">→</span>
-</a>
-<a class="hm-news-card" href="/news/google-gemjam.html">
-<span class="hm-news-card-body">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-23</span><span class="hm-news-site hm-news-site-site">OSS</span></span>
-<b>Google Creative Lab open-sources GemJam: eight music-agent skills</b>
-<small>Google Creative Lab open-sourced GemJam in the agent-skills repository under Apache-2.0: eight music-creation skills a…</small>
-</span>
-<span aria-hidden="true" class="hm-news-arrow">→</span>
-</a>
-<a class="hm-news-card" href="/news/the-harness.html">
-<span class="hm-news-card-body">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-23</span><span class="hm-news-site hm-news-site-papers">Papers</span></span>
-<b>The Harness: one agent harness spans desktop, robotics and Minecraft</b>
-<small>arXiv 2612.39739 proposes The Harness, a general agent harness separating action interfaces from a reusable skill libr…</small>
-</span>
-<span aria-hidden="true" class="hm-news-arrow">→</span>
-</a>
-<a class="hm-news-card" href="/news/openai-animating-worlds.html">
-<span class="hm-news-card-body">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-23</span><span class="hm-news-site hm-news-site-models">Models</span></span>
-<b>OpenAI previews GPT-Ada animation: code plus pro 3D tools build editable worlds, a 9M-voxel undersea city and 0.14mm raindrops</b>
-<small>An OpenAI research post on 23 December previews GPT-Ada for animation: the model reads project defaults and uses code …</small>
-</span>
-<span aria-hidden="true" class="hm-news-arrow">→</span>
-</a>
-<a class="hm-news-card" href="/news/sk-hynix-ai-semiconductor-fund.html">
+<a class="hm-news-card" data-site="hardware" href="/news/sk-hynix-ai-semiconductor-fund.html">
 <span class="hm-news-card-body">
 <span class="hm-news-card-head"><span class="hm-news-card-date">12-24</span><span class="hm-news-site hm-news-site-hardware">Compute</span></span>
 <b>SK hynix sets up a KRW 13.4tn AI semiconductor fund, about 10 billion US dollars, paid quarterly in 2027</b>
-<small>SK hynix disclosed on 24 December that its board approved on 23 December a KRW 13.4 trillion (about 10 billion US dollars at r…</small>
+<small>SK hynix disclosed on 24 December that its board approved on 23 December a KRW 13.4 trillion (about 10 billion U…</small>
+</span>
+<span aria-hidden="true" class="hm-news-arrow">→</span>
+</a>
+<a class="hm-news-card" data-site="models" href="/news/hunyuan-hy4-1-flash-open.html">
+<span class="hm-news-card-body">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-24</span><span class="hm-news-site hm-news-site-models">Models</span></span>
+<b>Tencent Hunyuan open-sources Hy4.1 flash: 220B total / 11.3B active, 1M context</b>
+<small>Tencent Hunyuan formally released and open-sourced Hy4.1 flash on 24 December, with weights and inference code o…</small>
+</span>
+<span aria-hidden="true" class="hm-news-arrow">→</span>
+</a>
+<a class="hm-news-card" data-site="hardware" href="/news/spacex-starmind-fcc.html">
+<span class="hm-news-card-body">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-24</span><span class="hm-news-site hm-news-site-hardware">Compute</span></span>
+<b>SpaceX Starmind wins FCC approval for up to 1 million orbital data-centre satellites</b>
+<small>The Verge reported on 24 December that the FCC approved (on 25 November) SpaceX Starmind for up to 1 million orb…</small>
+</span>
+<span aria-hidden="true" class="hm-news-arrow">→</span>
+</a>
+<a class="hm-news-card" data-site="hardware" href="/news/memory-lta-seven-years.html">
+<span class="hm-news-card-body">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-24</span><span class="hm-news-site hm-news-site-hardware">Compute</span></span>
+<b>Memory supply deals stretch from five to seven years as Samsung and SK hynix reach 2033</b>
+<small>Seoul Economic Daily reported on 23–24 December that Samsung Electronics and SK hynix are extending AI memory su…</small>
+</span>
+<span aria-hidden="true" class="hm-news-arrow">→</span>
+</a>
+<a class="hm-news-card" data-site="models" href="/news/gemini-helium-cyber.html">
+<span class="hm-news-card-body">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-23</span><span class="hm-news-site hm-news-site-models">Models</span></span>
+<b>Google launches Gemini Helium for cyber, a specialist model for authorised defence</b>
+<small>Google added Gemini Helium for cyber (model id `gemini-helium-cyber-permissive`) to its Helium launch post and r…</small>
+</span>
+<span aria-hidden="true" class="hm-news-arrow">→</span>
+</a>
+<a class="hm-news-card" data-site="oss" href="/news/google-gemjam.html">
+<span class="hm-news-card-body">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-23</span><span class="hm-news-site hm-news-site-oss">OSS</span></span>
+<b>Google Creative Lab open-sources GemJam: eight music-agent skills</b>
+<small>Google Creative Lab open-sourced GemJam in the agent-skills repository under Apache-2.0: eight music-creation sk…</small>
+</span>
+<span aria-hidden="true" class="hm-news-arrow">→</span>
+</a>
+<a class="hm-news-card" data-site="tools" href="/news/openai-sound-generation.html">
+<span class="hm-news-card-body">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-23</span><span class="hm-news-site hm-news-site-tools">Tools</span></span>
+<b>OpenAI launches high-fidelity stereo sound generation in ChatGPT and Codex</b>
+<small>OpenAI launched text-to-sound in ChatGPT and Codex on 23 December, using a dedicated text-to-audio model to gene…</small>
+</span>
+<span aria-hidden="true" class="hm-news-arrow">→</span>
+</a>
+<a class="hm-news-card" data-site="papers" href="/news/the-harness.html">
+<span class="hm-news-card-body">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-23</span><span class="hm-news-site hm-news-site-papers">Papers</span></span>
+<b>The Harness: one agent harness spans desktop, robotics and Minecraft</b>
+<small>arXiv 2612.39739 proposes The Harness, a general agent harness separating action interfaces from a reusable skil…</small>
+</span>
+<span aria-hidden="true" class="hm-news-arrow">→</span>
+</a>
+<a class="hm-news-card" data-site="tools" href="/news/claude-5-6-api-changes.html">
+<span class="hm-news-card-body">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-22</span><span class="hm-news-site hm-news-site-tools">Tools</span></span>
+<b>Claude Opus 5.6 API changes: structured outputs are no longer guaranteed and 30-day retention is required</b>
+<small>Anthropic updated its Claude platform docs around 21–22 December: for models after Claude 5.5, including Opus/So…</small>
+</span>
+<span aria-hidden="true" class="hm-news-arrow">→</span>
+</a>
+<a class="hm-news-card" data-site="oss" href="/news/flashcua.html">
+<span class="hm-news-card-body">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-22</span><span class="hm-news-site hm-news-site-oss">OSS</span></span>
+<b>CMU L3 open-sources FlashCUA + RIL: a real-time computer-use stack at ~100ms per step</b>
+<small>CMU L3 open-sourced the FlashCUA and RIL real-time computer-use inference stack on 22 December (both Apache-2.0)…</small>
 </span>
 <span aria-hidden="true" class="hm-news-arrow">→</span>
 </a>
 </div>
-<p class="hm-news-more"><a href="/en/updates.html">More recent updates<span aria-hidden="true">→</span></a></p>
-</div></div></section>
+<div class="hm-news-briefs">
+<span class="hm-news-briefs-label">More headlines</span>
+<a href="/news/agent-venus.html"><span>12-23</span>Ant inclusionAI open-sources Agent-Venus: 35B-A3B and 125B-A6B safety agents</a>
+<a href="/news/openai-animating-worlds.html"><span>12-23</span>OpenAI previews GPT-Ada animation: code plus pro 3D tools build editable worlds, a 9M-voxel undersea city and 0.14mm raindrops</a>
+<a href="/news/microsoft-agensh-1-5.html"><span>12-15</span>Microsoft Agensh 1.5: self-organised multi-agent harness scales to 1,024 agents</a>
+</div>
+<p class="hm-news-more"><a href="/updates.html">Open all 276 updates <span aria-hidden="true">→</span></a></p>
+</div></section>
 <section aria-labelledby="shows-title" class="hm-shows">
 <div class="hm-c container">
 <header class="hm-shows-head">
